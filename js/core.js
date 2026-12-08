@@ -52,8 +52,9 @@
   SM.fmtDate = function (d) {
     var x = toDate(d);
     if (!x) return '';
-    if (SM.lang() === 'en') return MONTHS_EN[x.getMonth()] + ' ' + x.getDate() + ', ' + x.getFullYear();
-    return x.getFullYear() + '年' + (x.getMonth() + 1) + '月' + x.getDate() + '日';
+    if (SM.lang() === 'en') return x.getDate() + ' ' + MONTHS_EN[x.getMonth()] + ' ' + x.getFullYear();
+    // Vietnamese: 8/12/2026 (day/month/year, as on Vietnamese forms)
+    return x.getDate() + '/' + (x.getMonth() + 1) + '/' + x.getFullYear();
   };
 
   function icon(name, cls) {
@@ -119,7 +120,7 @@
       leaveDate: null,
       hsDate: null,             // 中学生 track: 高校入学 date 'YYYY-MM-DD' (set on やること)
       hints: { jrRuby: false }, // one-time banners the user already dismissed
-      settings: { big: false, ruby: false, lang: 'ja', supporter: false, dark: false, motion: 'auto' }
+      settings: { big: false, ruby: false, lang: 'vi', supporter: false, dark: false, motion: 'auto' }
     };
   }
   /* Type-safe merge (FIX-A S2): a stored value only replaces a default of the same type, so a
@@ -176,7 +177,8 @@
     if (s.hsDate !== null && !DATE_RE.test(s.hsDate)) s.hsDate = null;
     var st = s.settings;
     ['big', 'ruby', 'supporter', 'dark'].forEach(function (k) { st[k] = st[k] === true; });
-    if (st.lang !== 'ja' && st.lang !== 'en') st.lang = 'ja';
+    if (st.lang !== 'vi' && st.lang !== 'en') st.lang = 'vi';
+    st.ruby = false; // Vietnam edition: no furigana
     if (['auto', 'reduce', 'full'].indexOf(st.motion) === -1) st.motion = 'auto';
     s.hints.jrRuby = s.hints.jrRuby === true;
     return s;
@@ -295,7 +297,12 @@
 
   /* ------------------------------------------------------------------ i18n */
   var STR = {};
-  SM.lang = function () { return SM.state.settings.lang === 'en' ? 'en' : 'ja'; };
+  /* Vietnam edition: 'vi' (default) or 'en'. Both are Latin script, so SM.latin() is always true; code that used
+     lang() === 'en' to pick a Latin layout asks SM.latin(), and code that picks TEXT uses SM.t / SM.L / SM.tx. */
+  SM.lang = function () { return SM.state.settings.lang === 'en' ? 'en' : 'vi'; };
+  SM.latin = function () { return true; };
+  // inline two-language text: SM.tx('English', 'Tiếng Việt')
+  SM.tx = function (en, vi) { return SM.lang() === 'en' ? en : (vi == null ? en : vi); };
   /* v7 (SYSTEM): one shared table; a later SM.strings call REPLACES a key another file already set (in development
      the console names it; tools/strings-check.js finds duplicates inside a file and collisions between files).
      SM.t never shows a raw {placeholder}: one with no value (no vars, or vars[n] undefined / null) is dropped with
@@ -320,7 +327,7 @@
   };
   // 中学生 copy: {ja, jr, en} — jr wins (in Japanese) while body.is-junior
   function useJr() {
-    if (SM.lang() !== 'ja') return false;
+    return false; // Vietnam edition: one wording for all ages
     var b = document.body;
     return b ? b.classList.contains('is-junior') : SM.isJunior();
   }
@@ -331,6 +338,7 @@
     if (typeof e === 'string') return e;
     if (e.jr && useJr()) return e.jr;
     var v = e[SM.lang()];
+    if (v === undefined || v === null) v = e.en;
     return (v !== undefined && v !== null) ? String(v) : (e.ja || '');
   }
   SM.tRaw = pick;
@@ -349,6 +357,7 @@
     if (typeof obj !== 'object') return String(obj);
     if (obj.jr && useJr()) return obj.jr;
     var v = obj[SM.lang()];
+    if (v === undefined || v === null || v === '') v = obj.en;
     return (v !== undefined && v !== null && v !== '') ? v : (obj.ja || '');
   };
 
@@ -744,9 +753,10 @@
     if (!b) return;
     b.classList.toggle('is-big', !!s.big);
     b.classList.toggle('is-ruby', !!s.ruby);
-    b.classList.toggle('lang-en', s.lang === 'en');
+    b.classList.toggle('lang-en', true); // Latin-script layout for both languages
+    b.classList.toggle('lang-vi', s.lang !== 'en');
     b.classList.toggle('supporter', !!s.supporter);
-    de.setAttribute('lang', s.lang === 'en' ? 'en' : 'ja');
+    de.setAttribute('lang', s.lang === 'en' ? 'en' : 'vi');
     de.setAttribute('data-theme', s.dark ? 'dark' : 'light');
     // reduced motion is one switch (MOTION-SPEC §7): OS setting OR 設定 › 動きを少なく → html.m-reduce
     if (SM.motion && SM.motion.syncReduce) SM.motion.syncReduce();
