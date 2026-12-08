@@ -750,3 +750,27 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 .v-learn .ln-detail-k { border-bottom: 0; }
 .v-learn .ln-out { border-top: 4px solid var(--ink); }
 .v-learn .ln-resume { border-left: 4px solid var(--action); }
+
+/* money tool (#/tools/money): VND totals have 7–9 digits, so the big balance may wrap its unit and never
+   pushes the column wider (the base rule lives in css/program.css, loaded before this file) */
+.v-tools .mn-big-v { flex-wrap: wrap; white-space: normal; font-size: min(var(--t-num-xl), 11vw); }
+.v-tools .mn-big-v .mn-n { white-space: nowrap; }
+@media (min-width: 1100px) { .v-tools .mn-big-v { font-size: min(var(--t-num-xl), 2.75rem); } }
+/* the region control (Vùng I–IV) keeps its width beside its label on wide screens */
+@media (min-width: 900px) {
+  .v-tools .mn-preset { grid-template-columns: max-content minmax(300px, 520px); }
+  .v-tools #mn-preset-seg { min-width: 0; width: 100%; }
+}
+/* VND amounts ("12.345.000") need about 10 digits' room in the in/out and breakdown rows */
+.v-tools .mn-vs-row { grid-template-columns: 3.2em minmax(0, 1fr) 11ch; }
+.v-tools .mn-bd-row { grid-template-columns: minmax(4em, 7em) minmax(0, 1fr) 10.5ch 4ch; }
+@media (max-width: 379px) {
+  .v-tools .mn-vs-row { grid-template-columns: 2.6em minmax(0, 1fr) 10.5ch; }
+  .v-tools .mn-bd-row { grid-template-columns: minmax(3.5em, 5.5em) minmax(0, 1fr) 10ch 3.5ch; }
+}
+/* the money bar on small phones: the VND balance keeps its room; the "to result" words hide, the arrow stays */
+.v-tools .tl-float-num { flex: none; }
+@media (max-width: 379px) {
+  .v-tools .tl-float-num { font-size: var(--fs-md, 1rem); }
+  .v-tools .tl-float-num ~ .tl-float-go > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

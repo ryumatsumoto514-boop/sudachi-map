@@ -241,7 +241,7 @@
         t('Để dành trước, tiêu sau.', 'Save first, spend after.'),
         t('Thiếu tiền thì hỏi người tin cậy, đừng vay app lạ.', 'If you are short, ask someone you trust, not a loan app.')
       ],
-      related: ['vn-tro-giup-xa-hoi', 'vn-vbsp-hssv'],
+      related: ['vn-roi-trung-tam-hoa-nhap', 'vn-vay-von-hoc-sinh-sinh-vien'],
       cta: { href: '#/tools/money', label: t('Mở công cụ tính tiền', 'Open the money calculator') },
       sources: [S.nso2024, S.nd293, S.bhxhRate],
       checked: CHECKED
@@ -285,7 +285,7 @@
         t('Vùng tính theo nơi công ty hoạt động.', 'The region is where the employer operates.'),
         t('Ghi giờ làm, giữ bảng lương.', 'Log your hours, keep your pay statements.')
       ],
-      related: ['vn-labour-hotline', 'vn-tgpl-1800'],
+      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-tgpl-1800'],
       cta: { href: '#/tools/money', label: t('Tính tiền làm thêm theo giờ', 'Work out pay from an hourly wage') },
       sources: [S.nd293, S.nd293News, S.blld],
       checked: CHECKED
@@ -328,7 +328,7 @@
         t('Trên 100%/năm có thể là tội cho vay nặng lãi.', 'Over 100% a year can be the crime of usury.'),
         t('Không vay qua app, nhóm mạng, link lạ.', 'No loans through unknown apps, groups or links.')
       ],
-      related: ['vn-tgpl-1800', 'vn-vbsp-hssv'],
+      related: ['vn-tgpl-1800', 'vn-vay-von-hoc-sinh-sinh-vien'],
       sources: [S.usury, S.tdDen],
       checked: CHECKED
     },
@@ -453,7 +453,7 @@
         t('Cấp cứu: vào viện trước, giấy tờ sau.', 'Emergency: treatment first, papers later.'),
         t('Biết thẻ BHYT hết hạn khi nào.', 'Know when your card expires.')
       ],
-      related: ['vn-bhyt', 'vn-tro-giup-xa-hoi'],
+      related: ['vn-the-bhyt-mien-phi', 'vn-roi-trung-tam-hoa-nhap'],
       sources: [S.bhytThuTuc, S.bhytApp, S.bhytMuc, S.bhytHssv],
       checked: CHECKED
     },
@@ -534,7 +534,7 @@
         t('15–18 tuổi: tối đa 8 giờ/ngày, 40 giờ/tuần.', 'Age 15–18: 8 hours a day, 40 a week at most.'),
         t('Cần người giám hộ đồng ý.', 'Your guardian must agree.')
       ],
-      related: ['vn-labour-hotline', 'vn-111'],
+      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-111'],
       cta: { href: '#/tools/money', label: t('Tính tiền làm thêm', 'Work out part-time pay') },
       sources: [S.blld, S.nd293],
       checked: CHECKED
@@ -652,7 +652,7 @@
         t('Không nộp bản gốc giấy tờ, không đặt cọc.', 'No original ID, no deposit.'),
         t('Thử việc: lương ít nhất 85%.', 'Probation pay: at least 85%.')
       ],
-      related: ['vn-labour-hotline', 'vn-tgpl-1800'],
+      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-tgpl-1800'],
       sources: [S.blld],
       checked: CHECKED
     },
@@ -692,7 +692,7 @@
         t('Mỗi kỳ lương phải có bảng kê.', 'Every payday comes with a statement.'),
         t('Làm thêm giờ: ít nhất 150%.', 'Overtime: at least 150%.')
       ],
-      related: ['vn-labour-hotline'],
+      related: ['vn-trung-tam-dich-vu-viec-lam'],
       sources: [S.bhxhRate, S.baseSalary, S.blld],
       checked: CHECKED
     },
@@ -893,7 +893,7 @@
         t('Từ 1/1/2027: vay tối đa 8 triệu đồng/tháng.', 'From 1 Jan 2027: up to 8 million VND a month.'),
         t('Bắt đầu trả 12 tháng sau khi học xong.', 'Repay from 12 months after you finish.')
       ],
-      related: ['vn-vbsp-hssv', 'vn-mien-hoc-phi'],
+      related: ['vn-vay-von-hoc-sinh-sinh-vien', 'vn-mien-hoc-phi-dai-hoc-nghe'],
       sources: [S.vbsp],
       checked: CHECKED
     },

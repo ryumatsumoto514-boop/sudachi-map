@@ -219,40 +219,40 @@
   ];
 
   /* junior: true = shown first for grades 6–9; adult: true = hidden for them.
-     ids = program / hotline ids (data/programs-vn-*.js or data/sos.js); src = the page the fact comes from. */
+     ids = program ids (data/programs-vn-*.js); src = the page the fact comes from. */
   SM.data.checkInfo = [
     { junior: true,
       title: t('Dưới 18 tuổi: có giao dịch cần người lớn đồng ý', 'Under 18: some deals need your guardian’s consent'),
       body: t('Theo Bộ luật Dân sự (Điều 21), dưới 15 tuổi bạn chỉ tự làm được những việc mua bán nhỏ hằng ngày hợp với tuổi. Từ đủ 15 đến dưới 18 tuổi bạn tự làm được nhiều việc hơn, nhưng giao dịch về nhà đất, xe và tài sản phải đăng ký thì cần người đại diện đồng ý. Ai ép bạn ký hay chuyển tiền, hãy nói ngay với người lớn.',
         'Under the Civil Code (Article 21), under 15 you can only make small everyday purchases that suit your age. From 15 to under 18 you can do more, but deals about land, housing, vehicles and other registered property need your legal representative’s consent. If anyone pushes you to sign or send money, tell an adult now.'),
-      ids: ['vn-111', 'vn-tgpl-1800'], src: SRC.civilMinor },
+      ids: ['vn-tong-dai-111', 'vn-tro-giup-phap-ly'], src: SRC.civilMinor },
     { title: t('Chủ không được giữ giấy tờ hay đòi tiền cọc', 'An employer may not keep your papers or take a deposit'),
       body: t('Bộ luật Lao động (Điều 17) cấm người sử dụng lao động giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của bạn, bắt bạn nộp tiền hay tài sản để bảo đảm, hoặc bắt làm việc để trừ nợ. Điều 127 cấm phạt tiền, cắt lương thay cho kỷ luật. Làm từ 1 tháng trở lên thì hợp đồng phải bằng văn bản (Điều 14).',
         'The Labour Code (Article 17) bans employers from keeping your original ID or diplomas, from taking money or property as a guarantee, and from making you work to pay off a debt. Article 127 bans fines and pay cuts as punishment. A job of a month or more needs a written contract (Article 14).'),
-      ids: ['vn-labour-hotline', 'vn-tgpl-1800'], src: SRC.blld },
+      ids: ['vn-tro-giup-phap-ly', 'vn-trung-tam-dich-vu-viec-lam'], src: SRC.blld },
     { adult: true,
       title: t('Muốn nghỉ việc: báo trước là đủ', 'Quitting a job: give notice'),
       body: t('Bạn có quyền tự nghỉ, chỉ cần báo trước: ít nhất 3 ngày làm việc nếu hợp đồng dưới 12 tháng, 30 ngày nếu hợp đồng 12–36 tháng, 45 ngày nếu không xác định thời hạn. Không cần báo trước nếu bị trả lương thiếu hay trễ, bị ngược đãi, đánh đập, quấy rối (Điều 35 Bộ luật Lao động). Bị dọa "bồi thường", hãy hỏi trợ giúp pháp lý.',
         'You may quit on your own with notice: at least 3 working days on a contract under 12 months, 30 days on 12–36 months, 45 days with no end date. No notice is needed if you are not paid in full or on time, or are abused, beaten or harassed (Labour Code, Article 35). If they threaten you with "damages", ask free legal aid.'),
-      ids: ['vn-tgpl-1800', 'vn-labour-hotline'], src: SRC.blld },
+      ids: ['vn-tro-giup-phap-ly', 'vn-trung-tam-dich-vu-viec-lam'], src: SRC.blld },
     { title: t('Không cho mượn, bán tài khoản, SIM', 'Never lend or sell an account or SIM'),
       body: t('Mua, bán, cho thuê, cho mượn tài khoản ngân hàng có thể bị phạt đến 200 triệu đồng (Nghị định 340/2025/NĐ-CP), nặng thì bị xử lý hình sự. Tiền lừa đảo chảy qua tài khoản mang tên bạn thì bạn phải giải trình. Lỡ làm rồi, hãy báo ngân hàng khóa tài khoản và đến công an xã/phường càng sớm càng tốt.',
         'Buying, selling, renting out or lending a bank account can be fined up to 200 million VND (Decree 340/2025), and serious cases are crimes. If scam money passes through an account in your name, you must explain it. If you already did it, ask the bank to lock the account and go to the local police as soon as you can.'),
-      ids: ['vn-113'], src: SRC.accCase },
+      ids: ['vn-tro-giup-phap-ly'], src: SRC.accCase },
     { title: t('Công an không gọi điện bắt chuyển tiền', 'Police never ask for money by phone'),
       body: t('Bộ Công an cảnh báo: công an không làm việc qua điện thoại hay gọi video, không bắt giữ bí mật, không yêu cầu chuyển tiền hay thuê phòng khách sạn để "làm việc". Gặp cuộc gọi như vậy, hãy cúp máy và nói với người lớn hoặc gọi 113.',
         'The Ministry of Public Security warns: police do not deal with you by phone or video call, never ask you to keep it secret, to send money or to check into a hotel "for questioning". Hang up and tell an adult, or call 113.'),
-      ids: ['vn-113', 'vn-111'], src: SRC.scam },
+      ids: ['vn-tong-dai-111'], src: SRC.scam },
     { adult: true,
       title: t('Tiền cọc thuê phòng', 'Room deposits'),
       body: t('Tiền cọc theo Điều 328 Bộ luật Dân sự: nếu bạn bỏ không thuê thì mất cọc; nếu chủ nhà không cho thuê như đã hẹn thì phải trả lại cọc và một khoản bằng tiền cọc, trừ khi hai bên thỏa thuận khác. Vì vậy hãy đọc kỹ điều khoản về cọc và giữ giấy biên nhận.',
         'Under Article 328 of the Civil Code: if you back out, you lose the deposit; if the landlord backs out, they return it plus the same amount again, unless you agreed otherwise. Read the deposit terms and keep the receipt.'),
-      ids: ['vn-tgpl-1800'], src: SRC.deposit },
+      ids: ['vn-tro-giup-phap-ly'], src: SRC.deposit },
     { adult: true,
       title: t('"Việc nhẹ lương cao" ở nước ngoài', '"Easy job, high pay" abroad'),
       body: t('Bộ Ngoại giao cảnh báo nhiều người bị lừa sang nước ngoài làm "việc nhẹ lương cao" rồi bị ép làm việc cho các nhóm lừa đảo. Đi làm nước ngoài hợp pháp phải qua doanh nghiệp được cấp phép và có hợp đồng rõ ràng. Nếu ai đó lo hết vé và hối bạn đi ngay, đó là dấu hiệu nguy hiểm.',
         'The Ministry of Foreign Affairs warns that many people are tricked abroad by "easy job, high pay" offers and forced to work for scam gangs. Legal work abroad goes through a licensed company with a clear contract. Someone who pays all your tickets and rushes you is a danger sign.'),
-      ids: ['vn-111'], src: SRC.abroadWarn }
+      ids: ['vn-tong-dai-111'], src: SRC.abroadWarn }
   ];
 
   /* ===================================================================== money calculator: living alone
@@ -350,7 +350,7 @@
     wage: { region: 'I', hours: 4, days: 8 },
     goal: 1000000,
     lessons: ['duoi-18-di-lam', 'nap-game', 'tiet-kiem-lai-suat'],
-    programs: ['vn-mien-hoc-phi'],
+    programs: ['vn-mien-hoc-phi-cong-lap', 'vn-ho-tro-chi-phi-hoc-tap'],
     note: t('Các số là ví dụ. Hãy đổi thành số của bạn. Dưới 15 tuổi chỉ được làm việc nhẹ, có hợp đồng ký cùng người đại diện, tối đa 4 giờ/ngày, 20 giờ/tuần; từ 15 đến dưới 18 tuổi tối đa 8 giờ/ngày, 40 giờ/tuần (Bộ luật Lao động, Điều 145–146).',
       'These are example numbers. Change them to your own. Under 15: light work only, with a contract also signed by your legal representative, 4 hours a day and 20 a week at most; from 15 to under 18: 8 hours a day and 40 a week at most (Labour Code, Articles 145–146).')
   };

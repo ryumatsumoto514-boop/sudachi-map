@@ -1007,7 +1007,7 @@
         '<div class="ck-advice" id="ck-advice">' + checkAdvice(ev) + '</div>' +
       '</section>';
     var rest = (info ? '<section class="tl-sec ck-info cv" aria-labelledby="ck-h-info">' + secHead(0, 'ck-h-info', t('ck.info')) + '<div class="ck-info-list">' + info + '</div></section>' : '') +
-      learnBlock(jr ? ['keiyaku', 'koza-card'] : ['keiyaku', 'komattara'], t('ck.learnH'));
+      learnBlock(jr ? ['lua-dao-online', 'nap-game', 'duoi-18-di-lam'] : ['lua-dao-online', 'hop-dong-lao-dong', 'thue-phong-dat-coc'], t('ck.learnH'));
     var float = '<button type="button" class="tl-float no-print" id="ck-float" data-act="tl-scroll" data-target="ck-result">' + checkFloat(ev) + '</button>';
     return '<div class="tl-page tl-checkpage wide-layout" data-tool="check">' +
       head({ title: t('tl.check'), lead: t('ck.lead'), il: ILLUS.check }) +
@@ -1581,7 +1581,6 @@
       if (num) num.value = fmt(n);
       setRange(e.k, n);
     });
-    ['shien', 'yachin'].forEach(function (k) { var s = document.getElementById('mn-' + k); if (s) s.checked = !!v[k]; });
     paintMoney(v, mode);
   }
   // the statistic line under the preset control follows the chosen place (a short cross-fade)

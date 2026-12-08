@@ -1,6 +1,6 @@
 /* Bản đồ Rời Tổ (Vietnam edition) — data/areas.js (MAP)
-   The 34 province-level units of Vietnam in force since 1 July 2025: 28 provinces (tỉnh) + 6 centrally-run cities
-   (thành phố trực thuộc trung ương). There is no district level any more (province → commune/ward), so
+   The 34 province-level units of Vietnam in force since 1 July 2025: 25 provinces (tỉnh) + 9 centrally-run cities
+   (thành phố trực thuộc trung ương; 6 in July 2025, 3 more in 2026, see below). There is no district level any more (province → commune/ward), so
    SM.data.areas holds the same 34 entries as SM.data.prefs (no communes).
    Sources:
    - Nghị quyết 202/2025/QH15 của Quốc hội về việc sắp xếp đơn vị hành chính cấp tỉnh (passed 12 June 2025, in force
@@ -11,6 +11,12 @@
      11 units unchanged + 23 formed from 52 old provinces = 63 old provinces.
    - Codes: Quyết định 19/2025/QĐ-TTg (bảng danh mục và mã số các đơn vị hành chính Việt Nam), 2-digit province code;
      every merged unit keeps the code of the province whose name it keeps.
+   - 2026 changes of type (province → centrally-run city, same territory, same code), checked 2026-12-08:
+     Đồng Nai (Nghị quyết của Quốc hội passed 24/4/2026, in force 30/4/2026;
+     https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-dong-nai-tro-thanh-thanh-pho-thu-7-truc-thuoc-trung-uong-tu-30-4-2026-186-108630-article.html),
+     Quảng Ninh (passed 24/8/2026, in force 1/9/2026) and Bắc Ninh (passed 24/8/2026, in force 20/9/2026):
+     https://lsvn.vn/quoc-hoi-thong-qua-nghi-quyet-ve-viec-thanh-lap-2-thanh-pho-truc-thuoc-trung-uong-a178103.html
+     So there are now 9 cities (thành phố trực thuộc trung ương) + 25 provinces (tỉnh).
    Fields: code (2 digits, string), name (official, with tỉnh/thành phố), short (everyday name), en (English, no
    diacritics, the form used by the government's English pages), type 'city' | 'province',
    region 'north' | 'central' | 'south' (the app's three groups, SPEC-vn §5), merged = the OTHER pre-2025 provinces
@@ -35,8 +41,8 @@
     u('15', 'province', 'Lào Cai', 'Lao Cai', 'north', ['Yên Bái']),
     u('19', 'province', 'Thái Nguyên', 'Thai Nguyen', 'north', ['Bắc Kạn']),
     u('20', 'province', 'Lạng Sơn', 'Lang Son', 'north'),
-    u('22', 'province', 'Quảng Ninh', 'Quang Ninh', 'north'),
-    u('24', 'province', 'Bắc Ninh', 'Bac Ninh', 'north', ['Bắc Giang']),
+    u('22', 'city', 'Quảng Ninh', 'Quang Ninh', 'north'),
+    u('24', 'city', 'Bắc Ninh', 'Bac Ninh', 'north', ['Bắc Giang']),
     u('25', 'province', 'Phú Thọ', 'Phu Tho', 'north', ['Vĩnh Phúc', 'Hòa Bình']),
     u('31', 'city', 'Hải Phòng', 'Hai Phong', 'north', ['Hải Dương']),
     u('33', 'province', 'Hưng Yên', 'Hung Yen', 'north', ['Thái Bình']),
@@ -52,7 +58,7 @@
     u('56', 'province', 'Khánh Hòa', 'Khanh Hoa', 'central', ['Ninh Thuận']),
     u('66', 'province', 'Đắk Lắk', 'Dak Lak', 'central', ['Phú Yên']),
     u('68', 'province', 'Lâm Đồng', 'Lam Dong', 'central', ['Đắk Nông', 'Bình Thuận']),
-    u('75', 'province', 'Đồng Nai', 'Dong Nai', 'south', ['Bình Phước']),
+    u('75', 'city', 'Đồng Nai', 'Dong Nai', 'south', ['Bình Phước']),
     u('79', 'city', 'TP. Hồ Chí Minh', 'Ho Chi Minh City', 'south', ['Bình Dương', 'Bà Rịa - Vũng Tàu']),
     u('80', 'province', 'Tây Ninh', 'Tay Ninh', 'south', ['Long An']),
     u('82', 'province', 'Đồng Tháp', 'Dong Thap', 'south', ['Tiền Giang']),
