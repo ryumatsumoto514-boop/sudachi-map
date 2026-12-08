@@ -41,7 +41,7 @@
 (function () {
   'use strict';
   var w = window, d = document, de = d.documentElement, s = {}, ls = null, ss = null, i;
-  var EXIT = 'https://www.google.co.jp/search?q=%E5%A4%A9%E6%B0%97';
+  var EXIT = 'https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt';
   /* Arrived (Forward, or a restored tab) on a history entry that quick exit left behind: leave again at once. */
   try { if (history.state && history.state.smExited) { de.style.display = 'none'; location.replace(EXIT); return; } } catch (e) { }
   var now = function () { return w.performance && performance.now ? performance.now() : Date.now(); };
@@ -688,14 +688,11 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
 <script src="js/illus.js"></script>
 <script src="js/motion.js"></script>
 <script src="data/areas.js"></script>
-<script src="data/programs-national.js"></script>
-<script src="data/programs-tokyo.js"></script>
-<script src="data/programs-local.js"></script>
-<script src="data/programs-kanto-s.js"></script>
-<script src="data/programs-kanto-n.js"></script>
-<script src="data/programs-housing-kanto.js"></script>
+<script src="data/sos.js"></script>
+<script src="data/programs-vn-national.js"></script>
+<script src="data/programs-vn-provinces.js"></script>
+<script src="data/programs-vn-ngo.js"></script>
 <script src="data/learn.js"></script>
-<script src="data/ruby.js"></script>
 <script src="js/match.js"></script>
 <script src="js/views/home.js"></script>
 <!-- every other view loads on first use, then in idle time (window.__smLazy above; SM.need in js/core.js):

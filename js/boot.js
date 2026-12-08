@@ -422,7 +422,7 @@
     // back off it first, so the weather page replaces the app's own entry: Back can't bring any screen back
     var L = window.__lx;
     if (L && typeof L.leave === 'function') L.leave();
-    else location.replace('https://www.google.co.jp/search?q=%E5%A4%A9%E6%B0%97');
+    else location.replace('https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt');
   }
   var exited = false;
   SM.quickExit = quickExit;
@@ -768,7 +768,7 @@
       if (!e.persisted) return;
       if (exited) {
         // restored from the back/forward cache after a quick exit: never show the app again, leave at once
-        try { location.replace('https://www.google.co.jp/search?q=%E5%A4%A9%E6%B0%97'); } catch (x) { }
+        try { location.replace('https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt'); } catch (x) { }
         return;
       }
       document.body.style.visibility = '';
