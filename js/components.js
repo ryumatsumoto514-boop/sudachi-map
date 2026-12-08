@@ -119,7 +119,7 @@
   function cat(key, name, markW, icon0, hint) {
     var c = { key: key, name: name, en: name.en, vi: name.vi, markWord: markW, icon: icon0, tone: key, hint: hint, reading: '' };
     Object.defineProperty(c, 'mark', { enumerable: true, get: function () { return L(markW); } });
-    Object.defineProperty(c, 'letter', { enumerable: true, get: function () { return L(markW).charAt(0).toUpperCase(); } });
+    Object.defineProperty(c, 'letter', { enumerable: true, get: function () { return markW.letter ? L(markW.letter) : L(markW).charAt(0).toUpperCase(); } });
     Object.defineProperty(c, 'ja', { enumerable: false, get: function () { return L(name); } });
     return c;
   }
@@ -134,7 +134,7 @@
       { en: 'Finding a job, problems at work', vi: 'Tìm việc, khó khăn ở chỗ làm' }),
     procedures: cat('procedures', { en: 'Papers', vi: 'Giấy tờ' }, { en: 'Papers', vi: 'Giấy tờ' }, 'document',
       { en: 'ID card, residence, health insurance', vi: 'Căn cước, cư trú, bảo hiểm y tế' }),
-    consult: cat('consult', { en: 'Talk to someone', vi: 'Trò chuyện' }, { en: 'Talk', vi: 'Trò chuyện' }, 'line',
+    consult: cat('consult', { en: 'Talk to someone', vi: 'Trò chuyện' }, { en: 'Talk', vi: 'Trò chuyện', letter: { en: 'T', vi: 'C' } }, 'line',
       { en: 'When you want to talk', vi: 'Khi bạn muốn có người lắng nghe' })
   };
   SM.CAT_ORDER = ['housing', 'money', 'education', 'work', 'procedures', 'consult'];
