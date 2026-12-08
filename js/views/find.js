@@ -1,4 +1,5 @@
-/* 巣立ちマップ v5 — views/find.js (FIND)
+/* Bản đồ Rời Tổ (Vietnam edition) — views/find.js (FIND). Text is {en, vi}; the area question picks one of the 34
+   provinces (SPEC-vn §5–6). Older notes below are from the Japanese v5–v10 and still describe the motion and layout.
    v5 (SPEC-v5): fewer words, motion you notice.
    - Browse: title, search, popular words, ONE compact way in (.f-way: a line + 質問に答える / 結果を見る), category rows
      without sub-lines (marks stamp in, counts roll). Arrival cascades title → search → words → way in → rows.
@@ -37,208 +38,197 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'find.browse.h1': { ja: '支援をさがす', en: 'Find support' },
-    'find.search.ph': { ja: '例：家賃、奨学金、保証人', jr: '例：高校、受験、そうだん', en: 'e.g. rent, scholarship, guarantor' },
-    'find.search.label': { ja: '支援をさがす', en: 'Search programs' },
-    'find.search.clear': { ja: '入力を消す', en: 'Clear' },
-    'find.search.count': { ja: '「{q}」の結果', en: 'results for “{q}”' },
-    'find.search.unit': { ja: '件', en: '' },
-    'find.search.none': { ja: '見つかりませんでした', en: 'Nothing found' },
-    'find.search.noneBody': { ja: 'ちがう言葉か、下の困りごとから。', en: 'Try another word, or a topic below.' },
-    'find.search.maybe': { ja: 'もしかして', en: 'Did you mean' },
-    'find.search.starters': { ja: 'よくさがされる言葉', en: 'Popular searches' },
-    'find.search.ask': { ja: 'きくで探す', en: 'Search in Ask' },
-    'find.search.askNone': { ja: 'きくで、ふだんの言葉で聞いてみる', en: 'Ask in your own words' },
-    'find.search.tonight': { ja: '今夜いる場所がない', jr: '今、家にいられない', en: 'Nowhere to stay tonight' },
-    'find.search.talkNow': { ja: '今すぐだれかと話したいとき', en: 'If you need to talk to someone now' },
-    'find.search.sosAll': { ja: '緊急の相談先をすべて見る', en: 'See every emergency line' },
-    'find.search.loading': { ja: 'さがしています', en: 'Searching' },
-    'find.search.g.support': { ja: '支援', en: 'Support' },
-    'find.search.g.learn': { ja: 'まなぶ', en: 'Learn' },
-    'find.search.g.tools': { ja: 'ツール', en: 'Tools' },
-    'find.search.g.tasks': { ja: 'やること', en: 'To-dos' },
-    'find.search.g.places': { ja: '場所', en: 'Places' },
-    'find.search.local': { ja: '区や市の窓口・支援（{n}）', en: 'Ward & city offices and programs ({n})' },
-    'find.search.localPick': { ja: '住む所をえらぶ', en: 'Choose where you live' },
-    'find.search.elsewhere': { ja: 'ほかの地域の支援（{n}）', en: 'Programs for other areas ({n})' },
-    'find.search.live': { ja: '「{q}」：{n}件', en: '“{q}”: {n} results' },
-    'find.search.liveNone': { ja: '「{q}」：見つかりませんでした', en: '“{q}”: nothing found' },
-    'find.search.lesson': { ja: '{n}分で読める', en: '{n} min read' },
-    'find.search.places': { ja: 'か所', en: 'places' },
-    // v5: the compact way in — one line + one button (+ a 「1分」 chip beside it)
-    'find.cta.line': { ja: '6つの質問で、合う支援がわかる', jr: '6つの質問で、合う支援がわかる', en: '6 questions find what fits you' },
-    'find.cta.go': { ja: '質問に答える', en: 'Answer' },
-    'find.cta.min': { ja: '6問・3分', en: '6 questions · 3 min' },
-    'find.search.tryAria': { ja: 'よくさがされる言葉', en: 'Popular searches' },
-    'find.cta.start': { ja: '質問をはじめる', en: 'Start the questions' },
-    'find.cta.doneUnit': { ja: '件', en: 'programs' },
-    'find.cta.doneLine': { ja: 'あなたに合いそうな支援', en: 'that could help you' },
-    'find.cta.results': { ja: '結果を見る', en: 'See results' },
-    'find.cta.change': { ja: '答えを変える', en: 'Change answers' },
-    'find.cats.h': { ja: '困りごとから見る', en: 'Browse by need' },
-    'find.cats.unit': { ja: '件', en: '' },
-    'find.all.h': { ja: 'すべての支援', en: 'All programs' },
-    'find.sort.label': { ja: '並べ方', en: 'Sort' },
-    'find.sort.fit': { ja: 'おすすめ順', en: 'Recommended' },
-    'find.sort.free': { ja: '返さなくていい順', en: 'No pay-back first' },
-    'find.sort.effort': { ja: '手間が少ない順', en: 'Easiest first' },
-    'find.sort.deadline': { ja: '締切が近い順', en: 'Deadline soonest' },
-    'find.more': { ja: 'もっと見る（あと{n}件）', en: 'Show more ({n} more)' },
-    'find.less': { ja: '少なく表示', en: 'Show less' },
-    'find.none.basis': { ja: 'この条件の支援はまだありません', en: 'No programs match this filter yet' },
+    'find.browse.h1': { en: 'Find support', vi: 'Tìm hỗ trợ' },
+    'find.search.ph': { en: 'e.g. rent, scholarship, ID card', vi: 'Ví dụ: tiền trọ, học bổng, CCCD' },
+    'find.search.label': { en: 'Search support', vi: 'Tìm hỗ trợ' },
+    'find.search.clear': { en: 'Clear', vi: 'Xóa' },
+    'find.search.count': { en: 'results for “{q}”', vi: 'kết quả cho “{q}”' },
+    'find.search.unit': { en: '', vi: '' },
+    'find.search.none': { en: 'Nothing found', vi: 'Không tìm thấy' },
+    'find.search.noneBody': { en: 'Try another word, or a topic below.', vi: 'Thử từ khác, hoặc chọn một chủ đề bên dưới.' },
+    'find.search.maybe': { en: 'Did you mean', vi: 'Có phải bạn muốn tìm' },
+    'find.search.starters': { en: 'Popular searches', vi: 'Hay được tìm' },
+    'find.search.ask': { en: 'Search in Ask', vi: 'Tìm trong mục Hỏi' },
+    'find.search.askNone': { en: 'Ask in your own words', vi: 'Hỏi bằng lời của bạn' },
+    'find.search.tonight': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
+    'find.search.talkNow': { en: 'If you need to talk to someone now', vi: 'Nếu bạn cần nói chuyện ngay' },
+    'find.search.sosAll': { en: 'See every emergency line', vi: 'Xem mọi số khẩn cấp' },
+    'find.search.loading': { en: 'Searching', vi: 'Đang tìm' },
+    'find.search.g.support': { en: 'Support', vi: 'Hỗ trợ' },
+    'find.search.g.learn': { en: 'Learn', vi: 'Học' },
+    'find.search.g.tools': { en: 'Tools', vi: 'Công cụ' },
+    'find.search.g.tasks': { en: 'To-dos', vi: 'Việc cần làm' },
+    'find.search.g.places': { en: 'Places', vi: 'Địa điểm' },
+    'find.search.local': { en: 'Programs for one province ({n})', vi: 'Hỗ trợ của từng tỉnh ({n})' },
+    'find.search.localPick': { en: 'Choose where you live', vi: 'Chọn nơi bạn sống' },
+    'find.search.elsewhere': { en: 'Programs for other provinces ({n})', vi: 'Hỗ trợ ở tỉnh khác ({n})' },
+    'find.search.live': { en: '“{q}”: {n} results', vi: '“{q}”: {n} kết quả' },
+    'find.search.liveNone': { en: '“{q}”: nothing found', vi: '“{q}”: không tìm thấy' },
+    'find.search.lesson': { en: '{n} min read', vi: 'Đọc {n} phút' },
+    'find.search.places': { en: 'places', vi: 'nơi' },
+    // the compact way in — one line + one button (+ a chip beside it)
+    'find.cta.line': { en: '6 questions find what fits you', vi: '6 câu hỏi để tìm hỗ trợ hợp với bạn' },
+    'find.cta.go': { en: 'Answer', vi: 'Trả lời' },
+    'find.cta.min': { en: '6 questions · 3 min', vi: '6 câu · 3 phút' },
+    'find.search.tryAria': { en: 'Popular searches', vi: 'Hay được tìm' },
+    'find.cta.start': { en: 'Start the questions', vi: 'Bắt đầu trả lời' },
+    'find.cta.doneUnit': { en: 'programs', vi: 'hỗ trợ' },
+    'find.cta.doneLine': { en: 'that could help you', vi: 'có thể giúp bạn' },
+    'find.cta.results': { en: 'See results', vi: 'Xem kết quả' },
+    'find.cta.change': { en: 'Change answers', vi: 'Đổi câu trả lời' },
+    'find.cats.h': { en: 'Browse by need', vi: 'Xem theo nhu cầu' },
+    'find.cats.unit': { en: '', vi: '' },
+    'find.all.h': { en: 'All support', vi: 'Tất cả hỗ trợ' },
+    'find.sort.label': { en: 'Sort', vi: 'Sắp xếp' },
+    'find.sort.fit': { en: 'Best fit', vi: 'Hợp nhất' },
+    'find.sort.free': { en: 'No pay-back first', vi: 'Không phải trả lại trước' },
+    'find.sort.effort': { en: 'Easiest first', vi: 'Dễ làm nhất trước' },
+    'find.sort.deadline': { en: 'Deadline soonest', vi: 'Sắp hết hạn trước' },
+    'find.more': { en: 'Show more ({n} more)', vi: 'Xem thêm ({n})' },
+    'find.less': { en: 'Show less', vi: 'Thu gọn' },
+    'find.none.basis': { en: 'Nothing here yet', vi: 'Chưa có hỗ trợ nào ở đây' },
 
-    'find.q.k': { ja: '質問', en: 'Question' },
-    'find.q.of': { ja: '質問 {n} / {total}', en: 'Question {n} of {total}' },
-    'find.q.skip': { ja: 'わからない・スキップ', en: 'Not sure / skip' },
-    'find.q.nextN': { ja: '次へ（{n}つ選択中）', en: 'Next ({n} selected)' },
-    'find.q.skipNext': { ja: '選ばずに次へ', en: 'Skip for now' },
-    'find.q.toResults': { ja: '結果にもどる', en: 'Back to results' },
-    'find.q.seeResults': { ja: '結果を見る', en: 'See results' },
-    'find.q.quit': { ja: 'あとで答える', en: 'Answer later' },
-    'find.q.quitSr': { ja: '（質問をぬけます。答えは残ります）', en: ' (leaves the questions; your answers are kept)' },
-    'find.q.urgentGo': { ja: '今すぐ相談先を見る', jr: '今すぐ話せる所を見る', en: 'See who to call now' },
-    'find.q.urgentLead': { ja: '今すぐ電話できます。番号をタップ。', jr: '番号をタップすると電話がかかります。名前は言わなくて大丈夫。', en: 'You can call right now. Tap a number.' },
-    'find.q.urgentAria': { ja: '今すぐ電話できる相談先', jr: '今すぐ話せる所', en: 'Call now' },
-    'find.q.multi': { ja: 'いくつでも選べます', en: 'Choose as many as you like' },
-    'find.q.optional': { ja: '答えなくてOK', en: 'Optional' },
-    'find.q.whyMore': { ja: 'なぜ聞くの', en: 'Why we ask' },
-    'find.q.private': { ja: '答えはこのスマホの中だけ。どこにも送られません。', en: 'Your answers stay on this phone. Nothing is sent.' },
-    'find.q.g.jhs': { ja: '中学生', en: 'Junior high school' },
-    'find.q.g.hs': { ja: '高校生', en: 'High school' },
-    'find.q.g.left': { ja: '巣立ったあと・そのほか', en: 'After leaving care · other' },
-    'find.area.search': { ja: '区や市の名前（ひらがなでもOK）', en: 'City or ward name' },
-    'find.area.none': { ja: '見つかりませんでした。ひらがなでも、さがせます。', en: 'No match. Try another spelling.' },
-    'find.area.g.23ku': { ja: '23区', en: '23 wards' },
-    'find.area.g.tama': { ja: '多摩', en: 'Tama area' },
-    'find.area.g.islands': { ja: '島しょ', en: 'Islands' },
-    'find.area.unsure': { ja: 'まだ決めていない', en: 'Not decided yet' },
-    'find.area.unsureHint': { ja: '全国と都県の支援', en: 'National and prefecture programs' },
-    'find.area.other': { ja: '関東の外', en: 'Outside Kanto' },
-    'find.area.otherHint': { ja: '全国の制度と相談先', en: 'National programs' },
+    'find.q.k': { en: 'Question', vi: 'Câu' },
+    'find.q.of': { en: 'Question {n} of {total}', vi: 'Câu {n} / {total}' },
+    'find.q.skip': { en: 'Not sure / skip', vi: 'Chưa rõ / bỏ qua' },
+    'find.q.nextN': { en: 'Next ({n} chosen)', vi: 'Tiếp ({n} mục đã chọn)' },
+    'find.q.skipNext': { en: 'Skip for now', vi: 'Bỏ qua' },
+    'find.q.toResults': { en: 'Back to results', vi: 'Về kết quả' },
+    'find.q.seeResults': { en: 'See results', vi: 'Xem kết quả' },
+    'find.q.quit': { en: 'Answer later', vi: 'Để sau' },
+    'find.q.quitSr': { en: ' (leaves the questions; your answers are kept)', vi: ' (thoát câu hỏi; câu trả lời vẫn được giữ)' },
+    'find.q.urgentGo': { en: 'See who to call now', vi: 'Xem số gọi ngay' },
+    'find.q.urgentLead': { en: 'You can call right now. Tap a number. You don’t have to give your name.', vi: 'Bạn có thể gọi ngay. Bấm vào số. Không cần nói tên.' },
+    'find.q.urgentAria': { en: 'Call now', vi: 'Gọi ngay' },
+    'find.q.multi': { en: 'Choose as many as you like', vi: 'Chọn bao nhiêu cũng được' },
+    'find.q.optional': { en: 'Optional', vi: 'Không bắt buộc' },
+    'find.q.whyMore': { en: 'Why we ask', vi: 'Vì sao hỏi' },
+    'find.q.private': { en: 'Your answers stay on this phone. Nothing is sent.', vi: 'Câu trả lời chỉ ở trên máy này. Không gửi đi đâu cả.' },
+    'find.q.g.jhs': { en: 'Lower secondary (grade 6–9)', vi: 'Cấp 2 (THCS)' },
+    'find.q.g.hs': { en: 'Upper secondary (grade 10–12)', vi: 'Cấp 3 (THPT)' },
+    'find.q.g.left': { en: 'After leaving care · other', vi: 'Đã rời tổ · khác' },
+    'find.area.search': { en: 'Province or city, old names too', vi: 'Tên tỉnh, thành (cả tên cũ)' },
+    'find.area.none': { en: 'No match. Try another spelling.', vi: 'Không thấy. Thử viết cách khác.' },
+    'find.area.unsure': { en: 'Not decided yet', vi: 'Chưa biết' },
+    'find.area.unsureHint': { en: 'Support for all of Vietnam', vi: 'Hỗ trợ trên cả nước' },
+    'find.area.other': { en: 'Outside Vietnam', vi: 'Ngoài Việt Nam' },
+    'find.area.otherHint': { en: 'National programs and hotlines', vi: 'Chương trình cả nước và đường dây nóng' },
+    'find.area.found': { en: '{n} found', vi: 'Tìm thấy {n}' },
+    'find.area.mergedK': { en: 'now includes', vi: 'gồm cả' },
+    'find.area.oldName': { en: 'formerly {old}', vi: 'trước đây là {old}' },
 
-    'find.res.unit': { ja: '件', en: '' },
-    'find.res.srCount': { ja: '{n}件の', en: '{n}' },
-    // 「今、住む場所がない」: a calm headline (no marker, no count roll) and tonight's numbers right under it (FIXER-robust)
-    'find.res.urgentTitle': { ja: '今夜の相談先を、先に出しています', jr: '今すぐ相談できるところ', en: 'Where to go tonight comes first' },
-    'find.res.urgentSub': { ja: 'ほかに使えるかもしれない支援も、下に{n}件あります。', jr: 'ほかに使えるかもしれない支援も、下に{n}件あります。', en: '{n} more programs that could help are listed below.' },
-    'find.res.sub': { ja: '合いそうな順。決めるのは窓口です。', jr: '合いそうな順。決めるのは窓口の人。', en: 'By fit. The office decides.' },
-    // v5 headline (≤14 chars): 64件 / あなたに合いそうな支援
-    'find.res.h': { ja: 'あなたに合いそうな支援', jr: 'あなたに合いそうな支援', en: 'Programs that may fit you' },
-    'find.res.hAll': { ja: 'すべての支援', en: 'All programs' },
-    'find.res.subAll': { ja: '質問に答えると、あなたに合う順にしぼりこめます。', en: 'Answer the questions to narrow these to what fits you.' },
-    'find.res.srAll': { ja: '{n}件の', en: '{n}' },
-    'find.res.scan': { ja: 'さがしています', en: 'Searching' },
-    'find.res.answers': { ja: 'あなたの答え', en: 'Your answers' },
-    'find.res.unset': { ja: '未回答', en: 'Not answered' },
-    'find.res.k.stage': { ja: '今', en: 'Now' },
-    'find.res.k.path': { ja: '次', en: 'Next' },
-    'find.res.k.area': { ja: '住む場所', en: 'Area' },
-    'find.res.k.concerns': { ja: '気になる', en: 'Needs' },
-    'find.res.k.age': { ja: '年齢', en: 'Age' },
-    'find.res.k.care': { ja: '暮らし', en: 'Background' },
-    'find.res.change': { ja: '変える', en: 'Change' },
-    'find.res.more': { ja: 'ほか{n}つ', en: '+{n} more' },
-    'find.res.add': { ja: '答える', en: 'Answer' },
-    'find.res.filters': { ja: 'しぼりこむ', en: 'Filter' },
-    'find.f.free': { ja: '返さなくていいだけ', en: 'No pay-back only' },
-    'find.f.now': { ja: '今すぐ申し込める', en: 'Can apply now' },
-    'find.f.near': { ja: '近くの窓口', en: 'Office nearby' },
-    'find.res.jump': { ja: '分野へ移動', en: 'Jump to' },
-    'find.top.h': { ja: 'まずはこれ', jr: 'まずはここから', en: 'Start here' },
-    'find.top.sub': { ja: 'あなたの答えに、いちばん合いそうな3つ', en: 'The 3 that fit your answers best' },
-    'find.top.subAll': { ja: 'はじめに見てほしい3つ', en: 'Good places to start' },
-    'find.group.mine': { ja: 'あなたが選んだ', en: 'You chose this' },
-    'find.local.h': { ja: '区や市の支援', en: 'Ward & city programs' },
-    'find.local.sub': { ja: '住む場所が決まったら（{n}件）', en: 'Once you know where you live ({n})' },
-    'find.local.pick': { ja: '住む場所を選ぶ', en: 'Choose your area' },
-    'find.other.note': { ja: '関東の外は、全国の制度と相談先を出しています。', en: 'Outside Kanto: national programs and helplines.' },
-    'find.notHere.title': { ja: 'ほかにもあるかも', en: 'There may be more' },
-    'find.notHere.body': { ja: '相談窓口がいっしょに調べてくれます', jr: '大人がいっしょに調べてくれます', en: 'A helpline can look with you' },
-    'find.notHere.all': { ja: '相談窓口をすべて見る', en: 'See all helplines' },
-    'find.reset': { ja: '答えを消して、最初から', en: 'Clear answers and start over' },
-    'find.reset.done': { ja: '答えを消しました', en: 'Answers cleared' },
-    'find.empty.filter': { ja: 'しぼりこみが多すぎるかも', en: 'Maybe too many filters' },
-    'find.empty.filterBody': { ja: '条件をひとつ外すと、出てきます。', en: 'Remove one and more will show up.' },
-    'find.empty.clear': { ja: 'しぼりこみを外す', en: 'Remove filters' },
-    'find.empty.none': { ja: 'まだぴったりの支援が見つかりません', en: 'No close match yet' },
-    'find.empty.noneBody': { ja: '答えを変えるか、困りごとから見てみよう。', en: 'Change your answers, or browse by topic.' },
+    'find.res.unit': { en: '', vi: '' },
+    'find.res.srCount': { en: '{n}', vi: '{n}' },
+    // "nowhere to stay now": a calm headline (no marker, no count roll) and tonight's numbers right under it
+    'find.res.urgentTitle': { en: 'Where to call tonight comes first', vi: 'Số gọi tối nay ở trên cùng' },
+    'find.res.urgentSub': { en: '{n} more programs that could help are listed below.', vi: 'Bên dưới còn {n} hỗ trợ khác có thể giúp bạn.' },
+    'find.res.sub': { en: 'Best fit first. The office decides.', vi: 'Hợp nhất ở trên. Nơi tiếp nhận sẽ quyết định.' },
+    'find.res.h': { en: 'Support that may fit you', vi: 'Hỗ trợ có thể hợp với bạn' },
+    'find.res.hAll': { en: 'All support', vi: 'Tất cả hỗ trợ' },
+    'find.res.subAll': { en: 'Answer the questions to narrow these to what fits you.', vi: 'Trả lời câu hỏi để lọc ra cái hợp với bạn.' },
+    'find.res.srAll': { en: '{n}', vi: '{n}' },
+    'find.res.scan': { en: 'Searching', vi: 'Đang tìm' },
+    'find.res.answers': { en: 'Your answers', vi: 'Câu trả lời của bạn' },
+    'find.res.unset': { en: 'Not answered', vi: 'Chưa trả lời' },
+    'find.res.k.stage': { en: 'Now', vi: 'Hiện tại' },
+    'find.res.k.path': { en: 'Next', vi: 'Tiếp theo' },
+    'find.res.k.area': { en: 'Province', vi: 'Tỉnh, thành' },
+    'find.res.k.concerns': { en: 'Needs', vi: 'Đang lo' },
+    'find.res.k.age': { en: 'Age', vi: 'Tuổi' },
+    'find.res.k.care': { en: 'Lived in', vi: 'Đã sống ở' },
+    'find.res.change': { en: 'Change', vi: 'Đổi' },
+    'find.res.more': { en: '+{n} more', vi: '+{n} mục' },
+    'find.res.add': { en: 'Answer', vi: 'Trả lời' },
+    'find.res.filters': { en: 'Filter', vi: 'Lọc' },
+    'find.f.free': { en: 'No pay-back only', vi: 'Chỉ loại không phải trả' },
+    'find.f.now': { en: 'Can apply now', vi: 'Nộp được ngay' },
+    'find.f.near': { en: 'Office in your province', vi: 'Có văn phòng ở tỉnh bạn' },
+    'find.res.jump': { en: 'Jump to', vi: 'Đi tới' },
+    'find.top.h': { en: 'Start here', vi: 'Bắt đầu từ đây' },
+    'find.top.sub': { en: 'The 3 that fit your answers best', vi: '3 hỗ trợ hợp nhất với câu trả lời của bạn' },
+    'find.top.subAll': { en: 'Good places to start', vi: 'Nên xem trước' },
+    'find.group.mine': { en: 'You chose this', vi: 'Bạn đã chọn' },
+    'find.local.h': { en: 'Province programs', vi: 'Hỗ trợ của tỉnh' },
+    'find.local.sub': { en: 'Once you know where you live ({n})', vi: 'Khi bạn chọn tỉnh, thành ({n})' },
+    'find.local.pick': { en: 'Choose your province', vi: 'Chọn tỉnh, thành' },
+    'find.other.note': { en: 'Outside Vietnam: national programs and hotlines only.', vi: 'Ngoài Việt Nam: chỉ có chương trình cả nước và đường dây nóng.' },
+    'find.notHere.title': { en: 'There may be more', vi: 'Có thể còn nữa' },
+    'find.notHere.body': { en: 'A hotline can look with you', vi: 'Đường dây nóng có thể tìm cùng bạn' },
+    'find.notHere.all': { en: 'See all places to talk', vi: 'Xem mọi nơi để trò chuyện' },
+    'find.reset': { en: 'Clear answers and start over', vi: 'Xóa câu trả lời, làm lại từ đầu' },
+    'find.reset.done': { en: 'Answers cleared', vi: 'Đã xóa câu trả lời' },
+    'find.empty.filter': { en: 'Maybe too many filters', vi: 'Có thể bạn lọc nhiều quá' },
+    'find.empty.filterBody': { en: 'Remove one and more will show up.', vi: 'Bỏ bớt một bộ lọc để thấy thêm.' },
+    'find.empty.clear': { en: 'Remove filters', vi: 'Bỏ bộ lọc' },
+    'find.empty.none': { en: 'No close match yet', vi: 'Chưa thấy hỗ trợ thật hợp' },
+    'find.empty.noneBody': { en: 'Change your answers, or browse by topic.', vi: 'Đổi câu trả lời, hoặc xem theo chủ đề.' },
 
-    'find.cat.unit': { ja: '件の支援', en: 'programs' },
-    'find.cat.sos': { ja: '今すぐ話したいときは、上の「緊急」ボタンから。', en: 'If you need to talk right now, use the “Emergency” button at the top.' },
+    'find.cat.unit': { en: 'programs', vi: 'hỗ trợ' },
+    'find.cat.sos': { en: 'If you need to talk right now, press “SOS” at the top.', vi: 'Nếu cần nói chuyện ngay, bấm nút “Khẩn cấp” ở trên cùng.' },
 
-    'find.crisis.title': { ja: '今夜、いる場所がない？', en: 'Nowhere to stay tonight?' },
-    'find.crisis.lead': { ja: '番号をタップすると、すぐ電話がかかります。', en: 'Tap a number to call now.' },
-    'find.crisis.chal': { ja: 'TOKYOチャレンジネット', en: 'TOKYO Challenge Net' },
-    'find.crisis.today': { ja: '今日', en: 'Today' },
-    'find.crisis.closed': { ja: '日曜・祝日はお休み。よりそいホットライン（24時間）へ', en: 'Closed Sundays & holidays. Call Yorisoi Hotline (24h)' },
-    'find.crisis.after': { ja: '今は受付時間外。よりそいホットライン（24時間）へ', en: 'Closed now. Call Yorisoi Hotline (24h)' },
-    'find.crisis.yori': { ja: 'よりそいホットライン（24時間）', en: 'Yorisoi Hotline (24h)' },
-    'find.crisis.hogo': { ja: '生活保護を申請する（申請は権利です）', en: 'Apply for public assistance (it is your right)' },
-    'find.crisis.line': { ja: 'LINEで相談する（ブリッジフォースマイル）', en: 'Talk on LINE (Bridge for Smile)' },
-    'find.crisis.189': { ja: '18歳未満なら 189（児童相談所）', en: 'Under 18: call 189 (child guidance)' },
-    'find.crisis.jrTitle': { ja: '家にいられない・帰れないとき', en: 'If you can\'t stay at home or go back' },
-    'find.crisis.jrLead': { ja: '番号をタップすると電話がかかります。名前を言わなくても相談できます。', en: 'Tap a number to call. You don\'t have to give your name.' },
-    'find.search.helpTitle': { ja: 'こんな支援が近いかもしれません', en: 'These may be what you need' },
-    'find.urgent.label': { ja: '今、いる場所がない', jr: '今、家にいられない', en: 'Nowhere to stay now' },
-    'find.urgent.hint': { ja: '今夜の相談先を先に出します', jr: '今すぐ話せる所を先に出します', en: 'Tonight\'s help comes first' },
-    // labelled rows on a program row besides 「理由」 (match.js why lines with kind 'for' / 'note')
-    'find.whyFor': { ja: '対象', en: 'For' },
-    'find.whyNote': { ja: 'ポイント', en: 'Tip' },
-    // 緊急 sheet → 「話すのがこわいときは」: only places you can reach by LINE or chat
-    'find.chat.h': { ja: 'LINE・チャットで話せるところ', jr: 'チャットで話せるところ', en: 'Talk by LINE or chat' },
-    'find.chat.intro': { ja: '文字で相談できます。名前は言わなくて大丈夫。', jr: '文字で相談できるよ。名前は言わなくて大丈夫。', en: 'Type instead of calling. No name needed.' },
-    'find.chat.all': { ja: '電話の相談先もふくめて、すべて見る', en: 'See every place to talk, phone too' },
-    'find.chat.lineTag': { ja: 'LINE', en: 'LINE' },
-    'find.chat.chatTag': { ja: 'チャット', en: 'Chat' },
-    'find.chat.openLine': { ja: 'LINEをひらく', en: 'Open LINE' },
-    'find.chat.openChat': { ja: 'チャットをひらく', en: 'Open chat' },
-    'find.cat.notFound': { ja: 'その困りごとのページは見つかりませんでした', en: 'That topic page was not found' },
-    'find.cat.notFoundBody': { ja: '下の困りごとから選んでください。', en: 'Choose a topic below.' },
-    'find.cat.nav': { ja: '分野', en: 'Topics' },
-    'find.tag.from': { ja: '{c}の支援', en: '{c}' },
-    // v7: one filter system over every list (困りごと + しぼりこむ), what is filtered always on screen as removable chips
-    'find.f.toggle': { ja: 'しぼりこむ', en: 'Filter' },
-    'find.f.scope': { ja: 'だれの支援', en: 'Run by' },
-    'find.f.cond': { ja: '条件', en: 'Show only' },
-    'find.f.here': { ja: '{area}で使える', en: 'Usable in {area}' },
-    'find.f.hereAny': { ja: '住む所で使える', en: 'Usable where you live' },
-    'find.f.noArea': { ja: '区市町村の支援は、住む所を答えると出ます', jr: '区や市の支援は、住む所を答えると出るよ', en: 'City and ward programs appear once you say where you live' },
-    'find.f.noAreaGo': { ja: '住む所を答える', en: 'Say where you live' },
-    'find.crisis.row': { ja: '今夜いる場所がない', en: 'Nowhere to stay tonight' },
-    'find.crisis.rowJr': { ja: '家にいられない・帰れない', en: "Can't stay at home" },
-    'find.crisis.rowGo': { ja: '相談先', en: 'Who to call' },
-    'find.group.alsoTop': { ja: 'ほかに「まずはこれ」に{n}件', en: '+{n} in “Start here”' },
-    'find.res.subArea': { ja: '住む所を答えると、もっとしぼれます。', en: 'Say where you live to narrow these down.' },
-    'find.res.areaGo': { ja: '住む所を答える', en: 'Say where you live' },
-    'find.f.nation': { ja: '全国で使える', en: 'Usable anywhere in Japan' },
-    'find.f.jr': { ja: '中学生が使える', en: 'Open to junior high' },
-    'find.f.freeChip': { ja: '返さなくていい', en: 'No pay-back' },
-    'find.f.on': { ja: 'しぼりこみ中', en: 'Filtered' },
-    'find.f.remove': { ja: '「{x}」を外す', en: 'Remove “{x}”' },
-    'find.f.clear': { ja: 'すべて外す', en: 'Clear all' },
-    'find.f.none': { ja: 'この条件の支援はありません', en: 'Nothing matches these filters' },
-    'find.scope.all': { ja: 'すべて', en: 'All' },
-    'find.scope.national': { ja: '国', en: 'National' },
-    'find.scope.local': { ja: '区市町村', en: 'City / town' },
-    'find.scope.npo': { ja: '団体', en: 'Nonprofit' },
-    'find.list.fit': { ja: 'あなたに合いそう', en: 'May fit you' },
-    'find.list.rest': { ja: 'ほかの支援', en: 'Other programs' },
-    'find.list.aria': { ja: '{n}件の支援', en: '{n} programs' },
-    'find.cats.all': { ja: 'すべて', en: 'All' },
-    // v7: Q3 is 都県 → 区市町村
-    'find.area.pick': { ja: '都県をえらぶ', en: 'Choose a prefecture' },
-    'find.area.change': { ja: '都県を変える', en: 'Change prefecture' },
-    'find.area.prefAny': { ja: 'まだ決めていない', en: 'Not decided yet' },
-    'find.area.prefAnyHint': { ja: '{pref}全体の支援', en: 'Programs for all of {pref}' },
-    'find.area.g.shi': { ja: '市', en: 'Cities' },
-    'find.area.g.town': { ja: '町・村', en: 'Towns & villages' },
-    'find.area.found': { ja: '{n}か所', en: '{n} places' },
-    /* v8 (WARDS): 都県 → 市 → 区 for 横浜・川崎・相模原・さいたま・千葉 */
-    'find.area.g.ku': { ja: '区', en: 'Wards' },
-    'find.area.hasWards': { ja: '区をえらぶ', en: 'Choose a ward' },
-    'find.area.wardAny': { ja: '区はまだ', en: 'Ward not decided' },
-    'find.area.wardAnyHint': { ja: '{city}全体の支援', en: 'Programs for all of {city}' },
-    'find.area.changeCity': { ja: '市を変える', en: 'Change city' }
+    'find.crisis.title': { en: 'Nowhere to stay tonight?', vi: 'Tối nay không có chỗ ở?' },
+    'find.crisis.lead': { en: 'Tap a number to call now.', vi: 'Bấm vào số để gọi ngay.' },
+    'find.crisis.hogo': { en: 'See places that can take you in', vi: 'Xem nơi có thể tiếp nhận bạn' },
+    'find.crisis.111': { en: 'Under 16 or in danger at home: 111', vi: 'Dưới 16 tuổi hoặc bị đe dọa ở nhà: 111' },
+    'find.crisis.jrTitle': { en: 'If you can’t stay at home or go back', vi: 'Nếu bạn không thể ở nhà hay quay về' },
+    'find.crisis.jrLead': { en: 'Tap a number to call. You don’t have to give your name.', vi: 'Bấm vào số để gọi. Không cần nói tên.' },
+    'find.crisis.call': { en: 'Call', vi: 'Gọi' },
+    'find.crisis.free': { en: 'Free', vi: 'Miễn phí' },
+    'find.crisis.hours': { en: 'Hours', vi: 'Giờ' },
+    'find.search.helpTitle': { en: 'These may be what you need', vi: 'Có thể đây là thứ bạn cần' },
+    'find.urgent.label': { en: 'Nowhere to stay now', vi: 'Không có chỗ ở' },
+    'find.urgent.hint': { en: 'Who to call tonight comes first', vi: 'Số gọi tối nay sẽ ở trên cùng' },
+    // labelled rows on a program row besides the reason (match.js why lines with kind 'for' / 'note')
+    'find.whyFor': { en: 'For', vi: 'Dành cho' },
+    'find.whyNote': { en: 'Tip', vi: 'Mẹo' },
+    // SOS sheet → "If calling feels scary": only places you can reach by chat (Zalo, Facebook, web chat)
+    'find.chat.h': { en: 'Talk by chat', vi: 'Nhắn tin để trò chuyện' },
+    'find.chat.intro': { en: 'Type instead of calling. No name needed.', vi: 'Nhắn tin thay vì gọi. Không cần nói tên.' },
+    'find.chat.all': { en: 'See every place to talk, phone too', vi: 'Xem mọi nơi để trò chuyện, cả gọi điện' },
+    'find.chat.lineTag': { en: 'Zalo', vi: 'Zalo' },
+    'find.chat.fbTag': { en: 'Facebook', vi: 'Facebook' },
+    'find.chat.chatTag': { en: 'Chat', vi: 'Chat' },
+    'find.chat.openLine': { en: 'Open Zalo', vi: 'Mở Zalo' },
+    'find.chat.openFb': { en: 'Open Facebook', vi: 'Mở Facebook' },
+    'find.chat.openChat': { en: 'Open chat', vi: 'Mở chat' },
+    'find.chat.openPage': { en: 'Open the page', vi: 'Mở trang' },
+    'find.cat.notFound': { en: 'That topic page was not found', vi: 'Không tìm thấy chủ đề này' },
+    'find.cat.notFoundBody': { en: 'Choose a topic below.', vi: 'Chọn một chủ đề bên dưới.' },
+    'find.cat.nav': { en: 'Topics', vi: 'Chủ đề' },
+    'find.tag.from': { en: '{c}', vi: '{c}' },
+    // one filter system over every list (topic + filter), what is filtered always on screen as removable chips
+    'find.f.toggle': { en: 'Filter', vi: 'Lọc' },
+    'find.f.scope': { en: 'Run by', vi: 'Do ai làm' },
+    'find.f.cond': { en: 'Show only', vi: 'Chỉ hiện' },
+    'find.f.here': { en: 'Usable in {area}', vi: 'Dùng được ở {area}' },
+    'find.f.hereAny': { en: 'Usable where you live', vi: 'Dùng được nơi bạn sống' },
+    'find.f.noArea': { en: 'Province programs appear once you say where you live', vi: 'Hỗ trợ của tỉnh sẽ hiện khi bạn chọn nơi sống' },
+    'find.f.noAreaGo': { en: 'Choose a province', vi: 'Chọn tỉnh, thành' },
+    'find.crisis.row': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
+    'find.crisis.rowJr': { en: 'Can’t stay at home', vi: 'Không thể ở nhà' },
+    'find.crisis.rowGo': { en: 'Who to call', vi: 'Gọi ai' },
+    'find.group.alsoTop': { en: '+{n} in “Start here”', vi: '+{n} ở mục “Bắt đầu từ đây”' },
+    'find.res.subArea': { en: 'Say where you live to narrow these down.', vi: 'Chọn nơi bạn sống để lọc thêm.' },
+    'find.res.areaGo': { en: 'Choose a province', vi: 'Chọn tỉnh, thành' },
+    'find.f.nation': { en: 'Usable anywhere in Vietnam', vi: 'Dùng được trên cả nước' },
+    'find.f.jr': { en: 'Open to grade 6–9', vi: 'Học sinh lớp 6–9 dùng được' },
+    'find.f.freeChip': { en: 'No pay-back', vi: 'Không phải trả lại' },
+    'find.f.on': { en: 'Filtered', vi: 'Đang lọc' },
+    'find.f.remove': { en: 'Remove “{x}”', vi: 'Bỏ “{x}”' },
+    'find.f.clear': { en: 'Clear all', vi: 'Bỏ hết' },
+    'find.f.none': { en: 'Nothing matches these filters', vi: 'Không có hỗ trợ nào khớp bộ lọc' },
+    'find.scope.all': { en: 'All', vi: 'Tất cả' },
+    'find.scope.national': { en: 'National', vi: 'Nhà nước, cả nước' },
+    'find.scope.npo': { en: 'Organisations', vi: 'Tổ chức' },
+    'find.list.fit': { en: 'May fit you', vi: 'Có thể hợp với bạn' },
+    'find.list.rest': { en: 'Other support', vi: 'Hỗ trợ khác' },
+    'find.list.aria': { en: '{n} programs', vi: '{n} hỗ trợ' },
+    'find.cats.all': { en: 'All', vi: 'Tất cả' },
+    'find.res.status': { en: '{n} results', vi: '{n} kết quả' },
+    'find.title.q': { en: 'Questions', vi: 'Câu hỏi' },
+    'find.title.res': { en: 'Support for you', vi: 'Hỗ trợ cho bạn' },
+    'find.q.nav': { en: 'Questions', vi: 'Câu hỏi' },
+    'find.q.progress': { en: 'Progress', vi: 'Tiến độ' }
   });
   function t(k, v) { return SM.t(k, v); }
   function L(o) { return SM.L(o); }
@@ -334,104 +324,95 @@
   }
   /* ------------------------------------------------------------------ copy */
   var INTRO = {
-    housing: { ja: '部屋を借りる、保証人、家賃の支え。巣立つ前から準備できることも多いです。', jr: '家にいづらいとき、住むところのこと。こまったら、まず相談してみよう。', en: 'Renting a room, guarantors, help with rent. Much can be prepared before you leave.' },
-    money: { ja: '生活費の給付や、利子なしの貸付。「返さなくていい」ものから見てみよう。', jr: '高校や受験のお金、くらしのお金。「返さなくていい」ものから見てみよう。', en: 'Grants for living costs and interest-free loans. Start with the ones you do not pay back.' },
-    education: { ja: '高校・大学・専門学校に進むための奨学金や学費の支え。締切が早いものもあるので、早めにチェック。', jr: '高校の授業料、受験や塾のお金、勉強の場所。受験の前に見ておこう。', en: 'Scholarships and fee support for high school and college. Some deadlines come early, so check soon.' },
-    work: { ja: '仕事さがし、職場の悩み、職業訓練。', jr: '働くこと、アルバイトのこと。', en: 'Finding work, problems at work, training.' },
-    procedures: { ja: '住民票・健康保険・年金・マイナンバー。引っ越したら14日以内の手続きもあります。', jr: '役所や学校の書類のこと。大人といっしょに進めよう。', en: 'Residence, health insurance, pension, My Number. Some must be done within 14 days of moving.' },
-    consult: { ja: 'だれかに話したいとき。電話・LINE・チャット・居場所があります。', jr: 'だれかに話したいとき。電話やLINE、チャットで話せます。', en: 'When you want to talk to someone: phone, LINE, chat and drop-in places.' }
+    housing: { en: 'A safe place to stay, renting a room, help with rent. Some of it can be prepared before you leave.', vi: 'Chỗ ở an toàn, thuê phòng, hỗ trợ tiền trọ. Có những việc bạn chuẩn bị được trước khi rời tổ.' },
+    money: { en: 'Monthly allowances, one-off help and low-interest loans. Start with the money you never pay back.', vi: 'Trợ cấp hằng tháng, hỗ trợ một lần và vay ưu đãi. Xem trước những khoản không phải trả lại.' },
+    education: { en: 'Fee exemptions, scholarships and student loans for upper secondary, vocational school, college and university. Some deadlines come early.', vi: 'Miễn giảm học phí, học bổng và vay vốn cho cấp 3, học nghề, cao đẳng, đại học. Có hạn nộp đến sớm, nên xem từ bây giờ.' },
+    work: { en: 'Finding work, vocational training, problems at work.', vi: 'Tìm việc, học nghề, chuyện khó ở chỗ làm.' },
+    procedures: { en: 'ID card (CCCD), residence registration, health insurance card. Papers you need for almost everything else.', vi: 'Căn cước (CCCD), đăng ký cư trú, thẻ bảo hiểm y tế. Giấy tờ bạn cần cho hầu hết mọi việc khác.' },
+    consult: { en: 'When you want to talk to someone: hotlines, chat and places to go.', vi: 'Khi bạn muốn nói chuyện với ai đó: đường dây nóng, nhắn tin, nơi để đến.' }
   };
-  // simpler hints for 中学生 (category hints otherwise come from SM.CATS)
+  // simpler hints for juniors (category hints otherwise come from SM.CATS)
   var CAT_HINT_JR = {
-    housing: { ja: '家にいづらい・住むところ', en: 'Home, a place to stay' },
-    money: { ja: '学校のお金・くらしのお金', en: 'School costs, living costs' },
-    education: { ja: '高校・受験・塾・勉強', en: 'High school, exams, study' },
-    work: { ja: '働くこと・アルバイト', en: 'Work, part-time jobs' },
-    procedures: { ja: '書類・役所の手続き', en: 'Papers, city office' },
-    consult: { ja: 'だれかに話したい', en: 'When you want to talk' }
+    housing: { en: 'Home, a safe place to stay', vi: 'Nhà, chỗ ở an toàn' },
+    money: { en: 'School costs, living costs', vi: 'Tiền học, tiền sinh hoạt' },
+    education: { en: 'School, exams, studying', vi: 'Trường lớp, thi cử, học bài' },
+    work: { en: 'Work, part-time jobs', vi: 'Đi làm, làm thêm' },
+    procedures: { en: 'Papers and offices', vi: 'Giấy tờ, thủ tục' },
+    consult: { en: 'When you want to talk', vi: 'Khi muốn tâm sự' }
   };
-  // kana keywords so hiragana searches find kanji records
+  // extra words per topic (Vietnamese and English) so everyday words find the records of that topic
   var CAT_KW = {
-    housing: 'すまい いえ へや やちん ほしょうにん じゅうたく ひっこし けいやく 住宅 家賃 部屋 保証人 アパート',
-    money: 'おかね せいかつひ きゅうふ かしつけ しょうがくきん 生活費 給付 貸付 お金 借りる',
-    education: 'しんがく だいがく せんもんがっこう しょうがくきん がっこう がくひ こうこう じゅけん じゅく 進学 大学 専門学校 奨学金 学費 受験 高校 塾',
-    work: 'しごと しゅうしょく はたらく はろーわーく ばいと あるばいと 仕事 就職 アルバイト 職業訓練',
-    procedures: 'てつづき じゅうみんひょう ほけん ねんきん まいなんばー やくしょ 手続き 住民票 保険 年金 マイナンバー 役所',
-    consult: 'そうだん こころ でんわ らいん ちゃっと はなす いばしょ 相談 こころ 電話 LINE チャット 居場所'
-  };
-  var KANA_ALIAS = {
-    'やちん': '家賃', 'ほしょうにん': '保証人', 'しょうがくきん': '奨学金', 'せいかつひ': '生活費', 'ほけん': '保険',
-    'ねんきん': '年金', 'しごと': '仕事', 'そうだん': '相談', 'じゅうみんひょう': '住民票', 'しんがく': '進学',
-    'がくひ': '学費', 'ひっこし': '引っ越', 'いばしょ': '居場所', 'けいやく': '契約', 'しゅうしょく': '就職',
-    'せいかつほご': '生活保護', 'でんわ': '電話', 'だいがく': '大学', 'ばいと': 'アルバイト', 'あるばいと': 'アルバイト',
-    'まいなんばー': 'マイナンバー', 'じゅうたく': '住宅', 'へや': '部屋', 'きゅうふ': '給付', 'かしつけ': '貸付',
-    'じゅけん': '受験', 'せんもんがっこう': '専門学校', 'しかく': '資格', 'くんれん': '訓練', 'びょういん': '病院',
-    'にんしん': '妊娠', 'ぼうりょく': '暴力', 'しゃっきん': '借金', 'しせつ': '施設', 'さとおや': '里親',
-    'こうこう': '高校', 'じゅく': '塾', 'じゅぎょうりょう': '授業料', 'きょうかしょ': '教科書', 'がっこう': '学校',
-    'ちゅうがく': '中学', 'べんきょう': '勉強'
+    housing: 'nha o cho o phong tro thue nha tien tro nha tam tru home housing room rent shelter',
+    money: 'tien tro cap ho tro vay von sinh hoat money allowance grant loan',
+    education: 'hoc hoc phi hoc bong truong lop dai hoc cao dang hoc nghe thi school study scholarship tuition college university',
+    work: 'viec lam lam them tim viec hoc nghe luong job work training',
+    procedures: 'giay to thu tuc can cuoc cccd cu tru bao hiem y te bhyt khai sinh papers id insurance',
+    consult: 'tro chuyen tam su tu van duong day nong goi dien nhan tin talk hotline chat'
   };
   var SUGGEST = [
-    { ja: '家賃', en: 'rent' }, { ja: '奨学金', en: 'scholarship' }, { ja: '保証人', en: 'guarantor' },
-    { ja: '生活費', en: 'living' }, { ja: '保険', en: 'insurance' }, { ja: 'LINE', en: 'LINE' }
+    { vi: 'tiền trọ', en: 'rent' }, { vi: 'học bổng', en: 'scholarship' }, { vi: 'CCCD', en: 'ID card' },
+    { vi: 'thẻ BHYT', en: 'health insurance' }, { vi: 'học nghề', en: 'vocational' }, { vi: 'vay vốn', en: 'loan' }
   ];
   var SUGGEST_JR = [
-    { ja: '高校', en: 'high school' }, { ja: '受験', en: 'exam' }, { ja: '塾', en: 'cram school' },
-    { ja: '授業料', en: 'tuition' }, { ja: 'いじめ', en: 'bullying' }, { ja: 'LINE', en: 'LINE' }
+    { vi: 'học phí', en: 'school fees' }, { vi: 'thi vào lớp 10', en: 'grade 10 exam' }, { vi: 'bị bắt nạt', en: 'bullying' },
+    { vi: 'học bổng', en: 'scholarship' }, { vi: 'tâm sự', en: 'someone to talk to' }, { vi: 'CCCD', en: 'ID card' }
   ];
 
   /* ------------------------------------------------------------------ questions */
-  function opt(v, ja, en_, hja, hen, g) { return { v: v, g: g || null, label: { ja: ja, en: en_ }, hint: hja ? { ja: hja, en: hen || '' } : null }; }
-  /* v5 (SPEC-v5 Part B 質問): a question ≤ 20 chars, options ≤ 10 chars, a short hint only where two options would
-     be confused without it. 「なぜ聞くの」 sits behind a small disclosure (it opens in place). */
+  function opt(v, en_, vi, hen, hvi, g) { return { v: v, g: g || null, label: { en: en_, vi: vi }, hint: hen ? { en: hen, vi: hvi || hen } : null }; }
+  /* a short question, short options, a hint only where two options would be confused without it. 「Why we ask」 sits
+     behind a small disclosure (it opens in place). */
   var Q = [
     { n: 1, key: 'stage',
-      title: { ja: '今の状況は？', en: 'Where are you now?' },
-      why: { ja: '中学生か、高校生か、もう巣立ったかで、使える支援や締切がちがうからです。', en: 'Programs and deadlines differ by school year and by whether you have left care.' },
+      title: { en: 'Where are you now?', vi: 'Bây giờ bạn đang ở đâu?' },
+      why: { en: 'Support and deadlines differ by school year, and by whether you have left care.', vi: 'Hỗ trợ và hạn nộp khác nhau theo lớp học, và theo việc bạn đã rời nơi chăm sóc hay chưa.' },
       opts: [
-        opt('jhs12', '中1・中2', 'Junior high 1–2', null, null, 'jhs'),
-        opt('jhs3', '中3', 'Junior high 3', '高校受験の年', 'Entrance-exam year', 'jhs'),
-        opt('hs12', '高1・高2', 'High school 1–2', null, null, 'hs'),
-        opt('hs3', '高3', 'High school 3', '来年の春に巣立つ', 'Leaving care next spring', 'hs'),
-        opt('left0', '巣立って1年以内', 'Left care <1 yr', null, null, 'left'),
-        opt('left1', '巣立って1年以上', 'Left care 1+ yrs', null, null, 'left'),
-        opt('nohs', '高校に行っていない', 'Not in high school', 'やめた・働いている', 'Left school or working', 'left')
+        opt('jhs12', 'Grade 6–8', 'Lớp 6–8', null, null, 'jhs'),
+        opt('jhs3', 'Grade 9', 'Lớp 9', 'Grade-10 entrance exam year', 'Năm thi vào lớp 10', 'jhs'),
+        opt('hs12', 'Grade 10–11', 'Lớp 10–11', null, null, 'hs'),
+        opt('hs3', 'Grade 12', 'Lớp 12', 'Final exam year', 'Năm thi tốt nghiệp', 'hs'),
+        opt('left0', 'Left care < 1 year ago', 'Rời tổ chưa tới 1 năm', null, null, 'left'),
+        opt('left1', 'Left care 1+ years ago', 'Rời tổ hơn 1 năm', null, null, 'left'),
+        opt('nohs', 'Not in school', 'Không đi học', 'Left school or working', 'Đã nghỉ học hoặc đang đi làm', 'left')
       ] },
     { n: 2, key: 'path',
-      title: { ja: '次にしたいことは？', jr: '中学を出たら、どうしたい？', en: 'What next?' },
-      why: { ja: '進学と仕事では、使える奨学金や窓口がちがうからです。', jr: '高校に行くか、働くかで、使える支援がちがうからです。', en: 'Scholarships and offices differ for study and work.' },
+      title: { en: 'What next?', vi: 'Tiếp theo bạn muốn gì?' },
+      titleJr: { en: 'After grade 9, what do you want?', vi: 'Học xong lớp 9, bạn muốn làm gì?' },
+      why: { en: 'Scholarships and offices differ for study and for work.', vi: 'Học bổng và nơi hỗ trợ khác nhau giữa đi học và đi làm.' },
       opts: [
-        opt('study', '進学したい', 'Study', '大学・専門学校など', 'University, college'),
-        opt('work', '働きたい', 'Work', '働いている人も', 'Or already working'),
-        opt('unsure', 'まだ決めていない', 'Not decided')
+        opt('study', 'Keep studying', 'Học tiếp', 'University, college or vocational', 'Đại học, cao đẳng, học nghề'),
+        opt('work', 'Work', 'Đi làm', 'Or already working', 'Hoặc đang đi làm'),
+        opt('unsure', 'Not decided', 'Chưa biết')
       ],
       optsJr: [
-        opt('hs', '高校に行きたい', 'High school', '全日制・定時制・通信制', 'Any kind of high school'),
-        opt('work', '働きたい', 'Work'),
-        opt('unsure', 'まだわからない', 'Not sure yet')
+        opt('hs', 'Keep studying', 'Học tiếp', 'Upper secondary or vocational school', 'Cấp 3, trung tâm GDNN-GDTX hoặc trường nghề'),
+        opt('work', 'Work', 'Đi làm'),
+        opt('unsure', 'Not sure yet', 'Chưa biết')
       ] },
     { n: 3, key: 'area',
-      title: { ja: '住む（住む予定の）ところは？', jr: '今、住んでいるところは？', en: 'Where will you live?' },
-      why: { ja: '都県や区市町村によって、独自の支援や窓口があるからです。', jr: '住んでいる所によって、相談できる場所や支援がちがうからです。', en: 'Each prefecture and city has its own programs and offices.' } },
+      title: { en: 'Which province do you live in?', vi: 'Bạn sống ở tỉnh, thành nào?' },
+      why: { en: 'Each province has its own offices and some of its own support. Since July 2025 there are 34 provinces: old names still work in the search.', vi: 'Mỗi tỉnh có nơi tiếp nhận và một số hỗ trợ riêng. Từ 1/7/2025 cả nước còn 34 tỉnh, thành: gõ tên cũ vẫn tìm được.' } },
     { n: 4, key: 'concerns', multi: true,
-      title: { ja: '今、気になることは？', en: 'What is on your mind?' },
-      why: { ja: '気になることに近い支援から、先に表示します。', en: 'We show programs for these first.' } },
+      title: { en: 'What is on your mind?', vi: 'Bạn đang lo về điều gì?' },
+      why: { en: 'Support for these comes first.', vi: 'Hỗ trợ cho những điều này sẽ hiện trước.' } },
     { n: 5, key: 'age',
-      title: { ja: '年齢は？', en: 'How old are you?' },
-      why: { ja: '年齢で使えるかどうかが決まる支援があるからです。', en: 'Some programs have age limits.' },
+      title: { en: 'How old are you?', vi: 'Bạn bao nhiêu tuổi?' },
+      why: { en: 'Some support has age limits.', vi: 'Có hỗ trợ giới hạn độ tuổi.' },
       opts: [
-        opt('a12', '12〜14歳', '12–14'), opt('a15', '15〜17歳', '15–17'), opt('a18', '18〜19歳', '18–19'),
-        opt('a20', '20〜22歳', '20–22'), opt('a23', '23歳以上', '23 or older')
+        opt('a12', '12–14', '12–14 tuổi'), opt('a15', '15–17', '15–17 tuổi'), opt('a18', '18–19', '18–19 tuổi'),
+        opt('a20', '20–22', '20–22 tuổi'), opt('a23', '23 or older', 'Từ 23 tuổi')
       ],
-      // F16: 中学生 never see 18〜19 / 20〜22 / 23歳以上 (the flow also skips this question for them: qNext)
-      optsJr: [opt('a12', '12〜14歳', '12–14'), opt('a15', '15〜17歳', '15–17')] },
+      // juniors never see the adult bands (the flow also skips this question for them: qNext)
+      optsJr: [opt('a12', '12–14', '12–14 tuổi'), opt('a15', '15–17', '15–17 tuổi')] },
     { n: 6, key: 'care', optional: true,
-      title: { ja: 'どこで暮らしてきた？', jr: '今、どこで暮らしている？', en: 'Where have you lived?' },
-      why: { ja: '答えなくても大丈夫。答えると、施設や里親家庭で育った人向けの支援を、あなたに合う順に上にならべます。', jr: '答えなくても大丈夫。答えると、あなたに合う支援を上にならべます。', en: 'You do not have to answer. If you do, programs for people who grew up in care are sorted to fit you better.' },
+      title: { en: 'Where have you lived?', vi: 'Bạn đã sống ở đâu?' },
+      titleJr: { en: 'Where do you live now?', vi: 'Bây giờ bạn sống ở đâu?' },
+      why: { en: 'You don’t have to answer. If you do, support made for young people in care moves up.', vi: 'Không trả lời cũng được. Nếu trả lời, hỗ trợ dành cho bạn lớn lên ở nơi chăm sóc sẽ được xếp lên trên.' },
       opts: [
-        opt('facility', '児童養護施設', "Children's home"),
-        opt('foster', '里親・ファミリーホーム', 'Foster / family home'),
-        opt('jhome', '自立援助ホーム', 'Independence home'),
-        opt('other', 'そのほか', 'Other', '一時保護所など', 'e.g. a shelter')
+        opt('facility', 'Social protection centre', 'Trung tâm bảo trợ xã hội', 'State-run', 'Của Nhà nước'),
+        opt('jhome', 'SOS Village or a home', 'Làng SOS, mái ấm, chùa', 'Run by an organisation or a temple', 'Do tổ chức hoặc nhà chùa nuôi dạy'),
+        opt('foster', 'Foster family or relatives', 'Gia đình nhận nuôi, họ hàng'),
+        opt('other', 'Somewhere else', 'Nơi khác', 'e.g. a shelter', 'Ví dụ: nhà tạm lánh')
       ] }
   ];
   var TOTAL = Q.length;
@@ -486,7 +467,7 @@
   /* a program row. why lines with kind 'for' (who the service is for) or 'note' (a tip) get their own
      labelled row (「対象」「ポイント」) so nobody reads them as the reason they were shown */
   function whyRow(kind, items) {
-    var txt = items.map(function (w) { return L(w); }).filter(Boolean).join(en() ? ' · ' : '・');
+    var txt = items.map(function (w) { return L(w); }).filter(Boolean).join(' · ');
     if (!txt) return '';
     var lab = t(kind === 'for' ? 'find.whyFor' : 'find.whyNote');
     return '<p class="pcard-why pcard-why-' + kind + '"><span class="pcard-why-k" aria-hidden="true">' + esc(lab) + '</span>' +
@@ -501,7 +482,7 @@
     var copy = {}; for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) copy[k] = o[k]; }
     copy.why = plain.length ? plain : null;
     var html = SM.ui.programCard(p, copy);
-    var noteTxt = extra.note.map(function (w) { return L(w); }).filter(Boolean).join(en() ? ' · ' : '・');
+    var noteTxt = extra.note.map(function (w) { return L(w); }).filter(Boolean).join(' · ');
     var note = !noteTxt ? '' : SM.ui.more ? SM.ui.more(t('find.whyNote'), '<p class="pcard-why pcard-why-note">' + esc(noteTxt) + '</p>', { inline: true, cls: 'pcard-more' }) : whyRow('note', extra.note);
     var rows = whyRow('for', extra['for']) + note;
     // the row ends …</div>[save button]</article>: add the rows at the end of .pcard-main
@@ -519,9 +500,9 @@
     var a = answers();
     return [a.stage, a.path, a.area, (a.concerns || []).join('+'), a.age, a.care, a.urgent ? 'u' : ''].join('|');
   }
-  function catName(k) { var c = SM.CATS && SM.CATS[k]; return c ? (en() ? c.en : c.ja) : k; }
+  function catName(k) { return L(U().catLabel ? U().catLabel(k) : (SM.CATS && SM.CATS[k]) || k); }
   function catHint(k) {
-    if (junior() && !en() && CAT_HINT_JR[k]) return L(CAT_HINT_JR[k]);
+    if (junior() && CAT_HINT_JR[k]) return L(CAT_HINT_JR[k]);
     var c = SM.CATS && SM.CATS[k]; return c ? L(c.hint) : '';
   }
   function catOrder() { return SM.CAT_ORDER || ['housing', 'money', 'education', 'work', 'procedures', 'consult']; }
@@ -575,154 +556,136 @@
     });
   }
   /* ------------------------------------------------------------------ search */
-  var hayCache = null, hayLen = -1, hayLang = '';
-  function rubyReadings(text) {
-    var dict = SM.data.ruby || {}, out = [];
-    for (var k in dict) { if (Object.prototype.hasOwnProperty.call(dict, k) && dict[k] && text.indexOf(k) !== -1) out.push(dict[k]); }
-    return out.join(' ');
-  }
+  var hayCache = null, hayLen = -1;
+  function both(o) { return o && typeof o === 'object' ? [o.en || '', o.vi || ''].join(' ') : String(o || ''); }
   function haystack(p) {
     var list = programs();
-    if (!hayCache || hayLen !== list.length || hayLang !== SM.lang()) { hayCache = {}; hayLen = list.length; hayLang = SM.lang(); }
+    if (!hayCache || hayLen !== list.length) { hayCache = {}; hayLen = list.length; }
     if (hayCache[p.id]) return hayCache[p.id];
     var parts = [];
-    ['name', 'hook', 'summary'].forEach(function (f) { var o = p[f]; if (o) { parts.push(o.ja || ''); parts.push(o.jr || ''); parts.push(o.en || ''); } });
-    if (p.kana) parts.push(p.kana);
-    if (p.where) parts.push(L(p.where));
-    if (p.amount) parts.push(L(p.amount));
+    ['name', 'hook', 'summary', 'where', 'amount'].forEach(function (f) { parts.push(both(p[f])); });
     var weak = [];
     (p.cat || []).forEach(function (c) {
       var C = SM.CATS && SM.CATS[c];
-      if (C) { parts.push(C.ja, C.en); weak.push(L(C.hint)); }
+      parts.push(both(U().catLabel ? U().catLabel(c) : C));
+      if (C) weak.push(both(C.hint));
       weak.push(CAT_KW[c] || '');
     });
-    var areas = (p.for && p.for.areas) || [];
-    areas.forEach(function (code) { var a = SM.area(code); if (a) parts.push(a.name, a.kana, a.en); });
+    U().areasOf(p).forEach(function (code) { var a = U().pref(code); if (a) parts.push(a.name, a.short, a.en, (a.merged || []).join(' ')); });
     if (SM.ui && SM.ui.basisLabel) parts.push(SM.ui.basisLabel(p));
-    if (p.contact && (p.contact.line || /line/i.test(p.contact.chat || ''))) parts.push('LINE らいん');
-    var jaText = [p.name && p.name.ja, p.hook && p.hook.ja, p.summary && p.summary.ja].join(' ');
-    parts.push(rubyReadings(jaText));
-    var h = { s: U().norm(parts.join(' ')), w: U().norm(weak.join(' ')) };
+    var c = p.contact || {};
+    if (c.zalo) parts.push('zalo');
+    if (c.facebook) parts.push('facebook');
+    if (c.chat) parts.push('chat');
+    // words are matched with their spaces (Vietnamese words are syllables: 'hoc bong', not 'hocbong')
+    var h = { s: ' ' + U().fold(parts.join(' ')).replace(/\s+/g, ' ') + ' ', w: ' ' + U().fold(weak.join(' ')).replace(/\s+/g, ' ') + ' ' };
     hayCache[p.id] = h;
     return h;
   }
-  /* intents: how people say what they need, not the name of a scheme */
+  /* intents: how people say what they need, not the name of a scheme (the fallback search before js/search.js is in;
+     the engine reads data/lexicon.js). Matched on folded text: no diacritics, lower case. */
   var INTENTS = [
     { key: 'housing', crisis: true,
-      re: /住む|すむ|住め|すめ|住まい|すまい|家(?!賃|族|庭|計|電)|いえ(?!ない)|部屋|へや|泊ま|とま|寝る|寝れ|ねる場所|ねれる|ねる所|ネカフェ|ねかふぇ|ネットカフェ|ねっとかふぇ|漫画喫茶|ホームレス|ほーむれす|家出|いえで|追い出|おいだ|野宿|のじゅく|帰れない|かえれない|居場所がない|いる場所/,
-      ids: ['tokyo-challenge-net', 'seikatsu-hogo', 'b4s-line-soudan', 'jiritsu-enjo', 'jiso-189', 'jiritsu-sodan', 'jukyo-kakuho'],
-      idsJr: ['jiso-189', 'kodomo-sos', 'tokyo-jisou', 'tokyo-kodomo-net', 'b4s-line-soudan'] },
+      re: /khong co (cho o|nha|noi o|cho ngu)|vo gia cu|bi duoi|bo nha|ngu ngoai duong|khong (the|dam) ve nha|nowhere to (stay|sleep|live)|homeless|kicked out|no place to (stay|sleep)/ },
     { key: 'money',
-      re: /お金|おかね|かね(?!つ)|金がない|食べ|たべ|ごはん|ご飯|食費|借金|しゃっきん|払え|はらえ|生活でき|くらせ|暮らせ|貧乏|びんぼう|給料|きゅうりょう/,
-      ids: ['seikatsu-hogo', 'jiritsu-sodan', 'jukyo-kakuho', 'houterasu', 'seikatsu-fukushi'],
-      idsJr: ['koko-shugaku', 'koko-kyufukin', 'tokyo-juken-challenge', 'shugaku-enjo'] },
+      re: /het tien|khong co tien|thieu tien|khong du (tien|an)|doi|no tien|no nan|no money|broke|hungry|can.?t afford/ },
     { key: 'feel',
-      re: /死にたい|しにたい|消えたい|きえたい|つらい|辛い|しんどい|さみしい|寂しい|ひとり|話したい|はなしたい|こわい|怖い/,
-      ids: ['yorisoi', 'inochi-sos', 'anata-no-ibasho', 'tokyo-kokoro-hotline', 'b4s-line-soudan'],
-      idsJr: ['kodomo-sos', 'childline', 'anata-no-ibasho', 'tokyo-kodomo-net', 'yorisoi'] },
+      re: /buon|co don|met moi|ap luc|tram cam|muon noi chuyen|tam su|lonely|sad|depress|stress|talk to someone/ },
     { key: 'violence',
-      re: /暴力|ぼうりょく|なぐ|殴|dv|虐待|ぎゃくたい|逃げ|にげ/,
-      ids: ['jiso-189', 'tokyo-josei-center', 'onestop-8891', 'police-9110', 'yorisoi'],
-      idsJr: ['jiso-189', 'kodomo-sos', 'tokyo-kodomo-net', 'onestop-8891', 'jinken-110'] },
+      re: /bi danh|bao luc|bi hanh ha|bi xam hai|bi de doa|bo tron|hit me|beaten|violence|abuse|threat/ },
     { key: 'school', young: true,
-      re: /いじめ|イジメ|苛め|不登校|ふとうこう|学校に行けない|がっこうにいけない|学校がつらい|先生/,
-      ids: ['kodomo-sos', 'tokyo-kyoiku-sodan', 'tokyo-kodomo-net', 'childline', 'jinken-110'] },
+      re: /bat nat|nghi hoc|bo hoc|so di hoc|bully|drop out/ },
     { key: 'work',
-      re: /働きたい|はたらきたい|仕事がない|しごとがない|クビ|くび|やめさせ|辞めさせ|給料が/,
-      ids: ['hellowork-wakamono', 'tokyo-shigoto-young', 'saposute', 'tokyo-rodo-sodan', 'rodo-hotline'] }
+      re: /tim viec|mat viec|khong co viec|that nghiep|bi no luong|job|unemploy|lost my job/ }
   ];
-  // "住む場所がない" -> "住む場所": drop how-I-feel endings before the plain word search
-  var ENDINGS = /(がない|が無い|がありません|ない|したい|たい|に困っ(てる|ている|た)?|で困っ(てる|ている|た)?|困ってる|困っている|困る|こまる|こまってる|です|ます|かも|どうしよう|どうすれば|どうしたら|[?？!！。、]+)+$/;
+  var LIFE_RE = /\b(tu tu|tu sat|muon chet|khong muon song|chan song|tu lam hai|tu hai|rach tay|cat tay)\b|suicid|kill myself|want to die|self.?harm/;
+  // "khong co cho o" stays as it is; drop how-I-feel endings before the plain word search ('… thi sao?', 'giup em')
+  var ENDINGS = /(\s+(thi sao|the nao|lam sao|o dau|giup (em|minh|toi)|duoc khong|khong)|[?!.,]+)+$/;
   function intentsFor(q) {
-    var s = String(q || '');
-    try { s = s.normalize('NFKC'); } catch (e) { }
-    s = s.toLowerCase();
-    // school-age lines (いじめ・不登校) only for people who are still school age
+    var s = U().fold ? U().fold(q) : String(q || '').toLowerCase();
+    // school-age lines (bullying, dropping out) only for people who are still school age
     var a = answers();
     var adult = /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || '');
     return INTENTS.filter(function (it) { return it.re.test(s) && !(it.young && adult); });
   }
+  // the records an intent points at: its topic's records (housing crisis: the urgent list first)
   function intentRows(intents) {
-    var a = answers();
-    var jr = junior();
-    var allowed = U().urgentIds ? U().urgentIds(a) : null;
-    // 中学生: only what their answers allow (nothing made for adults)
-    var fits = null;
-    if (jr) { fits = {}; SM.match(a).forEach(function (r) { fits[r.p.id] = 1; }); }
+    var a = answers(), jr = junior();
+    var fits = {}; SM.match(jr ? a : { concerns: [], area: a.area || null }).forEach(function (r) { fits[r.p.id] = 1; });
     var seen = {}, out = [];
+    var add = function (p) { if (p && fits[p.id] && !seen[p.id] && out.length < 6) { seen[p.id] = 1; out.push({ p: p, why: [] }); } };
     intents.forEach(function (it) {
-      ((jr && it.idsJr) || it.ids).forEach(function (id) {
-        if (seen[id]) return;
-        if (id === 'jiso-189' && allowed && allowed.indexOf(id) === -1) return;
-        if (fits && !fits[id]) return;
-        var p = SM.program(id);
-        if (!p || (U().usableIn && !U().usableIn(p, answers().area || null))) return;
-        seen[id] = 1; out.push({ p: p, why: [] });
-      });
+      if (it.key === 'housing' && U().urgentIds) U().urgentIds(a).forEach(function (id) { add(SM.program(id)); });
+      var cat = { housing: 'housing', money: 'money', feel: 'consult', violence: 'consult', school: 'education', work: 'work' }[it.key];
+      programs().forEach(function (p) { if ((p.cat || [])[0] === cat && (it.key !== 'feel' && it.key !== 'violence' || p.kind === 'hotline')) add(p); });
     });
     return out;
   }
   function stripEnding(q) {
-    return String(q || '').split(/[\s　]+/).map(function (w) { var x = w.replace(ENDINGS, ''); return x || w; }).join(' ');
+    var s = U().fold ? U().fold(q) : String(q || '').toLowerCase();
+    var x = s.replace(ENDINGS, '').trim();
+    return x || s;
   }
 
-  /* "今夜、いる場所がない？" — call rows, pinned wherever housing help is listed.
-     中学生 get child-protection lines (189, 子供SOSダイヤル) instead of adult housing schemes. */
-  function chalToday() {
-    var now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
-    if (d === 0) return { open: false, closedDay: true };
-    var end = (d === 2 || d === 4) ? 20 : 17;
-    var label = en() ? '10:00–' + end + ':00' : '10時〜' + end + '時';
-    return { open: h >= 10 && h < end, label: label, closedDay: false };
+  /* The hotlines (data/sos.js, SPEC-vn §8): lines of some groups, in the file's order (most urgent first). */
+  function sosData() { return (SM.data && SM.data.sos) || { groups: [], lines: [] }; }
+  function sosLines(groups, max) {
+    var out = [];
+    (sosData().lines || []).forEach(function (l) {
+      if (!l || !l.num || out.length >= (max || 99)) return;
+      if (!groups || groups.indexOf(l.group) !== -1) out.push(l);
+    });
+    return out;
   }
+  function sosByNum(num) {
+    var ls = sosData().lines || [];
+    for (var i = 0; i < ls.length; i++) if (ls[i] && String(ls[i].tel || ls[i].num).replace(/\D/g, '') === num) return ls[i];
+    return null;
+  }
+  SM.findSosLines = sosLines;
+  function isFreeNum(num) { return /^1800/.test(String(num || '').replace(/\D/g, '')); }
   function telRow(num, label, opts) {
     opts = opts || {};
-    var digits = String(num).replace(/[^\d+#*]/g, '');
-    var free = /^0120|^0800/.test(digits);
+    var digits = String(opts.tel || num).replace(/[^\d+#*]/g, '');
+    var free = opts.free != null ? opts.free === true : isFreeNum(digits);
     return '<a class="contact-item contact-phone f-crisis-tel" href="tel:' + esc(digits) + '"' + (opts.press === false ? '' : ' data-press') + '>' +
-      '<span class="contact-main"><span class="contact-label">' + esc(label) + (free ? '<span class="contact-free">' + esc(en() ? 'Free' : '無料') + '</span>' : '') + '</span>' +
+      '<span class="contact-main"><span class="contact-label">' + esc(label) + (free ? '<span class="contact-free">' + esc(t('find.crisis.free')) + '</span>' : '') + '</span>' +
       '<span class="contact-value" data-noruby>' + esc(num) + '</span></span>' +
-      '<span class="contact-cta">' + ic('phone') + '<span class="contact-cta-t">' + esc(en() ? 'Call' : '電話する') + '</span></span></a>' +
-      (opts.hours ? '<p class="contact-hours' + (opts.open ? ' is-open' : '') + '"><span class="contact-hours-k">' + esc(opts.hoursK || (en() ? 'Hours' : '受付時間')) + '</span><span>' + esc(opts.hours) + '</span></p>' : '');
+      '<span class="contact-cta">' + ic('phone') + '<span class="contact-cta-t">' + esc(t('find.crisis.call')) + '</span></span></a>' +
+      (opts.hours ? '<p class="contact-hours' + (opts.open ? ' is-open' : '') + '"><span class="contact-hours-k">' + esc(opts.hoursK || t('find.crisis.hours')) + '</span><span>' + esc(opts.hours) + '</span></p>' : '');
   }
+  function sosRow(l) { return telRow(l.num, L(l.name), { tel: l.tel, free: l.free, hours: L(l.hours) }); }
   function linkRow(href, label, external) {
     return '<a class="contact-item f-crisis-link" href="' + esc(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' +
       '<span class="contact-main"><span class="contact-value">' + esc(label) + '</span></span>' +
       (external ? ic('external', 'contact-go') + '<span class="sr-only">' + esc(t('core.newtab')) + '</span>' : '<span class="f-row-arrow">' + ARROW + '</span>') + '</a>';
   }
-  // the person may live in Tokyo (Tokyo-only crisis lines are offered): a Tokyo area, or no answer yet
-  function tokyoMaybe() {
-    var a = answers().area;
-    if (!a) return true;
-    var pc = U().prefOf ? U().prefOf(a) : null;
-    return pc ? pc === '13' : a !== 'other';
-  }
+  // the national child-protection line (111) when it is in data/sos.js; the bare number otherwise (SPEC-vn §8)
+  function line111() { return sosByNum('111') || { num: '111', tel: '111', name: { en: 'National child protection hotline', vi: 'Tổng đài quốc gia bảo vệ trẻ em' }, free: true, hours: null }; }
+  /* "Nowhere to stay tonight?" — call rows, pinned wherever housing help is listed: the 'home' lines of data/sos.js
+     (then the talk lines), the child line for anyone under 18, a link to the programs that take people in.
+     Juniors get the child-protection line and the danger lines instead of adult housing schemes. */
   function crisisCard(o) {
     o = o || {};
     var id = 'f-crisis-h' + (o.id || '');
-    var rows = '', title, lead;
-    var b4s = SM.program('b4s-line-soudan');
-    var line = b4s && b4s.contact && b4s.contact.line;
+    var rows = '', title, lead, n = 0;
+    var a = answers();
+    var adult = /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || '');
     if (junior()) {
       title = t('find.crisis.jrTitle'); lead = t('find.crisis.jrLead');
-      ['jiso-189', 'kodomo-sos'].forEach(function (pid) {
-        var p = SM.program(pid), c = p && p.contact;
-        if (!c || !c.phone) return;
-        rows += telRow(c.phone, L(c.phoneLabel) || L(p.name), { hours: L(c.hours) });
-      });
-      if (line) rows += linkRow(line, t('find.crisis.line'), true);
+      rows += sosRow(line111());
+      sosLines(['abuse', 'home', 'danger'], 6).forEach(function (l) { if (n < 2 && String(l.num) !== '111') { rows += sosRow(l); n++; } });
     } else {
-      var a = answers();
-      var allowed = U().urgentIds ? U().urgentIds(a) : [];
-      var c = chalToday();
       title = t('find.crisis.title'); lead = t('find.crisis.lead');
-      var hours = c.closedDay ? t('find.crisis.closed') : c.open ? c.label : c.label + '・' + t('find.crisis.after');
-      // TOKYOチャレンジネット is for people in Tokyo: elsewhere the 24-hour line comes first
-      if (tokyoMaybe()) rows += telRow('0120-874-225', t('find.crisis.chal'), { hours: hours, hoursK: t('find.crisis.today'), open: c.open });
-      if (!tokyoMaybe() || !c.open || o.withYori) rows += telRow('0120-279-338', t('find.crisis.yori'));
-      if (allowed.indexOf('seikatsu-hogo') !== -1) rows += linkRow('#/p/seikatsu-hogo', t('find.crisis.hogo'));
-      if (line) rows += linkRow(line, t('find.crisis.line'), true);
-      if (allowed.indexOf('jiso-189') !== -1) rows += telRow('189', t('find.crisis.189'));
+      var homes = sosLines(['home'], 3);
+      if (homes.length < 2) homes = homes.concat(sosLines(['talk'], 2 - homes.length));
+      homes.forEach(function (l) { rows += sosRow(l); });
+      if (!adult) rows += telRow(line111().num, t('find.crisis.111'), { tel: line111().tel, free: line111().free });
+      var ur = U().urgentIds ? U().urgentIds(a) : [];
+      if (ur.length) rows += linkRow('#/find/cat/housing', t('find.crisis.hogo'));
+      if (o.withTalk) sosLines(['talk'], 1).forEach(function (l) { if (homes.indexOf(l) === -1) rows += sosRow(l); });
+      // no housing or listening line in data/sos.js yet: the police line, so the card is never empty
+      if (!homes.length && adult) sosLines(['danger'], 1).forEach(function (l) { rows += sosRow(l); });
     }
     return '<section class="f-crisis' + (o.cls ? ' ' + o.cls : '') + '" aria-labelledby="' + id + '">' +
       '<h2 class="f-crisis-title" id="' + id + '">' + esc(title) + '</h2>' +
@@ -730,35 +693,33 @@
       '<div class="contact f-crisis-rows">' + rows + '</div></section>';
   }
   SM.findCrisisCard = crisisCard;
-  /* when nobody said "今、いる場所がない": one red row that opens the 緊急 sheet, not the full panel above the list */
+  /* when nobody said "nowhere to stay now": one red row that opens the SOS sheet, not the full panel above the list */
   function crisisRow() {
     return '<button type="button" class="f-crisis-row" data-act="sos" aria-haspopup="dialog" data-press>' +
       '<span class="f-crisis-row-k">' + esc(t(junior() ? 'find.crisis.rowJr' : 'find.crisis.row')) + '</span>' +
       '<span class="f-crisis-row-v">' + ic('phone') + '<b>' + esc(t('find.crisis.rowGo')) + '</b>' + ARROW + '</span></button>';
   }
 
+  // the fallback search (before js/search.js is in): every word must be in the record's text (folded, with spaces)
   function search(q) {
-    q = stripEnding(q);
-    var raw = String(q || '').split(/[\s　]+/).map(function (s) { return U().norm(s); }).filter(Boolean);
-    if (!raw.length) return [];
-    // each term may also match its kanji spelling (やちん -> 家賃)
-    var terms = raw.map(function (x) { return KANA_ALIAS[x] ? [x, U().norm(KANA_ALIAS[x])] : [x]; });
+    var s = stripEnding(q);
+    var terms = s.split(/\s+/).filter(Boolean);
+    if (!terms.length) return [];
     var base = SM.match(jrFilter() ? answers() : { concerns: [] });
-    // strong = the record's own words; weak = category keywords (used only when nothing strong matches)
+    var hitIn = function (hay, term) { return hay.indexOf(' ' + term) !== -1; };
+    // strong = the record's own words; weak = topic keywords (used only when nothing strong matches)
     var hit = function (key) {
       return base.filter(function (r) {
         var h = haystack(r.p);
-        return terms.every(function (alts) {
-          return alts.some(function (term) { return h.s.indexOf(term) !== -1 || (key === 'w' && h.w.indexOf(term) !== -1); });
-        });
+        return terms.every(function (term) { return hitIn(h.s, term) || (key === 'w' && hitIn(h.w, term)); });
       });
     };
     var found = hit('s');
     if (!found.length) found = hit('w');
     return found.map(function (r) {
       // titles that contain the term first
-      var nm = U().norm((r.p.name && (r.p.name.ja + ' ' + (r.p.name.en || ''))) || '');
-      r._t = (terms.some(function (alts) { return alts.some(function (term) { return nm.indexOf(term) !== -1; }); }) ? 0 : 1) + (otherWard(r) ? 2 : 0);
+      var nm = ' ' + U().fold(both(r.p.name)) + ' ';
+      r._t = (terms.some(function (term) { return hitIn(nm, term); }) ? 0 : 1) + (otherWard(r) ? 2 : 0);
       return r;
     }).sort(function (a, b) { return a._t - b._t; });
   }
@@ -793,7 +754,7 @@
       if (o.dedupWhy && why) {
         var arr = Array.isArray(why) ? why : [why];
         var plain = arr.filter(function (w) { return w && !isExtraWhy(w); });
-        var key = plain.map(function (w) { return w.ja || String(w); }).join('|');
+        var key = plain.map(function (w) { return w.en || String(w); }).join('|');
         if (plain.length && key === prev) why = arr.filter(isExtraWhy);
         else if (plain.length) prev = key;
       }
@@ -864,11 +825,11 @@
   // 国 · (the person's prefecture, 東京都, the other prefectures in code order) · 区市町村 · 団体
   function scopeOrder(counts) {
     var mine = U().prefOf ? U().prefOf(myArea()) : null;
-    var prefKeys = Object.keys(counts).filter(function (k) { return k.indexOf('pref:') === 0; }).sort(function (x, y) {
-      var rx = x === 'pref:' + mine ? 0 : x === 'pref:13' ? 1 : 2, ry = y === 'pref:' + mine ? 0 : y === 'pref:13' ? 1 : 2;
+    var prefKeys = Object.keys(counts).filter(function (k) { return k.indexOf('pref:') === 0 && k.length > 5; }).sort(function (x, y) {
+      var rx = x === 'pref:' + mine ? 0 : 1, ry = y === 'pref:' + mine ? 0 : 1;
       return rx - ry || (x < y ? -1 : x > y ? 1 : 0);
     });
-    return ['all', 'national'].concat(prefKeys, ['local', 'npo']);
+    return ['all', 'national'].concat(prefKeys, ['npo']);
   }
   function copyObj(o) { var c = {}; for (var k in o) { if (Object.prototype.hasOwnProperty.call(o, k)) c[k] = o[k]; } return c; }
   /* every row the list can hold before the filters below: usable where the person lives (when 住む所で使える is
@@ -1128,10 +1089,10 @@
     var E = engine();
     var starters = [];
     try { starters = E && E.starters ? E.starters(junior()) : []; } catch (e) { starters = []; }
-    if (!starters.length) starters = (junior() && !en() ? SUGGEST_JR : SUGGEST).map(function (s) { return { label: L(s), q: L(s) }; });
+    if (!starters.length) starters = (junior() ? SUGGEST_JR : SUGGEST).map(function (s) { return { label: L(s), q: L(s) }; });
     return '<div class="f-sresults is-none"><p class="f-count"><span class="f-count-q">' + esc(t('find.search.none')) + '</span></p>' +
       '<p class="f-snone-body">' + esc(t('find.search.noneBody')) + '</p>' + (jrRow || '') +
-      (crisis ? crisisCard({ withYori: true, id: '-s' }) : '') +
+      (crisis ? crisisCard({ withTalk: true, id: '-s' }) : '') +
       sChips(maybe, t('find.search.maybe'), 'f-s-maybe') +
       sChips(maybe.length ? [] : starters.slice(0, 6), t('find.search.starters'), 'f-s-starters') +
       '<div class="list f-s-none-links">' + SM.ui.listItem({ title: t('find.search.askNone'), href: '#/ask/' + encodeURIComponent(q.trim()), icon: 'line' }) + '</div>' +
@@ -1139,17 +1100,18 @@
       catList() + '</div>';
   }
   // crisis words other than "nowhere to stay": who to talk to now (the lexicon's own lines), then every line (緊急)
+  // crisis kinds → the hotline groups of data/sos.js that answer them (most urgent first)
+  var KIND_GROUPS = { suicide: ['talk', 'danger'], selfharm: ['talk', 'danger'], distress: ['talk'], violence: ['danger', 'abuse'],
+    sexual: ['abuse', 'danger'], abuse: ['abuse', 'danger'], emergency: ['danger'], nowhere: ['home', 'abuse'] };
+  SM.findKindGroups = KIND_GROUPS;
+  function isAdultNow() { var a = answers(); return /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || ''); }
   function talkNow(kinds) {
-    var lx = (SM.data && SM.data.lexicon) || {}, CI = lx.crisisIds || {}, jr = junior(), ids = [];
-    kinds.forEach(function (k) { ((jr && CI[k + ':jr']) || CI[k] || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
-    var rows = '', n = 0;
-    ids.forEach(function (id) {
-      if (n >= 3) return;
-      var p = SM.program(id), c = p && p.contact;
-      if (!c) return;
-      if (c.phone) { rows += telRow(c.phone, L(c.phoneLabel) || L(p.name), { hours: L(c.hours) }); n++; }
-      else if (c.line || c.chat) { rows += linkRow(c.line || c.chat, L(p.name), true); n++; }
-    });
+    var lines = [], seen = {};
+    var addL = function (l) { if (l && !seen[l.id || l.num] && lines.length < 3) { seen[l.id || l.num] = 1; lines.push(l); } };
+    if (junior() && kinds.some(function (k) { return /violence|sexual|abuse|nowhere/.test(k); })) addL(line111());
+    kinds.forEach(function (k) { (KIND_GROUPS[k] || ['talk']).forEach(function (g) { sosLines([g], 3).forEach(addL); }); });
+    if (!lines.length && !isAdultNow()) addL(line111());
+    var rows = lines.map(sosRow).join('');
     return '<section class="f-crisis f-talk" aria-labelledby="f-talk-h"><h2 class="f-crisis-title" id="f-talk-h">' + esc(t('find.search.talkNow')) + '</h2>' +
       '<p class="f-crisis-lead">' + esc(t('find.crisis.lead')) + '</p>' +
       (rows ? '<div class="contact f-crisis-rows">' + rows + '</div>' : '') +
@@ -1200,11 +1162,12 @@
     var n = main.length + locals.length + lists.learn.length + lists.tools.length + lists.tasks.length + lists.places.length;
     var jrRow = jrChip(jrHidden);
     mem.sLive = { q: q.trim(), n: n, crisis: !!kinds.length };
-    if (!n) return noneHtml(q, res, jrRow, nowhere || housingWords);
+    // crisis words first, also when nothing else matched
+    if (!n) return (other.length ? talkNow(other) : '') + noneHtml(q, res, jrRow, nowhere || housingWords);
     var out = '<div class="f-sresults"><p class="f-count">' + rollNum('s-n', n, 'f-count-n') + '<span class="f-count-u">' + esc(t('find.search.unit')) + '</span>' +
       '<span class="f-count-q">' + esc(t('find.search.count', { q: q.trim() })) + '</span></p>' + jrRow;
     // the right numbers first: the housing card for "nowhere to stay", the talk lines (and 緊急) for the rest
-    if (nowhere) out += crisisCard({ id: '-s', withYori: true });
+    if (nowhere) out += crisisCard({ id: '-s', withTalk: true });
     if (other.length) out += talkNow(other);
     else if (!nowhere && housingWords) out += tonightLink();
     if (res.fuzzy && res.suggest && res.suggest.length) out += sChips(res.suggest, t('find.search.maybe'), 'f-s-maybe');
@@ -1254,15 +1217,18 @@
       mem.sLive = null;
       return '<div class="f-sresults is-loading"><p class="f-count"><span class="f-count-q">' + esc(t('find.search.loading')) + '</span></p></div>';
     }
+    // words about ending one's life / self-harm (before js/search.js is in): the talk lines first, always
+    var fq = U().fold ? U().fold(q) : String(q).toLowerCase();
+    var life = LIFE_RE.test(fq) ? talkNow(['suicide']) : '';
     if (!n) {
       // never a dead end: who to call now, then the topics
-      mem.sLive = { q: q.trim(), n: 0, crisis: crisis };
-      return noneHtml(q, null, jrRow, crisis);
+      mem.sLive = { q: q.trim(), n: 0, crisis: crisis || !!life };
+      return life + noneHtml(q, null, jrRow, crisis);
     }
     mem.sLive = { q: q.trim(), n: n, crisis: crisis };
     return '<div class="f-sresults"><p class="f-count">' + rollNum('s-n', n, 'f-count-n') + '<span class="f-count-u">' + esc(t('find.search.unit')) + '</span>' +
       '<span class="f-count-q">' + esc(t('find.search.count', { q: q.trim() })) + '</span></p>' + jrRow +
-      (crisis ? crisisCard({ id: '-s' }) : '') +
+      (crisis ? crisisCard({ id: '-s' }) : '') + life +
       (pinned.length ? '<section class="f-intent" aria-labelledby="f-intent-h">' + SM.ui.sectionHeader(t('find.search.helpTitle'), { id: 'f-intent-h', level: 2, reveal: false }) +
         cards(pinned, { noWhy: true }) + '</section>' : '') +
       (rows.length ? cards(rows, { noWhy: true }) : '') + askLink(q) +
@@ -1275,7 +1241,7 @@
     return listLayout(null, { title: t('find.all.h') });
   }
   function searchBox() {
-    var sug = junior() && !en() ? SUGGEST_JR : SUGGEST;
+    var sug = junior() ? SUGGEST_JR : SUGGEST;
     return '<div class="f-searchbox" role="search">' +
       '<div class="f-search-wrap"' + R('data-reveal="up" data-reveal-delay="160"') + '>' + SM.ui.searchField({ id: 'f-q', placeholder: t('find.search.ph'), label: t('find.search.label'), value: mem.q }) +
       '<button type="button" class="search-clear" id="f-q-clear" aria-label="' + esc(t('find.search.clear')) + '"' + (mem.q ? '' : ' hidden') + '>' + ic('close') + '</button></div>' +
@@ -1521,108 +1487,55 @@
       (o.hint && L(o.hint) ? '<span class="opt-hint">' + esc(L(o.hint)) + '</span>' : '') + '</span></button>';
   }
 
-  /* Q3 (v7): 都県 → 区市町村. Step 1: the seven prefectures (東京都 first), まだ決めていない, 関東の外. Step 2: that
-     prefecture's cities, with 「まだ決めていない（神奈川県全体）」 first (= the 2-digit code) and 都県を変える. The
-     search above both finds any Kanto city by name or reading. Old Tokyo answers open on Tokyo's step 2. */
-  // 東京・神奈川・埼玉・千葉・茨城・栃木・群馬: by how many people live there (the SPEC allows a UI order)
-  var PREF_UI = ['13', '14', '11', '12', '08', '09', '10'];
-  function prefsOrdered() {
-    var list = (U().prefs ? U().prefs() : []).slice();
-    var rank = function (p) { var i = PREF_UI.indexOf(String(p.code)); return i === -1 ? 99 : i; };
-    return list.sort(function (x, y) { return rank(x) - rank(y); });
-  }
-  function prefOfArea(a) { return a.pref ? String(a.pref) : String(a.code).slice(0, 2); }
-  // the 区市町村 of a prefecture (v8: a 政令市's wards have a parent and come on their own step)
-  function areasIn(pc) { return (SM.data.areas || []).filter(function (a) { return a && prefOfArea(a) === pc && !a.parent; }); }
-  function wardsOf(city) { return (SM.data.areas || []).filter(function (a) { return a && a.parent === city; }); }
-  function hasWards(code) { return !!code && wardsOf(code).length > 0; }
-  function cityOf(code) { return U().cityOf ? U().cityOf(code) : null; }
-  function isKu(code) { return !!(U().isKu && U().isKu(code)); }
-  function areaHay(a) {
-    var pf = U().pref ? U().pref(prefOfArea(a)) : null;
-    return U().norm([a.name, a.kana, a.en, String(a.name).replace(/[区市町村]$/, ''), String(a.kana || '').replace(/(く|し|まち|ちょう|むら|そん)$/, ''),
-      pf ? pf.name.replace(/[都県]$/, '') : ''].join(' '));
-  }
+  /* Q3 (Vietnam): one step. The type-ahead on top finds any of the 34 provinces by its name, its English name or an
+     old province merged into it in 2025 ("Bình Dương" → TP. Hồ Chí Minh), with or without diacritics; under it
+     「Chưa biết」 / 「Ngoài Việt Nam」, then the 34 provinces grouped by region (north / central / south). Each button
+     carries the old provinces it now includes, so nobody has to know the 2025 reform. */
+  var REGIONS_FALLBACK = [
+    { key: 'north', en: 'North', vi: 'Miền Bắc' }, { key: 'central', en: 'Central', vi: 'Miền Trung' }, { key: 'south', en: 'South', vi: 'Miền Nam' }
+  ];
+  function regions() { var r = SM.data && SM.data.regions; return r && r.length ? r : REGIONS_FALLBACK; }
+  function provinces() { return U().prefs ? U().prefs() : []; }
+  function provName(a) { return en() ? (a.en || a.short || a.name) : (a.short || a.name); }
+  function mergedLine(a) { return a.merged && a.merged.length ? t('find.area.mergedK') + ' ' + a.merged.join(', ') : ''; }
   function areaBtn(a, cur, sub) {
-    // v8: in its prefecture's list a 政令市 opens its wards (find-city); chosen = the city or one of its wards
-    var deep = !sub && hasWards(a.code);
-    var on = cur === a.code || (deep && cityOf(cur) === a.code);
-    if (deep && !sub) sub = t('find.area.hasWards');
-    return '<button type="button" class="f-area-b' + (on ? ' is-selected' : '') + '" role="radio" aria-checked="' + on + '" tabindex="-1" data-act="' + (deep ? 'find-city' : 'find-answer') + '" data-key="area" data-value="' + esc(a.code) + '" data-press>' +
-      '<span class="f-area-name" data-noruby>' + esc(en() ? (a.en || a.name) : a.name) + '</span>' +
-      (sub ? '<span class="f-area-kana" data-noruby>' + esc(sub) + '</span>' : en() ? '' : '<span class="f-area-kana" lang="ja" data-noruby>' + esc(a.kana || '') + '</span>') + '</button>';
+    var on = cur === String(a.code);
+    if (sub == null) sub = mergedLine(a);
+    return '<button type="button" class="f-area-b' + (on ? ' is-selected' : '') + '" role="radio" aria-checked="' + on + '" tabindex="-1" data-act="find-answer" data-key="area" data-value="' + esc(a.code) + '" data-press>' +
+      '<span class="f-area-name">' + esc(provName(a)) + '</span>' +
+      (sub ? '<span class="f-area-kana">' + esc(sub) + '</span>' : '') + '</button>';
   }
   function areaGroup(key, label, list, cur) {
     if (!list.length) return '';
     return '<div class="f-area-group" data-group="' + esc(key) + '"><p class="opt-group-label f-ag-label"><span>' + esc(label) + '</span><span class="f-ag-n">' + list.length + '</span></p>' +
       '<div class="f-area-grid">' + list.map(function (a) { return areaBtn(a, cur); }).join('') + '</div></div>';
   }
-  function areaStepPref(q, cur) {
-    var curPref = U().prefOf ? U().prefOf(cur) : null;
-    var i = 0;
+  function areaStepHtml(q, cur) {
+    var list = provinces();
+    var groups = regions().map(function (r) {
+      return areaGroup(r.key, L(r), list.filter(function (a) { return (a.region || a.group) === r.key; }), cur);
+    }).join('');
     return '<div class="f-area-step" data-step="pref">' +
-      '<p class="opt-group-label f-ag-label" id="f-area-pk">' + esc(t('find.area.pick')) + '</p>' +
-      '<div class="f-pref-grid" role="presentation">' + prefsOrdered().map(function (pf) {
-        var on = curPref === String(pf.code);
-        return '<button type="button" class="f-pref-b' + (on ? ' is-selected' : '') + '" role="radio" aria-checked="' + on + '" tabindex="-1" data-act="find-pref" data-value="' + esc(pf.code) + '" data-press' + rv(1 + i++) + '>' +
-          '<span class="f-pref-t"><span class="f-area-name" data-noruby>' + esc(en() ? (pf.en || pf.name) : pf.name) + '</span>' +
-          (en() ? '' : '<span class="f-area-kana" lang="ja" data-noruby>' + esc(pf.kana || '') + '</span>') + '</span>' + arrow('r') + '</button>';
-      }).join('') + '</div>' +
       '<div class="f-area-special" role="presentation"><div class="opts">' +
-        radioOpt(q, { v: '', label: t('find.area.unsure'), hint: t('find.area.unsureHint') }, !cur && !!SM.state.answered, 'f-opt-special', 1 + i++) +
-        radioOpt(q, { v: 'other', label: t('find.area.other'), hint: t('find.area.otherHint') }, cur === 'other', 'f-opt-special', 1 + i++) +
-      '</div></div></div>';
-  }
-  function areaStepCity(q, pc, cur) {
-    var pname = U().prefName ? U().prefName(pc, en()) : pc;
-    var list = areasIn(pc);
-    var groups = '';
-    if (pc === '13') {
-      [['23ku', t('find.area.g.23ku')], ['tama', t('find.area.g.tama')], ['islands', t('find.area.g.islands')]].forEach(function (g) {
-        groups += areaGroup(g[0], g[1], list.filter(function (a) { return a.group === g[0]; }), cur);
-      });
-    } else {
-      groups += areaGroup('shi', t('find.area.g.shi'), list.filter(function (a) { return a.type === 'shi' || a.type === 'ku'; }), cur);
-      groups += areaGroup('town', t('find.area.g.town'), list.filter(function (a) { return a.type !== 'shi' && a.type !== 'ku'; }), cur);
-    }
-    return '<div class="f-area-step" data-step="city" data-pref="' + esc(pc) + '">' +
-      '<div class="f-area-cur"><p class="f-area-cur-name" id="f-area-cur" tabindex="-1"' + rv(1) + '>' + esc(pname) + '</p>' +
-        '<button type="button" class="f-area-change" data-act="find-area-back" data-press' + rv(1) + '>' + arrow('l') + '<span>' + esc(t('find.area.change')) + '</span></button></div>' +
-      '<div class="f-area-special" role="presentation"><div class="opts">' +
-        // the prefecture tap stores its code quietly; this row is only shown as chosen once it was chosen itself
-        radioOpt(q, { v: pc, label: t('find.area.prefAny'), hint: t('find.area.prefAnyHint', { pref: pname }) }, cur === pc && mem.prefJust !== pc, 'f-opt-special', 2) +
+        radioOpt(q, { v: '', label: t('find.area.unsure'), hint: t('find.area.unsureHint') }, !cur && !!SM.state.answered, 'f-opt-special', 1) +
+        radioOpt(q, { v: 'other', label: t('find.area.other'), hint: t('find.area.otherHint') }, cur === 'other', 'f-opt-special', 2) +
       '</div></div>' + groups + '</div>';
   }
-  /* v8: step 3 — a 政令市's wards, with 「区はまだ」 (= the city code) first and 市を変える */
-  function areaStepWard(q, city, cur) {
-    var ca = SM.area ? SM.area(city) : null;
-    var cname = ca ? (en() ? (ca.en || ca.name) : ca.name) : city;
-    return '<div class="f-area-step" data-step="ward" data-city="' + esc(city) + '">' +
-      '<div class="f-area-cur"><p class="f-area-cur-name" id="f-area-cur" tabindex="-1"' + rv(1) + '>' + esc(cname) + '</p>' +
-        '<button type="button" class="f-area-change" data-act="find-ward-back" data-press' + rv(1) + '>' + arrow('l') + '<span>' + esc(t('find.area.changeCity')) + '</span></button></div>' +
-      '<div class="f-area-special" role="presentation"><div class="opts">' +
-        radioOpt(q, { v: city, label: t('find.area.wardAny'), hint: t('find.area.wardAnyHint', { city: cname }) }, cur === city && mem.cityJust !== city, 'f-opt-special', 2) +
-      '</div></div>' + areaGroup('ku', t('find.area.g.ku'), wardsOf(city), cur) + '</div>';
-  }
-  function areaStepHtml(q, cur) {
-    var pc = U().prefOf ? U().prefOf(cur) : null;
-    if (!pc || mem.areaPick) return areaStepPref(q, cur);
-    // a ward answer (or a 政令市 just tapped) opens on that city's wards, unless 市を変える was tapped
-    var city = mem.wardPick || (isKu(cur) ? cityOf(cur) : null);
-    if (city && !mem.cityBack && hasWards(city)) return areaStepWard(q, city, cur);
-    return areaStepCity(q, pc, cur);
-  }
-  // the search: any Kanto city by name, reading or prefecture (the chosen prefecture's first), at most 60
+  // the type-ahead: a name, an English name or an old (merged) province, diacritics folded; name matches first
   function areaHits(term, cur) {
-    var mine = U().prefOf ? U().prefOf(cur) : null;
-    var hits = (SM.data.areas || []).filter(function (a) { return a && areaHay(a).indexOf(term) !== -1; });
-    hits.sort(function (x, y) { return (prefOfArea(x) === mine ? 0 : 1) - (prefOfArea(y) === mine ? 0 : 1); });
+    var nm = U().norm;
+    var hits = [];
+    provinces().forEach(function (a) {
+      var names = [a.short, a.name, a.en].filter(Boolean).map(nm);
+      var rank = names.some(function (x) { return x.indexOf(term) === 0; }) ? 0 : names.some(function (x) { return x.indexOf(term) !== -1; }) ? 1 : -1;
+      var old = (a.merged || []).filter(function (m) { return nm(m).indexOf(term) !== -1; });
+      if (rank === -1 && old.length) rank = 2;
+      if (rank === -1) return;
+      hits.push({ a: a, rank: rank, sub: rank === 2 ? t('find.area.oldName', { old: old.join(', ') }) : null });
+    });
+    hits.sort(function (x, y) { return x.rank - y.rank; });
     var n = hits.length;
-    return { n: n, html: n ? '<div class="f-area-grid">' + hits.slice(0, 60).map(function (a) {
-      // a ward's second line is its city (緑区 is one of four), a 区市町村's its prefecture
-      var pa = a.parent && SM.area ? SM.area(a.parent) : null;
-      return areaBtn(a, cur, pa ? (en() ? (pa.en || pa.name) : pa.name) : (U().prefName ? U().prefName(prefOfArea(a), en()) : '') || ' ');
-    }).join('') + '</div>' : '' };
+    return { n: n, html: n ? '<div class="f-area-grid">' + hits.map(function (h) { return areaBtn(h.a, cur, h.sub); }).join('') + '</div>' : '' };
   }
 
   /* 質問 3 / 6 · あとで — and the progress as a train line (SPEC-v5 Part A 5): six stations on a 4px rail, the run
@@ -1644,7 +1557,7 @@
         (q.optional ? '<span class="tag tag-neutral f-q-opt">' + esc(t('find.q.optional')) + '</span>' : '') +
         '<a class="f-q-quit" href="' + (ret ? '#/find/results' : '#/find') + '">' + esc(t(ret ? 'find.q.toResults' : 'find.q.quit')) + (ret ? '' : '<span class="sr-only">' + esc(t('find.q.quitSr')) + '</span>') + '</a>' +
       '</div>' +
-      '<div class="f-q-line" role="progressbar" aria-label="' + esc(en() ? 'Progress' : '進みぐあい') + '" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + n + '" aria-valuetext="' + esc(t('find.q.of', { n: n, total: TOTAL })) + '">' +
+      '<div class="f-q-line" role="progressbar" aria-label="' + esc(t('find.q.progress')) + '" aria-valuemin="0" aria-valuemax="' + TOTAL + '" aria-valuenow="' + n + '" aria-valuetext="' + esc(t('find.q.of', { n: n, total: TOTAL })) + '">' +
         '<span class="f-q-rail" aria-hidden="true"><i class="f-q-run" style="transform:scaleX(' + (stX(n) / 100).toFixed(4) + ')"></i>' + st +
         '<span class="f-q-trainbox" style="transform:translateX(' + stX(n).toFixed(3) + '%)"><b class="f-q-train">' + n + '</b></span></span></div>' +
     '</div>';
@@ -1673,12 +1586,11 @@
   function renderQuestion(nRaw, query) {
     var n = parseInt(nRaw, 10);
     if (!(n >= 1 && n <= TOTAL)) n = 1;
-    if (n !== 3) { mem.prefJust = null; mem.cityJust = null; }
     var q = Q[n - 1];
     var a = answers();
     var ret = query && query.ret === 'results';
     var titleId = 'f-q-title';
-    var title = '<h1 class="q-title f-q-title" id="' + titleId + '"' + R('data-reveal="line"') + '>' + esc(L(q.title)) + '</h1>';
+    var title = '<h1 class="q-title f-q-title" id="' + titleId + '"' + R('data-reveal="line"') + '>' + esc(L(junior() && q.titleJr ? q.titleJr : q.title)) + '</h1>';
     // 「なぜ聞くの」: closed by default, opens in place (SM.ui.more); the answers-stay-here line lives inside it
     var whyBody = '<p class="q-why f-why-t">' + esc(L(q.why)) + '</p><p class="f-why-priv">' + esc(t('find.q.private')) + '</p>';
     var why = '<div class="f-why"' + R('data-reveal="fade" data-reveal-delay="80"') + '>' +
@@ -1703,7 +1615,7 @@
       foot = '<div class="q-foot f-q-foot"><button type="button" class="btn btn-primary btn-lg btn-block f-next' + (cs.length || ret || a.urgent ? ' is-ready' : '') + '" id="f-next" data-act="find-next" data-press>' +
         '<span class="f-next-l">' + esc(concernBtnLabel(cs.length, ret, a.urgent)) + '</span>' + arrow('r') + '</button></div>';
     } else if (q.key === 'area') {
-      if (!mem.quiet) { mem.areaPick = false; mem.wardPick = null; mem.cityBack = false; }
+
       body = '<div class="f-area-search"' + rv(k++) + '>' + SM.ui.searchField({ id: 'f-area-q', placeholder: t('find.area.search'), label: t('find.area.search') }) + '</div>' +
         '<div class="f-area" role="radiogroup" aria-labelledby="' + titleId + '">' +
         '<p class="f-area-none" id="f-area-none" role="status" aria-live="polite"></p>' +
@@ -1726,7 +1638,7 @@
         qOpts(q).map(function (o) { return radioOpt(q, o, cur === o.v, '', k++); }).join('') + '</div>';
     }
     var skipVal = q.key === 'care' ? 'skip' : '';
-    var skipLabel = q.key === 'care' ? { ja: '答えない', en: 'Prefer not to say' } : null;
+    var skipLabel = q.key === 'care' ? U().labels.care.skip : null;
     var skip = q.key === 'concerns' ? '' :
       '<button type="button" class="opt opt-quiet f-skip" data-act="find-skip" data-key="' + q.key + '" data-value="' + skipVal + '"' +
         ((q.key === 'care' && a.care === 'skip') ? ' aria-pressed="true"' : '') + ' data-press' + rv(k++) + '>' +
@@ -1734,7 +1646,7 @@
 
     // F27: one way back to the question before (the bar's 戻る); here only 結果を見る, once there are results
     var see = (SM.state.answered || ret) && n < TOTAL && q.key !== 'concerns';
-    var nav = see ? '<nav class="f-q-nav" aria-label="' + esc(en() ? 'Questions' : '質問の移動') + '"><span></span>' +
+    var nav = see ? '<nav class="f-q-nav" aria-label="' + esc(t('find.q.nav')) + '"><span></span>' +
       '<a class="f-q-see" href="#/find/results" data-act="find-finish"><span>' + esc(t('find.q.seeResults')) + '</span>' + arrow('r') + '</a></nav>' : '';
     return '<div class="f-q f-q-' + q.key + '" data-n="' + n + '" data-next="' + esc(qNext(n, query)) + '">' + qProgress(n, q, query) + qJourney(n, q) +
       '<div class="f-q-body">' + title + why + body + skip + '</div>' + foot + nav + '</div>';
@@ -1750,15 +1662,13 @@
   function urgentRows() {
     var rows = '';
     if (junior()) {
-      ['jiso-189', 'kodomo-sos'].forEach(function (pid) {
-        var p = SM.program(pid), c = p && p.contact;
-        if (c && c.phone) rows += telRow(c.phone, L(c.phoneLabel) || L(p.name), { hours: L(c.hours) });
-      });
+      rows += sosRow(line111());
+      sosLines(['abuse', 'home'], 4).forEach(function (l, i) { if (i < 1 && String(l.num) !== '111') rows += sosRow(l); });
     } else {
-      var c = chalToday();
-      var hours = c.closedDay ? t('find.crisis.closed') : c.open ? c.label : c.label + '・' + t('find.crisis.after');
-      if (tokyoMaybe()) rows += telRow('0120-874-225', t('find.crisis.chal'), { hours: hours, hoursK: t('find.crisis.today'), open: c.open });
-      rows += telRow('0120-279-338', t('find.crisis.yori'));
+      var homes = sosLines(['home'], 2);
+      if (!homes.length) homes = sosLines(['talk'], 1);
+      homes.forEach(function (l) { rows += sosRow(l); });
+      if (!homes.length) rows += sosRow(line111());
     }
     return rows;
   }
@@ -2043,7 +1953,7 @@
       list.forEach(function (b, x) { b.tabIndex = x === j ? 0 : -1; });
       list[j].focus();
     });
-    // area search (Q3): typing lists matching cities from all of Kanto in place of the step; clearing brings it back
+    // area search (Q3): typing lists the matching provinces in place of the grid; clearing brings it back
     var input = root.querySelector('#f-area-q');
     mem.areaRoving = setRoving;
     if (input) {
@@ -2083,65 +1993,6 @@
       }
     }
   }
-  /* Q3 step change (都県 ⇄ 区市町村) in place: the step slides in from the side it comes from (forward from the
-     right), the other way out; focus goes to the prefecture name (forward) or the chosen prefecture (back) */
-  function swapAreaStep(dir) {
-    var host = document.getElementById('f-area-host');
-    var box = host && host.closest('.f-q');
-    if (!host || !box) return;
-    var q = Q[2];
-    var input = document.getElementById('f-area-q');
-    if (input && input.value) { input.value = ''; var hb = document.getElementById('f-area-hits'); if (hb) { hb.hidden = true; hb.innerHTML = ''; } var nn = document.getElementById('f-area-none'); if (nn) nn.textContent = ''; host.hidden = false; }
-    box.classList.remove('has-choice');
-    var was = mem.quiet; mem.quiet = true;
-    host.innerHTML = areaStepHtml(q, answers().area || null);
-    mem.quiet = was;
-    try { SM.applyRuby(host); } catch (e) { }
-    if (mem.areaRoving) mem.areaRoving();
-    var step = host.firstElementChild;
-    if (step) {
-      if (animOn()) {
-        anim(step, [{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'cubic-bezier(0, 0, 0.2, 1)', fill: 'backwards', key: 'astep-o' });
-        anim(step, [{ translate: (40 * dir) + 'px 0' }, { translate: '0 0' }], { spring: 'rise', key: 'astep-t' });
-        Array.prototype.forEach.call(step.querySelectorAll('.f-area-b, .f-pref-b'), function (b, i) {
-          if (i < 12) anim(b, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 300, delay: 60 + i * 30, easing: 'cubic-bezier(0, 0, 0.2, 1)', fill: 'backwards' });
-        });
-      } else if (reduced()) mcall('animate', step, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'linear' });
-    }
-    var target = dir > 0 ? document.getElementById('f-area-cur') : host.querySelector('.f-pref-b[aria-checked="true"]') || host.querySelector('.f-pref-b');
-    if (target) { try { target.focus({ preventScroll: true }); } catch (e) { } }
-    // keep the step's top in view (the city list can be long; the prefecture list is short)
-    var top = (document.getElementById('f-area-q') || host).getBoundingClientRect().top;
-    if (top < 0 || top > (window.innerHeight || 800) * 0.6) {
-      var y = window.scrollY + top - 140;
-      // never past the question's step line (質問 3/6 and its rail stay on screen)
-      var qt = box.querySelector('.f-q-top') || document.querySelector('.f-q-top');
-      if (qt) y = Math.min(y, window.scrollY + qt.getBoundingClientRect().top - 120);
-      try { window.scrollTo({ top: Math.max(0, y), behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, y)); }
-    }
-  }
-  SM.on('find-pref', function (el) {
-    if (mem.leaving) return;
-    var pc = el.getAttribute('data-value');
-    if (!pc) return;
-    // the prefecture alone is an answer already (its whole-prefecture support); a city keeps it more precise
-    if ((U().prefOf ? U().prefOf(answers().area) : null) !== pc) { SM.setAnswer('area', pc); mem.prefJust = pc; }
-    mem.areaPick = false; mem.wardPick = null; mem.cityBack = false;
-    var ind = el.querySelector('.arrow');
-    if (ind) mcall('nudge', ind);
-    swapAreaStep(1);
-  });
-  SM.on('find-area-back', function () { mem.areaPick = true; mem.wardPick = null; mem.cityBack = false; swapAreaStep(-1); });
-  /* v8: a 政令市 → its wards. The city alone is an answer already (横浜市の支援); a ward keeps it more precise */
-  SM.on('find-city', function (el) {
-    if (mem.leaving) return;
-    var c = el.getAttribute('data-value');
-    if (!c || !hasWards(c)) return;
-    if (cityOf(answers().area) !== c) { SM.setAnswer('area', c); mem.cityJust = c; }
-    mem.wardPick = c; mem.cityBack = false; mem.areaPick = false;
-    swapAreaStep(1);
-  });
-  SM.on('find-ward-back', function () { mem.wardPick = null; mem.cityBack = true; mem.areaPick = false; swapAreaStep(-1); });
   /* ================================================================== RESULTS
      The arrival (MOTION-SPEC §4 Results): the results-arrive strip draws (the protagonist reaches the house under the
      pin), the count stands on the same ground line and rolls from 0 like a station board (the first time for an
@@ -2164,7 +2015,7 @@
   function ansCell(r) {
     var lbl = r.set ? r.label : t('find.res.unset');
     return '<li><a class="f-ans' + (r.set ? '' : ' is-unset') + '" href="#/find/q/' + r.q + '?ret=results" aria-label="' +
-      esc(t('find.res.k.' + r.key) + '：' + lbl + '（' + t('find.res.change') + '）') + '">' +
+      esc(t('find.res.k.' + r.key) + ': ' + lbl + ' (' + t('find.res.change') + ')') + '">' +
       '<span class="f-ans-k">' + esc(t('find.res.k.' + r.key)) + '</span>' +
       '<span class="f-ans-v">' + esc(lbl) + '</span>' +
       '<span class="f-ans-go" aria-hidden="true">' + esc(r.set ? t('find.res.change') : t('find.res.add')) + '</span></a></li>';
@@ -2179,7 +2030,7 @@
     var rest = set.length - key.length;
     // each separator travels with the answer AFTER it, and 「ほか2つ」 with the last one, so no line ends on a
     // separator and nothing is orphaned (EN uses a middle dot, never the full-width ／)
-    var sep = en() ? '\u00b7' : '／';
+    var sep = '\u00b7';
     var line = key.map(function (r, i) {
       return '<span class="f-ans-i">' + (i ? '<span class="f-ans-sep" aria-hidden="true">' + sep + '</span>' : '') + esc(r.label) +
         (i === key.length - 1 && rest > 0 ? '<span class="f-ans-more">' + esc(t('find.res.more', { n: rest })) + '</span>' : '') + '</span>';
@@ -2208,7 +2059,8 @@
   }
 
   // the programs the red 今夜 block names (F30: まずはこれ shows the next best instead of repeating them)
-  var CRISIS_IDS = { 'tokyo-challenge-net': 1, 'yorisoi': 1, 'seikatsu-hogo': 1, 'b4s-line-soudan': 1, 'jiso-189': 1, 'kodomo-sos': 1 };
+  // (the red block now names hotlines from data/sos.js, not program records: nothing to skip)
+  var CRISIS_IDS = {};
   function pickTop(rows, skip) {
     var top = [], used = {};
     if (skip) for (var sk in skip) if (Object.prototype.hasOwnProperty.call(skip, sk)) used[sk] = 1;
@@ -2241,9 +2093,8 @@
   }
 
   function consultPicks(all) {
-    var pref = junior() ? ['kodomo-sos', 'childline', 'tokyo-kodomo-net'] : ['tokyo-wakanavi', 'yorisoi', 'b4s-line-soudan'];
-    var ids = {}; all.forEach(function (r) { ids[r.p.id] = r; });
-    var out = pref.map(function (id) { return ids[id]; }).filter(Boolean);
+    // the talk services the person can use, hotlines first
+    var out = all.filter(function (r) { return (r.p.cat || [])[0] === 'consult' && r.p.kind === 'hotline' && (!junior() || U().jrOk(r.p)); }).slice(0, 3);
     if (out.length < 3) all.forEach(function (r) { if (out.length < 3 && (r.p.cat || [])[0] === 'consult' && out.indexOf(r) === -1) out.push(r); });
     return out.slice(0, 3);
   }
@@ -2284,7 +2135,7 @@
     return '<div class="f-group-head" data-flip-key="gh-' + g + '"' + R('data-reveal="up"') + '>' +
       (mem.quiet ? SM.ui.catIcon(g, 'sm') : SM.ui.catIcon(g, 'sm').replace('<span class="cat-icon', '<span data-reveal="mark" data-reveal-delay="120" class="cat-icon')) +
       // the あなたが選んだ tag rides on the title line
-      '<div class="f-group-text"><div class="f-group-tl"><h2 class="f-group-title" id="f-gh-' + g + '">' + esc(catName(g)) + '<span class="sr-only">（' + esc(catHint(g)) + '）</span></h2>' +
+      '<div class="f-group-text"><div class="f-group-tl"><h2 class="f-group-title" id="f-gh-' + g + '">' + esc(catName(g)) + '<span class="sr-only"> (' + esc(catHint(g)) + ')</span></h2>' +
       (mine ? '<span class="f-mine">' + esc(t('find.group.mine')) + '</span>' : '') + '</div></div>' +
       '<p class="f-group-n">' + rollNum('g-' + g, n, 'f-group-num') + '<span class="unit">' + esc(t('find.res.unit')) + '</span></p>' +
       '<span class="section-rule"' + R('data-reveal="rule"') + ' aria-hidden="true"></span></div>';
@@ -2325,7 +2176,7 @@
         var ut = U().urgentIds(a).filter(function (id) { return !CRISIS_IDS[id]; }).map(function (id) {
           var r = byId[id], pr = SM.program(id);
           if (!pr) return null;
-          return { p: pr, why: [{ ja: '今、いる場所がないと答えたので', jr: '今、家にいられないと答えたので', en: 'You said you have nowhere to stay now' }], group: (r && r.group) || 'housing' };
+          return { p: pr, why: [{ en: 'You said you have nowhere to stay now', vi: 'Bạn nói hiện không có chỗ ở' }], group: (r && r.group) || 'housing' };
         }).filter(Boolean).slice(0, 3);
         // then the best fits that the red block does not already name
         if (ut.length < 3) { var have = {}; ut.forEach(function (r) { have[r.p.id] = 1; }); pickTop(rows, CRISIS_IDS).forEach(function (r) { if (ut.length < 3 && !have[r.p.id]) { ut.push(r); have[r.p.id] = 1; } }); }
@@ -2440,7 +2291,7 @@
       var st = document.getElementById('f-res-status'), n = document.getElementById('f-res-n');
       if (!st || !n) return;
       var num = n.getAttribute('data-n') || String(n.textContent).replace(/[^\d]/g, '');
-      st.textContent = en() ? num + ' results' : '結果は' + num + '件です';
+      st.textContent = t('find.res.status', { n: num });
     }, 150);
   }
   SM.on('find-more', function (el) {
@@ -2599,15 +2450,19 @@
       }
     }
     playRolls(root);
-    // F09: the ふりがな offer for 中学生 comes after the results have landed, as a toast (never above the count)
-    if (!mem.quiet && SM.offerJrRuby && junior() && !answers().urgent) {
-      setTimeout(function () { if (SM.route && SM.route.hash === '#/find/results') { try { SM.offerJrRuby(); } catch (e) { } } }, reduced() ? 600 : 2200);
-    }
   }
   /* ================================================================== CATEGORY
      The arrival morph lands in .f-cat-sign (the tapped row's kanji tile flies up and grows); the title line
      rises at +120ms; the topic's scene (cat-<key>) stands on the same ground line as the sign and the title. */
-  function hasChat(r) { var c = r.p.contact || {}; return !!(c.line || c.chat); }
+  function chatOf(c) {
+    c = c || {};
+    if (c.chat) return { url: c.chat, kind: 'chat' };
+    if (c.zalo) return { url: c.zalo, kind: 'zalo' };
+    if (c.facebook) return { url: c.facebook, kind: 'fb' };
+    if (c.line) return { url: c.line, kind: 'zalo' };
+    return null;
+  }
+  function hasChat(r) { return !!chatOf(r.p.contact); }
   function catHero(key, title, eyebrow, n, intro, o) {
     return '<header class="f-cat-hero cat-' + key + '">' +
       '<div class="f-cat-stage">' +
@@ -2618,21 +2473,20 @@
       '</div>' +
       (n == null ? '' : '<p class="f-cat-count"' + R('data-reveal="fade" data-reveal-delay="80"') + '><span class="num-xl f-cat-n"><span data-f-count="' + n + '" data-f-seen="find.cat.' + key + '">' + esc(fmtN(n)) + '</span></span>' +
         '<span class="f-cat-unit">' + esc(t('find.cat.unit')) + '</span></p>') +
-      // the topic's explanation is one tap away (「くわしく」 opens in place), not a lead paragraph (SPEC-v5 Part B)
+      // the topic's explanation is one tap away (it opens in place), not a lead paragraph
       (!intro ? '' : o && o.introOpen ? '<p class="f-cat-intro"' + R('data-reveal="fade" data-reveal-delay="120"') + '>' + esc(intro) + '</p>' :
         '<div class="f-cat-intro"' + R('data-reveal="fade" data-reveal-delay="120"') + '>' +
         (SM.ui.more ? SM.ui.more(null, '<p class="f-cat-intro-t">' + esc(intro) + '</p>', { inline: true, id: 'f-cat-more-' + key }) : '<p>' + esc(intro) + '</p>') + '</div>') +
     '</header>';
   }
-  /* #/find/cat/KEY: the topic's sign, title and scene on one ground line (くわしく opens the topic note in place),
-     then the same list and filters as #/find for this topic. 住まい leads with tonight's numbers. */
+  /* #/find/cat/KEY: the topic's sign, title and scene on one ground line, then the same list and filters as #/find
+     for this topic. Home leads with tonight's numbers. */
   function renderCat(key, query) {
-    // F17: an unknown topic says so (with the topics to choose from), never a different page under the wrong address
     if (!SM.CATS || !SM.CATS[key]) {
       return '<div class="f-cat-missing"><header class="f-head"><h1 class="f-h1"' + R('data-reveal="line"') + '>' + esc(t('find.cat.notFound')) + '</h1></header>' +
         '<p class="f-snone-body"' + R('data-reveal="fade" data-reveal-delay="80"') + '>' + esc(t('find.cat.notFoundBody')) + '</p>' + catList() + '</div>';
     }
-    // 緊急 → 「話すのがこわいときは」: #/find/cat/consult?chat=1 lists only LINE / chat services
+    // SOS sheet → "If calling feels scary": #/find/cat/consult?chat=1 lists only chat services
     if (key === 'consult' && !!query && query.chat === '1') {
       var inCat = function (r) { return (r.p.cat || []).indexOf(key) !== -1; };
       var everything = SM.match({ concerns: [], area: myArea() }).filter(inCat);
@@ -2652,38 +2506,31 @@
   }
   function renderChat(everything, jrHidden) {
     var rows = everything.filter(function (r) { return hasChat(r) && !otherWard(r); });
-    // 中学生: the 24h chat and the children's line first; everyone else: the 24h chat, then by fit
-    var pref = junior() ? ['anata-no-ibasho', 'childline'] : ['anata-no-ibasho'];
-    var first = pref.map(function (id) { for (var i = 0; i < rows.length; i++) if (rows[i].p.id === id) return rows[i]; return null; }).filter(Boolean);
-    rows = first.concat(rows.filter(function (r) { return first.indexOf(r) === -1; }));
+    // services that answer around the clock first, then by fit
+    var h24 = function (r) { return /24\s*\/\s*7|24 ?h|24 giờ/i.test(L((r.p.contact || {}).hours) || ''); };
+    rows = rows.filter(h24).concat(rows.filter(function (r) { return !h24(r); }));
     var side = catHero('consult', t('find.chat.h'), catName('consult'), rows.length, t('find.chat.intro'), { introOpen: true });
     var list = jrChip(jrHidden) +
       (rows.length ? '<ul class="f-chat-list" role="list"' + R('data-reveal-stagger="50"') + '>' + rows.map(chatRow).join('') + '</ul>' : SM.ui.empty(t('find.none.basis'), '', '', { illus: 'results-empty' })) +
       '<p class="f-chat-all">' + SM.ui.button(t('find.chat.all'), { href: '#/find/cat/consult', variant: 'text' }) + '</p>';
     return '<div class="f-catv wide-layout">' + side + '<div class="f-chat-main-col">' + list + '</div></div>';
   }
-  /* F40: in chat mode each row says how to reach them (LINE / チャット), and opens it in one tap; the name opens
-     the program page */
+  /* each row says how to reach them (Zalo / Facebook / chat), and opens it in one tap; the name opens the program page */
   function chatRow(r) {
-    var p = r.p, c = p.contact || {};
-    var isLine = !!c.line, url = c.line || c.chat;
-    var chatty = !isLine && /chat|talk/i.test(url || '');
-    var tag = isLine ? t('find.chat.lineTag') : t('find.chat.chatTag');
-    var open = isLine ? t('find.chat.openLine') : chatty ? t('find.chat.openChat') : (en() ? 'Open the page' : '相談ページをひらく');
-    var hours = L(c.hours);
+    var p = r.p, ch = chatOf(p.contact) || { url: '', kind: 'chat' };
+    var tag = t(ch.kind === 'zalo' ? 'find.chat.lineTag' : ch.kind === 'fb' ? 'find.chat.fbTag' : 'find.chat.chatTag');
+    var open = t(ch.kind === 'zalo' ? 'find.chat.openLine' : ch.kind === 'fb' ? 'find.chat.openFb' : /chat|talk/i.test(ch.url) ? 'find.chat.openChat' : 'find.chat.openPage');
+    var hours = L((p.contact || {}).hours);
     return '<li class="f-chat-row" data-id="' + esc(p.id) + '"' + R('data-reveal="up"') + '>' +
-      '<div class="f-chat-main"><p class="f-chat-k"><span class="tag f-chat-tag' + (isLine ? ' is-line' : '') + '">' + esc(tag) + '</span>' +
+      '<div class="f-chat-main"><p class="f-chat-k"><span class="tag f-chat-tag' + (ch.kind === 'zalo' ? ' is-line' : '') + '">' + esc(tag) + '</span>' +
         (hours ? '<span class="f-chat-hours">' + esc(hours) + '</span>' : '') + '</p>' +
         '<h3 class="f-chat-name"><a href="#/p/' + encodeURIComponent(p.id) + '">' + esc(L(p.name)) + '</a></h3>' +
         (L(p.hook) ? '<p class="f-chat-hook">' + esc(L(p.hook)) + '</p>' : '') + '</div>' +
-      '<a class="btn btn-secondary f-chat-open" href="' + esc(url) + '" target="_blank" rel="noopener" data-press>' + ic(isLine ? 'line' : 'external') +
+      '<a class="btn btn-secondary f-chat-open" href="' + esc(ch.url) + '" target="_blank" rel="noopener" data-press>' + ic('external') +
         '<span>' + esc(open) + '</span><span class="sr-only">' + esc(t('core.newtab')) + '</span></a></li>';
   }
-  // a 区市町村's own record, or one made only for some cities
-  function isLocalItem(r) {
-    var ar = U().areasOf ? U().areasOf(r.p) : ((r.p.for && r.p.for.areas) || []);
-    return r.p.basis === 'local' || (ar.length > 0 && ar.every(function (c) { return /^\d{5}$/.test(c); }));
-  }
+  // (v7: a city's own record; there is no city level in Vietnam)
+  function isLocalItem() { return false; }
   function mountList(root) {
     countIn(root, 20);
     // a topic page: the list arrives after the header (sign, title +40, くわしく +120), never ahead of it
@@ -2725,10 +2572,10 @@
     tab: 'find',
     title: function (args) {
       args = args || [];
-      if (args[0] === 'q') return { ja: 'しつもん', en: 'Questions' };
-      if (args[0] === 'results') return { ja: 'あなたに合う支援', en: 'Programs for you' };
-      if (args[0] === 'cat' && SM.CATS && SM.CATS[args[1]]) return { ja: SM.CATS[args[1]].ja, en: SM.CATS[args[1]].en };
-      return { ja: '支援をさがす', en: 'Find support' };
+      if (args[0] === 'q') return t('find.title.q');
+      if (args[0] === 'results') return t('find.title.res');
+      if (args[0] === 'cat' && SM.CATS && SM.CATS[args[1]]) return catName(args[1]);
+      return t('find.browse.h1');
     },
     back: function (args, query) {
       args = args || [];

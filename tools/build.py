@@ -3,13 +3,14 @@
 
 index.html loads 10 stylesheets and 17 scripts one by one; on the hosted site each is a separate request.
 This writes dist/index.html (same page) that loads one dist/css/app.css and one dist/js/app.js instead,
-in the same order. Lazy views, map files, images and fonts are untouched and still load from the root.
-Run from the repo root:  python3 tools/build.py
+in the same order. Lazy views, map files, images and fonts are untouched and still load from the root
+(the site serves dist/ over the repo root, so css/app.css finds ../assets/fonts/ like the separate files do).
+Run from the repo root:  python3 tools/build.py      (SM_DIST=/some/dir writes there instead of dist/)
 """
 import hashlib, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DIST = os.path.join(ROOT, 'dist')
+DIST = os.environ.get('SM_DIST') or os.path.join(ROOT, 'dist')
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 
 css = re.findall(r'^<link rel="stylesheet" href="(css/[^"]+)">\n', html, re.M)
@@ -36,7 +37,8 @@ def bundle(files, sep):
 
 os.makedirs(os.path.join(DIST, 'css'), exist_ok=True)
 os.makedirs(os.path.join(DIST, 'js'), exist_ok=True)
-# url() in the stylesheets only point at fonts.gstatic.com, so moving them into one file changes nothing.
+# url() in the stylesheets point at ../assets/fonts/ (self-hosted, CSP font-src 'self'): css/app.css sits in the same
+# folder depth as css/base.css, so the bundled file resolves them to the same place.
 open(os.path.join(DIST, 'css', 'app.css'), 'w', encoding='utf-8').write(bundle(css, '/* ---- %s ---- */\n'))
 # each script ends its own statements; ';' guards against a file ending in an expression.
 app_js = bundle(js, ';\n/* ---- %s ---- */\n')

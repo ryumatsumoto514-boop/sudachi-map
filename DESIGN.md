@@ -1,3 +1,19 @@
+# Bản đồ Rời Tổ — design notes (Vietnam edition)
+
+**Vietnam edition (2026-12).** The v5 system below still holds (paper #fbfaf6, ink, one green, flat ruled signs, the
+motion layer). What changed for Vietnam:
+- Type: **Be Vietnam Pro** 500/700 for display, numbers, buttons and signs; **Noto Sans** 400/700 for paragraphs
+  (self-hosted, `css/base.css` @font-face, tokens `--font-display` / `--font-body`). Line heights were opened up for
+  stacked Vietnamese diacritics (display 1.28, headings 1.34). Wherever the notes below say IBM Plex Sans JP, read
+  Be Vietnam Pro.
+- Latin layout everywhere (`body.lang-en` is always on); Vietnamese words never break mid-word.
+- Category marks are words in the sign box (Nhà ở · Tiền · Học tập · Việc làm · Giấy tờ · Trò chuyện), first letter
+  where the box is tiny; the logo is the nest box (see LOGO.md).
+- No furigana, no junior wording mode. Header: Thoát nhanh · Khẩn cấp · VI|EN · settings.
+- Money: `SM.fmtVND(n)` → 5.000.000 ₫ / 5,000,000 VND; `{short:true}` → 5 triệu ₫ / 5M VND.
+
+---
+
 # 巣立ちマップ design system v5: 「教科書と駅サイン」, set properly — and moving
 
 **v5 (SPEC-v5, 2026-10-18).** Two changes on top of v4, both from Ryu's review ("everything is still"; "too many words"):

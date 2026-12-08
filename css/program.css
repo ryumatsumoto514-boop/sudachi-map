@@ -1420,3 +1420,16 @@ body.lang-en .v-tools :is(.tl-title, .tl-hub-t, .scr-label-title) { word-break: 
 :is(.v-program, .v-tools) .pg-lesson-thumb:has(> .il) { background: var(--paper-2); }
 :is(.v-program, .v-tools) .pg-lesson-thumb .il [data-il="plate"] { display: inline; }
 @media (min-width: 900px) { .v-program .pg-f:not(.is-amount) dd { font-size: var(--t-h3); } }
+
+/* Vietnam edition (FIND): the show-staff card is always Vietnamese */
+.v-program .pg-show [lang="vi"] { word-break: normal; overflow-wrap: anywhere; }
+/* VND amounts: whole numbers never break; long ones (7+ / 10+ characters) one and two steps smaller */
+.v-program .amt-n { white-space: nowrap; }
+.v-program .pg-f.is-amount .amt-n.is-long { font-size: 2.75rem; }
+.v-program .pg-f.is-amount .amt-n.is-xlong { font-size: 2rem; }
+@media (min-width: 900px) {
+  .v-program .pg-f.is-amount .amt-n.is-long { font-size: 3.25rem; }
+  .v-program .pg-f.is-amount .amt-n.is-xlong { font-size: 2.25rem; }
+}
+.v-program .pg-amts .amt-n.is-xlong { font-size: var(--fs-lg, 1.25rem); }
+@media (max-width: 359px) { .v-program .pg-f.is-amount .amt-n.is-long { font-size: 2.25rem; } .v-program .pg-f.is-amount .amt-n.is-xlong { font-size: 1.75rem; } }

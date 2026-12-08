@@ -8,7 +8,7 @@
 
   var SM = window.SM = window.SM || {};
   SM.version = window.__smV || '8.0.0';
-  SM.updated = '2026-10-31';
+  SM.updated = '2026-12-08';   // Vietnam edition: every record and hotline checked on this date
   SM.data = SM.data || {};
   var D = SM.data;
   if (!Array.isArray(D.programs)) D.programs = [];
@@ -55,6 +55,23 @@
     if (SM.lang() === 'en') return x.getDate() + ' ' + MONTHS_EN[x.getMonth()] + ' ' + x.getFullYear();
     // Vietnamese: 8/12/2026 (day/month/year, as on Vietnamese forms)
     return x.getDate() + '/' + (x.getMonth() + 1) + '/' + x.getFullYear();
+  };
+  /* SM.fmtVND(n[, {short:true}]) — Vietnamese dong. vi: 5.000.000 ₫ · en: 5,000,000 VND.
+     short: vi 5 triệu ₫ / 1,5 tỷ ₫ / 500 nghìn ₫ · en 5M VND / 1.5B VND / 500K VND. '' for a non-number. */
+  function groupDigits(n, sep) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
+  SM.fmtVND = function (n, o) {
+    n = typeof n === 'string' ? Number(n.replace(/[^\d.-]/g, '')) : Number(n);
+    if (n === null || !isFinite(n)) return '';
+    var vi = SM.lang() !== 'en', neg = n < 0, a = Math.abs(Math.round(n)), s;
+    if (o && o.short && a >= 1000) {
+      var units = vi ? [[1e9, ' tỷ'], [1e6, ' triệu'], [1e3, ' nghìn']] : [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']], u = null;
+      for (var i = 0; i < units.length; i++) if (a >= units[i][0]) { u = units[i]; break; }
+      var v = Math.round(a / u[0] * 10) / 10;
+      var txt = (v % 1 ? v.toFixed(1) : String(v));
+      if (vi) txt = txt.replace('.', ',');
+      s = txt + u[1];
+    } else s = groupDigits(a, vi ? '.' : ',');
+    return (neg ? '−' : '') + s + (vi ? ' ₫' : ' VND');
   };
 
   function icon(name, cls) {
@@ -362,27 +379,27 @@
   };
 
   SM.strings({
-    'core.saved': { ja: '保存しました（やることに入りました）', en: 'Saved (added to your to-do list)' },
-    'core.unsaved': { ja: '保存を外しました', en: 'Removed from saved' },
-    'core.savedTemp': { ja: '保存しました。ただ、この画面を閉じると消えます', en: 'Saved for now, but it goes when you close this page' },
-    'core.copied': { ja: 'コピーしました', en: 'Copied' },
-    'core.copyFail': { ja: 'コピーできません。長押しで選んでください', en: 'Couldn’t copy. Press and hold to select.' },
-    'core.close': { ja: '閉じる', en: 'Close' },
-    'core.back': { ja: '戻る', en: 'Back' },
-    'core.errTitle': { ja: 'この画面を表示できませんでした', en: 'This page could not be shown' },
-    'core.errBody': { ja: 'ごめんなさい、こちらの不具合です（あなたのせいではありません）。', en: 'Sorry — something went wrong on our side, not yours.' },
-    'core.retry': { ja: 'もう一度ためす', en: 'Try again' },
-    'core.home': { ja: 'ホームへ', en: 'Go home' },
-    'core.escAgain': { ja: 'もう一度 Esc で、すぐ閉じます', en: 'Press Esc again to leave quickly' },
-    'core.exit': { ja: 'すぐ閉じる', en: 'Quick exit' },
-    'core.exitHint': { ja: 'すぐに天気の検索に切りかえます', en: 'Switch to a weather search at once' },
-    'core.newtab': { ja: '（新しいタブで開きます）', en: '(opens in a new tab)' },
-    'core.undo': { ja: '元に戻す', en: 'Undo' },
-    'core.undone': { ja: '元に戻しました', en: 'Undone' },
-    'core.noStore': { ja: 'この画面では保存できません。閉じると消えます', en: 'This browser can’t save here. Your answers go when you close it.' },
-    'core.noStoreAct': { ja: '設定', en: 'Settings' },
-    'core.notFound': { ja: 'そのページは見つかりませんでした。ホームを開きました', en: 'That page wasn’t found, so Home is open.' },
-    'core.offline': { ja: 'オフラインです。公式ページは開けません（一覧・地図・やることは使えます）', en: 'Offline: official pages won’t open (the list, map and to-do still work).' }
+    'core.saved': { en: 'Saved (added to your to-do list)', vi: 'Đã lưu (đã thêm vào Việc cần làm)' },
+    'core.unsaved': { en: 'Removed from saved', vi: 'Đã bỏ lưu' },
+    'core.savedTemp': { en: 'Saved for now, but it goes when you close this page', vi: 'Đã lưu tạm, nhưng sẽ mất khi bạn đóng trang này' },
+    'core.copied': { en: 'Copied', vi: 'Đã sao chép' },
+    'core.copyFail': { en: 'Couldn’t copy. Press and hold to select.', vi: 'Không sao chép được. Hãy nhấn giữ để chọn.' },
+    'core.close': { en: 'Close', vi: 'Đóng' },
+    'core.back': { en: 'Back', vi: 'Quay lại' },
+    'core.errTitle': { en: 'This page could not be shown', vi: 'Không mở được trang này' },
+    'core.errBody': { en: 'Sorry — something went wrong on our side, not yours.', vi: 'Xin lỗi, lỗi này là do ứng dụng, không phải do bạn.' },
+    'core.retry': { en: 'Try again', vi: 'Thử lại' },
+    'core.home': { en: 'Go home', vi: 'Về trang chủ' },
+    'core.escAgain': { en: 'Press Esc again to leave quickly', vi: 'Nhấn Esc thêm lần nữa để thoát nhanh' },
+    'core.exit': { en: 'Quick exit', vi: 'Thoát nhanh' },
+    'core.exitHint': { en: 'Switch to a weather search at once', vi: 'Chuyển ngay sang trang tìm kiếm thời tiết' },
+    'core.newtab': { en: '(opens in a new tab)', vi: '(mở trong tab mới)' },
+    'core.undo': { en: 'Undo', vi: 'Hoàn tác' },
+    'core.undone': { en: 'Undone', vi: 'Đã hoàn tác' },
+    'core.noStore': { en: 'This browser can’t save here. Your answers go when you close it.', vi: 'Trình duyệt này không lưu được. Câu trả lời của bạn sẽ mất khi đóng trang.' },
+    'core.noStoreAct': { en: 'Settings', vi: 'Cài đặt' },
+    'core.notFound': { en: 'That page wasn’t found, so Home is open.', vi: 'Không tìm thấy trang đó, nên đã mở Trang chủ.' },
+    'core.offline': { en: 'Offline: official pages won’t open (the list, map and to-do still work).', vi: 'Đang ngoại tuyến: không mở được trang chính thức (danh sách, bản đồ và việc cần làm vẫn dùng được).' }
   });
 
   /* ------------------------------------------------------------------ toast
@@ -624,127 +641,11 @@
     done(legacyCopy(text));
   };
 
-  /* ------------------------------------------------------------------ furigana */
-  var rubyRe = null, rubyKey = '';
-  var SKIP_TAGS = { RUBY: 1, RT: 1, RP: 1, SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, OPTION: 1, SVG: 1, NOSCRIPT: 1, TEMPLATE: 1 };
-  // 1st/2nd-grade kanji: words made only of these (今日, 見る, 時間…) get no reading
-  var EASY_KANJI = '一右雨円王音下火花貝学気九休玉金空月犬見五口校左三山子四糸字耳七車手十出女小上森人水正生青夕石赤千川先早草足村大男竹中虫町天田土二日入年白八百文木本名目立力林六' +
-    '引羽雲園遠何科夏家歌画回会海絵外角楽活間丸岩顔汽記帰弓牛魚京強教近兄形計元言原戸古午後語工公広交光考行高黄合谷国黒今才細作算止市矢姉思紙寺自時室社弱首秋週春書少場色食心新親図数西声星晴切雪船線前組走多太体台地池知茶昼長鳥朝直通弟店点電刀冬当東答頭同道読内南肉馬売買麦半番父風分聞米歩母方北毎妹万明鳴毛門夜野友用曜来里理話';
-  function isEasyWord(k) {
-    var kan = k.match(/[㐀-鿿々]/g);
-    if (!kan) return true;
-    return kan.every(function (c) { return c === '々' || EASY_KANJI.indexOf(c) !== -1; });
-  }
-  // put the reading over the kanji only: 使える → <ruby>使<rt>つか</rt></ruby>える
-  function hira(c) { return c.replace(/[ァ-ヶ]/g, function (x) { return String.fromCharCode(x.charCodeAt(0) - 0x60); }); }
-  var alignCache = {};
-  function alignRuby(word, reading) {
-    var key = word + '|' + reading;
-    if (alignCache[key]) return alignCache[key];
-    var parts = word.match(/[㐀-鿿々ヶ]+|[^㐀-鿿々ヶ]+/g) || [word];
-    var re = '^' + parts.map(function (pt) {
-      return /[㐀-鿿々ヶ]/.test(pt) ? '(.+?)' : hira(pt).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    }).join('') + '$';
-    var m = null;
-    try { m = new RegExp(re).exec(reading); } catch (e) { m = null; }
-    var out;
-    if (!m) out = [{ t: word, r: reading }];
-    else {
-      var gi = 1;
-      out = parts.map(function (pt) { return /[㐀-鿿々ヶ]/.test(pt) ? { t: pt, r: m[gi++] } : { t: pt }; });
-    }
-    alignCache[key] = out;
-    return out;
-  }
-  function buildRubyRe() {
-    var dict = D.ruby || {};
-    var keys = Object.keys(dict).filter(function (k) { return k && dict[k] && !isEasyWord(k); });
-    var sig = keys.length + ':' + keys.slice(0, 3).join(',');
-    if (sig === rubyKey) return rubyRe;
-    rubyKey = sig;
-    if (!keys.length) { rubyRe = null; return null; }
-    keys.sort(function (a, b) { return b.length - a.length; });
-    rubyRe = new RegExp(keys.map(function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|'), 'g');
-    return rubyRe;
-  }
-  function skipNode(el, root) {
-    while (el && el !== root) {
-      var tag = el.nodeName.toUpperCase();
-      if (SKIP_TAGS[tag]) return true;
-      if (tag === 'A') { var h = el.getAttribute('href') || ''; if (/^tel:/i.test(h)) return true; }
-      if (el.hasAttribute && (el.hasAttribute('data-noruby') || el.isContentEditable)) return true;
-      // readings inside screen-reader-only text are heard twice (「貸付かしつけ」), and svg text cannot hold <ruby> (S14)
-      if (tag === 'SVG' || el.namespaceURI === 'http://www.w3.org/2000/svg') return true;
-      if (el.getAttribute && el.getAttribute('aria-hidden') === 'true') return true;
-      var cl = el.classList;
-      if (cl && (cl.contains('sr-only') || cl.contains('visually-hidden'))) return true;
-      el = el.parentNode;
-    }
-    return false;
-  }
-  SM.applyRuby = function (root) {
-    if (!root || !SM.state.settings.ruby || SM.lang() !== 'ja') return;
-    var re = buildRubyRe();
-    if (!re) return;
-    var dict = D.ruby;
-    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) {
-        if (!n.nodeValue || !/[㐀-鿿]/.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
-        return skipNode(n.parentNode, root) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    var nodes = [], n;
-    while ((n = walker.nextNode())) nodes.push(n);
-    nodes.forEach(function (node) {
-      var text = node.nodeValue, last = 0, m, frag = null;
-      re.lastIndex = 0;
-      while ((m = re.exec(text))) {
-        if (!frag) frag = document.createDocumentFragment();
-        if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
-        alignRuby(m[0], dict[m[0]]).forEach(function (seg) {
-          if (!seg.r) { frag.appendChild(document.createTextNode(seg.t)); return; }
-          var r = document.createElement('ruby');
-          r.appendChild(document.createTextNode(seg.t));
-          var rp1 = document.createElement('rp'); rp1.textContent = '(';
-          var rt = document.createElement('rt'); rt.textContent = seg.r;
-          var rp2 = document.createElement('rp'); rp2.textContent = ')';
-          r.appendChild(rp1); r.appendChild(rt); r.appendChild(rp2);
-          frag.appendChild(r);
-        });
-        last = m.index + m[0].length;
-      }
-      if (!frag) return;
-      if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
-      node.parentNode.replaceChild(frag, node);
-    });
-    fitRubyLater(root); // also after views' partial updates (they call applyRuby on the new part)
-  };
-
-  /* A long compound with one reading (社会的養護自立支援拠点事業) is a single <ruby> and cannot wrap. When one is
-     wider than its line, base.css shows it as base + （reading） in small type (ruby.is-long) so the line can wrap.
-     Runs a frame after applyRuby, for every view and sheet (views may also call it after partial updates). */
-  SM.fitRuby = function (root) {
-    if (!root || !document.body.classList.contains('is-ruby')) return;
-    // one read pass, then one write pass: a class write between reads would force a layout per ruby (S14).
-    // A ruby of three characters or fewer (base + reading) cannot outgrow a line, so it is not measured.
-    var list = root.querySelectorAll('ruby:not(.is-long)'), boxW = new Map(), long = [];
-    for (var i = 0; i < list.length; i++) {
-      var r = list[i];
-      if ((r.textContent || '').length < 7) continue;
-      var box = r.parentElement;
-      while (box && box !== root && /^inline/.test(getComputedStyle(box).display)) box = box.parentElement;
-      if (!box) continue;
-      var w = boxW.get(box);
-      if (w === undefined) { w = box.clientWidth; boxW.set(box, w); }
-      if (w && r.getBoundingClientRect().width > w + 1) long.push(r);
-    }
-    long.forEach(function (r) { r.classList.add('is-long'); });
-  };
-  function fitRubyLater(root) {
-    if (!root || !SM.state.settings.ruby || SM.lang() !== 'ja') return;
-    var run = function () { try { SM.fitRuby(root); } catch (e) { } };
-    if (window.requestAnimationFrame) requestAnimationFrame(run); else run();
-  }
+  /* ------------------------------------------------------------------ furigana (removed)
+     The Vietnam edition has no furigana. The hooks stay as no-ops so every view can keep calling them. */
+  SM.applyRuby = function () { };
+  SM.fitRuby = function () { };
+  function fitRubyLater() { }
   SM._fitRubyLater = fitRubyLater;
 
   /* ------------------------------------------------------------------ body classes */
@@ -757,6 +658,9 @@
     b.classList.toggle('lang-vi', s.lang !== 'en');
     b.classList.toggle('supporter', !!s.supporter);
     de.setAttribute('lang', s.lang === 'en' ? 'en' : 'vi');
+    // the head gate's language classes (the opening's word, the static bar) follow the setting
+    de.classList.toggle('lx-en', s.lang === 'en');
+    de.classList.toggle('lx-vi', s.lang !== 'en');
     de.setAttribute('data-theme', s.dark ? 'dark' : 'light');
     // reduced motion is one switch (MOTION-SPEC §7): OS setting OR 設定 › 動きを少なく → html.m-reduce
     if (SM.motion && SM.motion.syncReduce) SM.motion.syncReduce();

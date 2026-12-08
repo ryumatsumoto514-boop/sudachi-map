@@ -1,4 +1,5 @@
-/* 巣立ちマップ v5 — program page  #/p/ID  (owner: PROGRAM)
+/* Bản đồ Rời Tổ (Vietnam edition) — program page  #/p/ID  (FIND). Text {en, vi}; docs / ask are arrays of {en, vi}.
+ * Older notes (v5, Japan) below still describe the layout and motion.
  * SPEC-v5 Part B 制度ページ: read at a glance, details one tap away.
  *   masthead: 56px kanji mark (shared-morph destination) + who runs it / category + h1 (title morph destination)
  *             + 2px rule that draws + ONE short sub-line (the hook, only when it is short)
@@ -29,165 +30,167 @@
   function rv(kind, delay) { return ' data-reveal="' + (kind || '') + '"' + (delay ? ' data-reveal-delay="' + delay + '"' : ''); }
 
   SM.strings({
-    'pg.title': { ja: '制度のくわしい内容', en: 'Program details' },
-    'pg.nf.title': { ja: 'このページは見つかりませんでした', en: 'We could not find this page' },
-    'pg.nf.body': { ja: 'リンクが古いかもしれません。', jr: 'リンクが古いのかもしれません。', en: 'The link may be old.' },
-    'pg.nf.btn': { ja: '支援をさがす', en: 'Search support' },
-    /* key facts (labels ≤ 6 chars) */
-    'pg.facts': { ja: '要点', en: 'Key facts' },
-    'pg.k.grant': { ja: 'もらえる', en: 'You get' },
-    'pg.k.loan': { ja: '借りられる', jr: 'かりられる', en: 'You can borrow' },
-    'pg.k.amount': { ja: '金額', en: 'Amount' },
-    'pg.k.what': { ja: '内容', en: 'What' },
-    'pg.k.cost': { ja: '費用', en: 'Cost' },
-    'pg.k.hours': { ja: '受付', en: 'Open' },
-    'pg.f.repay': { ja: '返済', jr: '返すお金', en: 'Pay back?' },
-    'pg.f.kind': { ja: '種類', en: 'Type' },
-    'pg.f.deadline': { ja: '締切', jr: 'いつまで', en: 'Deadline' },
-    'pg.f.effort': { ja: '手間', jr: 'たいへんさ', en: 'Effort' },
-    'pg.f.basis': { ja: '運営', jr: 'やっているところ', en: 'Run by' },
-    'pg.effort.s1': { ja: 'かんたん', en: 'Easy' },
-    'pg.effort.s2': { ja: 'ふつう', en: 'Some' },
-    'pg.effort.s3': { ja: '多い', en: 'A lot' },
-    'pg.right': { ja: '申請は権利', en: 'Your right' },
-    'pg.careOnly': { ja: '施設や里親家庭で育った人向け', en: 'For people who grew up in care' },
+    'pg.title': { en: 'Program details', vi: 'Chi tiết hỗ trợ' },
+    'pg.nf.title': { en: 'We could not find this page', vi: 'Không tìm thấy trang này' },
+    'pg.nf.body': { en: 'The link may be old.', vi: 'Có thể đường link đã cũ.' },
+    'pg.nf.btn': { en: 'Find support', vi: 'Tìm hỗ trợ' },
+    /* key facts (short labels) */
+    'pg.facts': { en: 'Key facts', vi: 'Điểm chính' },
+    'pg.k.grant': { en: 'You get', vi: 'Bạn được nhận' },
+    'pg.k.loan': { en: 'You can borrow', vi: 'Bạn được vay' },
+    'pg.k.amount': { en: 'Amount', vi: 'Số tiền' },
+    'pg.k.what': { en: 'What', vi: 'Nội dung' },
+    'pg.k.cost': { en: 'Cost', vi: 'Chi phí' },
+    'pg.k.hours': { en: 'Open', vi: 'Giờ nhận' },
+    'pg.f.repay': { en: 'Pay back?', vi: 'Có phải trả?' },
+    'pg.f.kind': { en: 'Type', vi: 'Loại' },
+    'pg.f.deadline': { en: 'Deadline', vi: 'Hạn nộp' },
+    'pg.f.effort': { en: 'Effort', vi: 'Độ khó' },
+    'pg.f.basis': { en: 'Run by', vi: 'Do ai làm' },
+    'pg.effort.s1': { en: 'Easy', vi: 'Dễ' },
+    'pg.effort.s2': { en: 'Some', vi: 'Vừa' },
+    'pg.effort.s3': { en: 'A lot', vi: 'Nhiều' },
+    'pg.right': { en: 'Your right', vi: 'Quyền của bạn' },
+    'pg.careOnly': { en: 'For young people who grew up in care', vi: 'Dành cho bạn lớn lên ở nơi chăm sóc' },
     /* sections (collapsed rows) */
-    'pg.a.who': { ja: '対象', jr: '使える人', en: 'Who can use it' },
-    'pg.a.get': { ja: 'もらえるもの', en: 'What you get' },
-    'pg.a.what': { ja: '内容', en: 'What it is' },
-    'pg.a.how': { ja: '手続き', jr: '使いかた', en: 'How to apply' },
-    'pg.a.docs': { ja: '持ちもの {n}', en: '{n} items' },
-    'pg.a.asks': { ja: '{n}問', en: '{n} questions' },
-    'pg.a.open': { ja: '開く', en: 'Open' },
-    'pg.s.how': { ja: '申し込み', jr: '申しこみ', en: 'Apply' },
-    'pg.s.where': { ja: '窓口', jr: 'どこに行く', en: 'Where' },
-    'pg.s.docs': { ja: '持ちもの', en: 'What to bring' },
-    'pg.s.docsCount': { ja: 'そろった数', en: 'Ready' },
-    'pg.s.docsAll': { ja: 'そろった', en: 'All set' },
-    'pg.s.docsNote': { ja: '窓口でちがうことも。行く前に電話で確認を。', jr: '場所でちがうことも。行く前に電話でたしかめよう。', en: 'Can differ by office. Call ahead.' },
-    'pg.s.when': { ja: '時期', jr: 'いつ', en: 'When' },
-    'pg.ask': { ja: '窓口でこう聞く', en: 'What to ask' },
-    'pg.ask.n': { ja: '問{n}', en: 'Q{n}' },
-    'pg.ask.copy': { ja: 'コピー', en: 'Copy' },
-    'pg.ask.copied': { ja: '質問をコピーしました', en: 'Questions copied' },
-    'pg.ask.script': { ja: '台本を作る', en: 'Make a script' },
-    'pg.show': { ja: '窓口で見せる', en: 'Show staff' },
-    'pg.show.k': { ja: '窓口の方へ', en: 'For the staff' },
-    'pg.show.lead': { ja: 'この制度について、聞きたいことがあります。', en: 'この制度について、聞きたいことがあります。' },
-    'pg.show.foot': { ja: 'メモを取るので、ゆっくり教えてもらえると助かります。', en: 'メモを取るので、ゆっくり教えてもらえると助かります。' },
-    'pg.show.close': { ja: '閉じる', en: 'Close' },
-    'pg.show.hint': { ja: '画面を窓口の人に向けて見せてください。', en: 'Turn the screen to the staff. The text is in Japanese for them.' },
-    'pg.contact': { ja: '連絡先', en: 'Contact' },
-    'pg.loc.addr': { ja: '住所', en: 'Address' },
-    'pg.loc.hours': { ja: '時間', en: 'Hours' },
-    'pg.loc.tel': { ja: '電話', en: 'Phone' },
-    'pg.loc.note': { ja: 'メモ', en: 'Note' },
-    'pg.loc.map': { ja: '地図で見る', en: 'See on map' },
-    'pg.loc.gmap': { ja: 'Google マップ', en: 'Google Maps' },
-    'pg.loc.more': { ja: 'ほかの場所（{n}か所）', en: '{n} more places' },
-    'pg.places': { ja: '場所', en: 'Places' },
-    'pg.caution': { ja: '気をつけること', en: 'Good to know' },
-    'pg.learn.k': { ja: 'まなぶ', en: 'Learn' },
-    'pg.learn.h': { ja: '先に読んでおく', jr: '先に読んでおこう', en: 'Read first' },
-    'pg.learn.min': { ja: '{n}分', en: '{n} min' },
-    'pg.learn.done': { ja: '読んだ', en: 'Read' },
-    'pg.sup': { ja: '支援者向けメモ', en: 'Notes for supporters' },
-    'pg.sup.hint': { ja: '支援者向けのメモがあります', en: 'There are notes for supporters' },
-    'pg.sup.show': { ja: '表示する', en: 'Show' },
-    'pg.src': { ja: '出典', en: 'Source' },
-    'pg.src.checked': { ja: '確認日 {d}', en: 'Checked {d}' },
-    'pg.src.by': { ja: '確認 {by}', en: 'Checked by {by}' },
-    'pg.src.warn': { ja: '金額や条件は変わることがあります。公式ページで最新を確認してください。', jr: '金額やルールは変わることがあります。公式ページでいちばん新しい内容を見てね。', en: 'Amounts and rules can change. Check the official page.' },
-    'pg.report': { ja: 'まちがいを報告', en: 'Report a mistake' },
-    'pg.report.msg': { ja: '報告の文をコピーしました。運営（Economix JP）に送ってください', en: 'Report text copied. Please send it to Economix JP.' },
-    'pg.report.note': { ja: '報告用の文をコピーします。送り方：', en: 'Copies a report template. How to send:' },
-    'pg.report.about': { ja: 'このサイトについて', en: 'About this site' },
-    /* FIX-B (v6, F04): the person's own 区市町村 window, when the program is applied for there */
-    'pg.local.k': { ja: 'あなたの区市町村の窓口', en: 'Your local office' },
-    'pg.local.kArea': { ja: '{area}の窓口', en: 'Office for {area}' },
-    'pg.local.map': { ja: '地図で見る', en: 'On the map' },
-    'pg.local.page': { ja: '窓口のページ', en: 'Office page' },
-    'pg.local.find': { ja: '近くの窓口をさがす', en: 'Find your local office' },
-    'pg.local.findSub': { ja: '住んでいる区市町村の窓口で申し込みます', en: 'You apply at the office where you live' },
-    'pg.local.none': { ja: '{area}の窓口を地図で見る', en: 'See offices near {area}' },
-    'pg.local.call': { ja: '窓口に電話', en: 'Call office' },
-    'pg.local.callLong': { ja: '{name}に電話する {num}', en: 'Call {name} {num}' },
-    // v7 (Kanto): a city with one office per ward (横浜市 …), and a prefecture whose page lists every city's office
-    'pg.local.multi': { ja: '窓口 {n}か所', en: '{n} offices' },
-    'pg.local.list': { ja: '住んでいる市の窓口は、この県のページの一覧で', jr: '住んでいる市の窓口は、県のページの一覧でわかるよ', en: 'Your city\'s office is in the prefecture\'s list' },
-    'pg.prefVer': { ja: '{pref}に住む人は{pref}版へ', jr: '{pref}に住む人は{pref}版を見てね', en: 'Live in {pref}? See the {pref} version' },
-    'pg.area.k': { ja: '住んでいる所', en: 'Where you live' },
-    'pg.area.where': { ja: '地域', en: 'Area' },
-    'pg.area.origin': { ja: '巣立った所', en: 'Where you left care' },
-    'pg.area.originNote': { ja: '今住んでいる所ではなく、どこの施設・里親家庭から巣立ったかで決まります', jr: '今住んでいる所ではなく、どこの施設や里親家庭から巣立ったかで決まるよ', en: 'Goes by where you left care, not where you live now' },
-    'pg.area.more': { ja: '{list}など {n}か所', en: '{list} and more ({n} places)' },
-    'pg.prefVer.k': { ja: '住んでいる都県の版', en: 'Your prefecture\'s version' },
-    'pg.related': { ja: '同じ「{cat}」の支援', en: 'More for {cat}' },
-    'pg.related.all': { ja: 'すべて見る', en: 'See all' },
-    'pg.bar': { ja: 'この制度でできること', en: 'Actions' },
-    'pg.bar.webFull': { ja: '公式ページ', en: 'Official page' },
-    'pg.bar.webLong': { ja: '公式ページを開く（新しいタブ）', en: 'Open the official page (new tab)' },
-    'pg.bar.save': { ja: '保存', en: 'Save' },
-    'pg.bar.saved': { ja: '保存ずみ', en: 'Saved' },
-    'pg.hanko': { ja: '済', en: '✓' },
-    'pg.newtab': { ja: '（新しいタブで開きます）', en: '(opens in a new tab)' },
-    'pg.call': { ja: '電話する', en: 'Call' },
-    'pg.callLong': { ja: '{name}に電話する {num}', en: 'Call {name} {num}' },
-    'pg.web.go': { ja: '公式ページ', en: 'Official page' },
-    'pg.free': { ja: '無料', en: 'Free' },
-    'pg.hoursK': { ja: '受付時間', en: 'Hours' },
-    'pg.today': { ja: '今日 {h}', en: 'Today {h}' },
-    'pg.closedToday': { ja: '今日はお休み', en: 'Closed today' },
-    'pg.closedNow': { ja: '受付時間外', en: 'Closed now' },
-    'pg.openNow': { ja: '今あいています', en: 'Open now' },
-    'pg.h24': { ja: '24時間', en: '24 hours' },
-    'pg.line': { ja: 'LINEで相談', en: 'Chat on LINE' },
-    'pg.chat': { ja: 'チャットで相談', en: 'Online chat' },
-    'pg.web': { ja: '公式ページ', en: 'Official page' },
-    'pg.jaOnly': { ja: '', en: 'Japanese only — you can show this part to the staff.' }
+    'pg.a.who': { en: 'Who can use it', vi: 'Ai được dùng' },
+    'pg.a.get': { en: 'What you get', vi: 'Bạn nhận được gì' },
+    'pg.a.what': { en: 'What it is', vi: 'Đây là gì' },
+    'pg.a.how': { en: 'How to apply', vi: 'Cách đăng ký' },
+    'pg.a.docs': { en: '{n} items', vi: '{n} giấy tờ' },
+    'pg.a.asks': { en: '{n} questions', vi: '{n} câu' },
+    'pg.a.open': { en: 'Open', vi: 'Mở' },
+    'pg.s.how': { en: 'Apply', vi: 'Đăng ký' },
+    'pg.s.where': { en: 'Where', vi: 'Nộp ở đâu' },
+    'pg.s.docs': { en: 'What to bring', vi: 'Giấy tờ cần mang' },
+    'pg.s.docsCount': { en: 'Ready', vi: 'Đã có' },
+    'pg.s.docsAll': { en: 'All set', vi: 'Đủ rồi' },
+    'pg.s.docsNote': { en: 'Can differ by office. Call ahead.', vi: 'Mỗi nơi có thể khác. Gọi hỏi trước khi đi.' },
+    'pg.s.when': { en: 'When', vi: 'Khi nào' },
+    'pg.ask': { en: 'What to ask', vi: 'Hỏi thế nào' },
+    'pg.ask.n': { en: 'Q{n}', vi: 'Câu {n}' },
+    'pg.ask.copy': { en: 'Copy', vi: 'Sao chép' },
+    'pg.ask.copied': { en: 'Questions copied', vi: 'Đã sao chép câu hỏi' },
+    'pg.ask.script': { en: 'Make a script', vi: 'Soạn lời nói' },
+    'pg.ask.copyHead': { en: '{name}: questions', vi: '{name}: những điều muốn hỏi' },
+    'pg.show': { en: 'Show staff', vi: 'Đưa cho cán bộ xem' },
+    'pg.show.k': { en: 'For the staff', vi: 'Gửi cán bộ' },
+    'pg.show.close': { en: 'Close', vi: 'Đóng' },
+    'pg.show.hint': { en: 'Turn the screen to the staff. The text is in Vietnamese for them.', vi: 'Quay màn hình về phía cán bộ.' },
+    'pg.contact': { en: 'Contact', vi: 'Liên hệ' },
+    'pg.loc.addr': { en: 'Address', vi: 'Địa chỉ' },
+    'pg.loc.hours': { en: 'Hours', vi: 'Giờ' },
+    'pg.loc.tel': { en: 'Phone', vi: 'Điện thoại' },
+    'pg.loc.note': { en: 'Note', vi: 'Ghi chú' },
+    'pg.loc.map': { en: 'See on map', vi: 'Xem trên bản đồ' },
+    'pg.loc.gmap': { en: 'Google Maps', vi: 'Google Maps' },
+    'pg.loc.more': { en: '{n} more places', vi: 'Thêm {n} nơi khác' },
+    'pg.places': { en: 'Places', vi: 'Địa điểm' },
+    'pg.caution': { en: 'Good to know', vi: 'Cần lưu ý' },
+    'pg.learn.k': { en: 'Learn', vi: 'Học' },
+    'pg.learn.h': { en: 'Read first', vi: 'Nên đọc trước' },
+    'pg.learn.min': { en: '{n} min', vi: '{n} phút' },
+    'pg.learn.done': { en: 'Read', vi: 'Đã đọc' },
+    'pg.sup': { en: 'Notes for staff and carers', vi: 'Ghi chú cho cán bộ, người chăm sóc' },
+    'pg.sup.hint': { en: 'There are notes for staff and carers', vi: 'Có ghi chú cho cán bộ, người chăm sóc' },
+    'pg.sup.show': { en: 'Show', vi: 'Xem' },
+    'pg.src': { en: 'Source', vi: 'Nguồn chính thức' },
+    'pg.src.checked': { en: 'Checked {d}', vi: 'Kiểm tra ngày {d}' },
+    'pg.src.by': { en: 'Checked by {by}', vi: 'Người kiểm tra: {by}' },
+    'pg.src.warn': { en: 'Amounts and rules can change. Check the official page.', vi: 'Số tiền và điều kiện có thể thay đổi. Hãy xem trang chính thức.' },
+    'pg.report': { en: 'Report a mistake', vi: 'Báo thông tin sai' },
+    'pg.report.msg': { en: 'Report text copied. Please send it to the team (see About).', vi: 'Đã sao chép nội dung báo lỗi. Hãy gửi cho nhóm làm ứng dụng (xem mục Giới thiệu).' },
+    'pg.report.note': { en: 'Copies a report template. How to send:', vi: 'Sao chép mẫu báo lỗi. Cách gửi:' },
+    'pg.report.about': { en: 'About this site', vi: 'Giới thiệu' },
+    'pg.report.head': { en: '[Leaving the Nest Map — correction report]', vi: '[Bản đồ Rời Tổ — báo thông tin sai]' },
+    'pg.report.prog': { en: 'Program: ', vi: 'Chương trình: ' },
+    'pg.report.date': { en: 'Checked date: ', vi: 'Ngày kiểm tra: ' },
+    'pg.report.wrong': { en: 'What is wrong:', vi: 'Thông tin sai:' },
+    'pg.report.right': { en: 'Correct information / source (if you know):', vi: 'Thông tin đúng / nguồn (nếu bạn biết):' },
+    'pg.area.k': { en: 'Where you live', vi: 'Nơi bạn sống' },
+    'pg.area.where': { en: 'Province', vi: 'Tỉnh, thành' },
+    'pg.area.origin': { en: 'Where you left care', vi: 'Nơi bạn rời tổ' },
+    'pg.area.originNote': { en: 'Goes by where you left care, not where you live now', vi: 'Tính theo nơi bạn rời tổ, không theo nơi bạn sống bây giờ' },
+    'pg.area.more': { en: '{list} and more ({n} provinces)', vi: '{list} và nơi khác ({n} tỉnh, thành)' },
+    'pg.related': { en: 'More for {cat}', vi: 'Hỗ trợ khác về {cat}' },
+    'pg.related.all': { en: 'See all', vi: 'Xem tất cả' },
+    'pg.bar': { en: 'Actions', vi: 'Thao tác' },
+    'pg.bar.webFull': { en: 'Official page', vi: 'Trang chính thức' },
+    'pg.bar.webLong': { en: 'Open the official page (new tab)', vi: 'Mở trang chính thức (thẻ mới)' },
+    'pg.bar.save': { en: 'Save', vi: 'Lưu' },
+    'pg.bar.saved': { en: 'Saved', vi: 'Đã lưu' },
+    'pg.hanko': { en: 'Saved', vi: 'Đã lưu' },
+    'pg.newtab': { en: '(opens in a new tab)', vi: '(mở trong thẻ mới)' },
+    'pg.call': { en: 'Call', vi: 'Gọi' },
+    'pg.callLong': { en: 'Call {name} {num}', vi: 'Gọi {name} {num}' },
+    'pg.web.go': { en: 'Official page', vi: 'Trang chính thức' },
+    'pg.free': { en: 'Free', vi: 'Miễn phí' },
+    'pg.hoursK': { en: 'Hours', vi: 'Giờ làm việc' },
+    'pg.today': { en: 'Today {h}', vi: 'Hôm nay {h}' },
+    'pg.closedToday': { en: 'Closed today', vi: 'Hôm nay nghỉ' },
+    'pg.closedNow': { en: 'Closed now', vi: 'Đang ngoài giờ' },
+    'pg.openNow': { en: 'Open now', vi: 'Đang mở' },
+    'pg.h24': { en: '24 hours', vi: '24/7' },
+    'pg.zalo': { en: 'Message on Zalo', vi: 'Nhắn qua Zalo' },
+    'pg.fb': { en: 'Facebook page', vi: 'Trang Facebook' },
+    'pg.chat': { en: 'Online chat', vi: 'Chat trực tuyến' },
+    'pg.web': { en: 'Official page', vi: 'Trang chính thức' },
+    'pg.viOnly': { en: 'In Vietnamese only — you can show this part to the staff.', vi: '' }
   });
 
   /* ---------------------------------------------------------------- opening hours (best effort)
-   * Reads strings like "月・水・金・土 10時〜17時／火・木 10時〜20時（日・祝は休み）" or "平日 8:30〜17:15".
-   * Returns null when it can't tell. Holidays are not known, so the full text is always shown too.
-   * Exported as SM.hoursToday (other views use it). */
-  var DOW = { '日': 0, '月': 1, '火': 2, '水': 3, '木': 4, '金': 5, '土': 6 };
+   * Reads the English text of contact.hours, e.g. "24/7", "Mon–Fri 7:30–11:30, 13:30–17:00", "Monday to Saturday,
+   * 8am–5pm (closed on public holidays)"; Vietnamese forms like "7h30–17h" are read too. Returns null when it can't
+   * tell. Holidays are not known, so the full text is always shown as well. Exported as SM.hoursToday. */
+  var DOW = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+  var DAY_RE = /\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/g;
   function parseDays(spec) {
-    if (/毎日|毎週|年中|365/.test(spec)) return [0, 1, 2, 3, 4, 5, 6];
+    spec = spec.toLowerCase();
+    if (/every ?day|daily|7 days|all week|seven days/.test(spec)) return [0, 1, 2, 3, 4, 5, 6];
     var out = {};
-    if (/平日/.test(spec)) { [1, 2, 3, 4, 5].forEach(function (d) { out[d] = 1; }); spec = spec.replace(/平日/g, ''); }
-    var rng = /([月火水木金土日])\s*[〜~～\-–]\s*([月火水木金土日])/g, m;
+    if (/weekday/.test(spec)) [1, 2, 3, 4, 5].forEach(function (d) { out[d] = 1; });
+    var rng = /\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?\s*(?:–|—|-|to|through|till|until)\s*(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/g, m;
     while ((m = rng.exec(spec))) { for (var d = DOW[m[1]]; ; d = (d + 1) % 7) { out[d] = 1; if (d === DOW[m[2]]) break; } }
-    spec.replace(rng, '').replace(/[月火水木金土日]/g, function (c) { out[DOW[c]] = 1; return c; });
+    spec.replace(rng, ' ').replace(DAY_RE, function (x, k) { out[DOW[k]] = 1; return x; });
     return Object.keys(out).map(Number);
   }
+  var TIME_RE = /(\d{1,2})(?:[:h.](\d{2}))?\s*(am|pm)?\s*(?:–|—|-|to)\s*(\d{1,2})(?:[:h.](\d{2}))?\s*(am|pm)?/gi;
+  function mins(h, m, ap) {
+    h = +h; m = +(m || 0);
+    if (ap) { ap = ap.toLowerCase(); if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0; }
+    return h * 60 + m;
+  }
   function hoursToday(h, now) {
-    var txt = h && typeof h === 'object' ? (h.ja || '') : String(h || '');
+    var txt = h && typeof h === 'object' ? (h.en || h.vi || '') : String(h || '');
     if (!txt) return null;
     now = now || new Date();
-    var dow = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
-    var main = txt.replace(/（[^）]*）|\([^)]*\)/g, '');
-    if (/24時間/.test(main) && !/\d+\s*(時|:)\d*\s*[〜~～]/.test(main)) return { open: true, label: t('pg.h24'), h24: true };
+    var dow = now.getDay(), cur = now.getHours() * 60 + now.getMinutes();
+    var low = txt.toLowerCase();
+    var main = low.replace(/\([^)]*\)/g, ' ');
+    if (/24\s*\/\s*7|24 ?h(ours)?\b|24 giờ|round the clock/.test(main) && !/\d{1,2}[:h.]\d{2}\s*(–|-|to)/.test(main)) return { open: true, label: t('pg.h24'), h24: true };
     var closed = {};
-    (txt.match(/（[^）]*休[^）]*）|\([^)]*休[^)]*\)/g) || []).forEach(function (c) {
-      c.replace(/年末年始|元日|祝日?/g, '').replace(/[月火水木金土日]/g, function (x) { closed[DOW[x]] = 1; return x; });
-    });
+    (low.match(/closed[^.;)]*/g) || []).forEach(function (c) { c.replace(DAY_RE, function (x, k) { closed[DOW[k]] = 1; return x; }); });
     if (closed[dow]) return { open: false, closedDay: true, label: t('pg.closedToday') };
-    var segs = main.split(/[／\/。]/).filter(function (x) { return /\d/.test(x) && !/^\s*(LINE|メール|チャット|居場所|学習会|工房)/i.test(x); });
-    var timeRe = /(\d{1,2})(?:時|:)(\d{1,2})?分?\s*[〜~～\-–]\s*(翌)?(\d{1,2})(?:時|:)?(\d{1,2})?分?/;
+    var segs = main.split(/[;\n]|\.\s/).filter(function (x) { return /\d/.test(x) && !/^\s*(zalo|chat|email|facebook)/.test(x); });
     var hit = null, anyDays = false;
     segs.forEach(function (sg) {
       if (hit) return;
-      var tm = timeRe.exec(sg);
-      if (!tm) return;
-      var spec = sg.slice(0, tm.index).replace(/^[^:：]*[:：]/, '');
-      var days = parseDays(spec);
+      TIME_RE.lastIndex = 0;
+      var first = TIME_RE.exec(sg);
+      if (!first) return;
+      var days = parseDays(sg.slice(0, first.index) + ' ' + sg.slice(first.index).replace(TIME_RE, ' '));
       if (days.length) anyDays = true; else days = [0, 1, 2, 3, 4, 5, 6];
       if (days.indexOf(dow) === -1) return;
-      var a = (+tm[1]) * 60 + (+(tm[2] || 0)), b = (+tm[4]) * 60 + (+(tm[5] || 0));
-      if (tm[3] || b <= a) b += 24 * 60;
-      var lab = sg.slice(tm.index, tm.index + tm[0].length).trim();
-      hit = { open: (mins >= a && mins < b) || (mins + 1440 < b), label: t('pg.today', { h: lab }), range: lab };
+      TIME_RE.lastIndex = 0;
+      var m, ranges = [], open = false;
+      while ((m = TIME_RE.exec(sg))) {
+        var a = mins(m[1], m[2], m[3] || (m[6] && +m[1] < +m[4] ? m[6] : null)), b = mins(m[4], m[5], m[6]);
+        if (b <= a) b += 24 * 60;
+        if ((cur >= a && cur < b) || (cur + 1440 < b)) open = true;
+        ranges.push(m[0].replace(/\s+/g, ''));
+      }
+      var lab = ranges.join(', ');
+      hit = { open: open, label: t('pg.today', { h: lab }), range: lab };
     });
     if (hit) return hit;
     if (anyDays) return { open: false, closedDay: true, label: t('pg.closedToday') };
@@ -197,12 +200,12 @@
   function hoursLine(c) {
     var h = hoursToday(c && c.hours);
     if (!h) return '';
-    return h.label + (h.closedDay || h.open ? '' : '・' + t('pg.closedNow'));
+    return h.label + (h.closedDay || h.open ? '' : ' · ' + t('pg.closedNow'));
   }
-  // A phone labelled as the night/holiday or 24h line (e.g. 189) is not bound by the office hours.
-  var ALWAYS_LINE = /24時間|夜[・、]?休日|夜間[・、]?休日|休日[・、]?夜間/;
+  // A phone labelled as the night / holiday or 24-hour line is not bound by the office hours.
+  var ALWAYS_LINE = /24\s*\/\s*7|24 ?h|24 giờ|night|holiday|ban đêm|ngày nghỉ/i;
   function statusOf(c) {
-    var lab = c && c.phoneLabel ? (typeof c.phoneLabel === 'object' ? c.phoneLabel.ja : c.phoneLabel) : '';
+    var lab = c && c.phoneLabel ? (typeof c.phoneLabel === 'object' ? (c.phoneLabel.en || '') + ' ' + (c.phoneLabel.vi || '') : c.phoneLabel) : '';
     var hs = c && c.phone && !ALWAYS_LINE.test(lab || '') ? hoursToday(c.hours) : null;
     if (!hs) return null;
     return { open: !!hs.open, h24: !!hs.h24, range: hs.range || '', text: hs.h24 ? t('pg.h24') : hs.closedDay ? t('pg.closedToday') : hs.open ? t('pg.openNow') : t('pg.closedNow') };
@@ -211,7 +214,7 @@
   /* ---------------------------------------------------------------- helpers */
   function shortName(p) {
     var n = L(p.name);
-    var s = n.replace(/（[^）]*）|\([^)]*\)/g, '').trim();
+    var s = n.replace(/\s*\([^)]*\)/g, '').trim();
     return s || n;
   }
   SM.programShortName = SM.programShortName || shortName;
@@ -220,170 +223,27 @@
     return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23');
   }
   SM.telHref = SM.telHref || telHref;
+  // free to call: 1800 numbers (toll-free in Vietnam) and the emergency / child lines
+  function freeNum(n) { var d = String(n || '').replace(/\D/g, ''); return /^1800/.test(d) || /^(111|113|114|115)$/.test(d); }
 
-  // English mode: much of the data is Japanese only. Mark it so screen readers use Japanese, and say so.
-  function jaOnly(o) { return en() && !(o && typeof o === 'object' && !Array.isArray(o) && o.en); }
-  function jaNote() { return '<p class="pg-ja-note">' + esc(t('pg.jaOnly')) + '</p>'; }
-  function langAttr(o) { return jaOnly(o) ? ' lang="ja"' : ''; }
+  // English on screen and a field with Vietnamese only: say so (and mark it for screen readers)
+  function viOnly(o) { return en() && !!o && typeof o === 'object' && !Array.isArray(o) && !o.en && !!o.vi; }
+  function viNote() { return '<p class="pg-ja-note">' + esc(t('pg.viOnly')) + '</p>'; }
+  function langAttr(o) { return viOnly(o) ? ' lang="vi"' : ''; }
   function list(a) { return Array.isArray(a) ? a.filter(function (x) { return x != null && String(L(x)).trim() !== ''; }) : []; }
   function newTab() { return '<span class="sr-only">' + esc(t('pg.newtab')) + '</span>'; }
   function webOf(p) { var c = p.contact || {}; return c.web || (p.source && p.source.url) || ''; }
-
-  /* ---------------------------------------------------------------- the person's own 区市町村 window (FIX-B v6, F04)
-   * A national / prefecture-wide program applied for at "区市町村の自立相談支援機関（くらしの相談窓口）" names no office.
-   * The app holds those offices: <slug>-jiritsu-sodan records (data/programs-local.js: one per Tokyo 区市; v7 Kanto
-   * files: 政令市・市, and the prefecture's own desk for 町村 residents), the same records the map shows.
-   * With an answered 区市町村: that office (name, phone, 地図で見る); a city with one window per ward (横浜市) shows the
-   * office and how many windows; a prefecture whose desk record lists every city's office (茨城・栃木・群馬) points
-   * to it. Without a city: one row to the map. Facts come only from the data (nothing invented). */
-  var LOCAL_RE = /自立相談支援機関|くらしの(困りごと)?相談/;
-  function jaText(x) { return x && typeof x === 'object' ? (x.ja || '') : String(x || ''); }
   function MU() { return SM.matchUtil || {}; }
-  function prefOf(code) {
-    if (MU().prefOf) { try { return MU().prefOf(code); } catch (e) { } }
-    code = code == null ? '' : String(code);
-    return /^\d{5}$/.test(code) ? code.slice(0, 2) : /^\d{2}$/.test(code) ? code : null;
-  }
-  // an office record: the 自立相談支援機関 of a place (川崎市's is called だいJOBセンター)
-  function isOffice(x) { return !!x && (/-jiritsu-sodan$/.test(x.id) || x.id === 'kawasaki-daijob'); }
-  function areasOf(p) {
-    var as = ((p && p.for && p.for.areas) || []).map(String);
-    if (!as.length && p && p.basis === 'tokyo') as = ['13'];
-    return as;
-  }
-  function localKind(p) {
-    if (!p || isOffice(p)) return null;
-    var as = areasOf(p);
-    if (as.length) {
-      // a record made for some cities names its own office; a prefecture's record only for people in it
-      if (as.every(function (c) { return /^\d{5}$/.test(c); })) return null;
-      var mp = prefOf(myArea());
-      if (mp && as.indexOf(mp) === -1) return null;
-      if (!mp && as.indexOf('13') === -1 && myArea()) return null;
-    }
-    return LOCAL_RE.test(jaText(p.where) + ' ' + jaText(p.how)) ? 'jiritsu' : null;
-  }
-  // answers.area when it is a 区市町村 or a prefecture of 関東 (v7: 5-digit or 2-digit code), else null
+  // answers.area when it is one of the 34 provinces (a 2-digit code), else null
   function myArea() {
     var a = SM.state && SM.state.answers ? SM.state.answers.area : null;
-    return typeof a === 'string' && (/^(08|09|10|11|12|13|14)\d{3}$/.test(a) || /^(08|09|10|11|12|13|14)$/.test(a)) ? a : null;
+    return typeof a === 'string' && /^\d{2}$/.test(a) ? a : null;
   }
-  // the Japanese name of a 区市町村 (the data's 担当 notes are Japanese, whatever the language on screen)
-  function areaJa(code) { var a = code && SM.area ? SM.area(code) : null; return a ? a.name : ''; }
-  function areaType(code) { var a = code && SM.area ? SM.area(code) : null; return a ? a.type : ''; }
-  /* the window of an office record for one 区市町村: its one location there, else the one whose 担当 note names the
-     place, else the record's only location; several there (one per ward) → multi */
-  function pickLoc(x, code) {
-    var locs = Array.isArray(x.locations) ? x.locations : [];
-    var here = [], nm = areaJa(code), named = -1;
-    for (var j = 0; j < locs.length; j++) {
-      var l = locs[j];
-      if (!l) continue;
-      if (String(l.area) === code) here.push(j);
-      if (named === -1 && nm && jaText(l.note).indexOf(nm) !== -1) named = j;
-    }
-    if (here.length === 1) return { i: here[0], n: 1 };
-    if (named !== -1) return { i: named, n: 1, named: true };
-    if (here.length > 1) return { i: -1, n: here.length, multi: true };
-    if (locs.length === 1) return { i: 0, n: 1 };
-    return { i: -1, n: locs.length, multi: locs.length > 1 };
-  }
-  // multi: the record's own main number when it has one (江東区: two windows, one number), none otherwise (横浜市)
-  function office(x, code) {
-    var pl = pickLoc(x, code);
-    var loc = pl.i >= 0 ? x.locations[pl.i] : null;
-    var phone = loc ? (loc.phone || '') : ((x.contact && x.contact.phone) || '');
-    var mapI = loc ? pl.i : -1;
-    return { p: x, loc: loc, i: mapI, n: pl.n, multi: !!pl.multi, mode: 'own', phone: phone, name: loc && loc.name ? loc.name : L(x.name) };
-  }
-  function localOffice(code) {
-    if (!code) return null;
-    code = String(code);
-    var ps = (SM.data && SM.data.programs) || [];
-    var i, x;
-    if (/^\d{5}$/.test(code)) {
-      // 1. an office made for this 区市町村 (a city's own, or the prefecture's desk for its 町村)
-      for (i = 0; i < ps.length; i++) {
-        x = ps[i];
-        if (isOffice(x) && areasOf(x).indexOf(code) !== -1) return office(x, code);
-      }
-      // v8: a ward of a 政令市 (14101) without an office of its own → the city's office (14100), its window for the ward
-      var cityC = SM.matchUtil && SM.matchUtil.cityOf ? SM.matchUtil.cityOf(code) : null;
-      if (cityC && cityC !== code) {
-        for (i = 0; i < ps.length; i++) {
-          x = ps[i];
-          if (isOffice(x) && areasOf(x).indexOf(cityC) !== -1) return office(x, code);
-        }
-      }
-    }
-    // 2. outside Tokyo, the prefecture's desk record: a window whose 担当 names the place, the desk's number for
-    //    町村 residents (as its label says), else the record itself — it lists every city's office
-    var pf = prefOf(code);
-    if (!pf || pf === '13' || code.length !== 5) return null;
-    for (i = 0; i < ps.length; i++) {
-      x = ps[i];
-      if (!isOffice(x) || areasOf(x).indexOf(pf) === -1) continue;
-      var pl = pickLoc(x, code);
-      if (pl.named) return office(x, code);
-      var c = x.contact || {}, town = /^(machi|mura)$/.test(areaType(code));
-      if (town && c.phone && /町村/.test(jaText(c.phoneLabel))) return { p: x, loc: null, i: -1, n: 0, multi: false, mode: 'own', phone: c.phone, name: jaText(c.phoneLabel) || L(x.name) };
-      return { p: x, loc: null, i: -1, n: 0, multi: false, mode: 'list', phone: '', name: L(x.name) };
-    }
-    return null;
-  }
-  SM.localOffice = SM.localOffice || localOffice;
-  function localInfo(p) {
-    if (!localKind(p)) return null;
-    var code = myArea();
-    return { code: code, office: code && code.length === 5 ? localOffice(code) : null };
-  }
-  // a 区市町村 or (v7) a prefecture code, in the language on screen
-  function placeName(code) {
-    if (!code) return '';
-    if (String(code).length === 2) return SM.ui && SM.ui.prefLabel ? SM.ui.prefLabel(code) : '';
-    // v8: a ward of a 政令市 with its city (「横浜市 鶴見区の窓口」; 緑区 alone names four places)
-    var a = SM.area ? SM.area(code) : null;
-    if (a && a.parent && SM.matchUtil && SM.matchUtil.areaFull) return SM.matchUtil.areaFull(code, en());
-    return areaName(code);
-  }
-  function localHtml(p, o) {
-    var li = localInfo(p);
-    if (!li) return '';
-    var city = li.code && li.code.length === 5 ? li.code : null;
-    var area = placeName(li.code);
-    var off = li.office;
-    var pin = '<span class="pg-local-pin" aria-hidden="true">' + ic('pin') + '</span>';
-    if (!off) {
-      // no office in the data for this place (or only the prefecture is known): the map, which lists what there is
-      var href = city ? '#/map/' + enc(city) : '#/map';
-      return '<a class="pg-local is-find" href="' + esc(href) + '" data-press="ink"' + (o.still ? '' : rv('up', 320)) + '>' + pin +
-        '<span class="pg-local-text"><span class="pg-local-k">' + esc(area ? t('pg.local.kArea', { area: area }) : t('pg.local.k')) + '</span>' +
-        '<span class="pg-local-name">' + esc(city ? t('pg.local.none', { area: area }) : t('pg.local.find')) + '</span>' +
-        (city ? '' : '<span class="pg-local-sub">' + esc(t('pg.local.findSub')) + '</span>') + '</span>' + arrow('r', 'pg-local-go') + '</a>';
-    }
-    var nmAttr = en() && !(off.p.name && off.p.name.en) ? ' lang="ja"' : '';
-    var nm = en() && off.p.name && off.p.name.en ? off.p.name.en : off.name;
-    var page = '<a class="pg-tlink" href="#/p/' + enc(off.p.id) + '"><span>' + esc(t('pg.local.page')) + '</span>' + arrow('r') + '</a>';
-    if (off.mode === 'list') {
-      // the prefecture's desk record, whose page lists each city's office (茨城・栃木・群馬)
-      return '<section class="pg-local" aria-labelledby="pg-h-local"' + (o.still ? '' : rv('up', 320)) + '>' +
-        '<h2 class="pg-local-k" id="pg-h-local">' + pin + '<span>' + esc(t('pg.local.kArea', { area: area })) + '</span></h2>' +
-        '<p class="pg-local-name"' + nmAttr + '>' + esc(nm) + '</p>' +
-        '<p class="pg-local-sub">' + esc(t('pg.local.list')) + '</p>' +
-        '<p class="pg-local-acts">' + page + '</p></section>';
-    }
-    // the map opens where the window is (a 町 served from a desk in another city), on that window when there is one
-    var mapCode = off.loc && /^\d{5}$/.test(String(off.loc.area || '')) ? String(off.loc.area) : city;
-    var mapHref = '#/map/' + enc(mapCode) + (off.i >= 0 ? '/' + enc(off.p.id + '~' + off.i) : '');
-    var acts = '<a class="pg-tlink" href="' + esc(mapHref) + '"><span>' + esc(t('pg.local.map')) + '</span>' + arrow('r') + '</a>' + page;
-    return '<section class="pg-local" aria-labelledby="pg-h-local"' + (o.still ? '' : rv('up', 320)) + '>' +
-      '<h2 class="pg-local-k" id="pg-h-local">' + pin + '<span>' + esc(t('pg.local.kArea', { area: area })) + '</span></h2>' +
-      '<p class="pg-local-name"' + nmAttr + '>' + esc(nm) + '</p>' +
-      (off.multi ? '<p class="pg-local-sub">' + esc(t('pg.local.multi', { n: off.n })) + '</p>' : '') +
-      (off.phone ? '<div class="pg-tel-row pg-local-tel"><a class="pg-tel-num" href="' + esc(telHref(off.phone)) + '" tabindex="-1" aria-hidden="true" data-noruby>' + esc(off.phone) + '</a>' +
-        '<a class="btn btn-secondary btn-sm pg-tel-call" href="' + esc(telHref(off.phone)) + '" data-press aria-label="' + esc(t('pg.local.callLong', { name: nm, num: off.phone })) + '">' + ic('phone') + '<span>' + esc(t('pg.call')) + '</span></a></div>' : '') +
-      '<p class="pg-local-acts">' + acts + '</p></section>';
-  }
+  // (v6–v8: the person's own 区市町村 office for national schemes; Vietnam has no such per-city record: inert)
+  function localInfo() { return null; }
+  function localHtml() { return ''; }
+  SM.localOffice = SM.localOffice || function () { return null; };
+  function placeName(code) { return MU().prefName ? MU().prefName(code, en()) : ''; }
 
   function repayInfo(p) {
     if (p.repay === 'none' || (!p.repay && p.kind === 'grant')) return { v: t('ui.repay.none'), tone: 'free' };
@@ -392,45 +252,43 @@
     return null;
   }
 
-  function areaName(code) {
-    var a = code && SM.area ? SM.area(code) : null;
-    return a ? (en() ? (a.en || a.name) : a.name) : '';
-  }
+  function areaName(code) { return code ? placeName(String(code)) : ''; }
 
-  /* amount text set like a price in print: only MONEY numbers (followed by 万/円/千/億/%, or a range
-     "50〜80%") are big; other numbers (23区, 2026年度, 1回30分) stay body size. Text in （ ） is a small
-     note. The first money number gets data-count, so it rolls in like a station board. */
-  var MONEY_AFTER = /^(\s*[万円千億%％]|[〜~～\-–]\s*[0-9０-９][0-9０-９,，.．]*\s*[万円千億%％])/;
+  /* amount text set like a price in print: only MONEY numbers (followed by triệu / nghìn / tỷ / đồng / ₫ / VND /
+     million / %, or a multiplier like "1,5 lần") are big; other numbers (grade 12, 2026) stay body size. Text in ( )
+     is a small note. The first plain money number (5 triệu) gets data-count, so it rolls in like a station board. */
+  var UNIT = '(?:triệu|nghìn|ngàn|tỷ|đồng|đ(?!\\w)|₫|vnd|million|billion|thousand|%|lần|times)';
+  var MONEY_AFTER = new RegExp('^\\s*' + UNIT, 'i');
+  var MONEY_BEFORE = /(vnd|₫)\s*$/i;
+  var HAS_AMT = new RegExp('\\d[\\d.,]*\\s*' + UNIT + '|(vnd|₫)\\s*\\d', 'i');
   function numHtml(s, o) {
-    var out = '', last = 0, re = /[0-9０-９][0-9０-９,，.．]*/g, m;
+    var out = '', last = 0, re = /\d[\d.,]*/g, m;
     while ((m = re.exec(s))) {
-      var num = m[0].replace(/[,，.．]+$/, '');
+      var num = m[0].replace(/[.,]+$/, '');
       re.lastIndex = m.index + num.length;
       out += esc(s.slice(last, m.index));
-      var money = MONEY_AFTER.test(s.slice(m.index + num.length)), attr = '';
-      if (money && o.count && !o.counted && /^(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(num)) {
-        var v = parseFloat(num.replace(/,/g, ''));
-        if (isFinite(v) && v >= 3) {
-          o.counted = true;
-          var dec = (num.split('.')[1] || '').length;
-          attr = ' data-count="' + v + '"' + (dec ? ' data-count-decimals="' + dec + '"' : '');
-        }
+      var money = MONEY_AFTER.test(s.slice(m.index + num.length)) || MONEY_BEFORE.test(s.slice(0, m.index)), attr = '';
+      if (money && o.count && !o.counted && /^\d+$/.test(num)) {
+        var v = parseInt(num, 10);
+        if (isFinite(v) && v >= 3 && v < 10000) { o.counted = true; attr = ' data-count="' + v + '"'; }
       }
-      out += money ? '<b class="amt-n"' + attr + '>' + esc(num) + '</b>' : '<span class="amt-o">' + esc(num) + '</span>';
+      // VND amounts are long (810.000, 20.850.000): a size step down so the number never breaks inside
+      var len = num.length >= 10 ? ' is-xlong' : num.length >= 7 ? ' is-long' : '';
+      out += money ? '<b class="amt-n' + len + '"' + attr + '>' + esc(num) + '</b>' : '<span class="amt-o">' + esc(num) + '</span>';
       last = m.index + num.length;
     }
     return out + esc(s.slice(last));
   }
   function amtHtml(s, o) {
     o = o || {};
-    s = SM.ui.normAmount ? SM.ui.normAmount(s) : String(s);   // 2万7400円 → 2万7,400円
+    s = String(s);
     var out = '', buf = '', depth = 0;
     for (var i = 0; i < s.length; i++) {
       var ch = s.charAt(i);
-      if (ch === '（' || ch === '(') {
+      if (ch === '(') {
         if (depth === 0) { out += numHtml(buf, o); buf = ''; }
         depth++; buf += ch;
-      } else if ((ch === '）' || ch === ')') && depth > 0) {
+      } else if (ch === ')' && depth > 0) {
         buf += ch; depth--;
         if (depth === 0) { out += '<span class="pg-amt-note">' + numHtml(buf, {}) + '</span>'; buf = ''; }
       } else buf += ch;
@@ -438,29 +296,19 @@
     if (buf) out += depth > 0 ? '<span class="pg-amt-note">' + numHtml(buf, {}) + '</span>' : numHtml(buf, o);
     return out;
   }
-  /* "A 5万円・B 3万円・C 2万円" → one line each (only when the part is long and every line keeps an amount) */
-  var HAS_AMT = /[0-9０-９][0-9０-９,，.．]*\s*[万円千億%％]/;
+  /* "A: 2 triệu; B: 1 triệu" → one line each (parts split at ' / ' and '; ', outside brackets) */
   function amountParts(str) {
-    var out = [];
-    String(str).split(/\s*／\s*/).filter(Boolean).forEach(function (part) {
-      if (part.length <= 30) { out.push(part); return; }
-      var pieces = [], buf = '', depth = 0;
-      for (var i = 0; i < part.length; i++) {
-        var ch = part.charAt(i);
-        if (ch === '（' || ch === '(') depth++;
-        else if ((ch === '）' || ch === ')') && depth > 0) depth--;
-        if ((ch === '・' || ch === '＋') && depth === 0) { pieces.push(buf); buf = ''; } else buf += ch;
-      }
-      pieces.push(buf);
-      var segs = [], cur = '';
-      pieces.forEach(function (x) {
-        cur = cur ? cur + '・' + x : x;
-        if (HAS_AMT.test(cur.replace(/（[^）]*）|\([^)]*\)/g, ''))) { segs.push(cur.trim()); cur = ''; }
-      });
-      if (cur) { if (segs.length) segs[segs.length - 1] += '・' + cur; else segs.push(cur); }
-      out = out.concat(segs);
-    });
-    return out;
+    var out = [], buf = '', depth = 0;
+    str = String(str);
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if (ch === '(') depth++;
+      else if (ch === ')' && depth > 0) depth--;
+      if (depth === 0 && (str.substr(i, 2) === '; ' || str.substr(i, 3) === ' / ')) { out.push(buf.trim()); buf = ''; i += ch === ';' ? 1 : 2; }
+      else buf += ch;
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out.filter(Boolean);
   }
 
   /* ---------------------------------------------------------------- masthead */
@@ -469,18 +317,18 @@
     var bits = [];
     if (p.basis) bits.push('<span class="pg-basis">' + esc(SM.ui.basisLabel(p)) + '</span>');
     var cats = (p.cat || [cat]).slice(0, 2).map(function (k) { return SM.ui.catLabel(k); }).filter(Boolean);
-    if (cats.length) bits.push('<span>' + esc(cats.join(en() ? ', ' : '・')) + '</span>');
+    if (cats.length) bits.push('<span>' + esc(cats.join(', ')) + '</span>');
     var tags = [];
     if (p.for && p.for.careOnly) tags.push(SM.ui.tag(t('pg.careOnly'), 'local'));
     if (p.right) tags.push(SM.ui.tag(t('pg.right'), 'right'));
     // one short sub-line at most (SPEC-v5: ≤ 25 chars); a long hook stays in もらえるもの
     var hook = L(p.hook);
-    if (hook && hook.length > (en() ? 60 : 25)) hook = '';
+    if (hook && hook.length > 70) hook = '';
     var still = o.still;
     return '<header class="pg-head">' +
       '<div class="pg-mast"' + (still ? '' : rv('mark', 0)) + '>' + SM.ui.catIcon(cat, 'lg', { hero: true }) + '</div>' +
       '<div class="pg-meta">' +
-        '<p class="pg-eyebrow">' + bits.join('<span class="pg-sep" aria-hidden="true">／</span>') + '</p>' +
+        '<p class="pg-eyebrow">' + bits.join('<span class="pg-sep" aria-hidden="true">·</span>') + '</p>' +
         (tags.length ? '<p class="pg-tags"' + (still ? '' : rv('fade', 260)) + '>' + tags.join('') + '</p>' : '') +
       '</div>' +
       '<h1 class="pg-title" data-vt-hero="title"' + (still ? '' : rv('line', 60)) + '>' + esc(L(p.name)) + '</h1>' +
@@ -489,43 +337,7 @@
     '</header>';
   }
 
-  /* v7 (Kanto): a national scheme that each 都県 runs as its own program (自立支援資金貸付, サポステ): the person's
-     prefecture's version as one ruled link row; with no answer yet, every version the app has, as a row of names
-     (東京都 first). Outside Kanto: nothing. (SM.tokyoVersion in match.js is the Tokyo case of the same idea.) */
-  var VERSIONED = ['jiritsu-shikin', 'saposute'];
-  var PREF_SLUG = { '13': 'tokyo', '14': 'kanagawa', '11': 'saitama', '12': 'chiba', '08': 'ibaraki', '09': 'tochigi', '10': 'gunma' };
-  // display order: 東京都, then the code order (Object.keys would put '10'–'14' before '08' and '09')
-  var PREF_ORDER = ['13', '08', '09', '10', '11', '12', '14'];
-  function prefVersions(p) {
-    if (!p || p.basis !== 'national' || p.pref) return [];
-    var ids = VERSIONED.indexOf(p.id) !== -1 ? [] : null;
-    var tv = SM.tokyoVersion && SM.tokyoVersion[p.id];
-    if (!ids && !tv) return [];
-    return PREF_ORDER.map(function (code) {
-      var id = code === '13' && tv ? tv : PREF_SLUG[code] + '-' + p.id;
-      var x = SM.program(id);
-      return x && x !== p ? { code: code, p: x } : null;
-    }).filter(Boolean);
-  }
-  function tokyoNote(p) {
-    var vs = prefVersions(p);
-    if (!vs.length) return '';
-    var a = SM.state && SM.state.answers ? SM.state.answers.area : null;
-    if (a === 'other') return '';
-    var pf = myArea() ? prefOf(myArea()) : null;
-    if (a && !pf) return '';
-    if (pf) {
-      var v = vs.filter(function (x) { return x.code === pf; })[0];
-      if (!v) return '';
-      return '<a class="pg-tokyo" href="#/p/' + esc(enc(v.p.id)) + '" data-press="ink"><span class="pg-tokyo-k">' + esc(t('pg.prefVer', { pref: placeName(pf) })) + '</span>' +
-        '<span class="pg-tokyo-n">' + esc(shortName(v.p)) + '</span>' + arrow('r', 'pg-tokyo-go') + '</a>';
-    }
-    return '<nav class="pg-prefs" aria-labelledby="pg-prefs-k"><p class="pg-tokyo-k" id="pg-prefs-k">' + esc(t('pg.prefVer.k')) + '</p>' +
-      '<ul class="pg-prefs-list" role="list">' + vs.map(function (x) {
-        return '<li><a class="pg-tlink" href="#/p/' + esc(enc(x.p.id)) + '"><span>' + esc(placeName(x.code)) + '</span>' + arrow('r') + '</a></li>';
-      }).join('') + '</ul></nav>';
-  }
-
+  function tokyoNote() { return ''; }   // (v7: a prefecture's own version of a national scheme; none in Vietnam)
 
   /* ---------------------------------------------------------------- key facts: 3 label / value cells */
   function deadlineHead(p) {
@@ -536,24 +348,24 @@
     var src = d.months && d.months.length && SM.ui.deadlineShort ? SM.ui.deadlineShort(d) : L(d);
     if (!src && SM.ui.deadlineShort) src = SM.ui.deadlineShort(d);
     var h = SM.ui.factSplit ? SM.ui.factSplit(src).head : src;
-    var max = en() ? 34 : 16;
-    if (h.length > max) { var c = h.search(en() ? /,\s/ : /[、，]/); if (c > 3 && c <= max + 4) h = h.slice(0, c); }
+    var max = 40;
+    if (h.length > max) { var c = h.search(/[,;]\s/); if (c > 3 && c <= max + 4) h = h.slice(0, c); }
     return h;
   }
   function factCells(p, o) {
     var cells = [];
     var amount = L(p.amount);
     if (amount) {
-      var cl = SM.ui.amountClause ? SM.ui.amountClause(amount) : { text: amountParts(amount)[0], more: amountParts(amount).length > 1 };
-      var txt = cl.text || amount, more = !!cl.more;
-      // ONE amount: stop at the first ・ / ＋ / 、 that closes an amount (生活費 月5万円・家賃… → 生活費 月5万円 ＋ほか)
-      var top = txt.replace(/（[^）]*）|\([^)]*\)/g, function (m) { return new Array(m.length + 1).join('\u0000'); });
-      var reCut = /[・＋、]|\s\+\s|,\s/g, mm;
-      while ((mm = reCut.exec(top))) { var lft = txt.slice(0, mm.index); if (HAS_AMT.test(lft) || /¥\s*[0-9]/.test(lft)) { txt = txt.slice(0, mm.index).trim(); more = true; break; } }
-      var free = /^(相談は)?無料|^free/i.test(txt) && !HAS_AMT.test(txt) && !/¥\s*[0-9]/.test(txt);
+      var parts = amountParts(amount);
+      var txt = parts[0] || amount, more = parts.length > 1;
+      // ONE amount: stop at the first ', ' / ' + ' that closes an amount ("2 triệu/tháng, plus …" → "2 triệu/tháng" + more)
+      var top = txt.replace(/\([^)]*\)/g, function (m) { return new Array(m.length + 1).join('\u0000'); });
+      var reCut = /\s\+\s|,\s|;\s/g, mm;
+      while ((mm = reCut.exec(top))) { var lft = txt.slice(0, mm.index); if (HAS_AMT.test(lft)) { txt = txt.slice(0, mm.index).trim(); more = true; break; } }
+      var free = /^(free|miễn phí)/i.test(txt) && !HAS_AMT.test(txt);
       var loan = /^loan/.test(p.kind || '') || p.repay === 'yes' || p.repay === 'conditional';
       var grant = p.kind === 'grant' || p.repay === 'none';
-      var label = free ? t('pg.k.cost') : loan ? t('pg.k.loan') : grant ? t('pg.k.grant') : (HAS_AMT.test(txt) || /¥\s*[0-9]/.test(txt)) ? t('pg.k.amount') : t('pg.k.what');
+      var label = free ? t('pg.k.cost') : loan ? t('pg.k.loan') : grant ? t('pg.k.grant') : HAS_AMT.test(txt) ? t('pg.k.amount') : t('pg.k.what');
       cells.push({
         k: label, cls: 'is-amount' + (free ? ' tone-free' : ''), wide: true, attrs: langAttr(p.amount),
         html: free ? esc(t('pg.free')) : '<span class="pg-amt-line">' + amtHtml(txt, { count: !o.still }) + '</span>' +
@@ -568,12 +380,12 @@
     if (st) {
       hrsCell = { k: t('pg.k.hours'), cls: 'is-hours' + (st.open ? ' is-open' : ''),
         html: '<span class="pg-dot" aria-hidden="true"></span>' + esc(st.text) + (st.range && !st.h24 ? '<small data-noruby>' + esc(st.range) + '</small>' : '') };
-    } else if (/24\s*時間/.test(L(c.hours) || '')) {
+    } else if (/24\s*\/\s*7|24 ?h|24 giờ/i.test(L(c.hours) || '')) {
       hrsCell = { k: t('pg.k.hours'), cls: 'is-hours is-open', html: '<span class="pg-dot" aria-hidden="true"></span>' + esc(t('pg.h24')) };
     }
     var dl = deadlineHead(p);
     var timed = p.deadline && ((p.deadline.months && p.deadline.months.length) || !p.deadline.always);
-    var dlCell = dl ? { k: t(timed ? 'pg.f.deadline' : 'pg.s.when'), html: esc(dl), cls: timed ? 'tone-deadline' : '', attrs: langAttr(p.deadline), wide: dl.length > (en() ? 22 : 10) } : null;
+    var dlCell = dl ? { k: t(timed ? 'pg.f.deadline' : 'pg.s.when'), html: esc(dl), cls: timed ? 'tone-deadline' : '', attrs: langAttr(p.deadline), wide: dl.length > 22 } : null;
     // a hotline: 受付 first; everything else: 締切 first
     var order = p.kind === 'hotline' || !p.deadline ? [hrsCell, dlCell] : [dlCell, hrsCell];
     order.forEach(function (x) { if (x) cells.push(x); });
@@ -624,14 +436,14 @@
     var main = '';
     if (c.phone) {
       main = '<a class="btn btn-primary btn-block btn-lg pg-call-btn pg-main-act" href="' + esc(telHref(c.phone)) + '" data-press' +
-        ' aria-label="' + esc(t('pg.callLong', { name: L(c.phoneLabel) || shortName(p), num: c.phone }) + (st ? '（' + st.text + '）' : '')) + '">' +
+        ' aria-label="' + esc(t('pg.callLong', { name: L(c.phoneLabel) || shortName(p), num: c.phone }) + (st ? ' (' + st.text + ')' : '')) + '">' +
         '<span class="pg-call-l">' + ic('phone') + '<span>' + esc(t('pg.call')) + '</span></span>' +
         '<b class="pg-call-num" data-noruby>' + esc(c.phone) + '</b></a>';
     } else if (web) {
       main = '<a class="btn btn-primary btn-block btn-lg pg-web-btn pg-main-act" href="' + esc(web) + '" target="_blank" rel="noopener noreferrer" data-press>' +
         '<span>' + esc(t('pg.web.go')) + '</span>' + ic('external') + newTab() + '</a>';
     }
-    var save = saveBtn(p, 'btn pg-save' + (main ? '' : ' is-main'), t('pg.bar.saved'), t('pg.bar.save'), t('ui.save') + '：' + shortName(p));
+    var save = saveBtn(p, 'btn pg-save' + (main ? '' : ' is-main'), t('pg.bar.saved'), t('pg.bar.save'), t('ui.save') + ': ' + shortName(p));
     var second = c.phone && web ? '<a class="btn pg-web2" href="' + esc(web) + '" target="_blank" rel="noopener noreferrer" data-press>' +
       '<span>' + esc(t('pg.bar.webFull')) + '</span>' + ic('external') + newTab() + '</a>' : '';
     return '<div class="pg-actions no-print" id="pg-actions" role="group" aria-label="' + esc(t('pg.bar')) + '"' + (o.still ? '' : rv('up', 220)) + '>' +
@@ -647,13 +459,13 @@
     var local = off ? '<a class="pg-act pg-act-local" href="' + esc(telHref(off.phone)) + '" data-press aria-label="' + esc(t('pg.local.callLong', { name: off.name, num: off.phone })) + '">' + ic('phone') +
       '<span class="pg-act-call-t"><b>' + esc(t('pg.local.call')) + '</b><small data-noruby>' + esc(off.phone) + '</small></span></a>' : '';
     if (c.phone) {
-      main = '<a class="pg-act pg-act-call" href="' + esc(telHref(c.phone)) + '" data-press aria-label="' + esc(t('pg.callLong', { name: shortName(p), num: c.phone }) + (st ? '（' + st.text + '）' : '')) + '">' + ic('phone') +
+      main = '<a class="pg-act pg-act-call" href="' + esc(telHref(c.phone)) + '" data-press aria-label="' + esc(t('pg.callLong', { name: shortName(p), num: c.phone }) + (st ? ' (' + st.text + ')' : '')) + '">' + ic('phone') +
         '<span class="pg-act-call-t"><b>' + esc(t('pg.call')) + '</b><small data-noruby>' + esc(c.phone) + '</small></span></a>';
     } else if (web) {
       main = '<a class="pg-act pg-act-web' + (local ? ' is-short' : '') + '" href="' + esc(web) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t('pg.bar.webLong')) + '"><span>' + esc(t('pg.bar.webFull')) + '</span>' + ic('external') + '</a>';
     }
     return '<div class="pg-bar no-print' + (main || local ? '' : ' is-solo') + (local ? ' has-local' : '') + '" id="pg-bar" role="group" aria-label="' + esc(t('pg.bar')) + '">' +
-      saveBtn(p, 'pg-act pg-act-save', t('pg.bar.saved'), t('pg.bar.save'), t('ui.save') + '：' + shortName(p)) + main + local + '</div>';
+      saveBtn(p, 'pg-act pg-act-save', t('pg.bar.saved'), t('pg.bar.save'), t('ui.save') + ': ' + shortName(p)) + main + local + '</div>';
   }
 
   /* ---------------------------------------------------------------- collapsed sections */
@@ -683,7 +495,7 @@
     if (!as.length) return '';
     var names = as.map(placeName).filter(Boolean);
     if (!names.length) return '';
-    var sep = en() ? ', ' : '・';
+    var sep = ', ';
     var v = names.length > 6 ? t('pg.area.more', { list: names.slice(0, 4).join(sep), n: names.length }) : names.join(sep);
     var origin = p.eligibleBy === 'origin';
     var k = origin ? 'pg.area.origin' : p.eligibleBy === 'residence' ? 'pg.area.k' : 'pg.area.where';
@@ -694,13 +506,13 @@
   function whoBody(p) {
     var who = L(p.who), area = areaLine(p);
     if (!who) return area;
-    return area + (jaOnly(p.who) ? jaNote() : '') + '<p class="pg-text"' + langAttr(p.who) + '>' + esc(who) + '</p>';
+    return area + (viOnly(p.who) ? viNote() : '') + '<p class="pg-text"' + langAttr(p.who) + '>' + esc(who) + '</p>';
   }
   /* もらえるもの / 内容: the summary, then every amount line with its notes */
   function getBody(p) {
     var amount = L(p.amount), summary = L(p.summary), hook = L(p.hook);
     var html = '';
-    if (hook && hook.length > (en() ? 60 : 25)) html += '<p class="pg-text pg-text-hook"' + langAttr(p.hook) + '>' + esc(hook) + '</p>';
+    if (hook && hook.length > 70) html += '<p class="pg-text pg-text-hook"' + langAttr(p.hook) + '>' + esc(hook) + '</p>';
     if (summary) html += '<p class="pg-text"' + langAttr(p.summary) + '>' + esc(summary) + '</p>';
     if (amount) {
       var parts = amountParts(amount);
@@ -728,7 +540,7 @@
       var done = docsDone(p.id).filter(function (i) { return i < docs.length; });
       items.push({
         title: t('pg.s.docs'), docs: true, count: docsCounter(done.length, docs.length),
-        body: '<ul class="pg-docs"' + (en() ? ' lang="ja"' : '') + '>' + docs.map(function (d, i) {
+        body: '<ul class="pg-docs">' + docs.map(function (d, i) {
             var on = done.indexOf(i) !== -1;
             return '<li><label class="pg-doc"><input type="checkbox" class="pg-doc-in" data-act="pg-doc" data-i="' + i + '"' + (on ? ' checked' : '') + '>' +
               '<span class="pg-doc-box" aria-hidden="true">' + ic('check') + '</span><span class="pg-doc-t">' + esc(L(d)) + '</span></label></li>';
@@ -736,8 +548,8 @@
       });
     }
     if (!items.length) return '';
-    var jo = jaOnly(p.how) || jaOnly(p.where);
-    return (jo ? jaNote() : '') + '<div class="pg-steps-wrap"><span class="pg-rail" aria-hidden="true"><i class="pg-rail-fill"></i></span>' +
+    var jo = viOnly(p.how) || viOnly(p.where);
+    return (jo ? viNote() : '') + '<div class="pg-steps-wrap"><span class="pg-rail" aria-hidden="true"><i class="pg-rail-fill"></i></span>' +
       '<ol class="pg-steps">' + items.map(function (s, i) {
         return '<li class="pg-step' + (s.docs ? ' is-docs' : '') + '"><span class="pg-step-n" aria-hidden="true">' + (i + 1) + '</span>' +
           '<div class="pg-step-body"><h3 class="pg-step-t"><span>' + esc(s.title) + '</span>' + (s.count || '') + '</h3>' + s.body + '</div></li>';
@@ -750,10 +562,10 @@
   }
   function contactHtml(p) {
     var c = p.contact;
-    if (!c || !(c.phone || c.line || c.chat || c.web || L(c.hours))) return '';
+    if (!c || !(c.phone || c.line || c.zalo || c.facebook || c.chat || c.web || L(c.hours))) return '';
     var html = '<div class="pg-contact"><h3 class="pg-sub-h">' + esc(t('pg.contact')) + '</h3>';
     if (c.phone) {
-      var free = /^(0120|0800)/.test(String(c.phone).replace(/\D/g, '')) && !/無料|フリーダイヤル|free/i.test(L(c.phoneLabel) || '');
+      var free = freeNum(c.phone) && !/free|miễn phí/i.test(L(c.phoneLabel) || '');
       var line = hoursLine(c);
       var st = statusOf(c);
       html += '<div class="pg-tel">' +
@@ -766,7 +578,8 @@
     var hrs = L(c.hours);
     if (hrs) html += '<dl class="pg-hours"><dt>' + esc(t('pg.hoursK')) + '</dt><dd' + langAttr(c.hours) + '>' + esc(hrs) + '</dd></dl>';
     var links = [];
-    if (c.line) links.push([c.line, t('pg.line')]);
+    if (c.zalo || c.line) links.push([c.zalo || c.line, t('pg.zalo')]);
+    if (c.facebook) links.push([c.facebook, t('pg.fb')]);
     if (c.chat) links.push([c.chat, t('pg.chat')]);
     if (c.web) links.push([c.web, t('pg.web')]);
     links.forEach(function (x) {
@@ -778,14 +591,14 @@
   }
   function locRow(p, l, i) {
     var name = l.name || shortName(p);
-    var area = areaName(l.area);
+    var lp = l.pref || l.area, area = areaName(lp);
     var rows = [];
     if (l.addr) rows.push([t('pg.loc.addr'), esc(l.addr)]);
     if (l.hours) rows.push([t('pg.loc.hours'), esc(L(l.hours))]);
     if (l.phone) rows.push([t('pg.loc.tel'), '<a class="pg-loc-tel" href="' + esc(telHref(l.phone)) + '" data-noruby>' + esc(l.phone) + '</a>']);
     if (l.note) rows.push([t('pg.loc.note'), esc(L(l.note))]);
     var acts = [];
-    if (l.area) acts.push(SM.ui.button(t('pg.loc.map'), { href: '#/map/' + enc(l.area) + '/' + enc(p.id + '~' + i), variant: 'secondary', size: 'sm', icon: 'pin', arrow: true }));
+    if (lp) acts.push(SM.ui.button(t('pg.loc.map'), { href: '#/map/' + enc(lp) + '/' + enc(p.id + '~' + i), variant: 'secondary', size: 'sm', icon: 'pin', arrow: true }));
     if (typeof l.lat === 'number' && typeof l.lng === 'number') {
       acts.push('<a class="pg-tlink" href="https://www.google.com/maps/search/?api=1&amp;query=' + l.lat + ',' + l.lng + '" target="_blank" rel="noopener noreferrer"><span>' + esc(t('pg.loc.gmap')) + '</span>' + ic('external', 'pg-tlink-ext') + newTab() + '</a>');
     }
@@ -800,10 +613,10 @@
     if (!locs.length) return '';
     var mine = SM.state && SM.state.answers ? SM.state.answers.area : null;
     var idx = locs.map(function (l, i) { return { l: l, i: i }; });
-    if (mine) idx.sort(function (a, b) { return (b.l.area === mine) - (a.l.area === mine) || a.i - b.i; });
+    if (mine) idx.sort(function (a, b) { return ((b.l.pref || b.l.area) === mine) - ((a.l.pref || a.l.area) === mine) || a.i - b.i; });
     var first = idx.slice(0, 3), rest = idx.slice(3);
-    var lj = en() ? ' lang="ja"' : '';
-    var html = '<div class="pg-places"><h3 class="pg-sub-h">' + esc(t('pg.places')) + '</h3>' + (en() ? jaNote() : '') +
+    var lj = '';
+    var html = '<div class="pg-places"><h3 class="pg-sub-h">' + esc(t('pg.places')) + '</h3>' +
       '<ul class="pg-locs"' + lj + '>' + first.map(function (x) { return locRow(p, x.l, x.i); }).join('') + '</ul>';
     if (rest.length) {
       html += '<details class="disclose pg-more"><summary><span>' + esc(t('pg.loc.more', { n: rest.length })) + '</span></summary>' +
@@ -818,12 +631,12 @@
   /* 窓口でこう聞く */
   function askCopyText(p) {
     var a = list(p.ask);
-    return shortName(p) + (en() ? ' — questions' : ' について聞きたいこと') + '\n' + a.map(function (q, i) { return (i + 1) + '. ' + L(q); }).join('\n');
+    return t('pg.ask.copyHead', { name: shortName(p) }) + '\n' + a.map(function (q, i) { return (i + 1) + '. ' + L(q); }).join('\n');
   }
   function asksBody(p) {
     var a = list(p.ask);
     if (!a.length) return '';
-    return (jaOnly(a[0]) ? jaNote() : '') +
+    return (viOnly(a[0]) ? viNote() : '') +
       '<ol class="pg-asks"' + langAttr(a[0]) + '>' + a.map(function (q, i) {
         return '<li class="pg-ask"><span class="pg-ask-n">' + esc(t('pg.ask.n', { n: i + 1 })) + '</span><p class="pg-ask-q">' + esc(L(q)) + '</p></li>';
       }).join('') + '</ol>' +
@@ -856,11 +669,11 @@
     if (s.url) links.push({ org: s.org || s.url, url: s.url });
     (Array.isArray(p.sources2) ? p.sources2 : []).forEach(function (x) { if (x && x.url) links.push({ org: x.org || x.url, url: x.url }); });
     var checked = checkedOf(p);
-    var report = (en() ? '[Sudachi Map — correction report]' : '【巣立ちマップ まちがいの報告】') + '\n' +
-      (en() ? 'Program: ' : '制度名：') + L(p.name) + '（' + p.id + '）\n' +
-      (en() ? 'Checked date: ' : '確認日：') + checked + '\n' +
-      (en() ? 'What is wrong:' : 'まちがっていること：') + '\n\n' +
-      (en() ? 'Correct information / source (if you know):' : '正しい内容・出典（わかれば）：') + '\n';
+    var report = t('pg.report.head') + '\n' +
+      t('pg.report.prog') + L(p.name) + ' (' + p.id + ')\n' +
+      t('pg.report.date') + checked + '\n' +
+      t('pg.report.wrong') + '\n\n' +
+      t('pg.report.right') + '\n';
     return '<div class="pg-src">' +
       (links.length ? '<ul class="pg-src-links">' + links.map(function (x) {
         return '<li><a href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(x.org) + '</span>' + ic('external', 'pg-src-ext') + newTab() + '</a></li>';
@@ -1168,6 +981,11 @@
     var rm = function () { if (el.parentNode) el.parentNode.removeChild(el); };
     if (a && a.finished) a.finished.then(rm, rm); else rm();
   }
+  // the card is for the staff at the counter: always in Vietnamese, whatever the language on screen
+  var SHOW_VI = {
+    lead: 'Em chào anh/chị. Em muốn hỏi về chương trình hỗ trợ này.',
+    foot: 'Em sẽ ghi chép lại, mong anh/chị giải thích chậm giúp em. Em cảm ơn.'
+  };
   function openShow(btn) {
     var art = btn && btn.closest ? btn.closest('.pg[data-id]') : null;
     var p = art ? SM.program(art.getAttribute('data-id')) : null;
@@ -1175,7 +993,7 @@
     closeShow(true);
     SHOW.opener = btn;
     var a = list(p.ask);
-    var nm = p.name && p.name.ja ? p.name.ja : L(p.name);
+    var nm = p.name && p.name.vi ? p.name.vi : L(p.name);
     var el = document.createElement('div');
     el.className = 'v-program pg-show';
     el.setAttribute('role', 'dialog');
@@ -1186,13 +1004,13 @@
         // quick exit stays one tap away: this page covers the app bar
         '<span class="pg-show-acts"><button type="button" class="pill pill-exit" data-act="exit" data-noruby title="' + esc(SM.t('core.exitHint')) + '">' + esc(SM.t('core.exit')) + '</button>' +
         '<button type="button" class="pg-show-x" data-act="pg-show-close">' + ic('close') + '<span>' + esc(t('pg.show.close')) + '</span></button></span></div>' +
-      '<div class="pg-show-scroll"><div class="pg-show-body" lang="ja">' +
-        '<p class="pg-show-lead">' + esc(SM.t('pg.show.lead')) + '</p>' +
+      '<div class="pg-show-scroll"><div class="pg-show-body" lang="vi">' +
+        '<p class="pg-show-lead">' + esc(SHOW_VI.lead) + '</p>' +
         '<h2 class="pg-show-name" id="pg-show-name">' + esc(nm) + '</h2>' +
         (a.length ? '<ol class="pg-show-asks">' + a.map(function (q, i) {
-          return '<li><span class="pg-show-n">問' + (i + 1) + '</span><p>' + esc(q && q.ja ? q.ja : L(q)) + '</p></li>';
+          return '<li><span class="pg-show-n">' + (i + 1) + '</span><p>' + esc(q && q.vi ? q.vi : L(q)) + '</p></li>';
         }).join('') + '</ol>' : '') +
-        '<p class="pg-show-foot">' + esc(SM.t('pg.show.foot')) + '</p>' +
+        '<p class="pg-show-foot">' + esc(SHOW_VI.foot) + '</p>' +
       '</div>' + (en() ? '<p class="pg-show-hint">' + esc(t('pg.show.hint')) + '</p>' : '') + '</div>';
     document.body.appendChild(el);
     SHOW.el = el;
@@ -1307,7 +1125,7 @@
     tab: 'find',
     title: function (args) {
       var p = args && args[0] ? SM.program(args[0]) : null;
-      return p ? { ja: shortName(p), en: (p.name && p.name.en) || shortName(p) } : { ja: t('pg.title'), en: 'Program' };
+      return p ? shortName(p) : t('pg.title');
     },
     back: '#/find',
     mount: function (root, args) {

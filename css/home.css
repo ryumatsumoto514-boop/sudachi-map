@@ -364,7 +364,7 @@ html.motion-ready .v-home .h-route:is(.m-late, .m-fast, .m-now) .cat-icon { anim
   margin: 2px 0 0;
   font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); line-height: 1.5; letter-spacing: var(--ls-label); color: var(--ink-3);
 }
-.v-home .h-tt-tags > span { white-space: nowrap; }
+.v-home .h-tt-tags > span { white-space: normal; }
 .v-home .h-tt-tags > span + span::before { content: "・"; }
 body.lang-en .v-home .h-tt-tags > span + span::before { content: " · "; }
 .v-home .h-tt-tags .is-free { color: var(--action-text); font-weight: 700; }

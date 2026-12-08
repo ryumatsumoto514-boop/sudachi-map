@@ -244,9 +244,6 @@ body.lang-en .v-plan .rm-box-u { font-size: var(--t-label); letter-spacing: var(
 .tl-item .tl-check:checked + .tl-box { background: var(--action-fill); box-shadow: none; }
 .tl-item .tl-check:checked + .tl-box .icon { opacity: 1; }
 .tl-item .tl-check:focus-visible + .tl-box { outline: 2px solid var(--focus); outline-offset: 2px; }
-body.is-ruby .tl-item .tl-box { margin-top: 7px; }   /* ruby lines sit lower in a taller line box */
-body.is-ruby .tl-item .tl-check { top: 8px; }
-body.is-ruby .tl-item .tl-seal { margin-top: 6px; }
 .tl-item .tl-item-text {
   flex: 1; min-width: 0; text-wrap: pretty;
   font-size: var(--t-body); line-height: var(--lh-meta); letter-spacing: var(--ls-body); color: var(--ink);
@@ -382,7 +379,6 @@ body.lang-en .tl-item .tl-seal { font-size: var(--t-micro); padding: 0 4px; }
 .v-plan .plan-date-def { font-size: var(--t-meta); line-height: var(--lh-meta); color: var(--ink-2); }
 .v-plan .plan-date-chips .chip, .plan-sheet .plan-date-chips .chip { min-height: 44px; }
 .plan-sheet .plan-date-chips .chip::after { inset: 0; }
-.v-plan .plan-ja { white-space: nowrap; }
 
 .v-plan .ics-lead, .v-plan .cs-lead { font-size: var(--t-ui); line-height: var(--lh-meta); color: var(--ink-2); }
 .v-plan .ics-list { margin: 0; padding: 0; list-style: none; display: grid; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); }
@@ -470,7 +466,6 @@ body.lang-en .v-plan .pt-act { font-size: var(--t-label); }
   .v-plan .pt-acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .v-plan .pt-act:nth-child(3) { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--rule); margin-top: 0; }
 }
-body.is-ruby .tl-item .tl-say ruby { white-space: nowrap; }   /* a ruby word stays whole; the gaps between words are the readings' */
 /* the first visit: a hint of the tab (a bare road, one line), then two questions in the card's place */
 .v-plan .pt-intro { margin: var(--s-2) 0 var(--s-6); }
 .v-plan .pt-intro-svg { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 0 var(--s-4); overflow: visible; }
@@ -631,6 +626,12 @@ body.lang-en .v-plan .pi-t.is-sign { font-size: 11px; }
 .tl-item .tl-dr-row > dt { font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); line-height: var(--lh-ui); letter-spacing: var(--ls-label); color: var(--ink-3); }
 .tl-item .tl-dr-row > dd { margin: 0; font-size: var(--t-meta); line-height: var(--lh-meta); letter-spacing: var(--ls-body); color: var(--ink); text-wrap: pretty; }
 .tl-item .tl-say { padding: var(--s-1) var(--s-3); border-left: 2px solid var(--ink); font-family: var(--font-display); font-weight: 500; }
+/* VN edition: the page a fact was checked on (data/timeline.js src / src2) — small, under the drawer's lines */
+.tl-item .tl-dr-src > dd { display: grid; gap: var(--s-1); font-size: var(--t-label); line-height: var(--lh-ui); }
+.tl-item .tl-src { display: block; min-width: 0; }
+.tl-item .tl-src-a { color: var(--ink-2); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.tl-item .tl-src-a:hover { color: var(--ink); }
+.tl-item .tl-src-d { display: block; color: var(--ink-3); }
 .tl-item .tl-who { display: inline-block; padding: 2px 8px; box-shadow: inset 0 0 0 1.5px var(--ink); font-family: var(--font-display); font-weight: 700; font-size: var(--t-label); line-height: 1.5; letter-spacing: var(--ls-label); }
 .tl-item .tl-dr-links { margin: 0; padding: 0; }
 .tl-item .tl-states { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-4); margin: 0; }

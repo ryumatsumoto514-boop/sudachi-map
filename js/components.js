@@ -15,7 +15,7 @@
   SM.ui = SM.ui || {};
 
   /* ---------- guards (core may load first; never assume) ---------- */
-  function lang() { try { return SM.lang ? SM.lang() : 'ja'; } catch (e) { return 'ja'; } }
+  function lang() { try { return SM.lang ? SM.lang() : 'vi'; } catch (e) { return 'vi'; } }
   function en() { return lang() === 'en'; }
   function esc(s) {
     if (SM.esc) return SM.esc(s);
@@ -27,13 +27,13 @@
     if (o == null) return '';
     if (SM.L) return SM.L(o);
     if (typeof o === 'string') return o;
-    return o[lang()] || o.ja || '';
+    return o[lang()] || o.en || '';
   }
   var LOCAL = {};
   function t(key, vars) {
     var s;
     if (SM.t) { s = SM.t(key, vars); if (s && s !== key) return s; }
-    var e = LOCAL[key]; s = e ? (e[lang()] || e.ja) : key;
+    var e = LOCAL[key]; s = e ? (e[lang()] || e.en) : key;
     if (vars) s = s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
     return s;
   }
@@ -48,81 +48,94 @@
   /* ---------- strings ---------- */
   var STR = {
     // F22: one verb for one action — 保存 (it lands on やること; the title and the toast say so)
-    'ui.save': { ja: '保存', en: 'Save' },
-    'ui.saved': { ja: '保存ずみ', en: 'Saved' },
-    'ui.saveHint': { ja: '保存（やることに入ります）', en: 'Save (adds it to your to-do list)' },
-    'ui.amount': { ja: 'もらえる・使える', en: 'What you get' },
-    'ui.amountMore': { ja: 'ほか', en: 'and more' },
-    'ui.repay.none': { ja: '返さなくていい', en: 'No need to pay back' },
-    'ui.repay.conditional': { ja: '条件しだいで返済なし', en: 'May not need to pay back' },
-    'ui.repay.yes': { ja: 'あとで返す', en: 'Pay back later' },
-    'ui.kind.service': { ja: '相談・サポート', en: 'Support' },
-    'ui.kind.hotline': { ja: '相談窓口', en: 'Helpline' },
-    'ui.kind.procedure': { ja: '手続き', en: 'Paperwork' },
-    'ui.kind.housing': { ja: '住まい', en: 'Housing' },
-    'ui.kind.place': { ja: '居場所', en: 'Drop-in place' },
-    'ui.kind.grant': { ja: '返さなくていい', en: 'Grant' },
-    'ui.kind.loan': { ja: '貸付', en: 'Loan' },
-    'ui.basis.national': { ja: '国の制度', en: 'National' },
-    'ui.basis.tokyo': { ja: '東京都', en: 'Tokyo' },
-    'ui.basis.pref': { ja: '県の制度', en: 'Prefecture' },
-    'ui.basis.local': { ja: '区市町村', en: 'Local' },
-    'ui.basis.npo': { ja: '民間の団体', en: 'Nonprofit' },
-    'ui.right': { ja: '申請は権利', en: 'Your right' },
-    'ui.always': { ja: 'いつでも', en: 'Anytime' },
-    'ui.deadline': { ja: '締切あり', en: 'Has a deadline' },
-    'ui.months': { ja: '申込 {m}', en: 'Apply: {m}' },
-    'ui.before': { ja: '巣立つ{n}か月前まで', en: '{n} mo. before leaving' },
-    'ui.after': { ja: '巣立って{n}か月以内', en: 'Within {n} mo. after leaving' },
-    'ui.atleave': { ja: '巣立つころ', en: 'Around leaving' },
-    'ui.why': { ja: 'あなたに合いそうな理由', en: 'Why this is shown' },
-    'ui.whyShort': { ja: '理由', en: 'Why' },
-    'ui.fact.repay': { ja: '返済', en: 'Repay' },
-    'ui.fact.apply': { ja: '申込', en: 'Apply' },
-    'ui.fact.when': { ja: '期限', en: 'When' },
-    'ui.fact.kind': { ja: '種類', en: 'Type' },
-    'ui.careOnly': { ja: '施設や里親家庭で育った人向け', en: 'For people who grew up in care' },
-    'ui.step': { ja: '{n} / {total}', en: '{n} of {total}' },
-    'ui.call': { ja: '電話する', en: 'Call' },
-    'ui.phone': { ja: '電話', en: 'Phone' },
-    'ui.line': { ja: 'LINEで相談', en: 'Chat on LINE' },
-    'ui.chat': { ja: 'チャットで相談', en: 'Online chat' },
-    'ui.web': { ja: '公式ページ', en: 'Official page' },
-    'ui.hours': { ja: '受付時間', en: 'Hours' },
-    'ui.free': { ja: '無料', en: 'Free' },
-    'ui.more': { ja: 'もっと見る', en: 'See all' },
-    'ui.details': { ja: 'くわしく', en: 'Details' },
-    'ui.detailsClose': { ja: 'とじる', en: 'Close' },
-    'ui.tag.grant': { ja: '返さなくていい', en: 'No payback' },
-    'ui.tag.loan': { ja: 'あとで返す', en: 'Pay back later' },
-    'ui.tag.cond': { ja: '返済なしの場合も', en: 'May be forgiven' },
-    'ui.tag.deadline': { ja: '締切 {v}', en: 'Due {v}' },
-    'ui.tag.deadlineAny': { ja: '締切あり', en: 'Deadline' },
-    'ui.tag.free': { ja: '無料', en: 'Free' },
-    'ui.tag.h24': { ja: '24時間', en: '24h' },
-    'ui.tag.always': { ja: 'いつでも', en: 'Anytime' },
-    'ui.tag.right': { ja: '申請は権利', en: 'Your right' },
-    'ui.progress': { ja: '進みぐあい', en: 'Progress' }
+    'ui.save': { en: 'Save', vi: 'Lưu' },
+    'ui.saved': { en: 'Saved', vi: 'Đã lưu' },
+    'ui.saveHint': { en: 'Save (adds it to your to-do list)', vi: 'Lưu (thêm vào Việc cần làm)' },
+    'ui.amount': { en: 'What you get', vi: 'Bạn nhận được' },
+    'ui.amountMore': { en: 'and more', vi: 'và hơn nữa' },
+    'ui.repay.none': { en: 'No need to pay back', vi: 'Không phải trả lại' },
+    'ui.repay.conditional': { en: 'May not need to pay back', vi: 'Có thể không phải trả' },
+    'ui.repay.yes': { en: 'Pay back later', vi: 'Trả lại sau' },
+    'ui.kind.service': { en: 'Support', vi: 'Hỗ trợ' },
+    'ui.kind.hotline': { en: 'Helpline', vi: 'Đường dây hỗ trợ' },
+    'ui.kind.procedure': { en: 'Paperwork', vi: 'Giấy tờ' },
+    'ui.kind.housing': { en: 'Housing', vi: 'Nhà ở' },
+    'ui.kind.place': { en: 'Drop-in place', vi: 'Nơi sinh hoạt' },
+    'ui.kind.grant': { en: 'Grant', vi: 'Không phải trả lại' },
+    'ui.kind.loan': { en: 'Loan', vi: 'Vay' },
+    'ui.basis.national': { en: 'National', vi: 'Nhà nước' },
+    'ui.basis.tokyo': { en: 'City', vi: 'Thành phố' },
+    'ui.basis.pref': { en: 'Province', vi: 'Tỉnh, thành phố' },
+    'ui.basis.local': { en: 'Local', vi: 'Địa phương' },
+    'ui.basis.npo': { en: 'Non-profit', vi: 'Tổ chức phi lợi nhuận' },
+    'ui.right': { en: 'Your right', vi: 'Quyền của bạn' },
+    'ui.always': { en: 'Anytime', vi: 'Bất cứ lúc nào' },
+    'ui.deadline': { en: 'Has a deadline', vi: 'Có hạn chót' },
+    'ui.months': { en: 'Apply: {m}', vi: 'Nộp đơn: {m}' },
+    'ui.before': { en: '{n} mo. before leaving', vi: '{n} tháng trước khi rời' },
+    'ui.after': { en: 'Within {n} mo. after leaving', vi: 'Trong {n} tháng sau khi rời' },
+    'ui.atleave': { en: 'Around leaving', vi: 'Khoảng lúc rời đi' },
+    'ui.why': { en: 'Why this is shown', vi: 'Vì sao bạn thấy mục này' },
+    'ui.whyShort': { en: 'Why', vi: 'Vì sao' },
+    'ui.fact.repay': { en: 'Repay', vi: 'Trả lại' },
+    'ui.fact.apply': { en: 'Apply', vi: 'Nộp đơn' },
+    'ui.fact.when': { en: 'When', vi: 'Khi nào' },
+    'ui.fact.kind': { en: 'Type', vi: 'Loại' },
+    'ui.careOnly': { en: 'For young people who grew up in care', vi: 'Dành cho bạn lớn lên ở trung tâm, mái ấm hoặc gia đình nhận chăm sóc' },
+    'ui.step': { en: '{n} of {total}', vi: '{n} / {total}' },
+    'ui.call': { en: 'Call', vi: 'Gọi' },
+    'ui.phone': { en: 'Phone', vi: 'Điện thoại' },
+    'ui.line': { en: 'Chat on Zalo', vi: 'Nhắn qua Zalo' },
+    'ui.chat': { en: 'Online chat', vi: 'Trò chuyện trực tuyến' },
+    'ui.web': { en: 'Official page', vi: 'Trang chính thức' },
+    'ui.hours': { en: 'Hours', vi: 'Giờ làm việc' },
+    'ui.free': { en: 'Free', vi: 'Miễn phí' },
+    'ui.more': { en: 'See all', vi: 'Xem tất cả' },
+    'ui.details': { en: 'Details', vi: 'Xem thêm' },
+    'ui.detailsClose': { en: 'Close', vi: 'Thu gọn' },
+    'ui.tag.grant': { en: 'No payback', vi: 'Không phải trả' },
+    'ui.tag.loan': { en: 'Pay back later', vi: 'Trả lại sau' },
+    'ui.tag.cond': { en: 'May be forgiven', vi: 'Có thể được miễn trả' },
+    'ui.tag.deadline': { en: 'Due {v}', vi: 'Hạn {v}' },
+    'ui.tag.deadlineAny': { en: 'Deadline', vi: 'Có hạn chót' },
+    'ui.tag.free': { en: 'Free', vi: 'Miễn phí' },
+    'ui.tag.h24': { en: '24h', vi: '24/7' },
+    'ui.tag.always': { en: 'Anytime', vi: 'Bất cứ lúc nào' },
+    'ui.tag.right': { en: 'Your right', vi: 'Quyền của bạn' },
+    'ui.progress': { en: 'Progress', vi: 'Tiến độ' },
+    'ui.on': { en: 'On', vi: 'Bật' },
+    'ui.off': { en: 'Off', vi: 'Tắt' },
+    'ui.close': { en: 'Close', vi: 'Đóng' },
+    'ui.of': { en: ' of ', vi: ' / ' }
   };
   LOCAL = STR;
   if (SM.strings) { try { SM.strings(STR); } catch (e) { /* ignore */ } }
 
   /* ---------- categories ----------
-     mark = the one-kanji station-numbering mark; reading = its ふりがな (shown with ふりがな on).
-     icon/tone kept for v2 callers. */
+     The station sign of each category is a short WORD (Vietnam edition): mark = that word in the current language
+     (SPEC-vn §3 glossary), letter = its first letter (for boxes too small for a word, e.g. map pins).
+     name = the category's label {en, vi}; en / vi = the same as plain strings. ja is kept as a getter that returns
+     the current language's label, so older callers (c.ja) never show undefined. icon/tone kept for v2 callers. */
+  function cat(key, name, markW, icon0, hint) {
+    var c = { key: key, name: name, en: name.en, vi: name.vi, markWord: markW, icon: icon0, tone: key, hint: hint, reading: '' };
+    Object.defineProperty(c, 'mark', { enumerable: true, get: function () { return L(markW); } });
+    Object.defineProperty(c, 'letter', { enumerable: true, get: function () { return L(markW).charAt(0).toUpperCase(); } });
+    Object.defineProperty(c, 'ja', { enumerable: false, get: function () { return L(name); } });
+    return c;
+  }
   SM.CATS = {
-    housing:    { key: 'housing',    ja: '住まい',     en: 'Housing',         mark: '住', reading: 'すまい',   letter: 'H', icon: 'home',     tone: 'housing',
-                  hint: { ja: '家・部屋・保証人', en: 'Home, room, guarantor' } },
-    money:      { key: 'money',      ja: 'お金',       en: 'Money',           mark: '金', reading: 'おかね',   letter: 'M', icon: 'money',    tone: 'money',
-                  hint: { ja: '生活費・給付・貸付', en: 'Living costs, grants, loans' } },
-    education:  { key: 'education',  ja: '進学',       en: 'School',          mark: '学', reading: 'まなぶ',   letter: 'S', icon: 'school',   tone: 'education',
-                  hint: { ja: '高校・大学・専門学校・奨学金', en: 'High school, college, scholarships' } },
-    work:       { key: 'work',       ja: '仕事',       en: 'Work',            mark: '働', reading: 'はたらく', letter: 'W', icon: 'briefcase', tone: 'work',
-                  hint: { ja: 'しごと探し・職場の悩み', en: 'Finding work, problems at work' } },
-    procedures: { key: 'procedures', ja: '手続き',     en: 'Paperwork',       mark: '手', reading: 'てつづき', letter: 'P', icon: 'document', tone: 'procedures',
-                  hint: { ja: '住民票・保険・年金', en: 'Residence, insurance, pension' } },
-    consult:    { key: 'consult',    ja: '相談・こころ', en: 'Talk to someone', mark: '話', reading: 'そうだん', letter: 'T', icon: 'line',     tone: 'consult',
-                  hint: { ja: 'だれかに話したい', en: 'When you want to talk' } }
+    housing: cat('housing', { en: 'Housing', vi: 'Nhà ở' }, { en: 'Home', vi: 'Nhà ở' }, 'home',
+      { en: 'A place to live, a room, rent', vi: 'Chỗ ở, phòng trọ, tiền thuê nhà' }),
+    money: cat('money', { en: 'Money', vi: 'Tiền' }, { en: 'Money', vi: 'Tiền' }, 'money',
+      { en: 'Living costs, allowances, loans', vi: 'Tiền sinh hoạt, trợ cấp, vay vốn' }),
+    education: cat('education', { en: 'Study', vi: 'Học tập' }, { en: 'Study', vi: 'Học tập' }, 'school',
+      { en: 'School, vocational training, scholarships', vi: 'Đi học, học nghề, học bổng' }),
+    work: cat('work', { en: 'Work', vi: 'Việc làm' }, { en: 'Work', vi: 'Việc làm' }, 'briefcase',
+      { en: 'Finding a job, problems at work', vi: 'Tìm việc, khó khăn ở chỗ làm' }),
+    procedures: cat('procedures', { en: 'Papers', vi: 'Giấy tờ' }, { en: 'Papers', vi: 'Giấy tờ' }, 'document',
+      { en: 'ID card, residence, health insurance', vi: 'Căn cước, cư trú, bảo hiểm y tế' }),
+    consult: cat('consult', { en: 'Talk to someone', vi: 'Trò chuyện' }, { en: 'Talk', vi: 'Trò chuyện' }, 'line',
+      { en: 'When you want to talk', vi: 'Khi bạn muốn có người lắng nghe' })
   };
   SM.CAT_ORDER = ['housing', 'money', 'education', 'work', 'procedures', 'consult'];
 
@@ -244,24 +257,26 @@
   function monthsText(months, isEn) {
     var runs = monthRuns(months);
     if (!runs.length) return '';
+    if (isEn === undefined) isEn = en();
+    // vi: tháng 4 · tháng 4–6 · cả năm · 4 lần/năm (Vietnamese months are numbered)
     var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     if (runs.length === 1) {
       var r = runs[0];
-      if (r[0] === r[1]) return isEn ? M[r[0] - 1] : r[0] + '月';
-      if (r[1] === r[0] - 1 || (r[0] === 1 && r[1] === 12)) return isEn ? 'All year' : '1年中';
-      return isEn ? M[r[0] - 1] + '–' + M[r[1] - 1] : r[0] + '月〜' + r[1] + '月';
+      if (r[0] === r[1]) return isEn ? M[r[0] - 1] : 'tháng ' + r[0];
+      if (r[1] === r[0] - 1 || (r[0] === 1 && r[1] === 12)) return isEn ? 'All year' : 'cả năm';
+      return isEn ? M[r[0] - 1] + '–' + M[r[1] - 1] : 'tháng ' + r[0] + '–' + r[1];
     }
-    if (runs.length > 3) return isEn ? runs.length + '×/year' : '年' + runs.length + '回';
-    return runs.map(function (r) {
-      if (r[0] === r[1]) return isEn ? M[r[0] - 1] : r[0] + '月';
-      return isEn ? M[r[0] - 1] + '–' + M[r[1] - 1] : r[0] + '〜' + r[1] + '月';
-    }).join(isEn ? ', ' : '・');
+    if (runs.length > 3) return isEn ? runs.length + '×/year' : runs.length + ' lần/năm';
+    return (isEn ? '' : 'tháng ') + runs.map(function (r) {
+      if (r[0] === r[1]) return isEn ? M[r[0] - 1] : String(r[0]);
+      return isEn ? M[r[0] - 1] + '–' + M[r[1] - 1] : r[0] + '–' + r[1];
+    }).join(', ');
   }
   /* break chances where the script changes (よこはま若者|サポートステーション) and before a bracket: a name wider than its
      column breaks between words, never inside a katakana word (auto-phrase + overflow-wrap would cut it anywhere).
      Takes and returns escaped HTML; English text has no such boundaries, so it is unchanged. */
   SM.ui.wbrJa = function (html) {
-    if (en()) return String(html);
+    if (SM.latin ? SM.latin() : true) return String(html);   // Vietnam edition: Latin script only
     return String(html).replace(/([\u3041-\u309f\u4e00-\u9fff々])(?=[\u30a1-\u30fa\u30fc])|([\u30a1-\u30fa\u30fc])(?=[\u4e00-\u9fff々])|(?=[（(])/g, function (m) { return m + '<wbr>'; });
   };
   SM.ui.monthRuns = monthRuns;
@@ -355,11 +370,11 @@
     if (size && typeof size === 'object') { o = size; size = o.size; }
     o = o || {};
     var c = SM.CATS[cat] || SM.CATS.procedures;
-    var lab = o.label ? '<span class="cat-name">' + esc(en() ? c.en : c.ja) + '</span>' : '';
+    var lab = o.label ? '<span class="cat-name">' + esc(L(c.name)) + '</span>' : '';
     var vt = o.hero ? ' data-vt-hero="cat"' : o.vt ? ' data-vt="cat"' : '';
     return '<span class="cat-icon cat-' + esc(c.key) + (size ? ' is-' + esc(size) : '') + (o.label ? ' has-label' : '') + (o.reading ? ' has-reading' : '') + '">' +
-      '<span class="cat-stack" aria-hidden="true" data-noruby><span class="cat-mark"' + vt + '>' + c.mark + '</span>' +
-      '<span class="cat-reading">' + esc(c.reading) + '</span></span>' + lab + '</span>';
+      '<span class="cat-stack" aria-hidden="true"><span class="cat-mark"' + vt + ' data-letter="' + esc(c.letter) + '">' + esc(c.mark) + '</span></span>' +
+      lab + '</span>';
   };
   SM.ui.catMark = SM.ui.catIcon;
 
@@ -369,7 +384,7 @@
     var ps = (SM.data && SM.data.programs) || [], tv = SM.tokyoVersion || {};
     return ps.filter(function (p) { return p && p.id && !tv[p.id]; }).length;
   };
-  SM.ui.catLabel = function (cat) { var c = SM.CATS[cat]; return c ? (en() ? c.en : c.ja) : ''; };
+  SM.ui.catLabel = function (cat) { var c = SM.CATS[cat]; return c ? L(c.name) : ''; };
 
   /* num(value, unit?, {style: 'hero'|'xl'|'l'|'inline' (default), count, countSeen, cls})
      A number set in Plex 700 with its unit small (222件 · あと165日). count: true lets SM.motion roll it
@@ -389,14 +404,16 @@
   function whyText(why) {
     if (!why) return '';
     if (!Array.isArray(why)) why = [why];
-    return why.map(function (w) { return L(w); }).filter(Boolean).join(en() ? ' · ' : '・');
+    return why.map(function (w) { return L(w); }).filter(Boolean).join(' · ');
   }
 
-  /* normAmount(s): one way to write money. A bare group of 4+ digits that is money (2万7400円, 7400円) gets its
-     thousands separators (2万7,400円); years and other counts (2026年度) are left alone. */
+  /* normAmount(s): one way to write money. A bare group of 4+ digits that is money (5000000 ₫, 7400 VND) gets its
+     thousands separators in the reader's style (5.000.000 ₫ in Vietnamese, 5,000,000 VND in English); years and
+     other counts (2026) are left alone. */
   function normAmount(s) {
-    return String(s == null ? '' : s).replace(/(^|[^0-9０-９,，.．])([0-9]{4,})(?![0-9,，.．])(?=\s*[万円千億])/g, function (m, pre, d) {
-      return pre + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var sep = SM.lang && SM.lang() === 'en' ? ',' : '.';
+    return String(s == null ? '' : s).replace(/(^|[^0-9,.])([0-9]{4,})(?![0-9,.])(?=\s*(?:₫|đồng|VND))/g, function (m, pre, d) {
+      return pre + d.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
     });
   }
   SM.ui.normAmount = normAmount;
@@ -405,7 +422,10 @@
      Only a number that IS money or a count is enlarged: digits followed by 円 万 千 億 件 日 % (or a range to one,
      30〜80%). Years, ages, months and times (2026年度, 18歳, 3か月, 4月1日, 1回30分) stay at text size.
      Each compound number (年45万7,200円 → "45万7,200円") is grouped so it never breaks across lines. */
-  var AMT_RE = /[0-9０-９][0-9０-９,，.．]*(?:[万千億](?:[0-9０-９][0-9０-９,，.．]*)?)*(?:\s*[〜~～\-–]\s*[0-9０-９][0-9０-９,，.．]*(?:[万千億](?:[0-9０-９][0-9０-９,，.．]*)?)*)?(?:円|件|%|％|日(?!本))?/g;
+  /* Vietnam edition: an amount is digits (5.000.000 · 5,000,000 · 1,5) with an optional range, an optional scale word
+     (triệu · nghìn · ngàn · tỷ · million · M · K) and a currency or percent (₫ · đồng · VND · %). Only a number
+     carrying a scale word, a currency or % is set big; years, ages and dates stay at text size. */
+  var AMT_RE = /[0-9][0-9.,]*(?:\s*[–\-~]\s*[0-9][0-9.,]*)?(?:\s*(?:triệu|nghìn|ngàn|tỷ|million|billion|M|K|B)(?![A-Za-zÀ-ỹ]))?(?:\s*(?:₫|đồng|VND|%)(?![A-Za-zÀ-ỹ]))?/g;
   function amountHtml(s) {
     s = normAmount(s);
     var out = '', last = 0, m;
@@ -415,11 +435,10 @@
       if (!g) { AMT_RE.lastIndex++; continue; }
       AMT_RE.lastIndex = m.index + g.length;
       // money or a count carries its unit inside the match; a day after a month is a date (4月1日), not a count
-      var money = /[万千億円件%％]/.test(g) ||
-        (/日$/.test(g) && s.charAt(m.index - 1) !== '月' && !/^(あたり|ごと|に)/.test(s.slice(m.index + g.length)));
+      var money = /(₫|đồng|VND|%|triệu|nghìn|ngàn|tỷ|million|billion|[0-9]\s*[MKB])$/.test(g);
       out += esc(s.slice(last, m.index));
       out += money ?
-        '<span class="amt-g">' + esc(g).replace(/([0-9０-９][0-9０-９,，.．]*)/g, '<b class="amt-n">$1</b>') + '</span>' :
+        '<span class="amt-g">' + esc(g).replace(/([0-9][0-9.,]*)/g, '<b class="amt-n">$1</b>') + '</span>' :
         esc(g);
       last = m.index + g.length;
     }
@@ -434,7 +453,7 @@
      年11万8,800円）を国が学校に払う) the row reads label + that amount: 「授業料 年11万8,800円」.
      more: true when something was left for the program page. */
   var AMT_JA = /(?:(?:月|年|1日|1回)\s*)?(?:最大\s*)?[0-9０-９][0-9０-９,，.．]*(?:[万千億][0-9０-９,，.．]*)*円(?:まで)?/g;
-  var AMT_EN = /(?:(?:up to|≤)\s*)?¥\s*[0-9][0-9,.]*k?(?:\s*\/\s*(?:month|mo|year|yr))?/g;
+  var AMT_EN = /(?:(?:up to|tối đa|≤)\s*)?[0-9][0-9.,]*(?:\s*(?:triệu|nghìn|ngàn|tỷ|million|M|K))?\s*(?:₫|đồng|VND)(?:\s*\/\s*(?:tháng|năm|month|mo|year|yr))?/g;
   function lastAmount(s, ja) { var m = String(s).match(ja ? AMT_JA : AMT_EN); return m ? m[m.length - 1].trim() : ''; }
   // the text with everything inside （ ）/( ) blanked out (same length), so a search only sees the top level
   function topLevel(s) {
@@ -452,7 +471,7 @@
     if (!s) return { text: '', more: false };
     var more = false;
     var ja = /[\u3040-\u30ff\u3400-\u9fff]/.test(s);
-    var hasAmt = ja ? /[0-9０-９][0-9０-９,，.．]*\s*[万千億円%％]/ : /¥\s*[0-9]|[0-9]\s*%/;
+    var hasAmt = ja ? /[0-9０-９][0-9０-９,，.．]*\s*[万千億円%％]/ : /[0-9]\s*(?:₫|đồng|VND|%|triệu|nghìn|tỷ|million|M\b)/;
     // the first point of a list, or the first sentence (top level only: a ； inside （ ） is part of the aside)
     var cut = topLevel(s).search(ja ? /\s*[／。]/ : s.length > 40 ? /\s+\/\s+|;\s+|\.\s+/ : /\s+\/\s+|\.\s+/);
     if (cut > 0) { s = s.slice(0, cut); more = true; }
@@ -466,7 +485,7 @@
       var label = ja ? bare.split(/の(?:分|額|一部)|[をがはに、]/)[0].trim() : bare.replace(/^(?:covers|pays?|your)\s+/i, '').trim();
       if (amt && label && label.length <= (ja ? 8 : 20)) {
         if (!ja) {
-          if (/\bcap/i.test(inner) && !/up to|≤/.test(amt)) amt = 'up to ' + amt;
+          if (/\bcap|tối đa/i.test(inner) && !/up to|tối đa|≤/.test(amt)) amt = SM.tx ? SM.tx('up to ', 'tối đa ') + amt : 'up to ' + amt;
           label = label.charAt(0).toUpperCase() + label.slice(1);
         }
         s = label + ' ' + amt; more = true;
@@ -545,7 +564,7 @@
     var x = deadlineInfo(d);
     if (!x || x.tone !== 'deadline') return null;
     var v = factSplit(x.value).head;
-    return v.length > (en() ? 18 : 10) ? null : v;
+    return v.length > 20 ? null : v;
   }
   SM.ui.programFacts = function (p, o) {
     o = o || {};
@@ -560,8 +579,9 @@
     if (di && di.tone === 'deadline' && typeof (p.deadline || {}).leaveMonths !== 'number') add('deadline', shortDeadline(p.deadline));
     var c = p.contact || {};
     var hours = L(c.hours) || '';
-    if (/24\s*時間|24\s*h|24 hours/i.test(hours)) add('h24');
-    if (c.phone && /^0120|^0800/.test(String(c.phone).replace(/\D/g, ''))) add('free');
+    if (/24\s*\/\s*7|24\s*h|24 hours|24 giờ/i.test(hours)) add('h24');
+    // Vietnam: 1800 numbers are toll-free (1900 numbers are charged)
+    if (c.phone && /^1800/.test(String(c.phone).replace(/\D/g, ''))) add('free');
     if (p.right) add('right');
     return out.slice(0, o.max || 3);
   };
@@ -798,7 +818,7 @@
       for (var i = 1; i <= total; i++) track += '<span class="progress-seg' + (i < step ? ' is-done' : i === step ? ' is-current' : '') + '"></span>';
     }
     var numHtml = custom ? esc(lbl) :
-      '<b class="progress-n">' + step + '</b><span class="of">' + (en() ? ' of ' : ' / ') + total + '</span>';
+      '<b class="progress-n">' + step + '</b><span class="of">' + t('ui.of') + total + '</span>';
     var pre = o.prefix ? '<span class="progress-k">' + esc(L(o.prefix)) + '</span>' : '';
     return '<div class="progress' + (o.style === 'bar' ? ' is-bar' : '') + '">' +
       '<div class="progress-track" role="progressbar" aria-label="' + esc(o.prefix ? L(o.prefix) : t('ui.progress')) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + step + '" aria-valuetext="' + esc(lbl) + '" style="--step:' + step + ';--total:' + total + ';--p:' + (step / total).toFixed(4) + '">' + track + '</div>' +
@@ -904,7 +924,7 @@
     return '<label class="switch-row"><span class="switch-text"><b>' + esc(L(label)) + '</b>' + (o.sub ? '<small>' + esc(L(o.sub)) + '</small>' : '') + '</span>' +
       '<input type="checkbox" class="switch" role="switch"' + (o.id ? ' id="' + esc(o.id) + '"' : '') + (o.checked ? ' checked' : '') + (o.act ? ' data-act="' + esc(o.act) + '"' : '') + attrs(o.attrs) + '>' +
       // F45: オン / オフ in words beside the switch (base.css draws it from the checkbox state)
-      '<span class="switch-state" aria-hidden="true" data-on="' + (en() ? 'On' : 'オン') + '" data-off="' + (en() ? 'Off' : 'オフ') + '"></span></label>';
+      '<span class="switch-state" aria-hidden="true" data-on="' + esc(t('ui.on')) + '" data-off="' + esc(t('ui.off')) + '"></span></label>';
   };
 
   /* marker(text) — 蛍光ペン highlight for the ONE key phrase on a screen */
@@ -913,7 +933,7 @@
   /* sheetFrame(bodyHtml, {title, foot}) — optional helper for core's SM.sheet */
   SM.ui.sheetFrame = function (body, o) {
     o = o || {};
-    var close = en() ? 'Close' : '閉じる';
+    var close = esc(t('ui.close'));
     return '<div class="sheet-handle" aria-hidden="true"></div>' +
       '<div class="sheet-head"><h2 class="sheet-title" id="sheet-title">' + esc(L(o.title || '')) + '</h2>' +
       '<button type="button" class="icon-btn sheet-close" data-act="sheet-close" aria-label="' + close + '">' + icon('close') + '</button></div>' +
@@ -960,93 +980,4 @@
     }
   })();
 
-  /* ふりがな typesetting for the 中学生 mode, run right after core's SM.fitRuby on the same roots.
-     - A reading wider than its kanji overhangs a neighbouring kana by up to half a character (0.5em of the base)
-       instead of opening a gap inside the phrase (「領収書　は」). Never over kanji (that is another word's
-       reading), never past the start or end of a line, and the kanji themselves are never spaced out.
-     - Small labels (12px and under: eyebrows, meta) show no reading: there the ruby breaks the label box and the
-       screen's title carries the reading. Tags and chips are never annotated (data-noruby above; base.css hides
-       readings in view-made tags). Layout reads first, then writes, then one line check. */
-  (function () {
-    if (!SM.fitRuby || SM.fitRuby.typeset) return;
-    var core = SM.fitRuby;
-    var KANA = /[\u3041-\u3096\u309d\u309e\u30a1-\u30fa\u30fc-\u30fe]/;
-    function blockOf(el, root) {
-      var box = el.parentElement;
-      while (box && box !== root && /^inline/.test(getComputedStyle(box).display)) box = box.parentElement;
-      return box || root;
-    }
-    function textWalker(box) {
-      return document.createTreeWalker(box, NodeFilter.SHOW_TEXT, {
-        acceptNode: function (n) { var p = n.parentNode && n.parentNode.nodeName; return p === 'RT' || p === 'RP' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
-      });
-    }
-    // the base character beside a ruby: { node, i } when it is kana on the same block, else null
-    function side(base, box, prev) {
-      var w = textWalker(box), n;
-      w.currentNode = base;
-      while ((n = prev ? w.previousNode() : w.nextNode())) {
-        var v = n.nodeValue;
-        if (!v || !/\S/.test(v)) continue;
-        if (n.parentNode && n.parentNode.nodeName === 'RUBY') return null;
-        var i = prev ? v.length - 1 : 0;
-        return KANA.test(v.charAt(i)) ? { node: n, i: i } : null;
-      }
-      return null;
-    }
-    function rectOf(node, i, j) {
-      var rg = document.createRange();
-      rg.setStart(node, i); rg.setEnd(node, j);
-      var rs = rg.getClientRects();
-      return rs.length ? rs[0] : rg.getBoundingClientRect();
-    }
-    function typeset(root) {
-      if (!root || !root.querySelectorAll || !document.body.classList.contains('is-ruby')) return;
-      var list = root.querySelectorAll('ruby:not(.is-long)'), jobs = [], k;
-      // 1. read
-      for (k = 0; k < list.length; k++) {
-        var r = list[k], base = r.firstChild, rt = r.querySelector('rt');
-        if (!rt || !base || base.nodeType !== 3) continue;
-        var cs = getComputedStyle(r), fs = parseFloat(cs.fontSize) || 16;
-        if (fs <= 12.5) { jobs.push({ r: r, off: true }); continue; }
-        // the base's own width: kanji are full-width (1em + tracking). Its layout box cannot tell — the ruby
-        // column stretches the base to the reading's width, which is the gap this pass removes
-        var n = base.nodeValue.length, bw = n * (fs + (parseFloat(cs.letterSpacing) || 0)), tw = rt.getBoundingClientRect().width;
-        var ex = tw - bw;
-        if (ex <= 1) { jobs.push({ r: r, rt: rt, s: 0, e: 0 }); continue; }
-        var box = blockOf(r, root);
-        var ps = side(base, box, true), ns = side(base, box, false);
-        var max = fs * 0.5, s = 0, e = 0;
-        if (ps && ns) { s = e = Math.min(ex / 2, max); }
-        else if (ps) s = Math.min(ex, max);
-        else if (ns) e = Math.min(ex, max);
-        jobs.push({ r: r, rt: rt, base: base, ps: ps, ns: ns, s: s, e: e, rf: parseFloat(getComputedStyle(rt).fontSize) || fs * 0.55 });
-      }
-      // 2. write
-      var em = function (px, rf) { return px ? (-px / rf).toFixed(3) + 'em' : ''; };
-      jobs.forEach(function (j) {
-        if (j.off) { j.r.classList.add('rb-off'); return; }
-        j.r.classList.remove('rb-off');
-        j.rt.style.marginInlineStart = em(j.s, j.rf);
-        j.rt.style.marginInlineEnd = em(j.e, j.rf);
-      });
-      // 3. a reading never hangs past the start or end of a line: drop the side whose kana sits on another line
-      var drop = [];
-      jobs.forEach(function (j) {
-        if (j.off || !(j.s || j.e)) return;
-        var b = rectOf(j.base, 0, 1), half = b.height / 2;
-        if (j.s && Math.abs(rectOf(j.ps.node, j.ps.i, j.ps.i + 1).top - b.top) > half) drop.push([j, 's']);
-        if (j.e) {
-          var be = rectOf(j.base, j.base.nodeValue.length - 1, j.base.nodeValue.length);
-          if (Math.abs(rectOf(j.ns.node, j.ns.i, j.ns.i + 1).top - be.top) > be.height / 2) drop.push([j, 'e']);
-        }
-      });
-      drop.forEach(function (d) { d[0].rt.style[d[1] === 's' ? 'marginInlineStart' : 'marginInlineEnd'] = ''; });
-    }
-    SM.fitRuby = function (root) {
-      core.apply(this, arguments);
-      try { typeset(root); } catch (e) { }
-    };
-    SM.fitRuby.typeset = typeset;
-  })();
 })();

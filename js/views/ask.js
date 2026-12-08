@@ -28,7 +28,7 @@
 
   var esc = function (s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s); };
   var t = function (k, v) { return SM.t ? SM.t(k, v) : k; };
-  var L = function (o) { return SM.L ? SM.L(o) : (o && (o.ja || o)) || ''; };
+  var L = function (o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en || o)) || ''; };
   var en = function () { return SM.lang && SM.lang() === 'en'; };
   var junior = function () { try { return !!(SM.isJunior && SM.isJunior()); } catch (e) { return false; } };
   var ic = function (n, c) { return SM.icon ? SM.icon(n, c) : ''; };
@@ -38,65 +38,75 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'ask.title': { ja: 'きく', en: 'Ask' },
-    'ask.h1': { ja: 'なにに困ってる？', jr: 'なにに困ってる？', en: 'What do you need?' },
-    'ask.sub': { ja: 'ふだんの言葉でOK。調べるのはこのスマホの中だけ。', jr: 'ふだんの言葉でOK。調べるのはこのスマホの中だけ。', en: 'Type it your way. Searched on this phone only.' },
-    'ask.ph': { ja: '例：家賃がはらえない', jr: '例：高校のお金', en: 'e.g. can\'t pay rent' },
-    'ask.label': { ja: '困っていることを入力', en: 'Type what you need' },
-    'ask.clear': { ja: '入力を消す', en: 'Clear' },
-    'ask.try': { ja: 'たとえば', en: 'For example' },
-    'ask.ways': { ja: 'ほかのさがし方', en: 'Other ways to look' },
-    'ask.wayQ': { ja: '6つの質問に答えてさがす', en: 'Answer 6 questions' },
-    'ask.wayCats': { ja: '困りごとから見る', en: 'Browse by need' },
-    'ask.best': { ja: 'いちばん近い答え', en: 'Closest answer' },
-    'ask.near': { ja: '近いものが{n}件あります', en: '{n} close matches' },
-    'ask.read': { ja: '読みとった言葉', en: 'Understood as' },
-    'ask.jump': { ja: '結果の種類', en: 'Kinds of results' },
-    'ask.g.support': { ja: '支援', en: 'Support' },
-    'ask.g.learn': { ja: 'まなぶ', en: 'Learn' },
-    'ask.g.tools': { ja: 'ツール', en: 'Tools' },
-    'ask.g.places': { ja: '窓口', en: 'Places' },
-    'ask.g.tasks': { ja: 'やること', en: 'To-dos' },
-    'ask.unit': { ja: '件', en: '' },
-    'ask.more': { ja: 'ほか{n}件を見る', en: 'Show {n} more' },
-    'ask.less': { ja: 'たたむ', en: 'Show less' },
-    'ask.maybe': { ja: 'もしかして', en: 'Did you mean' },
-    'ask.none': { ja: '見つかりませんでした', en: 'Nothing found' },
-    'ask.noneBody': { ja: 'ちがう言葉にするか、質問に答えてさがしてみて。', en: 'Try other words, or answer a few questions.' },
-    'ask.noneQ': { ja: '質問に答える', en: 'Answer questions' },
-    'ask.sos': { ja: '緊急の連絡先', en: 'Emergency contacts' },
-    'ask.sosAll': { ja: '緊急の連絡先をすべて見る', en: 'See all emergency contacts' },
-    'ask.call': { ja: '電話する', en: 'Call' },
-    'ask.open': { ja: 'くわしく見る', en: 'See details' },
-    'ask.readLesson': { ja: '読む', en: 'Read' },
-    'ask.openTool': { ja: '開く', en: 'Open' },
-    'ask.openMap': { ja: 'マップで見る', en: 'See on the map' },
-    'ask.official': { ja: '公式ページ', en: 'Official page' },
-    'ask.kind.lesson': { ja: 'まなぶ・{n}分', en: 'Lesson · {n} min' },
-    'ask.kind.tool': { ja: 'べんりツール', en: 'Tool' },
-    'ask.kind.place': { ja: '窓口・マップ', en: 'Places · map' },
-    'ask.places': { ja: '{n}か所', en: '{n} places' },
-    'ask.placesK': { ja: 'のっている窓口', en: 'Listed places' },
-    'ask.phoneK': { ja: '電話', en: 'Phone' },
-    'ask.amountK': { ja: 'もらえる・使えるもの', en: 'What you get' },
-    'ask.status': { ja: '「{q}」：{n}件', en: '“{q}”: {n} results' },
-    'ask.statusNone': { ja: '「{q}」：見つかりませんでした', en: '“{q}”: nothing found' },
-    'ask.statusCrisis': { ja: 'いま話せる相談先を先に出しています。', en: 'Places to talk to now are shown first.' },
-    'ask.task.when0': { ja: '巣立つ月', en: 'Leaving month' },
-    'ask.task.before': { ja: '{n}か月前', en: '{n} mo. before' },
-    'ask.task.after': { ja: '巣立って{n}か月', en: '{n} mo. after' },
+    'ask.title': { en: 'Ask', vi: 'Hỏi' },
+    'ask.h1': { en: 'What do you need?', vi: 'Bạn đang cần gì?' },
+    'ask.sub': { en: 'Type it your way. Searched on this phone only — nothing you type is sent anywhere.', vi: 'Cứ gõ theo cách của bạn. Chỉ tìm trong điện thoại này — những gì bạn nhập không được gửi đi đâu cả.' },
+    'ask.ph': { en: 'e.g. can\'t pay rent', vi: 'Ví dụ: không đủ tiền thuê nhà' },
+    'ask.phJr': { en: 'e.g. school fees', vi: 'Ví dụ: tiền học phí' },
+    'ask.label': { en: 'Type what you need', vi: 'Nhập điều bạn đang cần' },
+    'ask.clear': { en: 'Clear', vi: 'Xóa' },
+    'ask.try': { en: 'For example', vi: 'Ví dụ' },
+    'ask.ways': { en: 'Other ways to look', vi: 'Cách tìm khác' },
+    'ask.wayQ': { en: 'Answer 6 questions', vi: 'Trả lời 6 câu hỏi' },
+    'ask.wayCats': { en: 'Browse by need', vi: 'Xem theo nhu cầu' },
+    'ask.best': { en: 'Closest answer', vi: 'Gần nhất với điều bạn hỏi' },
+    'ask.near': { en: '{n} close matches', vi: 'Có {n} kết quả gần giống' },
+    'ask.read': { en: 'Understood as', vi: 'Hiểu là' },
+    'ask.jump': { en: 'Kinds of results', vi: 'Loại kết quả' },
+    'ask.g.support': { en: 'Support', vi: 'Hỗ trợ' },
+    'ask.g.learn': { en: 'Learn', vi: 'Tìm hiểu' },
+    'ask.g.tools': { en: 'Tools', vi: 'Công cụ' },
+    'ask.g.places': { en: 'Places', vi: 'Nơi hỗ trợ' },
+    'ask.g.tasks': { en: 'To-dos', vi: 'Việc cần làm' },
+    'ask.unit': { en: '', vi: '' },
+    'ask.more': { en: 'Show {n} more', vi: 'Xem thêm {n}' },
+    'ask.less': { en: 'Show less', vi: 'Thu gọn' },
+    'ask.maybe': { en: 'Did you mean', vi: 'Có phải bạn muốn tìm' },
+    'ask.none': { en: 'Nothing found', vi: 'Không tìm thấy' },
+    'ask.noneBody': { en: 'Try other words, or answer a few questions.', vi: 'Thử dùng từ khác, hoặc trả lời vài câu hỏi.' },
+    'ask.noneQ': { en: 'Answer questions', vi: 'Trả lời câu hỏi' },
+    'ask.sos': { en: 'Emergency contacts', vi: 'Số khẩn cấp' },
+    'ask.sosAll': { en: 'See all emergency contacts', vi: 'Xem tất cả số khẩn cấp' },
+    'ask.call': { en: 'Call', vi: 'Gọi' },
+    'ask.open': { en: 'See details', vi: 'Xem chi tiết' },
+    'ask.readLesson': { en: 'Read', vi: 'Đọc' },
+    'ask.openTool': { en: 'Open', vi: 'Mở' },
+    'ask.openMap': { en: 'See on the map', vi: 'Xem trên bản đồ' },
+    'ask.official': { en: 'Official page', vi: 'Trang chính thức' },
+    'ask.kind.lesson': { en: 'Lesson · {n} min', vi: 'Bài đọc · {n} phút' },
+    'ask.lessonMin': { en: '{n} min', vi: '{n} phút' },
+    'ask.kind.tool': { en: 'Tool', vi: 'Công cụ' },
+    'ask.kind.place': { en: 'Places · map', vi: 'Nơi hỗ trợ · bản đồ' },
+    'ask.places': { en: '{n} places', vi: '{n} nơi' },
+    'ask.placesK': { en: 'Listed places', vi: 'Nơi có trong danh sách' },
+    'ask.phoneK': { en: 'Phone', vi: 'Điện thoại' },
+    'ask.amountK': { en: 'What you get', vi: 'Bạn nhận được' },
+    'ask.status': { en: '“{q}”: {n} results', vi: '“{q}”: {n} kết quả' },
+    'ask.statusNone': { en: '“{q}”: nothing found', vi: '“{q}”: không tìm thấy' },
+    'ask.statusCrisis': { en: 'Places to talk to now are shown first.', vi: 'Những nơi bạn có thể gọi ngay được hiện trước.' },
+    'ask.task.when0': { en: 'Leaving month', vi: 'Tháng rời tổ' },
+    'ask.task.before': { en: '{n} mo. before', vi: '{n} tháng trước' },
+    'ask.task.after': { en: '{n} mo. after', vi: '{n} tháng sau' },
     // crisis (a): titles by kind, most serious first
-    'ask.cr.life': { ja: 'ひとりで抱えないで。いま話せるところ', jr: 'ひとりでかかえないで。いま話せるところ', en: 'You don\'t have to carry this alone. Talk to someone now' },
-    'ask.cr.danger': { ja: '身の危険があるときは、すぐ電話を', en: 'If you are in danger, call now' },
-    'ask.cr.abuse': { ja: '家のことで苦しいとき、話せるところ', en: 'If home is hurting you, people to talk to' },
-    'ask.cr.nowhere': { ja: '今夜、いる場所がないとき', jr: '家にいられない・帰れないとき', en: 'Nowhere to stay tonight' },
-    'ask.cr.emergency': { ja: '急ぐときは 119・110', en: 'Emergency: 119 / 110' },
-    'ask.cr.distress': { ja: '話を聞いてくれるところ', en: 'People who will listen' },
-    'ask.cr.lead': { ja: 'タップで電話。名前は言わなくて大丈夫。', en: 'Tap to call. You don\'t have to give your name.' },
-    'ask.cr.urgentK': { ja: '命や体があぶないとき', en: 'If your life or body is in danger' },
-    'ask.cr.chat': { ja: 'チャットで相談', en: 'Chat online' },
-    'ask.cr.line': { ja: 'LINEで相談', en: 'Chat on LINE' },
-    'ask.cr.page': { ja: 'くわしく見る', en: 'See details' }
+    'ask.cr.life': { en: 'You don\'t have to carry this alone. Talk to someone now', vi: 'Bạn không phải chịu đựng một mình. Hãy nói chuyện với ai đó ngay' },
+    'ask.cr.danger': { en: 'If you are in danger, call now', vi: 'Nếu bạn đang gặp nguy hiểm, hãy gọi ngay' },
+    'ask.cr.abuse': { en: 'If someone is hurting you, people to talk to', vi: 'Nếu có người đang làm hại bạn, đây là nơi bạn có thể nói' },
+    'ask.cr.nowhere': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
+    'ask.cr.emergency': { en: 'Emergency: 113 / 115', vi: 'Khẩn cấp: 113 / 115' },
+    'ask.cr.distress': { en: 'People who will listen', vi: 'Những nơi sẵn sàng lắng nghe bạn' },
+    'ask.cr.lead': { en: 'Tap to call. You don\'t have to give your name.', vi: 'Chạm để gọi. Bạn không cần nói tên.' },
+    'ask.cr.urgentK': { en: 'If your life or body is in danger', vi: 'Khi tính mạng hoặc cơ thể bạn đang gặp nguy hiểm' },
+    'ask.cr.chat': { en: 'Message online', vi: 'Nhắn tin trực tuyến' },
+    'ask.cr.zalo': { en: 'Message on Zalo', vi: 'Nhắn qua Zalo' },
+    'ask.cr.page': { en: 'See details', vi: 'Xem chi tiết' },
+    'ask.cr.113': { en: 'Police', vi: 'Công an' },
+    'ask.cr.113d': { en: 'Violence, someone threatening you, a crime', vi: 'Bị đánh, bị đe dọa, có tội phạm' },
+    'ask.cr.115': { en: 'Ambulance', vi: 'Cấp cứu' },
+    'ask.cr.115d': { en: 'Hurt, ill, or took something dangerous', vi: 'Bị thương, bị ốm nặng, hoặc đã uống thứ nguy hiểm' },
+    'ask.cr.114': { en: 'Fire and rescue', vi: 'Cứu hỏa, cứu nạn' },
+    'ask.cr.114d': { en: 'Fire, trapped, drowning', vi: 'Cháy, bị mắc kẹt, đuối nước' },
+    'ask.cr.111': { en: 'Child protection hotline', vi: 'Tổng đài quốc gia bảo vệ trẻ em' },
+    'ask.cr.111d': { en: 'Free, 24 hours, for anyone under 16 and the adults around them', vi: 'Miễn phí, 24 giờ, cho trẻ em và người lớn xung quanh' }
   });
 
   /* ------------------------------------------------------------------ state (this page only; never stored) */
@@ -139,7 +149,7 @@
   }
   function withKey(html, key) { return html.replace(/^<(\w+)/, '<$1 data-key="' + esc(key) + '"'); }
   function telHref(n) { return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23'); }
-  function isFree(n) { return /^0120|^0800/.test(String(n || '').replace(/\D/g, '')); }
+  function isFree(n) { return /^1800/.test(String(n || '').replace(/\D/g, '')); }
   function progById(id) {
     var P = SM.data.programs || [];
     if (!mem.pIndex || mem.pIndex.n !== P.length) { mem.pIndex = { n: P.length, m: {} }; P.forEach(function (p) { mem.pIndex.m[p.id] = p; }); }
@@ -147,49 +157,90 @@
   }
   function hashFor(q) { return q ? '#/ask/' + encodeURIComponent(q) : '#/ask'; }
   function onAsk() { return !!(SM.route && SM.route.name === 'ask' && document.getElementById('ask-q')); }
-  function quote(q) { return en() ? '“' + q + '”' : '「' + q + '」'; }
+  function quote(q) { return '“' + q + '”'; }
 
   /* ------------------------------------------------------------------ (a) crisis first */
   var CR_TITLE = { suicide: 'life', selfharm: 'life', violence: 'danger', sexual: 'danger', abuse: 'abuse', emergency: 'emergency', nowhere: 'nowhere', distress: 'distress' };
   var CR_RANK = ['suicide', 'selfharm', 'violence', 'sexual', 'emergency', 'abuse', 'nowhere', 'distress'];
+  // which groups of data/sos.js (SPEC-vn §8) answer which kind of crisis words
+  var KIND_GROUPS = { suicide: ['talk', 'danger'], selfharm: ['talk', 'danger'], distress: ['talk'], violence: ['danger', 'abuse'],
+    sexual: ['abuse', 'danger'], abuse: ['abuse', 'danger'], emergency: ['danger'], nowhere: ['home', 'abuse'] };
+  var URGENT_NUMS = ['113', '115', '114'];
+  function sosLinesOf(groups) {
+    var d = (SM.data && SM.data.sos) || {}, out = [];
+    (d.lines || []).forEach(function (l) { if (l && (l.num || l.tel) && groups.indexOf(l.group) !== -1) out.push(l); });
+    return out;
+  }
+  function digits(n) { return String(n || '').replace(/\D/g, ''); }
+  function crRow(o) {
+    var lab = o.name + (o.num ? ' ' + o.num : '') + (o.desc ? '. ' + o.desc : '') + (o.ext ? '. ' + t('core.newtab') : '');
+    return '<li class="sos-li' + (o.urgent ? ' is-urgent' : '') + '" data-key="' + esc(o.key) + '"><a class="sos-row" href="' + esc(o.href) + '"' + (o.ext ? ' target="_blank" rel="noopener"' : '') +
+      ' data-press aria-label="' + esc(lab) + '">' +
+      '<span class="sos-ic" aria-hidden="true">' + ic(o.icon || 'phone') + '</span>' +
+      '<span class="sos-text"><span class="sos-name">' + esc(o.name) + '</span>' +
+      '<span class="sos-num' + (o.act ? ' ask-cr-act' : '') + '" data-noruby>' + esc(o.num || o.act) + '</span>' +
+      (o.desc ? '<span class="' + (o.urgent ? 'sos-desc' : 'sos-hours') + '">' + esc(o.desc) + '</span>' : '') + '</span></a></li>';
+  }
+  function lineRow(l) {
+    var free = l.free === true || (l.free == null && /^1800/.test(digits(l.num))) ? t('ui.free') : '';
+    var desc = [L(l.hours), free].filter(Boolean).join(' · ');
+    return crRow({ key: 'crisis:sos:' + (l.id || digits(l.num)), name: L(l.name), num: l.num, href: telHref(l.tel || l.num), desc: desc });
+  }
+  function progRow(p) {
+    var c = p.contact || {}, name = L(p.name), hours = L(c.hours);
+    var free = c.phone && isFree(c.phone) ? t('ui.free') : '';
+    var desc = [hours, free].filter(Boolean).join(' · '), k = 'crisis:' + p.id;
+    if (c.phone) return crRow({ key: k, name: name, num: c.phone, href: telHref(c.phone), desc: desc });
+    var u = c.chat || c.zalo || c.line;
+    if (u) return crRow({ key: k, name: name, act: t(c.chat ? 'ask.cr.chat' : 'ask.cr.zalo'), href: u, ext: true, icon: 'chat', desc: desc });
+    return crRow({ key: k, name: name, act: t('ask.cr.page'), href: '#/p/' + encodeURIComponent(p.id), icon: 'arrow-right' });
+  }
   function crisisHtml(cr) {
     var kinds = cr.kinds.slice().sort(function (a, b) { return CR_RANK.indexOf(a) - CR_RANK.indexOf(b); });
     var lx = SM.data.lexicon || {}, CI = lx.crisisIds || {}, jr = junior();
-    var ids = [];
+    var a = (SM.state && SM.state.answers) || {};
+    var adult = /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || '');
+    var rows = [], seen = {};
+    function add(num, html) { var d = digits(num); if (d && seen[d]) return; if (d) seen[d] = 1; rows.push(html); }
+    // a child (or a young person who did not say their age) hears 111 first when home or someone hurts them
+    var kid = jr || !adult;
+    var want111 = kid && kinds.some(function (k) { return k === 'abuse' || k === 'sexual' || k === 'violence' || k === 'nowhere'; });
+    var l111 = null;
+    sosLinesOf(['abuse', 'danger', 'talk', 'home']).forEach(function (l) { if (!l111 && digits(l.num) === '111') l111 = l; });
+    if (want111) add('111', l111 ? lineRow(l111) : crRow({ key: 'crisis:111', name: t('ask.cr.111'), num: '111', href: 'tel:111', desc: t('ask.cr.111d') }));
+    // lines from the SOS file, by kind
     kinds.forEach(function (k) {
-      ((jr && CI[k + ':jr']) || CI[k] || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
+      (KIND_GROUPS[k] || ['talk']).forEach(function (g) {
+        sosLinesOf([g]).forEach(function (l) {
+          if (rows.length >= 5 || URGENT_NUMS.indexOf(digits(l.num)) !== -1) return;
+          add(l.num, lineRow(l));
+        });
+      });
     });
-    // v7: lines the person can use where they live (another prefecture's own line drops out; SM.search.route)
-    if (SM.search && SM.search.route) ids = SM.search.route(ids, true);
-    var rows = ids.map(progById).filter(Boolean).slice(0, 4).map(function (p) {
-      var c = p.contact || {}, name = L(p.name), hours = L(c.hours);
-      var free = c.phone && isFree(c.phone) ? t('ui.free') : '';
-      var desc = [hours, free].filter(Boolean).join('・');
-      var href, num, ext = false, lab;
-      if (c.phone) { href = telHref(c.phone); num = c.phone; lab = name + ' ' + c.phone + (desc ? '. ' + desc : ''); }
-      else if (c.chat || c.line) { href = c.chat || c.line; num = t(c.chat ? 'ask.cr.chat' : 'ask.cr.line'); ext = true; lab = name + '. ' + num + (desc ? '. ' + desc : ''); }
-      else { href = '#/p/' + encodeURIComponent(p.id); num = t('ask.cr.page'); lab = name + '. ' + num; }
-      return '<li class="sos-li" data-key="crisis:' + esc(p.id) + '"><a class="sos-row" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') +
-        ' data-press aria-label="' + esc(lab + (ext ? '. ' + t('core.newtab') : '')) + '">' +
-        '<span class="sos-ic" aria-hidden="true">' + ic(c.phone ? 'phone' : ext ? 'line' : 'arrow-right') + '</span>' +
-        '<span class="sos-text"><span class="sos-name">' + esc(name) + '</span>' +
-        '<span class="sos-num' + (c.phone ? '' : ' ask-cr-act') + '" data-noruby>' + esc(num) + '</span>' +
-        (desc ? '<span class="sos-hours">' + esc(desc) + '</span>' : '') + '</span></a></li>';
-    }).join('');
-    var urgentFirst = kinds.some(function (k) { return k === 'violence' || k === 'sexual' || k === 'emergency'; });
+    // nothing in the SOS file answers these words yet: a young person still gets the 24-hour child line
+    if (!rows.length && kid) add('111', l111 ? lineRow(l111) : crRow({ key: 'crisis:111', name: t('ask.cr.111'), num: '111', href: 'tel:111', desc: t('ask.cr.111d') }));
+    // records the lexicon names for these words (lines usable where the person lives)
+    var ids = [];
+    kinds.forEach(function (k) { ((jr && CI[k + ':jr']) || CI[k] || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
+    if (ids.length && SM.search && SM.search.route) ids = SM.search.route(ids, true);
+    ids.map(progById).filter(Boolean).forEach(function (p) {
+      if (rows.length >= 6) return;
+      add((p.contact || {}).phone, progRow(p));
+    });
+    // a child hurt at home hears the child line (111) first; the 113 / 115 / 114 cards follow it
+    var urgentFirst = !want111 && kinds.some(function (k) { return k === 'violence' || k === 'sexual' || k === 'emergency' || k === 'suicide' || k === 'selfharm'; });
     var urgent = function (big) {
       return '<ul class="sos-list ask-cr-urgent' + (big ? ' is-big' : '') + '" aria-label="' + esc(t('ask.cr.urgentK')) + '">' +
-        [['110', 'sos.110'], ['119', 'sos.119']].map(function (u) {
-          return '<li class="sos-li is-urgent"><a class="sos-row" href="tel:' + u[0] + '" data-press aria-label="' + esc(t(u[1]) + ' ' + u[0] + '. ' + t(u[1] + 'd')) + '">' +
-            '<span class="sos-ic" aria-hidden="true">' + ic('phone') + '</span><span class="sos-text"><span class="sos-name">' + esc(t(u[1])) + '</span>' +
-            '<span class="sos-num" data-noruby>' + u[0] + '</span>' + (big ? '<span class="sos-desc">' + esc(t(u[1] + 'd')) + '</span>' : '') + '</span></a></li>';
+        URGENT_NUMS.map(function (n) {
+          return crRow({ key: 'crisis:' + n, name: t('ask.cr.' + n), num: n, href: 'tel:' + n, desc: big ? t('ask.cr.' + n + 'd') : '', urgent: true });
         }).join('') + '</ul>';
     };
+    var list = rows.join('');
     return '<section class="ask-crisis" aria-labelledby="ask-cr-h">' +
       '<h2 class="ask-cr-h" id="ask-cr-h">' + esc(t('ask.cr.' + (CR_TITLE[kinds[0]] || 'distress'))) + '</h2>' +
       '<p class="ask-cr-lead">' + esc(t('ask.cr.lead')) + '</p>' +
       (urgentFirst ? urgent(true) : '') +
-      (rows ? '<ul class="sos-list ask-cr-list">' + rows + '</ul>' : '') +
+      (list ? '<ul class="sos-list ask-cr-list">' + list + '</ul>' : '') +
       (urgentFirst ? '' : '<p class="ask-cr-k">' + esc(t('ask.cr.urgentK')) + '</p>' + urgent(false)) +
       '<button type="button" class="btn btn-sos btn-block ask-cr-all" data-act="sos">' + ic('phone') + '<span>' + esc(t('ask.sosAll')) + '</span></button>' +
     '</section>';
@@ -207,11 +258,11 @@
     if (h.type === 'program') {
       var p = rec, c = p.contact || {};
       mark = SM.ui.catIcon(h.cat, 'lg');
-      kind = [SM.ui.basisLabel ? SM.ui.basisLabel(p) : '', SM.ui.catLabel(h.cat)].filter(Boolean).join('／');
+      kind = [SM.ui.basisLabel ? SM.ui.basisLabel(p) : '', SM.ui.catLabel(h.cat)].filter(Boolean).join(' · ');
       what = SM.ui.factSplit(L(p.summary) || L(p.hook)).head;
       var amt = L(p.amount) ? SM.ui.amountClause(L(p.amount)) : null;
       var call = !!c.phone && (p.kind === 'hotline' || (p.cat || [])[0] === 'consult');
-      if (call) key = '<p class="ask-best-key ask-best-tel"><span class="ask-best-k">' + esc(t('ask.phoneK')) + (isFree(c.phone) ? '・' + esc(t('ui.free')) : '') + '</span><span class="ask-best-num" data-noruby>' + esc(c.phone) + '</span></p>';
+      if (call) key = '<p class="ask-best-key ask-best-tel"><span class="ask-best-k">' + esc(t('ask.phoneK')) + (isFree(c.phone) ? ' · ' + esc(t('ui.free')) : '') + '</span><span class="ask-best-num" data-noruby>' + esc(c.phone) + '</span></p>';
       else if (amt && amt.text) key = '<p class="ask-best-key"><span class="sr-only">' + esc(t('ask.amountK')) + ': </span>' + SM.ui.amountHtml(amt.text) + '</p>';
       key += SM.ui.factTags(p, { max: 2 });
       var web = (p.source && p.source.url) || c.web || '';
@@ -223,7 +274,7 @@
           (web ? SM.ui.button(t('ask.official'), { href: web, variant: 'text', external: true }) : '');
       }
       var saved = false; try { saved = !!(SM.isSaved ? SM.isSaved(p.id) : ((SM.state && SM.state.saved) || []).indexOf(p.id) !== -1); } catch (e) { }
-      save = '<button type="button" class="pcard-save ask-best-save" data-act="save" data-id="' + esc(p.id) + '" aria-pressed="' + saved + '" aria-label="' + esc(t('ui.save') + '：' + title) + '" title="' + esc(t('ui.save')) + '">' + ic(saved ? 'star-fill' : 'star') + '</button>';
+      save = '<button type="button" class="pcard-save ask-best-save" data-act="save" data-id="' + esc(p.id) + '" aria-pressed="' + saved + '" aria-label="' + esc(t('ui.save') + ': ' + title) + '" title="' + esc(t('ui.save')) + '">' + ic(saved ? 'star-fill' : 'star') + '</button>';
     } else if (h.type === 'lesson') {
       mark = SM.ui.catIcon(h.cat, 'lg');
       kind = t('ask.kind.lesson', { n: rec.minutes || 3 });
@@ -261,7 +312,7 @@
       return withKey(swapText(html, title, terms, 'class="pcard-link"'), h.key);
     }
     var o = { title: title, href: h.href, id: h.key };
-    if (h.type === 'lesson') { o.cat = h.cat; o.meta = t('ask.kind.lesson', { n: (h.rec && h.rec.minutes) || 3 }).replace(/^[^・·]*[・·]\s*/, ''); }
+    if (h.type === 'lesson') { o.cat = h.cat; o.meta = t('ask.lessonMin', { n: (h.rec && h.rec.minutes) || 3 }); }
     else if (h.type === 'tool') { o.cat = h.cat; }
     else if (h.type === 'area') { o.icon = 'pin'; o.meta = String((h.rec && h.rec.count) || 0); o.unit = t('ask.unit'); }
     else if (h.type === 'task') { o.icon = 'check-list'; o.sub = taskWhen(h.rec && h.rec.group); }
@@ -338,7 +389,7 @@
     var topics = res.topics.filter(function (x) { return !x.fuzzy && x.label && SM.search.norm(L(x.label)) !== qn; }).slice(0, 3).map(function (x) { return L(x.label); });
     out += '<section class="ask-answer" aria-labelledby="ask-qh">' +
       '<h2 class="ask-qh" id="ask-qh" tabindex="-1"><span class="ask-qh-t">' + esc(quote(q)) + '</span></h2>' +
-      (topics.length ? '<p class="ask-topics"><span class="ask-topics-k">' + esc(t('ask.read')) + '</span>' + topics.map(function (x) { return '<span class="ask-topic">' + esc(x) + '</span>'; }).join('<span class="ask-sep" aria-hidden="true">・</span>') + '</p>' : '');
+      (topics.length ? '<p class="ask-topics"><span class="ask-topics-k">' + esc(t('ask.read')) + '</span>' + topics.map(function (x) { return '<span class="ask-topic">' + esc(x) + '</span>'; }).join('<span class="ask-sep" aria-hidden="true">·</span>') + '</p>' : '');
     if (!total) {
       out += maybe + SM.ui.empty(t('ask.none'), t('ask.noneBody'),
         SM.ui.button(t('ask.noneQ'), { href: '#/find/q/1', variant: 'primary' }) +
@@ -535,7 +586,7 @@
         '<p class="ask-sub" data-reveal="fade" data-reveal-delay="80">' + esc(t('ask.sub')) + '</p>' +
       '</header>' +
       '<div class="ask-box" role="search" data-reveal="up" data-reveal-delay="120">' +
-        '<div class="ask-field">' + SM.ui.searchField({ id: 'ask-q', placeholder: t('ask.ph'), label: t('ask.label'), value: q, attrs: 'aria-controls="ask-out" spellcheck="false" autocapitalize="off"' }) +
+        '<div class="ask-field">' + SM.ui.searchField({ id: 'ask-q', placeholder: t(junior() ? 'ask.phJr' : 'ask.ph'), label: t('ask.label'), value: q, attrs: 'aria-controls="ask-out" spellcheck="false" autocapitalize="off"' }) +
         '<button type="button" class="search-clear" id="ask-q-clear" aria-label="' + esc(t('ask.clear')) + '"' + (q ? '' : ' hidden') + '>' + ic('close') + '</button></div>' +
       '</div>' +
       '<p class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="ask-live"></p>' +
@@ -619,7 +670,7 @@
 
   SM.views.ask = {
     tab: 'ask',
-    title: function () { return { ja: 'きく', en: 'Ask' }; },
+    title: function () { return t('ask.title'); },
     render: render,
     mount: mount
   };

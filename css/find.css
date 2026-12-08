@@ -959,3 +959,17 @@ body.is-big .v-find .f-chat-open { justify-self: start; white-space: normal; }
   .v-find .f-jump-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .v-find .f-jump-b { padding: 0 var(--s-2); white-space: nowrap; flex: none; }
 }
+
+/* Vietnam edition (FIND). Q3: 34 provinces in three region groups; "now includes …" under a merged province's name */
+.v-find .f-area-step { gap: var(--s-6); }
+.v-find .f-area-group { display: grid; gap: var(--s-2); min-width: 0; }
+.v-find .f-area-group .f-area-grid { border-top: 2px solid var(--ink); }
+.v-find .f-area-kana { overflow-wrap: anywhere; }
+@media (max-width: 359px) {
+  .v-find .f-area-grid { grid-template-columns: minmax(0, 1fr); }
+  .v-find .f-area-grid > .f-area-b:nth-child(odd) { border-right: 0; }
+}
+body.is-big .v-find .f-area-grid { grid-template-columns: minmax(0, 1fr); }
+body.is-big .v-find .f-area-grid > .f-area-b:nth-child(odd) { border-right: 0; }
+/* a VND range ("20,850,000–24,750,000 VND") may wrap on a narrow phone */
+.v-find .pcard .amt-g { white-space: normal; overflow-wrap: anywhere; }

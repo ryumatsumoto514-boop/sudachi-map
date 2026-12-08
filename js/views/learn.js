@@ -1,8 +1,8 @@
-/* 巣立ちマップ v4 — js/views/learn.js (owner: LEARN)
- * まなぶ: short money lessons. VISUAL-SPEC §7.9 · MOTION-SPEC §3.4, §3.5, §4.2.
+/* Bản đồ Rời Tổ (Vietnam edition) — js/views/learn.js (owner: LEARN)
+ * Học (Learn): short money lessons. VISUAL-SPEC §7.9 · MOTION-SPEC §3.4, §3.5, §4.2.
  *   #/learn       list — the learned count (num-xl, rolls when it changed), one segment per lesson, the
- *                 「まずはここから」 band with its cover, a filter, ruled rows with 72px cover thumbs (済 hanko)
- *   #/learn/ID    one lesson, step by step (text / compare / quiz / calc) → finish (learn-done picture, 修了 hanko,
+ *                 "Start here" band with its cover, a filter, ruled rows with 72px cover thumbs (done check)
+ *   #/learn/ID    one lesson, step by step (text / compare / quiz / calc) → finish (learn-done picture, DONE seal,
  *                 the learned count rolls, recap, related supports, sources). Finishing marks SM.state.learned.
  * Data: SM.data.lessons, SM.data.learnCalc, SM.data.learnFacts (data/learn.js), SM.data.sim (data/tools.js).
  *
@@ -12,15 +12,14 @@
  *                 will open at step 1, so a named source always has a destination)
  *   steps         in-view shared axis X (old 90ms out, new 220ms fade / 300ms travel from ±24px); the step
  *                 counter rolls, the 2px segments fill, the next button's label swaps
- *   quiz          right: a hand-drawn ○ (maru) round the key letter — the mark on a graded Japanese test; en: the key
- *                 fills and the ✓ draws — then a 正解 seal stamps across the frame's edge (ring), the rest dims.
- *                 wrong: the key turns into a quiet amber ✕; the answer gets its ○ (en: ✓ + underline). No red, no shake,
+ *   quiz          right: the key fills and the ✓ draws — then a "Correct" seal stamps across the frame's edge (ring),
+ *                 the rest dims. wrong: the key turns into a quiet amber ✕; the answer gets its ✓ + underline. No red, no shake,
  *                 and nothing reflows: verdict tags sit on the frame edge, the hint keeps its line.
  *   calculators   results roll (odometer) on discrete changes and follow the finger while a slider is dragged;
  *                 bars settle on the snappy spring
- *   finish        learn-done entrance, 修了 hanko (stamp spring + ring), the segments sweep green, the count rolls
+ *   finish        learn-done entrance, DONE seal (stamp spring + ring), the segments sweep green, the count rolls
  *   list          rows stagger in; when the count changed since it was last shown it rolls, the new segment
- *                 draws and the finished lesson's 済 hanko stamps
+ *                 draws and the finished lesson's check stamps
  * Steps change in place (no route change). ← / → keys move between steps. Position per lesson: SM.store('learnPos').
  */
 (function () {
@@ -46,16 +45,17 @@
   function lite() { var m = M(); try { return !!(m && m.tier && m.tier() === 'lite'); } catch (e) { return false; } }
   function E(k) { var m = M(); return (m && m.tokens && m.tokens.ease && m.tokens.ease[k]) || 'ease'; }
   function anim(el, kf, o) { var m = M(); return el && m && typeof m.animate === 'function' ? m.animate(el, kf, o) : null; }
-  function ruby() { try { return !!(SM.state.settings.ruby && SM.lang() === 'ja'); } catch (e) { return false; } }
-  function applyRuby(el) { try { if (el) SM.applyRuby(el); } catch (e) { } }
+  // this edition is Latin script only: no furigana (kept as no-ops so the call sites stay simple)
+  function ruby() { return false; }
+  function applyRuby() { }
   function byId(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
   function pad(n) { n = Number(n) || 0; return n < 10 ? '0' + n : String(n); }
-  /* 1,234,567 — ja-JP and en-US group the same way. Grouped by hand: toLocaleString(locale) builds a formatter
+  /* VND grouping: 5.000.000 (vi) / 5,000,000 (en). Grouped by hand: toLocaleString(locale) builds a formatter
      per call, and the first one costs ~150ms on a slow phone (it ran inside the step swap and every drag frame). */
   function fmt(n) {
     n = Math.round(Number(n) || 0);
-    var neg = n < 0, s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var neg = n < 0, s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, en() ? ',' : '.');
     return neg ? '-' + s : s;
   }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
@@ -69,12 +69,12 @@
     return vis >= r.height * (frac || 0.5);
   }
 
-  /* SPEC-v5 Part B: one idea per step, ≤60 characters of text on screen (en ≤120: same reading time). Whole
-     sentences are kept (never cut mid-sentence); what does not fit waits behind 「くわしく」. data/learn.js is frozen:
-     this only chooses what to show first. */
-  function budget() { return en() ? 120 : 60; }
+  /* SPEC-v5 Part B: one idea per step, ≤120 characters of text on screen (Latin script, vi and en alike). Whole
+     sentences are kept (never cut mid-sentence); what does not fit waits behind "More". This only chooses what
+     to show first. */
+  function budget() { return 120; }
   function sentences(text) {
-    var out = String(text || '').match(en() ? /[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g : /[^。！？]+[。！？]+[」』）)]*|[^。！？]+$/g);
+    var out = String(text || '').match(/[^.!?]+[.!?]+["”’)]*\s*|[^.!?]+$/g);
     return out ? out.map(function (x) { return x; }) : [];
   }
   function clip(text, max) {
@@ -86,20 +86,20 @@
     }
     return { shown: shown.trim(), rest: ss.slice(i).join('').trim() };
   }
-  /* 「くわしく」: the quiet inline disclosure (SM.ui.more, expand in place) */
+  /* "More": the quiet inline disclosure (SM.ui.more, expand in place) */
   function moreHtml(inner, cls) {
     if (!inner) return '';
     if (SM.ui && SM.ui.more) return SM.ui.more(null, inner, { inline: true, cls: 'ln-more-in' + (cls ? ' ' + cls : '') });
     return '<details class="disclose ln-more-in"><summary>' + esc(t('ui.details')) + '</summary>' + inner + '</details>';
   }
-  /* a note under a step / calculator: always behind 「くわしく」 */
+  /* a note under a step / calculator: always behind "More" */
   function noteMore(text) { return text ? moreHtml('<p class="ln-note">' + esc(text) + '</p>', 'ln-note-more') : ''; }
 
-  /* emphasise digits in a short amount string: 月5万円 → 月<b>5</b>万円 */
+  /* emphasise digits in a short amount string: 5 triệu ₫ → <b>5</b> triệu ₫ */
   function digits(s, cls) {
-    return esc(s).replace(/([0-9０-９][0-9０-９,，.．]*)/g, '<b class="' + (cls || 'ln-dg') + '">$1</b>');
+    return esc(s).replace(/([0-9][0-9,.]*[0-9]|[0-9])/g, '<b class="' + (cls || 'ln-dg') + '">$1</b>');
   }
-  /* text with the one 蛍光ペン phrase */
+  /* text with the one highlighter phrase */
   function withMarker(text, mark) {
     text = text || '';
     if (mark) {
@@ -108,154 +108,153 @@
     }
     return esc(text);
   }
-  /* yen with the number in its own element (so it can roll) */
+  /* VND with the number in its own element (so it can roll); the unit follows: 5.000.000 ₫ / 5,000,000 VND */
   function yen(n, cls, attrs) {
     var neg = n < 0;
     return '<span class="ln-yen' + (cls ? ' ' + cls : '') + '"' + (attrs || '') + '>' +
       '<span class="ln-sign" aria-hidden="' + (neg ? 'false' : 'true') + '">' + (neg ? '−' : '') + '</span>' +
-      (en() ? '<span class="ln-u">¥</span>' : '') + '<b class="ln-n num">' + fmt(Math.abs(n)) + '</b>' +
-      (en() ? '' : '<span class="ln-u">円</span>') + '</span>';
+      '<b class="ln-n num">' + fmt(Math.abs(n)) + '</b>' +
+      '<span class="ln-u">' + unitTxt() + '</span>' + '</span>';
   }
-  function yenText(n) { return en() ? (n < 0 ? '−¥' : '¥') + fmt(Math.abs(n)) : (n < 0 ? '−' : '') + fmt(Math.abs(n)) + '円'; }
+  function unitTxt() { return en() ? 'VND' : '₫'; }
+  function yenText(n) {
+    if (SM.fmtVND) return (n < 0 ? '−' : '') + SM.fmtVND(Math.abs(n));
+    return (n < 0 ? '−' : '') + fmt(Math.abs(n)) + ' ' + unitTxt();
+  }
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'ln.title': { ja: 'まなぶ', en: 'Learn' },
-    'ln.h1': { ja: 'お金のきほん', jr: '中学生からの、お金のきほん', en: 'Money basics' },
-    'ln.lead': { ja: '申し込む前に知っておきたいことを、クイズと計算でたしかめる。{m}。', jr: '{m}。クイズでたしかめながら学べるよ。', en: '{m} each. Things worth knowing before you apply — check them with quizzes and calculators.' },
-    'ln.leadMark': { ja: '1つ2〜3分', en: '2–3 minutes' },
-    'ln.doneLabel': { ja: 'おわったレッスン', en: 'lessons done' },
-    'ln.filter': { ja: 'だれ向けのレッスンを見るか', en: 'Which lessons to show' },
-    'ln.f.all': { ja: 'すべて', en: 'All' },
-    'ln.f.jr': { ja: '中学生向け', en: 'Junior high' },
-    'ln.f.hs': { ja: '高校生向け', en: 'High school' },
-    'ln.g.jr': { ja: '中学生向け', jr: '中学生のみんなへ', en: 'For junior high' },
-    'ln.g.jrSub': { ja: '高校に行く前に、知っておきたいこと', jr: '高校に行く前に、知っておこう', en: 'Before high school' },
-    'ln.g.all': { ja: 'だれでも', en: 'For everyone' },
-    'ln.g.allSub': { ja: '中学生も高校生も、まずはここから', en: 'Start here, whatever your age' },
-    'ln.g.hs': { ja: '高校生・巣立つ前に', en: 'High school and before leaving care' },
-    'ln.g.hsSub': { ja: 'ひとり暮らしや、働きはじめる前に', en: 'Before living alone or starting work' },
-    'ln.first': { ja: 'まずはここから', jr: 'まずはここから', en: 'Start here' },
-    'ln.upnext': { ja: 'つぎはこれ', en: 'Up next' },
-    'ln.resumeK': { ja: 'とちゅうのレッスン', en: 'In progress' },
-    'ln.start': { ja: 'はじめる', en: 'Start' },
-    'ln.resume': { ja: 'つづきから', en: 'Continue' },
-    'ln.review': { ja: 'もう一度見る', en: 'Review' },
-    'ln.allDone': { ja: 'ここにあるレッスンは、全部おわりました。おつかれさま。', jr: 'ぜんぶおわったよ。おつかれさま。', en: 'You have finished every lesson here. Nice work.' },
-    'ln.min': { ja: '{n}分', en: '{n} min' },
-    'ln.quizN': { ja: 'クイズ{n}問', en: '{n} quiz questions' },
-    'ln.home': { ja: 'ホームへ', en: 'Home' },
-    'ln.lessonN': { ja: 'レッスン {n}', en: 'Lesson {n}' },
-    'ln.doneMark': { ja: '済', en: 'Done' },
-    'ln.doneSr': { ja: 'おわった', en: 'done' },
-    'ln.at': { ja: '{n} / {total}', en: '{n} / {total}' },
-    'ln.atSr': { ja: '{total}ステップ中 {n}まで', en: 'step {n} of {total}' },
-    'ln.empty': { ja: 'この中には、レッスンがありません', en: 'No lessons here' },
-    'ln.emptyBody': { ja: '「すべて」にすると、全部のレッスンが見られます。', en: 'Choose “All” to see every lesson.' },
-    'ln.noData': { ja: 'レッスンを読みこめませんでした', en: 'Lessons could not be loaded' },
-    'ln.noDataBody': { ja: 'ページを読みこみなおしてください。', en: 'Please reload the page.' },
-    'ln.notFound': { ja: 'このレッスンは見つかりません', en: 'Lesson not found' },
-    'ln.notFoundBody': { ja: 'リンクが古いかもしれません。一覧からえらんでください。', en: 'The link may be out of date. Pick one from the list.' },
-    'ln.toList': { ja: 'レッスン一覧へ', en: 'All lessons' },
+    'ln.title': { en: 'Learn', vi: 'Học' },
+    'ln.h1': { en: 'Money basics', vi: 'Tiền bạc và giấy tờ cơ bản' },
+    'ln.lead': { en: '{m} each. Things worth knowing before you sign or spend — check them with quizzes and calculators.', vi: 'Mỗi bài {m}. Những điều nên biết trước khi ký giấy hay tiêu tiền, có câu đố và máy tính để thử.' },
+    'ln.leadMark': { en: '2–3 minutes', vi: '2–3 phút' },
+    'ln.doneLabel': { en: 'lessons done', vi: 'bài đã học' },
+    'ln.filter': { en: 'Which lessons to show', vi: 'Xem bài cho ai' },
+    'ln.f.all': { en: 'All', vi: 'Tất cả' },
+    'ln.f.jr': { en: 'Grades 6–9', vi: 'Lớp 6–9' },
+    'ln.f.hs': { en: 'Grades 10–12', vi: 'Lớp 10–12' },
+    'ln.g.jr': { en: 'For grades 6–9', vi: 'Lớp 6–9' },
+    'ln.g.jrSub': { en: 'Before upper secondary school', vi: 'Trước khi lên cấp 3' },
+    'ln.g.all': { en: 'For everyone', vi: 'Cho mọi người' },
+    'ln.g.allSub': { en: 'Start here, whatever your age', vi: 'Bắt đầu từ đây, dù bạn bao nhiêu tuổi' },
+    'ln.g.hs': { en: 'Grades 10–12 and before leaving care', vi: 'Lớp 10–12, trước khi rời tổ' },
+    'ln.g.hsSub': { en: 'Before living alone or starting work', vi: 'Trước khi sống một mình hay đi làm' },
+    'ln.first': { en: 'Start here', vi: 'Bắt đầu từ đây' },
+    'ln.upnext': { en: 'Up next', vi: 'Bài tiếp theo' },
+    'ln.resumeK': { en: 'In progress', vi: 'Đang học dở' },
+    'ln.start': { en: 'Start', vi: 'Bắt đầu' },
+    'ln.resume': { en: 'Continue', vi: 'Học tiếp' },
+    'ln.review': { en: 'Review', vi: 'Xem lại' },
+    'ln.allDone': { en: 'You have finished every lesson here. Nice work.', vi: 'Bạn đã học xong tất cả các bài ở đây. Giỏi lắm.' },
+    'ln.min': { en: '{n} min', vi: '{n} phút' },
+    'ln.quizN': { en: '{n} quiz questions', vi: '{n} câu đố' },
+    'ln.home': { en: 'Home', vi: 'Trang chủ' },
+    'ln.lessonN': { en: 'Lesson {n}', vi: 'Bài {n}' },
+    'ln.doneMark': { en: 'Done', vi: 'Xong' },
+    'ln.doneSr': { en: 'done', vi: 'đã xong' },
+    'ln.at': { en: '{n} / {total}', vi: '{n} / {total}' },
+    'ln.atSr': { en: 'step {n} of {total}', vi: 'bước {n} trên {total}' },
+    'ln.empty': { en: 'No lessons here', vi: 'Không có bài nào ở đây' },
+    'ln.emptyBody': { en: 'Choose “All” to see every lesson.', vi: 'Chọn “Tất cả” để xem mọi bài.' },
+    'ln.noData': { en: 'Lessons could not be loaded', vi: 'Không tải được bài học' },
+    'ln.noDataBody': { en: 'Please reload the page.', vi: 'Hãy tải lại trang.' },
+    'ln.notFound': { en: 'Lesson not found', vi: 'Không tìm thấy bài này' },
+    'ln.notFoundBody': { en: 'The link may be out of date. Pick one from the list.', vi: 'Có thể đường link đã cũ. Hãy chọn trong danh sách.' },
+    'ln.toList': { en: 'All lessons', vi: 'Tất cả bài học' },
 
-    'ln.progress': { ja: '進みぐあい', en: 'Progress' },
-    'ln.prev': { ja: 'もどる', en: 'Back' },
-    'ln.next': { ja: 'つぎへ', en: 'Next' },
-    'ln.skip': { ja: '答えずに、つぎへ', jr: 'とばして、つぎへ', en: 'Skip' },
-    // FIX-B (v6, F33)
-    'ln.resumeAt': { ja: 'つづきから（{n}/{total}）', en: 'Picking up where you left off ({n}/{total})' },
-    'ln.resumeStart': { ja: 'はじめから', en: 'Start over' },
-    'ln.toEnd': { ja: 'まとめを見る', en: 'See the summary' },
-    'ln.keys': { ja: 'キーボードの ← → でも進めます', en: 'You can also use the ← → keys' },
-    'ln.k.compare': { ja: 'くらべる', en: 'Compare' },
-    'ln.k.quiz': { ja: 'クイズ', en: 'Quiz' },
-    'ln.k.calc': { ja: '計算', en: 'Calculator' },
-    'ln.quizHint': { ja: 'えらぶと、すぐに答えが出ます。', jr: 'えらぶと、すぐ答えが出るよ。', en: 'Pick one to see the answer.' },
-    'ln.optKeys': { ja: 'アイウエオ', en: 'ABCDE' },
-    'ln.correct': { ja: '正解', en: 'Correct' },
-    'ln.ok': { ja: '正解！', en: 'Correct!' },
-    'ln.ng': { ja: 'ここがポイント', en: 'Here’s the key point' },
-    'ln.answerIs': { ja: '正解は「{a}」', en: 'The answer: “{a}”' },
-    'ln.yours': { ja: 'あなたの答え（ちがいます）', jr: 'あなたの答え（ちがうよ）', en: 'Your answer (not quite)' },
-    'ln.answerSr': { ja: '答え：{a}', en: 'Answer: {a}' },
-    'ln.tryBody': { ja: 'ほかの答えから、もう一度えらんでみよう。', jr: 'ほかの答えから、もう一回えらんでみよう。', en: 'Pick again from the other answers.' },
-    'ln.retry': { ja: 'もう一度えらぶ', en: 'Try again' },
-    'ln.reveal': { ja: '答えを見る', en: 'Show the answer' },
+    'ln.progress': { en: 'Progress', vi: 'Tiến độ' },
+    'ln.prev': { en: 'Back', vi: 'Quay lại' },
+    'ln.next': { en: 'Next', vi: 'Tiếp' },
+    'ln.skip': { en: 'Skip', vi: 'Bỏ qua' },
+    'ln.resumeAt': { en: 'Picking up where you left off ({n}/{total})', vi: 'Học tiếp từ chỗ cũ ({n}/{total})' },
+    'ln.resumeStart': { en: 'Start over', vi: 'Học lại từ đầu' },
+    'ln.toEnd': { en: 'See the summary', vi: 'Xem tóm tắt' },
+    'ln.keys': { en: 'You can also use the ← → keys', vi: 'Bạn cũng có thể dùng phím ← →' },
+    'ln.k.compare': { en: 'Compare', vi: 'So sánh' },
+    'ln.k.quiz': { en: 'Quiz', vi: 'Câu đố' },
+    'ln.k.calc': { en: 'Calculator', vi: 'Tính thử' },
+    'ln.quizHint': { en: 'Pick one to see the answer.', vi: 'Chọn một ý để xem đáp án.' },
+    'ln.optKeys': { en: 'ABCDE', vi: 'ABCDE' },
+    'ln.correct': { en: 'Correct', vi: 'Đúng' },
+    'ln.ok': { en: 'Correct!', vi: 'Đúng rồi!' },
+    'ln.ng': { en: 'Here’s the key point', vi: 'Điều cần nhớ' },
+    'ln.answerIs': { en: 'The answer: “{a}”', vi: 'Đáp án: “{a}”' },
+    'ln.yours': { en: 'Your answer (not quite)', vi: 'Bạn chọn (chưa đúng)' },
+    'ln.answerSr': { en: 'Answer: {a}', vi: 'Đáp án: {a}' },
+    'ln.tryBody': { en: 'Pick again from the other answers.', vi: 'Chọn lại trong các ý còn lại nhé.' },
+    'ln.retry': { en: 'Try again', vi: 'Chọn lại' },
+    'ln.reveal': { en: 'Show the answer', vi: 'Xem đáp án' },
 
-    'ln.fin.k': { ja: 'レッスン完了', en: 'Lesson complete' },
-    'ln.fin.stamp': { ja: '修了', en: 'DONE' },
-    'ln.fin.h': { ja: 'おつかれさま。', jr: 'おつかれさま！', en: 'Nice work.' },
-    'ln.fin.score': { ja: 'クイズ {n}問中 {c}問 正解', en: 'Quiz: {c} of {n} correct' },
-    'ln.fin.scoreAll': { ja: 'クイズ {n}問中 {c}問 正解。全問正解です。', en: 'Quiz: {c} of {n} correct. Full marks.' },
-    'ln.fin.recap': { ja: 'このレッスンのポイント', en: 'Key points' },
-    'ln.fin.related': { ja: 'このレッスンに関係する支援', jr: '関係する支援', en: 'Related support' },
-    'ln.fin.tip': { ja: 'まちがえたところが、いちばん覚えられるところ。ポイントをもう一度見てみよう。', jr: 'まちがえたところが、いちばん覚えられるところ。ポイントをもう一回見てみよう。', en: 'The ones you missed are the ones you will remember. Have another look at the key points.' },
-    'ln.fin.relatedSub': { ja: '気になるものは、右の星のボタンで「やること」に追加できます。', jr: '右の星をおすと、「やること」に入ります。', en: 'Tap the star on the right to add one to your to-do list.' },
-    'ln.fin.more': { ja: 'ほかに {n}件', en: '{n} more' },
-    'ln.fin.nextK': { ja: 'つぎのレッスン', en: 'Next lesson' },
-    'ln.fin.again': { ja: 'はじめから', en: 'Start over' },
-    'ln.fin.allDone': { ja: 'これで全部のレッスンがおわりました。', jr: 'これで、ぜんぶおわったよ。', en: 'That was the last lesson.' },
-    'ln.src': { ja: '出典', en: 'Sources' },
-    'ln.srcChecked': { ja: '{date}に、公式ページで確認しました。', en: 'Checked against official pages on {date}.' },
-    'ln.estimate': { ja: '目安', en: 'Estimate' },
+    'ln.fin.k': { en: 'Lesson complete', vi: 'Hoàn thành bài' },
+    'ln.fin.stamp': { en: 'DONE', vi: 'XONG' },
+    'ln.fin.h': { en: 'Nice work.', vi: 'Bạn làm tốt lắm.' },
+    'ln.fin.score': { en: 'Quiz: {c} of {n} correct', vi: 'Câu đố: đúng {c}/{n}' },
+    'ln.fin.scoreAll': { en: 'Quiz: {c} of {n} correct. Full marks.', vi: 'Câu đố: đúng {c}/{n}. Đúng hết!' },
+    'ln.fin.recap': { en: 'Key points', vi: 'Điều cần nhớ' },
+    'ln.fin.related': { en: 'Related support', vi: 'Hỗ trợ liên quan' },
+    'ln.fin.hotlines': { en: 'Where to call', vi: 'Số điện thoại cần biết' },
+    'ln.fin.tip': { en: 'The ones you missed are the ones you will remember. Have another look at the key points.', vi: 'Câu sai là câu bạn nhớ lâu nhất. Xem lại các điều cần nhớ nhé.' },
+    'ln.fin.relatedSub': { en: 'Tap the star on the right to add one to your to-do list.', vi: 'Chạm ngôi sao bên phải để thêm vào Việc cần làm.' },
+    'ln.fin.more': { en: '{n} more', vi: 'Thêm {n}' },
+    'ln.fin.nextK': { en: 'Next lesson', vi: 'Bài tiếp theo' },
+    'ln.fin.again': { en: 'Start over', vi: 'Học lại từ đầu' },
+    'ln.fin.allDone': { en: 'That was the last lesson.', vi: 'Đó là bài cuối cùng.' },
+    'ln.src': { en: 'Sources', vi: 'Nguồn' },
+    'ln.srcChecked': { en: 'Checked against official pages on {date}.', vi: 'Đã kiểm tra với trang chính thức ngày {date}.' },
+    'ln.estimate': { en: 'Estimate', vi: 'Ước tính' },
 
     /* calculators */
-    'ln.c.modeAria': { ja: '計算のしかた', en: 'How to calculate' },
-    'ln.c.modeM': { ja: '毎月の額で', en: 'By monthly payment' },
-    'ln.c.modeY': { ja: '返す期間で', en: 'By repayment period' },
-    'ln.c.principal': { ja: '借りる額', jr: 'かりる額', en: 'Amount borrowed' },
-    'ln.c.rate': { ja: '年利（1年で何%ふえるか）', jr: '1年で何%ふえる？', en: 'Interest rate (per year)' },
-    'ln.c.rateHint': { ja: '奨学金（第二種）の上限は年{j}%。法律の上限は年15〜20%。', jr: '奨学金は年{j}%まで。法律で、年15〜20%より高くしてはいけない。', en: 'Student loans (JASSO Type 2) cap at {j}%. The legal cap is 15–20%.' },
-    'ln.c.rateChips': { ja: 'よくある年利', en: 'Common rates' },
-    'ln.c.monthly': { ja: '毎月返す額', en: 'Monthly payment' },
-    'ln.c.years': { ja: '返す期間', en: 'Repayment period' },
-    'ln.c.yearsU': { ja: '年', en: 'yr' },
-    'ln.c.total': { ja: '返すお金の合計', jr: '全部で返すお金', en: 'Total you repay' },
-    'ln.c.borrowed': { ja: '借りた額', jr: 'かりた額', en: 'Borrowed' },
-    'ln.c.interest': { ja: '利息', en: 'Interest' },
-    'ln.c.times': { ja: '借りた額の {x}倍', jr: 'かりた額の {x}倍', en: '{x}× what you borrowed' },
-    'ln.c.months': { ja: '返し終わるまで', jr: '返しおわるまで', en: 'Paid off after' },
-    'ln.c.monthsV': { ja: '{n}回', en: '{n} payments' },
-    'ln.c.monthsYM': { ja: '約{y}年{m}か月', en: 'about {y} yr {m} mo' },
-    'ln.c.monthsY': { ja: '約{y}年', en: 'about {y} yr' },
-    'ln.c.monthsM': { ja: '{m}か月', en: '{m} mo' },
-    'ln.c.perMonth': { ja: '毎月返す額', en: 'Each month' },
-    'ln.c.never': { ja: 'この額だと、毎月の返済が利息（月{i}）より少なく、借金がへりません。返し終わりません。', jr: 'この額だと、利息のほうが大きくて、ずっと返しおわりません。', en: 'At this amount the payment is less than the monthly interest ({i}), so the debt never shrinks.' },
-    'ln.c.neverShort': { ja: '返し終わらない', jr: '返しおわらない', en: 'Never paid off' },
-    'ln.c.gross': { ja: '額面（月給）', en: 'Gross monthly pay' },
-    'ln.c.yearAria': { ja: '働いて何年目か', en: 'Year of work' },
-    'ln.c.year1': { ja: '1年目', en: 'Year 1' },
-    'ln.c.year2': { ja: '2年目から', en: 'Year 2+' },
-    'ln.c.year1Note': { ja: '住民税は、前の年の収入にかかるので、1年目はふつう引かれません。', jr: '住民税は、2年目から引かれます。', en: 'Resident tax is based on last year’s income, so it usually starts in year two.' },
-    'ln.c.social': { ja: '会社の社会保険に入っている', jr: '会社の保険に入っている', en: 'On the company’s social insurance' },
-    'ln.c.socialSub': { ja: '入っていない人は、国民健康保険と国民年金を自分で払います（この計算には入っていません）。', jr: '入っていない人は、保険と年金を自分ではらいます。', en: 'If not, you pay National Health Insurance and the national pension yourself (not included here).' },
-    'ln.c.net': { ja: '手取り（口座に入る額）', jr: '手取り（口座に入るお金）', en: 'Take-home (paid into your account)' },
-    'ln.c.netPct': { ja: '額面の約{p}%', en: 'about {p}% of gross' },
-    'ln.c.health': { ja: '健康保険・子ども子育て支援金', en: 'Health insurance + child support levy' },
-    'ln.c.pension': { ja: '厚生年金', en: 'Employees’ pension' },
-    'ln.c.koyo': { ja: '雇用保険', en: 'Employment insurance' },
-    'ln.c.incomeTax': { ja: '所得税', en: 'Income tax' },
-    'ln.c.residentTax': { ja: '住民税', en: 'Resident tax' },
-    'ln.c.socialSum': { ja: '社会保険', en: 'Social insurance' },
-    'ln.c.taxSum': { ja: '税金', en: 'Tax' },
-    'ln.c.estNote': { ja: '目安です。東京・40歳未満・2026年度の料率で、ざっくり計算しています。本当の金額は給与明細で確かめましょう。', jr: '目安です。本当の金額は、給与明細で見よう。', en: 'An estimate: Tokyo, under 40, FY2026 rates, roughly calculated. Your payslip has the real numbers.' },
-    'ln.c.income': { ja: '手取り（1か月）', en: 'Take-home pay (month)' },
-    'ln.c.rent': { ja: '家賃', en: 'Rent' },
-    'ln.c.place': { ja: '住む場所', en: 'Where you live' },
-    'ln.c.otherCosts': { ja: 'ほかの生活費', en: 'Other living costs' },
-    'ln.c.spend': { ja: '出ていくお金', en: 'Money going out' },
-    'ln.c.left': { ja: '毎月残る', jr: '毎月のこる', en: 'Left each month' },
-    'ln.c.short': { ja: '毎月たりない', en: 'Short each month' },
-    'ln.c.toSim': { ja: '全部の項目を、自分の数字で計算する', jr: '自分の数字で計算する', en: 'Work it out with all your own numbers' },
-    'ln.c.liveInterest': { ja: '返すお金の合計 {v}', en: 'Total you repay {v}' },
-    'ln.c.liveNet': { ja: '手取り {v}', en: 'Take-home {v}' },
-    'ln.c.liveLeft': { ja: '毎月残る {v}', en: 'Left each month {v}' },
-    'ln.c.liveShort': { ja: '毎月たりない {v}', en: 'Short each month {v}' },
-    'ln.c.unitYen': { ja: '円', en: '¥' },
-    'ln.c.detail': { ja: 'うちわけ', en: 'Breakdown' },
-    'ln.c.netShort': { ja: '手取り', en: 'Take-home' },
-    'ln.c.leftShort': { ja: '残る', jr: 'のこる', en: 'Left over' },
-    'ln.c.shortShort': { ja: 'たりない', en: 'Short' }
+    'ln.c.modeAria': { en: 'How to calculate', vi: 'Cách tính' },
+    'ln.c.modeM': { en: 'By monthly payment', vi: 'Theo số trả mỗi tháng' },
+    'ln.c.modeY': { en: 'By repayment period', vi: 'Theo thời gian trả' },
+    'ln.c.principal': { en: 'Amount borrowed', vi: 'Số tiền vay' },
+    'ln.c.rate': { en: 'Interest rate (per year)', vi: 'Lãi suất (mỗi năm)' },
+    'ln.c.rateHint': { en: 'The Civil Code caps agreed interest at {j}% a year. Lending at 5 times that ({u}%) or more can be a crime.', vi: 'Bộ luật Dân sự giới hạn lãi suất thỏa thuận ở {j}%/năm. Cho vay từ gấp 5 lần ({u}%/năm) trở lên có thể là tội phạm.' },
+    'ln.c.rateChips': { en: 'Common rates', vi: 'Mức lãi thường gặp' },
+    'ln.c.monthly': { en: 'Monthly payment', vi: 'Trả mỗi tháng' },
+    'ln.c.years': { en: 'Repayment period', vi: 'Thời gian trả' },
+    'ln.c.yearsU': { en: 'yr', vi: 'năm' },
+    'ln.c.total': { en: 'Total you repay', vi: 'Tổng số phải trả' },
+    'ln.c.borrowed': { en: 'Borrowed', vi: 'Tiền vay' },
+    'ln.c.interest': { en: 'Interest', vi: 'Tiền lãi' },
+    'ln.c.times': { en: '{x}× what you borrowed', vi: 'Gấp {x} lần tiền vay' },
+    'ln.c.months': { en: 'Paid off after', vi: 'Trả xong sau' },
+    'ln.c.monthsV': { en: '{n} payments', vi: '{n} lần trả' },
+    'ln.c.monthsYM': { en: 'about {y} yr {m} mo', vi: 'khoảng {y} năm {m} tháng' },
+    'ln.c.monthsY': { en: 'about {y} yr', vi: 'khoảng {y} năm' },
+    'ln.c.monthsM': { en: '{m} mo', vi: '{m} tháng' },
+    'ln.c.perMonth': { en: 'Each month', vi: 'Mỗi tháng' },
+    'ln.c.never': { en: 'At this amount the payment is less than the monthly interest ({i}), so the debt never shrinks.', vi: 'Với số này, tiền trả mỗi tháng ít hơn tiền lãi ({i}), nên nợ không bao giờ giảm.' },
+    'ln.c.neverShort': { en: 'Never paid off', vi: 'Không bao giờ trả xong' },
+    'ln.c.gross': { en: 'Gross monthly pay', vi: 'Lương tháng (chưa trừ)' },
+    'ln.c.social': { en: 'Insurance paid through the employer', vi: 'Đóng bảo hiểm qua công ty' },
+    'ln.c.socialSub': { en: 'Social, health and unemployment insurance (10.5% of pay). With a labour contract of 1 month or more, this is compulsory.', vi: 'Bảo hiểm xã hội, y tế, thất nghiệp (10,5% lương). Có hợp đồng lao động từ 1 tháng trở lên thì bắt buộc.' },
+    'ln.c.net': { en: 'Take-home (paid into your account)', vi: 'Thực nhận (vào tài khoản)' },
+    'ln.c.netPct': { en: 'about {p}% of gross', vi: 'khoảng {p}% lương' },
+    'ln.c.pension': { en: 'Social insurance (8%)', vi: 'Bảo hiểm xã hội (8%)' },
+    'ln.c.health': { en: 'Health insurance (1.5%)', vi: 'Bảo hiểm y tế (1,5%)' },
+    'ln.c.unemp': { en: 'Unemployment insurance (1%)', vi: 'Bảo hiểm thất nghiệp (1%)' },
+    'ln.c.incomeTax': { en: 'Personal income tax', vi: 'Thuế thu nhập cá nhân' },
+    'ln.c.socialSum': { en: 'Insurance', vi: 'Bảo hiểm' },
+    'ln.c.taxSum': { en: 'Tax', vi: 'Thuế' },
+    'ln.c.estNote': { en: 'An estimate for 2026 rules: one person, no dependants, insurance on the whole pay. Your payslip has the real numbers.', vi: 'Ước tính theo quy định năm 2026: một người, không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương. Số thật nằm trên phiếu lương của bạn.' },
+    'ln.c.income': { en: 'Take-home pay (month)', vi: 'Thu nhập thực nhận (tháng)' },
+    'ln.c.rent': { en: 'Rent', vi: 'Tiền phòng' },
+    'ln.c.place': { en: 'Minimum-wage region', vi: 'Vùng lương tối thiểu' },
+    'ln.c.otherCosts': { en: 'Other living costs', vi: 'Chi phí khác' },
+    'ln.c.spend': { en: 'Money going out', vi: 'Tiền chi ra' },
+    'ln.c.left': { en: 'Left each month', vi: 'Còn lại mỗi tháng' },
+    'ln.c.short': { en: 'Short each month', vi: 'Thiếu mỗi tháng' },
+    'ln.c.toSim': { en: 'Work it out with all your own numbers', vi: 'Tính với tất cả số của bạn' },
+    'ln.c.liveInterest': { en: 'Total you repay {v}', vi: 'Tổng số phải trả {v}' },
+    'ln.c.liveNet': { en: 'Take-home {v}', vi: 'Thực nhận {v}' },
+    'ln.c.liveLeft': { en: 'Left each month {v}', vi: 'Còn lại mỗi tháng {v}' },
+    'ln.c.liveShort': { en: 'Short each month {v}', vi: 'Thiếu mỗi tháng {v}' },
+    'ln.c.unitYen': { en: 'VND', vi: '₫' },
+    'ln.c.detail': { en: 'Breakdown', vi: 'Chi tiết' },
+    'ln.c.netShort': { en: 'Take-home', vi: 'Thực nhận' },
+    'ln.c.leftShort': { en: 'Left over', vi: 'Còn lại' },
+    'ln.c.shortShort': { en: 'Short', vi: 'Thiếu' }
   });
 
   /* ------------------------------------------------------------------ data access */
@@ -284,7 +283,7 @@
     SM.store.set('learnPos', p);
   }
   function quizCount(l) { return l.steps.filter(function (s) { return s && s.type === 'quiz'; }).length; }
-  /* 中学生 (or the 中学生向け filter): their lessons first. Otherwise the basics for everyone first. */
+  /* grades 6–9 (or the grades 6–9 filter): their lessons first. Otherwise the basics for everyone first. */
   function levelOrder(f) { return f === 'jr' || (f !== 'hs' && junior()) ? ['jr', 'all', 'hs'] : ['all', 'hs', 'jr']; }
   function filterOf() {
     var f = SM.store.get('learnFilter', null);
@@ -322,7 +321,7 @@
     return null;
   }
   function lessonHref(l) { return '#/learn/' + encodeURIComponent(l.id); }
-  /* 中学生 count and number only their lessons (中学生向け + だれでも), in the order listed for them:
+  /* grades 6–9 count and number only their lessons (jr + all), in the order listed for them:
      「0 / 12」 with 5 lessons hidden behind the filter could never be finished, and their first lesson read 「11」 */
   function mine() { return junior() ? ordered('jr') : lessons(); }
   function doneCount() { return mine().filter(function (l) { return isDone(l.id); }).length; }
@@ -398,7 +397,7 @@
   }
   function doneMark(pre) {
     return '<span class="ln-done' + (pre ? ' is-pre' : '') + '" data-noruby>' +
-      (en() ? ic('check') : '<span aria-hidden="true">' + esc(t('ln.doneMark')) + '</span>') +
+      ic('check') +
       '<span class="sr-only">' + esc(t('ln.doneSr')) + '</span></span>';
   }
   function rowHtml(l, just) {
@@ -422,7 +421,7 @@
   function groupList(f, o) {
     o = o || {};
     var all = lessons(), n = 0, out = [];
-    // the lesson in the 「つぎはこれ」 band is not listed again beside it (one picture, one place)
+    // the lesson in the "Up next" band is not listed again beside it (one picture, one place)
     var feat = suggestion(f), skip = feat ? feat.l.id : null;
     levelOrder(f).forEach(function (lv) {
       var items = all.filter(function (l) { return (l.level || 'all') === lv && inFilter(l, f) && l.id !== skip; });
@@ -610,7 +609,7 @@
 
   /* ------------------------------------------------------------------ steps */
   function kindLabel(k) {
-    if (k === 'quiz') return '<p class="ln-kind ln-kind-quiz"><span class="ln-kind-mark" aria-hidden="true" data-noruby>' + (en() ? 'Q' : '問') + '</span><span>' + esc(t('ln.k.quiz')) + '</span></p>';
+    if (k === 'quiz') return '<p class="ln-kind ln-kind-quiz"><span class="ln-kind-mark" aria-hidden="true" data-noruby>?</span><span>' + esc(t('ln.k.quiz')) + '</span></p>';
     if (k === 'compare') return '<p class="ln-kind">' + esc(t('ln.k.compare')) + '</p>';
     if (k === 'calc') return '<p class="ln-kind">' + esc(t('ln.k.calc')) + '</p>';
     return '';
@@ -657,7 +656,7 @@
       (extra ? moreHtml('<div class="ln-cmp-more">' + extra + '</div>') : '');
   }
 
-  function cleanWhy(s) { return String(s || '').replace(/^\s*(そのとおり|正解|Right|Correct|Yes)[。．.!！、,]?\s*/, ''); }
+  function cleanWhy(s) { return String(s || '').replace(/^\s*(Đúng rồi|Đúng vậy|Đúng|Right|Correct|Yes)[.!,]?\s*/, ''); }
   function optKey(i) {
     var keys = t('ln.optKeys');
     return keys.charAt(i) || String(i + 1);
@@ -666,18 +665,17 @@
      reads as the pen moving) */
   var CHECK_SVG = '<svg class="icon ln-key-ck" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
     'stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg>';
-  /* Japanese answer sheets mark a right answer with ○ (a ✓ can read as "wrong" to a 中学生), so in Japanese the
-     answer's key gets a hand-drawn maru: one pen stroke from the top, counter-clockwise, a little past where it
-     began. pathLength=1, so it draws with a dash offset and no measuring. English keeps the ✓. */
+  /* (Japanese edition only: a hand-drawn maru. Vietnamese and English mark a right answer with ✓, so maruHtml()
+     returns '' and drawMaru() does nothing; the path is kept for the shared CSS.) */
   var MARU_SVG = '<svg class="ln-key-maru" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="' +
     'M17.3 9.3C16.3 9.9 12.9 11.6 11.3 13.2C9.6 14.9 8.2 17 7.4 19.1C6.6 21.3 6.2 23.7 6.4 26C6.5 28.2 7.2 30.6 8.4 32.6' +
     'C9.5 34.6 11.2 36.5 13 37.9C14.9 39.3 17.3 40.4 19.6 40.9C22 41.5 24.6 41.6 27 41.2C29.4 40.8 31.9 39.8 34 38.5' +
     'C36 37.3 37.9 35.4 39.3 33.5C40.6 31.5 41.6 29.1 42 26.8C42.4 24.5 42.3 22 41.7 19.7C41.1 17.4 39.8 15.1 38.3 13.3' +
     'C36.8 11.5 34.6 9.9 32.4 8.8C30.2 7.7 27.6 7 25 6.9C22.5 6.8 19.8 7.2 17.4 8C15 8.8 11.8 11.3 10.7 12"/></svg>';
-  function maruHtml() { return en() ? '' : MARU_SVG; }
+  function maruHtml() { return ''; }
   /* put the maru into an answer key; draw it (pen stroke, --ease-draw) unless calm */
   function drawMaru(keyEl, delay, calm) {
-    if (!keyEl || en()) return;
+    if (!keyEl || true) return;
     if (!keyEl.querySelector('.ln-key-maru')) keyEl.insertAdjacentHTML('beforeend', MARU_SVG);
     var p = keyEl.querySelector('.ln-key-maru path');
     if (p && !calm) anim(p, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 340, delay: delay || 0, easing: E('draw'), fill: 'backwards', key: 'maru' });
@@ -703,7 +701,7 @@
         if (o.correct) {
           cls += ' is-correct';
           res = rightPick ? stampHtml() : ansLabel();
-          under = !rightPick && en();
+          under = !rightPick;
         }
         if (i === ans) cls += ' is-chosen' + (o.correct ? '' : ' is-wrong');
         if (i === ans && !o.correct) res = yoursHtml();
@@ -745,7 +743,7 @@
     }
     var c = null;
     (s.options || []).forEach(function (x) { if (x.correct) c = x; });
-    // the answer first (big), its reason in one line; why the pick was off waits behind 「くわしく」
+    // the answer first (big), its reason in one line; why the pick was off waits behind "More"
     var aw = c && c.why ? clip(cleanWhy(L(c.why))) : { shown: '', rest: '' };
     var later = (aw.rest ? '<p>' + esc(aw.rest) + '</p>' : '') + (o.why ? '<p>' + esc(L(o.why)) + '</p>' : '');
     return '<div class="ln-fb-box is-ng"><p class="ln-fb-h">' + esc(t('ln.ng')) + '</p>' +
@@ -759,39 +757,40 @@
     if (S.calc[idx]) return S.calc[idx];
     var i = s.init || {}, st;
     if (s.kind === 'interest') {
-      st = { mode: 'm', principal: num(i.principal, 300000), rate: num(i.rate, 18), monthly: num(i.monthly, 5000), years: num(i.years, 3) };
+      st = { mode: 'm', principal: num(i.principal, 5000000), rate: num(i.rate, 20), monthly: num(i.monthly, 500000), years: num(i.years, 2) };
     } else if (s.kind === 'takehome') {
-      st = { gross: num(i.gross, 200000), social: i.social !== false, year: Number(i.year) === 2 ? 2 : 1 };
+      st = { gross: num(i.gross, 6000000), social: i.social !== false };
     } else {
       var sim = SM.data.sim || {}, presets = sim.presets || {};
       var key = presets[i.preset] ? i.preset : (sim.defaultPreset || Object.keys(presets)[0] || '');
-      st = { income: num(i.income, (sim.defaults || {}).income || 150000), preset: key, rent: num((presets[key] || {}).rent, 70000) };
+      st = { income: num(i.income, num((presets[key] || {}).income, 4752000)), preset: key, rent: num(i.rent, num((presets[key] || {}).rent, 0)) };
     }
     S.calc[idx] = st;
     return st;
   }
+  // VND
   var RANGES = {
-    principal: { min: 10000, max: 1000000, step: 10000 },
-    rate: { min: 0, max: 20, step: 0.5 },
-    monthly: { min: 1000, max: 50000, step: 1000 },
+    principal: { min: 1000000, max: 100000000, step: 500000 },
+    rate: { min: 0, max: 120, step: 0.5 },
+    monthly: { min: 50000, max: 10000000, step: 50000 },
     years: { min: 1, max: 10, step: 1 },
-    gross: { min: 50000, max: 500000, step: 5000 },
-    income: { min: 30000, max: 400000, step: 5000 },
-    rent: { min: 0, max: 150000, step: 1000 }
+    gross: { min: 1000000, max: 60000000, step: 100000 },
+    income: { min: 1000000, max: 40000000, step: 100000 },
+    rent: { min: 0, max: 15000000, step: 100000 }
   };
   function field(idx, k, label, val, unit, hint) {
     var r = RANGES[k], id = 'ln-f' + idx + '-' + k;
     var isYen = k !== 'rate' && k !== 'years';
-    var shown = k === 'rate' ? String(val) : fmt(val);
-    var pre = isYen && en() ? '<span class="ln-u">¥</span>' : '';
-    var post = isYen ? (en() ? '' : '<span class="ln-u">円</span>') : '<span class="ln-u">' + esc(unit) + '</span>';
+    var shown = k === 'rate' ? rateText(val) : fmt(val);
+    var pre = '';
+    var post = '<span class="ln-u">' + esc(isYen ? unitTxt() : unit) + '</span>';
     var p = clamp((val - r.min) / (r.max - r.min), 0, 1);
     return '<div class="ln-field ln-field-' + k + '">' +
       '<div class="ln-field-top"><label class="ln-field-l" for="' + id + '">' + esc(label) + '</label>' +
         '<span class="ln-field-in">' + pre + '<input class="input num" type="text" inputmode="' + (k === 'rate' ? 'decimal' : 'numeric') + '" id="' + id + '" value="' + esc(shown) + '" autocomplete="off" data-act="ln-num" data-k="' + k + '" data-idx="' + idx + '">' + post + '</span></div>' +
       '<div class="ln-slider"><span class="ln-slider-track" aria-hidden="true"><i id="' + id + '-f" style="transform:scaleX(' + p.toFixed(4) + ')"></i></span>' +
         '<input class="ln-range" type="range" id="' + id + '-r" min="' + r.min + '" max="' + r.max + '" step="' + r.step + '" value="' + val + '" data-act="ln-range" data-k="' + k + '" data-idx="' + idx + '" aria-label="' + esc(label) + '"' +
-        (k === 'rate' ? ' aria-valuetext="' + esc(val + '%') + '"' : '') + '></div>' +
+        (k === 'rate' ? ' aria-valuetext="' + esc(rateText(val) + '%') + '"' : '') + '></div>' +
       (hint ? '<p class="help">' + esc(hint) + '</p>' : '') +
     '</div>';
   }
@@ -820,7 +819,7 @@
       return '<span' + (x.o ? ' data-o="' + x.o + '"' : '') + '><i class="ln-sw c-' + x.c + '"></i>' + esc(x.label) + '</span>';
     }).join('') + '</p>';
   }
-  /* the calculator "display": label + 目安, one big number, a line, a bar, the colour key. Sticky while you adjust. */
+  /* the calculator "display": label + Estimate, one big number, a line, a bar, the colour key. Sticky while you adjust. */
   function display(idx, cls, labelHtml, bigHtml, subHtml, barHtml, keyHtml, extra) {
     return '<div class="ln-out' + (cls ? ' ' + cls : '') + '" id="ln-out' + idx + '">' +
       '<p class="ln-out-k">' + labelHtml + '<span class="ln-est">' + esc(t('ln.estimate')) + '</span></p>' +
@@ -870,8 +869,8 @@
   function interestCalcHtml(s, idx) {
     var st = calcState(s, idx), r = interestCalc(st);
     var facts = SM.data.learnFacts || {};
-    var jcap = facts.jassoType2Cap ? facts.jassoType2Cap.rate : 3;
-    var chips = [0, jcap, 15, 18, 20].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) {
+    var jcap = facts.loanCap ? facts.loanCap.rate : 20, ucap = facts.usury ? facts.usury.rate : 100;
+    var chips = [0, 10, jcap, 50, ucap].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) {
       return '<button type="button" class="chip ln-rchip" data-act="ln-rate" data-v="' + v + '" data-idx="' + idx + '" aria-pressed="' + (Number(st.rate) === v ? 'true' : 'false') + '">' + esc(v + '%') + '</button>';
     }).join('');
     return calcOpen('interest', idx) +
@@ -886,7 +885,7 @@
         '<p class="ln-warn" data-o="never"' + (r.never ? '' : ' hidden') + '>' + esc(t('ln.c.never', { i: yenText(r.first) })) + '</p>') +
       '<div class="ln-fields">' +
         field(idx, 'principal', t('ln.c.principal'), st.principal) +
-        field(idx, 'rate', t('ln.c.rate'), st.rate, '%', t('ln.c.rateHint', { j: jcap })) +
+        field(idx, 'rate', t('ln.c.rate'), st.rate, '%', t('ln.c.rateHint', { j: jcap, u: ucap })) +
         '<div class="chips ln-rchips" role="group" aria-label="' + esc(t('ln.c.rateChips')) + '">' + chips + '</div>' +
         (st.mode === 'y' ? field(idx, 'years', t('ln.c.years'), st.years, t('ln.c.yearsU')) : field(idx, 'monthly', t('ln.c.monthly'), st.monthly)) +
       '</div>' +
@@ -902,11 +901,11 @@
   /* take-home */
   function takeCalc(st) {
     var C = SM.data.learnCalc;
-    return C && C.takehome ? C.takehome(st.gross, { social: st.social, year: st.year }) :
-      { gross: st.gross, health: 0, pension: 0, koyo: 0, social: 0, incomeTax: 0, residentTax: 0, net: st.gross };
+    return C && C.takehome ? C.takehome(st.gross, { social: st.social }) :
+      { gross: st.gross, pension: 0, health: 0, unemp: 0, social: 0, incomeTax: 0, net: st.gross };
   }
   function takeSegs(r) {
-    var g = Math.max(1, r.gross), n = clamp(r.net / g, 0, 1), so = clamp(r.social / g, 0, 1), tx = clamp((r.incomeTax + r.residentTax) / g, 0, 1);
+    var g = Math.max(1, r.gross), n = clamp(r.net / g, 0, 1), so = clamp(r.social / g, 0, 1), tx = clamp(r.incomeTax / g, 0, 1);
     return [{ c: 'action', x: 0, w: n }, { c: 'ink', x: n, w: so }, { c: 'blue', x: n + so, w: tx }];
   }
   function takeCalcHtml(s, idx) {
@@ -921,19 +920,14 @@
         key([{ c: 'action', label: t('ln.c.netShort') }, { c: 'ink', label: t('ln.c.socialSum') }, { c: 'blue', label: t('ln.c.taxSum') }])) +
       '<div class="ln-fields">' +
         field(idx, 'gross', t('ln.c.gross'), st.gross) +
-        '<div class="ln-field ln-field-seg"><p class="ln-field-l" id="ln-yl' + idx + '">' + esc(t('ln.c.yearAria')) + '</p>' +
-          SM.ui.seg([{ label: t('ln.c.year1'), value: '1', pressed: st.year !== 2 }, { label: t('ln.c.year2'), value: '2', pressed: st.year === 2 }], { act: 'ln-year' })
-            .replace('role="group"', 'role="group" aria-labelledby="ln-yl' + idx + '"').replace(/data-act="ln-year"/g, 'data-act="ln-year" data-idx="' + idx + '"') +
-          '<p class="help" data-o="y1note"' + (st.year === 2 ? ' hidden' : '') + '>' + esc(t('ln.c.year1Note')) + '</p></div>' +
         SM.ui.switchRow(t('ln.c.social'), { sub: t('ln.c.socialSub'), checked: st.social, act: 'ln-social', id: 'ln-soc' + idx, attrs: 'data-idx="' + idx + '"' }) +
       '</div>' +
       detail(
         legend('none', t('ln.c.gross'), yen(r.gross), 'k-gross') +
-        legend('ink', t('ln.c.health'), '−' + yen(r.health), 'k-health') +
         legend('ink', t('ln.c.pension'), '−' + yen(r.pension), 'k-pension') +
-        legend('ink', t('ln.c.koyo'), '−' + yen(r.koyo), 'k-koyo') +
+        legend('ink', t('ln.c.health'), '−' + yen(r.health), 'k-health') +
+        legend('ink', t('ln.c.unemp'), '−' + yen(r.unemp), 'k-unemp') +
         legend('blue', t('ln.c.incomeTax'), '−' + yen(r.incomeTax), 'k-incomeTax') +
-        legend('blue', t('ln.c.residentTax'), '−' + yen(r.residentTax), 'k-residentTax') +
         legend('action', t('ln.c.net'), yen(r.net), 'k-net is-total')) +
       noteMore(s.note ? L(s.note) : t('ln.c.estNote')) +
     calcClose(idx);
@@ -960,7 +954,7 @@
     var st = calcState(s, idx), r = budgetCalc(st);
     var sim = SM.data.sim || {}, presets = sim.presets || {};
     var pk = Object.keys(presets);
-    // v8 (MONEY): SM.data.sim.presets now holds the 8 Kanto places, too many for joined segments → a native select
+    // more than 4 presets would not fit as joined segments → a native select (the Vietnam data has 4 regions)
     var segHtml = pk.length > 4 ? '<div class="ln-field ln-field-seg"><label class="ln-field-l" for="ln-pl' + idx + '">' + esc(t('ln.c.place')) + '</label>' +
       '<select class="select" id="ln-pl' + idx + '" data-act="ln-preset" data-idx="' + idx + '">' + pk.map(function (k) {
         return '<option value="' + esc(k) + '"' + (st.preset === k ? ' selected' : '') + '>' + esc(L(presets[k].label)) + '</option>';
@@ -1069,10 +1063,8 @@
       var k = takeCalc(st);
       setYenIn(out, '[data-o="net"]', k.net, true);
       setText(out.querySelector('[data-o="pct"]'), t('ln.c.netPct', { p: k.gross ? Math.round(k.net / k.gross * 100) : 0 }));
-      ['gross', 'health', 'pension', 'koyo', 'incomeTax', 'residentTax', 'net'].forEach(function (key) { setYenIn(root, '.k-' + key + ' dd', k[key], key === 'net'); });
+      ['gross', 'pension', 'health', 'unemp', 'incomeTax', 'net'].forEach(function (key) { setYenIn(root, '.k-' + key + ' dd', k[key], key === 'net'); });
       setBar('ln-bar' + idx, takeSegs(k));
-      var y1 = root.querySelector('[data-o="y1note"]');
-      if (y1) y1.hidden = st.year === 2;
       announce(idx, t('ln.c.liveNet', { v: yenText(k.net) }));
     } else {
       var b = budgetCalc(st);
@@ -1092,7 +1084,7 @@
       announce(idx, neg ? t('ln.c.liveShort', { v: yenText(-b.left) }) : t('ln.c.liveLeft', { v: yenText(b.left) }));
     }
   }
-  /* a state change inside the display (返し終わらない, the warning) arrives on the stamp spring, small */
+  /* a state change inside the display ("never paid off", the warning) arrives on the stamp spring, small */
   function pop(el) {
     if (!el || live()) return;
     anim(el, [{ opacity: 0, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 240, easing: E('standard'), key: 'pop' });
@@ -1100,9 +1092,9 @@
   function syncField(idx, k, v, from) {
     var id = 'ln-f' + idx + '-' + k, r = RANGES[k];
     var inp = byId(id), rg = byId(id + '-r'), fill = byId(id + '-f');
-    if (inp && from !== 'num') inp.value = k === 'rate' ? String(v) : fmt(v);
+    if (inp && from !== 'num') inp.value = k === 'rate' ? rateText(v) : fmt(v);
     if (rg && from !== 'range') rg.value = String(clamp(v, r.min, r.max));
-    if (rg && k === 'rate') rg.setAttribute('aria-valuetext', v + '%');
+    if (rg && k === 'rate') rg.setAttribute('aria-valuetext', rateText(v) + '%');
     if (fill) fill.style.transform = 'scaleX(' + clamp((v - r.min) / (r.max - r.min), 0, 1).toFixed(4) + ')';
     if (k === 'rate') {
       var calc = document.querySelector('.ln-calc[data-idx="' + idx + '"]');
@@ -1111,18 +1103,22 @@
       });
     }
   }
-  function parseNum(s) {
-    s = String(s || '').replace(/[０-９．]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); }).replace(/[^\d.]/g, '');
+  /* typed numbers: amounts keep only their digits (5.000.000 / 5,000,000); a rate takes , or . as the decimal mark */
+  function parseNum(s, k) {
+    s = String(s || '');
+    if (k === 'rate') s = s.replace(',', '.').replace(/[^\d.]/g, '');
+    else s = s.replace(/[^\d]/g, '');
     var n = parseFloat(s);
     return isFinite(n) ? n : null;
   }
+  function rateText(v) { var x = String(v); return en() ? x : x.replace('.', ','); }
   function setVal(idx, k, v, from) {
     var st = S.calc[idx];
     if (!st || !RANGES[k]) return;
     if (k === 'rate') v = Math.round(v * 10) / 10; else v = Math.round(v);
-    v = clamp(v, 0, k === 'rate' ? 100 : k === 'years' ? 40 : 100000000);
+    v = clamp(v, 0, k === 'rate' ? 300 : k === 'years' ? 40 : 10000000000);
     if (k === 'years') v = Math.max(1, v);
-    if (k === 'principal') v = Math.max(1000, v);
+    if (k === 'principal') v = Math.max(100000, v);
     st[k] = v;
     syncField(idx, k, v, from);
     updateCalc(idx);
@@ -1132,7 +1128,7 @@
     setVal(+el.getAttribute('data-idx'), el.getAttribute('data-k'), Number(el.value), 'range');
   });
   SM.on('ln-num', function (el) {
-    var n = parseNum(el.value);
+    var n = parseNum(el.value, el.getAttribute('data-k'));
     if (n === null) return;
     setVal(+el.getAttribute('data-idx'), el.getAttribute('data-k'), n, 'num');
   });
@@ -1212,12 +1208,32 @@
     });
     return { n: n, c: c };
   }
+  /* a related id that is a hotline (data/sos.js) rather than a program: a call row */
+  function sosLine(id) {
+    var d = SM.data && SM.data.sos, ls = (d && d.lines) || [];
+    for (var i = 0; i < ls.length; i++) if (ls[i] && ls[i].id === id) return ls[i];
+    return null;
+  }
+  function hotlinesHtml(l) {
+    var seen = {};
+    var ls = (l.related || []).filter(function (id) { return !(SM.program && SM.program(id)); }).map(sosLine).filter(function (x) {
+      if (!x || !x.tel || seen[x.id]) return false; seen[x.id] = 1; return true;
+    });
+    if (!ls.length) return '';
+    return '<section class="ln-hotlines" aria-labelledby="ln-hot-h">' + SM.ui.sectionHeader(t('ln.fin.hotlines'), { id: 'ln-hot-h' }) +
+      '<div class="list">' + ls.map(function (x) {
+        return '<a class="list-item" href="tel:' + esc(String(x.tel).replace(/[^\d+]/g, '')) + '">' + ic('phone') +
+          '<span class="list-body"><span class="list-title">' + esc(L(x.name)) + '</span>' + (x.desc ? '<span class="list-sub">' + esc(clip(L(x.desc), 90).shown) + '</span>' : '') + '</span>' +
+          '<span class="list-meta"><b class="num">' + esc(x.num || x.tel) + '</b></span></a>';
+      }).join('') + '</div></section>';
+  }
   function relatedHtml(l) {
+    var hot = hotlinesHtml(l);
     var ps = (l.related || []).map(function (id) { return SM.program ? SM.program(id) : null; }).filter(Boolean);
-    // 中学生: only what is open to them (same rule as their search results — SPEC-v3 §3)
+    // grades 6–9: only what is open to them (same rule as their search results — SPEC-v3 §3)
     var jrOk = SM.matchUtil && SM.matchUtil.jrOk;
     if (junior() && jrOk) ps = ps.filter(function (p) { return jrOk(p); });
-    if (!ps.length) return '';
+    if (!ps.length) return hot;
     var first = ps.slice(0, 4), rest = ps.slice(4);
     var card = function (p) { return SM.ui.programCard(p, { compact: true, headingLevel: 3 }); };
     // below the fold on the finish: content-visibility keeps its layout out of the step swap
@@ -1226,7 +1242,7 @@
       '<div class="pcards" data-reveal-stagger="60">' + first.map(card).join('') + '</div>' +
       (rest.length ? '<details class="disclose ln-more"><summary><span>' + esc(t('ln.fin.more', { n: rest.length })) + '</span></summary>' +
         '<div class="pcards">' + rest.map(card).join('') + '</div></details>' : '') +
-    '</section>';
+    '</section>' + hot;
   }
   /* the finish's related programs sit below the fold: in a step swap they land one frame after the finish
      itself, so the swap's layout stays one short task (the slot keeps the DOM order) */
@@ -1260,10 +1276,9 @@
     // the pale tile fades in WITH the figure (same start, length and curve as the figure's rise: 140ms, 360ms,
     // standard), never sweeping in or standing empty ahead of it (no bare rectangle on arrival)
     if (play && art) art = art.replace('<g data-il="plate">', '<g data-il="plate" style="--il-t:140ms;animation-name:il-fade;animation-duration:360ms">');
-    // the 修了 seal: a square 角印, the two characters stacked (en: one word across)
+    // the DONE seal: one word across (Latin script)
     var word = t('ln.fin.stamp');
-    var seal = en() ? '<span class="ln-hanko-w">' + esc(word) + '</span>' :
-      word.split('').map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
+    var seal = '<span class="ln-hanko-w">' + esc(word) + '</span>';
     var segs = '';
     for (var i = 0; i < all.length; i++) segs += '<span class="ln-pseg' + (i < shownN ? ' is-done' : '') + '"><i></i></span>';
     return '<div class="ln-fin-top">' +
@@ -1271,7 +1286,7 @@
         '<div class="ln-fin-art' + (art ? '' : ' is-bare') + '">' + art +
           (art ? '<svg class="ln-fin-ground' + (play ? ' is-pre' : '') + '" id="ln-fin-ground" viewBox="0 0 240 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">' +
             '<path d="M0 140H240"/></svg>' : '') +
-          '<span class="ln-hanko" aria-hidden="true" data-noruby><span class="ln-hanko-in' + (en() ? ' is-en' : '') + (play ? ' is-pre' : '') + '" id="ln-hanko">' + seal + '</span></span>' +
+          '<span class="ln-hanko" aria-hidden="true" data-noruby><span class="ln-hanko-in is-en' + (play ? ' is-pre' : '') + '" id="ln-hanko">' + seal + '</span></span>' +
         '</div>' +
         '<div class="ln-fin-text">' +
           '<p class="ln-kind">' + esc(t('ln.fin.k')) + '</p>' +
@@ -1352,7 +1367,7 @@
   }
   function nextState(l, idx) {
     var total = l.steps.length, s = l.steps[idx] || {};
-    // FIX-B (F32): a wrong try is an answer too — the button no longer offers 「答えずに、つぎへ」 after it
+    // FIX-B (F32): a wrong try is an answer too — the button no longer offers "Skip" after it
     var tried = S.tried && S.tried[idx] && S.tried[idx].length;
     var unanswered = s.type === 'quiz' && typeof S.answers[idx] !== 'number' && !tried;
     return { primary: !unanswered, label: unanswered ? t('ln.skip') : idx === total - 1 ? t('ln.toEnd') : t('ln.next') };
@@ -1395,7 +1410,7 @@
     next.classList.toggle('is-skip', !st.primary);
     var cur = lab.textContent;
     if (cur !== st.label) {
-      // 答えずに、つぎへ → つぎへ also turns the button green: no overlap, the colour flips between the two labels
+      // Skip → Next also turns the button green: no overlap, the colour flips between the two labels
       if (animate && m && m.swapText && !ruby()) m.swapText(lab, st.label, { flip: was !== st.primary, host: next });
       else { lab.textContent = st.label; applyRuby(lab); }
     }
@@ -1476,7 +1491,7 @@
     if (idx >= l.steps.length) { finishMoment(o && o.fresh); return; }
     if (S.rolled[idx] || reduced() || lite() || !m.odometer) return;
     S.rolled[idx] = true;
-    // the one big number of a step rolls; the compare columns do not (「返す 0万円」 mid-roll would read as a fact).
+    // the one big number of a step rolls; the compare columns do not ("repay 0" mid-roll would read as a fact).
     // It rolls on first sight (in from blank, never from a '0' that reads as a value) or when it changed since the
     // last visit; a fact already seen simply stands there (§4.1: the odometer is for a number that changes).
     var list = stage.querySelectorAll('.ln-big-v .ln-dg, .ln-out-big .ln-n');
@@ -1490,7 +1505,7 @@
     });
   }
   /* the completion moment (fresh finish only; MOTION-SPEC §4.2 Learn). The learn-done picture enters on its own
-     (ground 0–300ms, figure, accent ring); its ground line runs on to the column edge (250ms), the 修了 seal stamps
+     (ground 0–300ms, figure, accent ring); its ground line runs on to the column edge (250ms), the DONE seal stamps
      onto that line as it lands (stamp spring + ring), then the learned count rolls and its new segment draws. */
   function finishMoment(fresh) {
     var m = M();
@@ -1570,7 +1585,7 @@
       // the header never re-appears and pushes the step down)
       var prog = top < limit + 8 ? (byId('ln-prog') || document.querySelector('.ln-lesson')) : null;
       var y = prog ? Math.max(0, prog.getBoundingClientRect().top + window.scrollY - limit - 12) : -1;
-      /* the もどる / つぎへ bar never jumps under the thumb: within a lesson the stage only ever grows (it keeps the
+      /* the Back / Next bar never jumps under the thumb: within a lesson the stage only ever grows (it keeps the
          tallest step's height), so the bar can only move down, and when it does it glides (FLIP below) */
       // (on screen: the thumb cares where the bar is in the viewport; a bar stuck to the bottom stays put)
       var navTop0 = nav && !finishing ? nav.getBoundingClientRect().top : null;
@@ -1702,7 +1717,7 @@
     };
     var old = fb.firstElementChild;
     if (!old || reduced() || !M()) { put(); return; }
-    /* a retry hint answered by the 正解 explanation: they cross-fade IN PLACE. The old box lies over the new one
+    /* a retry hint answered by the Correct explanation: they cross-fade IN PLACE. The old box lies over the new one
        (absolute, where it was) and leaves just before the new one rises (out 90ms, ending as the new one starts),
        and the area keeps the old height until the old box has gone, so nothing below the options collapses and
        comes back, and there is never an empty gap under the answer. */
@@ -1809,9 +1824,9 @@
     if (calm) { anim(sw, [{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'linear' }); return; }
     anim(sw, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 440, delay: delay || 0, easing: E('draw'), fill: 'backwards' });
   }
-  /* the answer is in. Right: the ○ draws round the key letter (en: the key fills, ✓ draws), the 正解 seal stamps
+  /* the answer is in. Right: the key fills and the ✓ draws, the Correct seal stamps
      across the frame's edge (ring), the other options step back. Wrong: your key is a quiet amber ✕; the answer gets
-     its green frame, the ○ and a 正解 tag. Then the explanation rises in and つぎへ turns primary. */
+     its green frame and a Correct tag. Then the explanation rises in and Next turns primary. */
   function revealQuiz(l, idx, s, i, box) {
     S.answers[idx] = i;
     var right = !!s.options[i].correct;
@@ -1847,13 +1862,13 @@
     /* the answer's mark: ja — the maru draws round the key letter; en — the key fills and the ✓ draws (engine
        check: stamp spring + two rect segments, no clip-path) */
     var mark = function (delay) {
-      if (!en()) { drawMaru(keyA, delay, calm); return; }
+
       if (calm || !keyA || !m.check) return;
       var go = function () { if (keyA.isConnected) m.check(keyA, { color: 'var(--on-action-fill)' }); };
       if (delay) setTimeout(go, delay); else go();
     };
     if (right && chosen) {
-      // the maru (0–340ms), then the 正解 seal stamps as the pen lifts, then the explanation rises in
+      // the check, then the Correct seal stamps as the pen lifts, then the explanation rises in
       mark(0);
       var put = function () {
         var st = addRes(chosen, stampHtml());
@@ -1862,11 +1877,11 @@
       };
       if (calm) put(); else setTimeout(put, 200);
     } else if (answer) {
-      // your pick quietly turns into an outline ✕ (CSS, 160ms); the answer is marked: maru, 正解, underline
+      // your pick quietly turns into an outline ✕ (CSS, 160ms); the answer is marked: check, Correct, underline
       mark(160);
       addRes(answer, ansLabel(), calm ? 0 : 220);
       // en: the ✓ fill is a stamp, not a stroke, so the answer also gets its underline drawn (ja: the ○ is the stroke)
-      var tw = en() ? answer.querySelector('.ln-opt-tw') : null;
+      var tw = answer.querySelector('.ln-opt-tw');
       if (tw && !tw.querySelector('.ln-opt-u')) {
         tw.insertAdjacentHTML('beforeend', '<span class="ln-opt-u" aria-hidden="true"></span>');
         anim(tw.lastElementChild, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 300, delay: 260, easing: E('draw'), fill: 'backwards' });
@@ -1908,11 +1923,11 @@
   }
 
   SM.views.learn = {
-    /* phone: lit under ホーム (まなぶ is reached from home). Desktop: null, so core lights the rail's まなぶ row. */
+    /* phone: lit under Home (Learn is reached from home). Desktop: null, so core lights the rail's Learn row. */
     get tab() { return deskMq && deskMq.matches ? null : 'home'; },
     title: function (args) {
       var l = args && args[0] ? lessonById(args[0]) : null;
-      return l ? l.title : { ja: 'まなぶ', en: 'Learn' };
+      return l ? l.title : { vi: 'Học', en: 'Learn' };
     },
     back: function (args) { return args && args[0] ? '#/learn' : '#/'; },
     render: function (args) {
@@ -1922,7 +1937,7 @@
     mount: function (root, args) {
       if (args && args[0]) mountLesson(); else mountList();
     },
-    /* boot.js already stamps the star, flies it to やること and shows the toast */
+    /* boot.js already stamps the star, flies it to the to-do list and shows the toast */
     onSave: function () { }
   };
 })();

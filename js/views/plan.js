@@ -27,222 +27,219 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'plan.title': { ja: 'やること', en: 'My plan' },
-    'plan.h1': { ja: 'やること', en: 'My plan' },
-    'plan.lead': { ja: '巣立ちの日に合わせて、いつ・何をするかがわかります。', en: 'What to do, and when — lined up with your leaving day.' },
+    'plan.title': { en: 'To-do', vi: 'Việc cần làm' },
+    'plan.h1': { en: 'To-do', vi: 'Việc cần làm' },
+    'plan.lead': { en: 'What to do, and when, lined up with your leaving day.', vi: 'Việc gì, làm khi nào, xếp theo ngày rời tổ của bạn.' },
 
-    'plan.track.label': { ja: '予定の種類', en: 'Which plan' },
-    'plan.track.junior': { ja: '高校受験', en: 'Starting high school' },
-    'plan.track.leaving': { ja: '巣立ち', en: 'Leaving care' },
+    'plan.track.label': { en: 'Which plan', vi: 'Chọn lộ trình' },
+    'plan.track.junior': { en: 'Into grade 10', vi: 'Vào lớp 10' },
+    'plan.track.leaving': { en: 'Leaving care', vi: 'Rời tổ' },
 
-    'plan.leave.label': { ja: '巣立ちの日', en: 'Leaving day' },
-    'plan.leave.def': { ja: '巣立ちの日＝施設や里親家庭を出て、自分で暮らしはじめる日。', jr: '巣立ちの日＝施設や里親の家を出て、ひとりで暮らしはじめる日。', en: 'Leaving day = the day you move out of care and start living on your own.' },
-    'plan.count.k': { ja: '巣立ちまで', en: 'Until you leave' },
-    'plan.count.kAfter': { ja: '巣立ってから', en: 'Since you left' },
-    'plan.count.unit': { ja: '日', en: 'days' },
-    'plan.count.unit1': { ja: '日', en: 'day' },
-    'plan.count.pre': { ja: '', en: '' },
-    'plan.count.todayK': { ja: '巣立ちの日は', en: 'Your leaving day is' },
-    'plan.count.todayBig': { ja: '今日', en: 'Today' },
-    'plan.count.todaySub': { ja: 'ここからがスタート。', en: 'This is where it starts.' },
-    'plan.assumed': { ja: '仮の日付', en: 'Date not set yet' },
-    'plan.assumedNote': { ja: 'まだ決まっていないので、{date}として計算しています。', en: 'Not decided yet, so we use {date} for now.' },
-    'plan.change': { ja: '変える', en: 'Change' },
-    'plan.changeLabel': { ja: '{what}を変える（いまは{date}）', en: 'Change {what} (now {date})' },
-    'plan.progress': { ja: 'できたこと', en: 'Done' },
-    'plan.progressOf': { ja: '{done} / {total}', en: '{done} of {total}' },
+    'plan.leave.label': { en: 'Leaving day', vi: 'Ngày rời tổ' },
+    'plan.leave.def': { en: 'Leaving day = the day you move out of the centre, home or foster family and start living on your own.', vi: 'Ngày rời tổ = ngày bạn rời trung tâm, mái ấm hay gia đình nhận chăm sóc để bắt đầu tự sống.' },
+    'plan.count.k': { en: 'Until you leave', vi: 'Còn đến ngày rời tổ' },
+    'plan.count.kAfter': { en: 'Since you left', vi: 'Từ khi rời tổ' },
+    'plan.count.unit': { en: 'days', vi: 'ngày' },
+    'plan.count.unit1': { en: 'day', vi: 'ngày' },
+    'plan.count.pre': { en: '', vi: '' },
+    'plan.count.todayK': { en: 'Your leaving day is', vi: 'Ngày rời tổ là' },
+    'plan.count.todayBig': { en: 'Today', vi: 'Hôm nay' },
+    'plan.count.todaySub': { en: 'This is where it starts.', vi: 'Mọi thứ bắt đầu từ đây.' },
+    'plan.assumed': { en: 'Date not set yet', vi: 'Ngày tạm tính' },
+    'plan.assumedNote': { en: 'Not decided yet, so we use {date} for now.', vi: 'Chưa có ngày, nên tạm tính là {date}.' },
+    'plan.change': { en: 'Change', vi: 'Đổi' },
+    'plan.changeLabel': { en: 'Change {what} (now {date})', vi: 'Đổi {what} (hiện là {date})' },
+    'plan.progress': { en: 'Done', vi: 'Đã xong' },
+    'plan.progressOf': { en: '{done} of {total}', vi: '{done}/{total}' },
 
-    'plan.jr.anchor': { ja: '高校入学', en: 'High school starts' },
-    'plan.jr.count.k': { ja: '高校入学まで', en: 'Until high school' },
-    'plan.jr.count.kAfter': { ja: '高校に入ってから', en: 'Since high school started' },
-    'plan.jr.count.todayK': { ja: '高校入学は', en: 'High school starts' },
-    'plan.jr.count.todaySub': { ja: '入学の申請を忘れずに。', jr: '申請をわすれずに。', en: 'Don’t forget the applications.' },
-    'plan.jr.def': { ja: '高校に入る4月に合わせて、受験とお金のやることを並べています。', jr: '高校に入る4月に合わせて、やることを並べています。', en: 'Exam and money to-dos, lined up with the April you start high school.' },
-    'plan.jr.assumedNote': { ja: 'まだ決まっていないので、{date}（いま{g}）として計算しています。', jr: 'いま{g}として、{date}で計算しています。', en: 'Not set yet, so we use {date} (assuming you are in {g}).' },
-    'plan.jr.g3': { ja: '中3', en: 'grade 9' },
-    'plan.jr.g2': { ja: '中2', en: 'grade 8' },
-    'plan.jr.g1': { ja: '中1', en: 'grade 7' },
-    'plan.jr.until': { ja: '{date}まで', en: 'Until {date}' },
-    'plan.jr.tl.h': { ja: '高校入学までの道のり', jr: '高校に入るまでの道のり', en: 'Road to high school' },
-    'plan.jr.nowEarly': { ja: 'まだ先。ゆっくりで大丈夫。', en: 'Plenty of time.' },
-    'plan.jr.nowLate': { ja: '就学支援金や給付金は、毎年の申請が必要です。', jr: '申請は毎年あります。わすれずに。', en: 'Tuition support and benefits must be applied for every year.' },
-    'plan.jr.note': { ja: '時期は目安。日にちは学校の案内で確かめてね。', jr: '時期はだいたいの目安。日にちは学校の案内でたしかめてね。', en: 'Timing is a guide. Check dates with your school.' },
-    'plan.jr.date.title': { ja: '高校入学の日', en: 'When high school starts' },
-    'plan.jr.date.field': { ja: '高校に入学する日（入学式の日でもOK）', en: 'The day you start high school (the entrance ceremony is fine)' },
-    'plan.jr.date.quick': { ja: 'いまの学年からえらぶ', en: 'Pick by your grade now' },
-    'plan.jr.date.opt': { ja: '{y}年4月', en: 'April {y}' },
-    'plan.jr.date.optSub': { ja: 'いま{g}', en: 'In {g} now' },
-    'plan.jr.date.unknown': { ja: 'まだわからない', en: 'Not sure yet' },
-    'plan.jr.date.unknownSub': { ja: '答えた学年から計算します', en: 'We will work it out from your grade' },
-    'plan.jr.date.saved': { ja: '高校入学を{date}にしました', en: 'High school start set to {date}' },
+    'plan.jr.anchor': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
+    'plan.jr.count.k': { en: 'Until grade 10', vi: 'Còn đến lớp 10' },
+    'plan.jr.count.kAfter': { en: 'Since grade 10 started', vi: 'Từ khi vào lớp 10' },
+    'plan.jr.count.todayK': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
+    'plan.jr.count.todaySub': { en: 'Don’t forget the enrolment papers.', vi: 'Đừng quên hồ sơ nhập học.' },
+    'plan.jr.def': { en: 'Exam and paperwork to-dos, lined up with the September you start grade 10.', vi: 'Việc thi cử và giấy tờ, xếp theo tháng 9 bạn vào lớp 10.' },
+    'plan.jr.assumedNote': { en: 'Not set yet, so we use {date} (assuming you are in {g}).', vi: 'Chưa có ngày, nên tạm tính {date} (coi như bạn đang học {g}).' },
+    'plan.jr.g3': { en: 'grade 9', vi: 'lớp 9' },
+    'plan.jr.g2': { en: 'grade 8', vi: 'lớp 8' },
+    'plan.jr.g1': { en: 'grade 7', vi: 'lớp 7' },
+    'plan.jr.until': { en: 'Until {date}', vi: 'Đến {date}' },
+    'plan.jr.tl.h': { en: 'Road to grade 10', vi: 'Đường vào lớp 10' },
+    'plan.jr.nowEarly': { en: 'Plenty of time.', vi: 'Còn nhiều thời gian.' },
+    'plan.jr.nowLate': { en: 'Fees and insurance at school come round every year.', vi: 'Các khoản phí và BHYT ở trường năm nào cũng có.' },
+    'plan.jr.note': { en: 'Timing is a guide. Check dates with your school.', vi: 'Thời gian chỉ là gợi ý. Hỏi trường để biết ngày chính xác.' },
+    'plan.jr.date.title': { en: 'When grade 10 starts', vi: 'Ngày vào lớp 10' },
+    'plan.jr.date.field': { en: 'The day you start grade 10 (the opening day is fine)', vi: 'Ngày bạn vào lớp 10 (lấy ngày khai giảng cũng được)' },
+    'plan.jr.date.quick': { en: 'Pick by your grade now', vi: 'Chọn theo lớp bạn đang học' },
+    'plan.jr.date.opt': { en: 'September {y}', vi: 'Tháng 9/{y}' },
+    'plan.jr.date.optSub': { en: 'In {g} now', vi: 'Đang học {g}' },
+    'plan.jr.date.unknown': { en: 'Not sure yet', vi: 'Chưa biết' },
+    'plan.jr.date.unknownSub': { en: 'We will work it out from your grade', vi: 'Tính theo lớp bạn đã chọn' },
+    'plan.jr.date.saved': { en: 'Grade 10 start set to {date}', vi: 'Đã đặt ngày vào lớp 10 là {date}' },
 
-    'plan.date.title': { ja: '巣立ちの日', en: 'Leaving day' },
-    'plan.date.field': { ja: '施設や家を出る日（予定でOK）', jr: '施設や家を出る日（予定でOK）', en: 'The day you leave (a planned date is fine)' },
-    'plan.date.help': { ja: 'あとで何度でも変えられます。この日はこのスマホの中だけに保存されます。', jr: 'あとで何度でも変えられます。このスマホの中だけに残ります。', en: 'You can change it any time. It is saved only on this phone.' },
-    'plan.date.save': { ja: 'この日にする', en: 'Use this date' },
-    'plan.date.quick': { ja: 'よくある日', en: 'Common dates' },
-    'plan.date.unknown': { ja: 'まだ決まっていない', jr: 'まだ決まっていない', en: 'Not decided yet' },
-    'plan.date.unknownSub': { ja: '3月31日として計算します', en: 'We will use March 31' },
-    'plan.date.invalid': { ja: '日付を選んでください', en: 'Please pick a date' },
-    'plan.date.saved': { ja: '巣立ちの日を{date}にしました', en: 'Leaving day set to {date}' },
-    'plan.date.cleared': { ja: '「まだ決まっていない」にしました', en: 'Set to “not decided yet”' },
-    'plan.date.fy': { ja: '{y}年3月31日', en: 'Mar 31, {y}' },
+    'plan.date.title': { en: 'Leaving day', vi: 'Ngày rời tổ' },
+    'plan.date.field': { en: 'The day you leave (a planned date is fine)', vi: 'Ngày bạn rời đi (ngày dự kiến cũng được)' },
+    'plan.date.help': { en: 'You can change it any time. It is saved only on this phone.', vi: 'Đổi lúc nào cũng được. Ngày này chỉ lưu trên điện thoại này.' },
+    'plan.date.save': { en: 'Use this date', vi: 'Chọn ngày này' },
+    'plan.date.quick': { en: 'Common dates', vi: 'Ngày hay gặp' },
+    'plan.date.unknown': { en: 'Not decided yet', vi: 'Chưa có ngày' },
+    'plan.date.unknownSub': { en: 'We will use 31 May, the end of the school year', vi: 'Tạm tính 31/5, cuối năm học' },
+    'plan.date.invalid': { en: 'Please pick a date', vi: 'Hãy chọn một ngày' },
+    'plan.date.saved': { en: 'Leaving day set to {date}', vi: 'Đã đặt ngày rời tổ là {date}' },
+    'plan.date.cleared': { en: 'Set to “not decided yet”', vi: 'Đã chuyển về “chưa có ngày”' },
+    'plan.date.fy': { en: '31 May {y}', vi: '31/5/{y}' },
 
-    'plan.now.k': { ja: 'いま', en: 'Now' },
-    'plan.now.next': { ja: 'つぎ', en: 'Next' },
-    'plan.now.left': { ja: 'のこり', en: '' },
-    'plan.now.unit': { ja: 'こ', en: 'left' },
-    'plan.now.of': { ja: '（全{n}こ）', en: 'of {n}' },
-    'plan.now.from': { ja: '{date}から', en: 'from {date}' },
-    'plan.now.jump': { ja: 'やることを見る', en: 'See tasks' },
-    'plan.now.jumpNext': { ja: 'つぎを見る', en: 'See next' },
-    'plan.now.jumpAll': { ja: 'やることを見る', en: 'See the list' },
-    'plan.now.doneT': { ja: 'この時期は、ぜんぶできた', en: 'This period: all done' },
-    'plan.now.emptyT': { ja: 'この時期のやることはなし', en: 'Nothing due now' },
-    'plan.now.emptyB': { ja: '', en: '' },
-    'plan.now.lateT': { ja: '巣立ってから、時間がたちました', en: 'A while since you left' },
-    'plan.now.lateB': { ja: '巣立ちから時間がたっていても、使える支援はあります。', jr: '巣立ってから時間がたっていても、使える支援はあります。', en: 'Even long after leaving, there is support you can use.' },
-    'plan.now.jrLateT': { ja: '高校生活が、はじまっています', en: 'High school is under way' },
-    'plan.now.consult': { ja: '相談先を見る', en: 'Get help' },
-    'plan.all.t': { ja: 'ぜんぶできました', en: 'All done' },
-    'plan.all.b': { ja: 'よくがんばりました。', en: 'Well done.' },
+    'plan.now.k': { en: 'Now', vi: 'Bây giờ' },
+    'plan.now.next': { en: 'Next', vi: 'Tiếp theo' },
+    'plan.now.left': { en: '', vi: 'còn' },
+    'plan.now.unit': { en: 'left', vi: 'việc' },
+    'plan.now.of': { en: 'of {n}', vi: '(trên {n})' },
+    'plan.now.from': { en: 'from {date}', vi: 'từ {date}' },
+    'plan.now.jump': { en: 'See tasks', vi: 'Xem việc' },
+    'plan.now.jumpNext': { en: 'See next', vi: 'Xem tiếp' },
+    'plan.now.jumpAll': { en: 'See the list', vi: 'Xem danh sách' },
+    'plan.now.doneT': { en: 'This period: all done', vi: 'Giai đoạn này: xong hết' },
+    'plan.now.emptyT': { en: 'Nothing due now', vi: 'Lúc này chưa có việc' },
+    'plan.now.emptyB': { en: '', vi: '' },
+    'plan.now.lateT': { en: 'A while since you left', vi: 'Bạn đã rời tổ được một thời gian' },
+    'plan.now.lateB': { en: 'Even long after leaving, there is support you can use.', vi: 'Rời tổ lâu rồi vẫn có hỗ trợ bạn dùng được.' },
+    'plan.now.jrLateT': { en: 'Grade 10 is under way', vi: 'Bạn đã vào lớp 10' },
+    'plan.now.consult': { en: 'Get help', vi: 'Tìm người giúp' },
+    'plan.all.t': { en: 'All done', vi: 'Xong hết' },
+    'plan.all.b': { en: 'Well done.', vi: 'Bạn làm tốt lắm.' },
 
-    'plan.act.ics': { ja: 'カレンダーに入れる', en: 'Add to calendar' },
-    'plan.act.icsSub': { ja: 'やることの日をスマホのカレンダーへ', jr: 'やることの日をスマホのカレンダーに入れる', en: 'Put your to-do dates in your phone' },
-    'plan.act.sheet': { ja: '相談シートをつくる', en: 'Make a talk sheet' },
-    'plan.act.sheetSub': { ja: '職員や先生に見せるメモ', jr: '先生や家の人に見せるメモ', en: 'A note to show staff or a teacher' },
-    // v7: the plan's first screen (SPEC-v7 §3)
-    'plan.assumedLine': { ja: '決まるまで、3月31日で計算', en: 'Counting to March 31 until it is set' },
-    'plan.jr.assumedLine': { ja: 'いま{g}として計算しています', en: 'Counting as if you are in {g} now' },
-    'plan.progressK': { ja: 'できたこと', en: 'Done' },
-    'plan.progressAll': { ja: 'ぜんぶできた', en: 'All done' },
-    'plan.tools.h': { ja: '見せる・残す', en: 'Share and keep' },
-    'plan.cur.done': { ja: 'この時期は、ぜんぶできた', en: 'This period is done' },
-    'plan.cur.next': { ja: 'つぎ：{t}（{from}）', en: 'Next: {t} ({from})' },
-    'plan.cur.go': { ja: 'つぎへ', en: 'Go to next' },
-    'plan.empty.k': { ja: 'まだ保存なし', en: 'Nothing saved yet' },
-    'plan.empty.how': { ja: '気になる支援を☆で保存すると、ここと道のりに入ります。', jr: '気になる支援を☆で保存すると、ここに入ります。', en: 'Star a support to keep it here and in your timeline.' },
-    'plan.empty.rel': { ja: '道のりに出てくる支援', en: 'Supports in your timeline' },
-    'plan.saved.why': { ja: '締切は道のりにも出ます', en: 'Deadlines show in the timeline too' },
-    'plan.tl.lead': { ja: 'チェックすると、このスマホに残ります', en: 'Ticks stay on this phone' },
+    'plan.act.ics': { en: 'Add to calendar', vi: 'Thêm vào lịch' },
+    'plan.act.icsSub': { en: 'Put your to-do dates in your phone', vi: 'Đưa ngày làm việc vào lịch điện thoại' },
+    'plan.act.sheet': { en: 'Make a talk sheet', vi: 'Tạo phiếu trao đổi' },
+    'plan.act.sheetSub': { en: 'A note to show staff or a teacher', vi: 'Tờ ghi chú để đưa cô chú hoặc thầy cô xem' },
+    'plan.assumedLine': { en: 'Counting to 31 May until it is set', vi: 'Tạm tính đến 31/5 cho đến khi có ngày' },
+    'plan.jr.assumedLine': { en: 'Counting as if you are in {g} now', vi: 'Tạm tính như bạn đang học {g}' },
+    'plan.progressK': { en: 'Done', vi: 'Đã xong' },
+    'plan.progressAll': { en: 'All done', vi: 'Xong hết' },
+    'plan.tools.h': { en: 'Share and keep', vi: 'Đưa xem và lưu lại' },
+    'plan.cur.done': { en: 'This period is done', vi: 'Giai đoạn này đã xong' },
+    'plan.cur.next': { en: 'Next: {t} ({from})', vi: 'Tiếp theo: {t} ({from})' },
+    'plan.cur.go': { en: 'Go to next', vi: 'Sang tiếp' },
+    'plan.empty.k': { en: 'Nothing saved yet', vi: 'Chưa lưu gì' },
+    'plan.empty.how': { en: 'Save a support and it appears here and on your road.', vi: 'Lưu một hỗ trợ, nó sẽ hiện ở đây và trên lộ trình.' },
+    'plan.empty.rel': { en: 'Supports on your road', vi: 'Hỗ trợ trên lộ trình' },
+    'plan.saved.why': { en: 'Deadlines show on the road too', vi: 'Hạn chót cũng hiện trên lộ trình' },
+    'plan.tl.lead': { en: 'Ticks stay on this phone', vi: 'Dấu tích chỉ lưu trên điện thoại này' },
 
-    'plan.saved.h': { ja: '保存した支援', en: 'Saved' },
-    'plan.saved.sub': { ja: '{n}件', en: '{n} saved' },
-    'plan.saved.more': { ja: 'さがす', en: 'Find more' },
-    'plan.saved.remove': { ja: '外す', en: 'Remove' },
-    'plan.saved.removeLabel': { ja: '保存から外す：{name}', en: 'Unsave: {name}' },   // FIX-B (F22): one verb, 保存
-    'plan.saved.removed': { ja: '「{name}」を保存から外しました', en: 'Unsaved “{name}”' },
-    'plan.saved.undo': { ja: '元に戻す', en: 'Undo' },
-    'plan.saved.restored': { ja: '元に戻しました', en: 'Restored' },
-    'plan.empty.title': { ja: 'まだ保存なし', en: 'Nothing saved yet' },
-    'plan.empty.body': { ja: '☆で保存すると、ここに入ります。', en: 'Tap ☆ on a program to keep it here.' },
-    'plan.empty.find': { ja: '支援をさがす', en: 'Find support' },
-    'plan.empty.results': { ja: '結果を見る', en: 'See results' },
+    'plan.saved.h': { en: 'Saved', vi: 'Đã lưu' },
+    'plan.saved.sub': { en: '{n} saved', vi: '{n} mục' },
+    'plan.saved.more': { en: 'Find more', vi: 'Tìm thêm' },
+    'plan.saved.remove': { en: 'Remove', vi: 'Bỏ' },
+    'plan.saved.removeLabel': { en: 'Unsave: {name}', vi: 'Bỏ lưu: {name}' },
+    'plan.saved.removed': { en: 'Unsaved “{name}”', vi: 'Đã bỏ lưu “{name}”' },
+    'plan.saved.undo': { en: 'Undo', vi: 'Hoàn tác' },
+    'plan.saved.restored': { en: 'Restored', vi: 'Đã lấy lại' },
+    'plan.empty.title': { en: 'Nothing saved yet', vi: 'Chưa lưu gì' },
+    'plan.empty.body': { en: 'Tap Save on a support to keep it here.', vi: 'Bấm Lưu ở một hỗ trợ để giữ nó ở đây.' },
+    'plan.empty.find': { en: 'Find support', vi: 'Tìm hỗ trợ' },
+    'plan.empty.results': { en: 'See results', vi: 'Xem kết quả' },
 
-    'plan.tl.h': { ja: '巣立ちまでの道のり', en: 'Your timeline' },
-    'plan.tl.sub': { ja: 'チェックすると、このスマホに記録されます。', en: 'Ticks are saved on this phone.' },
-    'plan.tl.before': { ja: '巣立ち{n}か月前', en: '{n} mo. before' },
-    'plan.tl.yearBefore': { ja: '巣立ち1年前', en: '1 year before' },
-    'plan.tl.after': { ja: '巣立ち{n}か月後', en: '{n} mo. after' },
-    'plan.decideDate': { ja: '日にちを決める', jr: '日にちを決める', en: 'Set the date' },
-    'plan.tl.anchorWord': { ja: '巣立ち', en: '' },
-    'plan.tl.day': { ja: '当日', en: 'The day' },
-    'plan.tl.now': { ja: 'いま', en: 'Now' },
-    'plan.tl.nowEarly': { ja: 'まだ先。ゆっくりで大丈夫。', en: 'Plenty of time.' },
-    'plan.tl.nowLate': { ja: '巣立ちから時間がたっていても、使える支援はあります。', en: 'Even long after leaving, there is support you can use.' },
-    'plan.tl.past': { ja: '前の時期（{n}）', en: 'Earlier ({n})' },   // FIX-B (F47): neutral, not "you are behind"
-    'plan.tl.pastLeft': { ja: 'のこり{n}こ', en: '{n} left' },
-    // FIX-B (v6)
-    'plan.tl.asap': { ja: '早めに', en: 'Soon' },
-    'plan.nostore': { ja: 'この画面では保存できません。閉じると消えます。', en: 'This screen cannot save. It is lost when you close it.' },
-    'plan.nostoreGo': { ja: '設定を見る', en: 'Settings' },
-    'plan.empty.line': { ja: '☆で保存した支援がここに入ります。', en: 'Supports you save with ☆ appear here.' },
-    'plan.ics.fileAs': { ja: 'ファイルでは「{s}」', en: 'In the file: “{s}”' },
-    'plan.tl.pastAll': { ja: 'ぜんぶできた', en: 'All done' },
-    'plan.tl.pastNote': { ja: 'すぎていても、やる価値があります。', jr: 'すぎていても、やっておくといいです。', en: 'Still worth doing, even now.' },
-    'plan.tl.count': { ja: '{done}/{total}', en: '{done}/{total}' },
-    'plan.tl.related': { ja: '関係する支援', en: 'Related' },
-    'plan.tl.relatedN': { ja: '関係する支援（{n}）', en: 'Related ({n})' },
-    'plan.tl.saved': { ja: '保存した支援', en: 'Saved' },
-    'plan.tl.openNow': { ja: 'いま受付中', en: 'Open now' },
-    'plan.tl.open': { ja: '申込 {m}', en: 'Apply {m}' },
-    'plan.tl.applyK': { ja: '申込', en: 'Apply' },
-    'plan.tl.untilK': { ja: '期限', en: 'Due' },
-    'plan.tl.byDate': { ja: '{date}ごろまで', en: 'By about {date}' },
-    'plan.tl.tool': { ja: 'ひらく', en: 'Open' },
-    'plan.tl.detail': { ja: 'くわしく', en: 'Details' },
-    'plan.tl.seal': { ja: '済', en: 'Done' },
-    'plan.tl.note': { ja: '時期は目安。職員や先生と調整してね。', jr: '時期はだいたいの目安。先生や職員と相談してね。', en: 'Timing is a guide. Adjust it with staff.' },
-    /* v9 POLISH: what a tick moved, said in the row itself (the toast no longer covers the next task) */
-    'plan.echo.left': { ja: 'あと{n}つ', jr: 'あと{n}つ', en: '{n} left' },
-    'plan.echo.left1': { ja: 'あと1つ', jr: 'あと1つ', en: '1 left' },
-    'plan.echo.all': { ja: 'この駅はぜんぶできた', jr: 'この駅はぜんぶできた', en: 'This stop is done' },
-    'plan.echo.undo': { ja: 'できた：{t}。戻すにはもう一度チェック', en: 'Done: {t}. Tick again to undo' },
+    'plan.tl.h': { en: 'Your road', vi: 'Lộ trình của bạn' },
+    'plan.tl.sub': { en: 'Ticks are saved on this phone.', vi: 'Dấu tích được lưu trên điện thoại này.' },
+    'plan.tl.before': { en: '{n} mo. before', vi: 'Trước {n} tháng' },
+    'plan.tl.yearBefore': { en: '1 year before', vi: 'Trước 1 năm' },
+    'plan.tl.after': { en: '{n} mo. after', vi: 'Sau {n} tháng' },
+    'plan.decideDate': { en: 'Set the date', vi: 'Chọn ngày' },
+    'plan.tl.anchorWord': { en: '', vi: '' },
+    'plan.tl.day': { en: 'The day', vi: 'Đúng ngày' },
+    'plan.tl.now': { en: 'Now', vi: 'Bây giờ' },
+    'plan.tl.nowEarly': { en: 'Plenty of time.', vi: 'Còn nhiều thời gian.' },
+    'plan.tl.nowLate': { en: 'Even long after leaving, there is support you can use.', vi: 'Rời tổ lâu rồi vẫn có hỗ trợ bạn dùng được.' },
+    'plan.tl.past': { en: 'Earlier ({n})', vi: 'Trước đó ({n})' },
+    'plan.tl.pastLeft': { en: '{n} left', vi: 'còn {n} việc' },
+    'plan.tl.asap': { en: 'Soon', vi: 'Sớm' },
+    'plan.nostore': { en: 'This screen cannot save. It is lost when you close it.', vi: 'Màn hình này không lưu được. Đóng lại là mất.' },
+    'plan.nostoreGo': { en: 'Settings', vi: 'Cài đặt' },
+    'plan.empty.line': { en: 'Supports you save appear here.', vi: 'Hỗ trợ bạn lưu sẽ hiện ở đây.' },
+    'plan.ics.fileAs': { en: 'In the file: “{s}”', vi: 'Trong tệp: “{s}”' },
+    'plan.tl.pastAll': { en: 'All done', vi: 'Xong hết' },
+    'plan.tl.pastNote': { en: 'Still worth doing, even now.', vi: 'Bây giờ làm vẫn có ích.' },
+    'plan.tl.count': { en: '{done}/{total}', vi: '{done}/{total}' },
+    'plan.tl.related': { en: 'Related', vi: 'Hỗ trợ liên quan' },
+    'plan.tl.relatedN': { en: 'Related ({n})', vi: 'Hỗ trợ liên quan ({n})' },
+    'plan.tl.saved': { en: 'Saved', vi: 'Đã lưu' },
+    'plan.tl.openNow': { en: 'Open now', vi: 'Đang nhận hồ sơ' },
+    'plan.tl.open': { en: 'Apply {m}', vi: 'Nộp {m}' },
+    'plan.tl.applyK': { en: 'Apply', vi: 'Nộp' },
+    'plan.tl.untilK': { en: 'Due', vi: 'Hạn' },
+    'plan.tl.byDate': { en: 'By about {date}', vi: 'Khoảng trước {date}' },
+    'plan.tl.tool': { en: 'Open', vi: 'Mở' },
+    'plan.tl.detail': { en: 'Details', vi: 'Chi tiết' },
+    'plan.tl.seal': { en: 'Done', vi: 'Xong' },
+    'plan.tl.note': { en: 'Timing is a guide. Adjust it with staff.', vi: 'Thời gian chỉ là gợi ý. Bàn thêm với cô chú.' },
+    'plan.echo.left': { en: '{n} left', vi: 'còn {n} việc' },
+    'plan.echo.left1': { en: '1 left', vi: 'còn 1 việc' },
+    'plan.echo.all': { en: 'This stop is done', vi: 'Xong trạm này' },
+    'plan.echo.undo': { en: 'Done: {t}. Tick again to undo', vi: 'Đã xong: {t}. Tích lại để bỏ' },
 
-    'plan.ics.title': { ja: 'カレンダーに入れる', en: 'Add to calendar' },
-    'plan.ics.lead': { ja: 'これからの予定 {n}件を、カレンダー用のファイルにしました。', jr: 'これからの予定{n}こを、カレンダーに入れられるファイルにしました。', en: 'We made a calendar file with your {n} upcoming dates.' },
-    'plan.ics.none': { ja: 'これから先の予定がありません', en: 'No upcoming dates' },
-    'plan.ics.noneBody': { ja: 'ぜんぶチェック済みか、日付がすぎています。日付を変えると予定が変わります。', en: 'Everything is ticked or in the past. Changing the date moves the plan.' },
-    'plan.ics.more': { ja: 'ほか {n}件', en: '+{n} more' },
-    'plan.ics.save': { ja: 'カレンダー用ファイルを保存', en: 'Save the calendar file' },
-    'plan.ics.saveIOS': { ja: 'カレンダーに追加する', en: 'Add to Calendar' },
-    'plan.ics.how': { ja: '入れ方', en: 'How to add' },
-    'plan.ics.howIOS': { ja: 'iPhone：ボタンを押す →「すべてを追加」。ファイルとして保存されたら、「ファイル」アプリで開きます。', en: 'iPhone: tap the button → “Add All”. If it saves as a file, open it from the Files app.' },
-    'plan.ics.howAndroid': { ja: 'Android：保存したファイル（.ics）をタップして、カレンダーアプリを選びます。', en: 'Android: tap the saved .ics file and choose your calendar app.' },
-    'plan.ics.howPC': { ja: 'パソコン：Googleカレンダーの「設定 → インポート」からも入れられます。', en: 'Computer: in Google Calendar, use Settings → Import.' },
-    'plan.ics.privacy': { ja: 'ファイルはこのスマホの中でつくっています。どこにも送りません。', jr: 'ファイルはこのスマホの中でつくります。どこにも送りません。', en: 'The file is made on this phone. Nothing is sent anywhere.' },
-    'plan.ics.alarm': { ja: '前の日の朝9時に通知が出ます。', jr: '前の日の朝9時にお知らせが出ます。', en: 'You get a reminder at 9am the day before.' },
-    'plan.ics.calName': { ja: '巣立ちマップ やること', en: 'Sudachi Map plan' },
-    'plan.ics.leave': { ja: '巣立ちの日', en: 'Leaving day' },
-    'plan.ics.entry': { ja: '高校入学', en: 'High school starts' },
-    'plan.ics.group': { ja: 'やること：{t}', en: 'To do: {t}' },
-    'plan.ics.prog': { ja: '締切の目安：{name}', en: 'Deadline (approx.): {name}' },
-    'plan.ics.progOpen': { ja: '申込の時期：{name}', en: 'Applications open: {name}' },
-    'plan.ics.ask': { ja: '窓口でこう聞く', en: 'Ask at the desk' },
-    'plan.ics.foot': { ja: '巣立ちマップ（Economix JP）でつくった予定です。時期は目安です。', en: 'Made with Sudachi Map (Economix JP). Dates are a guide.' },
-    'plan.ics.made': { ja: 'ファイルをつくりました', en: 'File created' },
-    'plan.ics.plain': { ja: '目立たない名前にする', en: 'Use plain, private names' },
-    'plan.ics.plainSub': { ja: 'ロック画面や共有のカレンダーで見られても、施設や制度のことがわからない名前にします', jr: 'ほかの人に見られても、施設や支援のことがわからない名前にします', en: 'Lock screens and shared calendars won\'t show anything about care or benefits' },
-    'plan.ics.plainCal': { ja: '予定', en: 'Plans' },
-    'plan.ics.plainLeave': { ja: '準備：大事な日', en: 'Prep: big day' },
-    'plan.ics.plainGroup': { ja: '準備：やることを確認', en: 'Prep: check my list' },
-    'plan.ics.plainProg': { ja: '準備：手続きの確認', en: 'Prep: paperwork check' },
-    'plan.ics.plainDesc': { ja: 'くわしくは、保存したリストを見てください。', en: 'See your saved list for details.' },
-    'plan.ics.cloud': { ja: 'スマホのカレンダーは、GoogleやiCloudに自動で同期されることがあります。家族や職員と共有しているカレンダーには入れないでください。', jr: 'スマホのカレンダーは、GoogleやiCloudに自動でコピーされることがあります。家の人や職員といっしょに使っているカレンダーには入れないでください。', en: 'Phone calendars may sync to Google or iCloud. Don\'t add this to a calendar you share with family or staff.' },
+    'plan.ics.title': { en: 'Add to calendar', vi: 'Thêm vào lịch' },
+    'plan.ics.lead': { en: 'We made a calendar file with your {n} upcoming dates.', vi: 'Đã tạo tệp lịch gồm {n} mốc sắp tới của bạn.' },
+    'plan.ics.none': { en: 'No upcoming dates', vi: 'Chưa có mốc sắp tới' },
+    'plan.ics.noneBody': { en: 'Everything is ticked or in the past. Changing the date moves the plan.', vi: 'Mọi việc đã tích xong hoặc đã qua. Đổi ngày thì lộ trình sẽ dời theo.' },
+    'plan.ics.more': { en: '+{n} more', vi: 'và {n} mốc nữa' },
+    'plan.ics.save': { en: 'Save the calendar file', vi: 'Lưu tệp lịch' },
+    'plan.ics.saveIOS': { en: 'Add to Calendar', vi: 'Thêm vào Lịch' },
+    'plan.ics.how': { en: 'How to add', vi: 'Cách thêm' },
+    'plan.ics.howIOS': { en: 'iPhone: tap the button → “Add All”. If it saves as a file, open it from the Files app.', vi: 'iPhone: bấm nút → “Thêm tất cả”. Nếu nó lưu thành tệp, mở trong ứng dụng Tệp.' },
+    'plan.ics.howAndroid': { en: 'Android: tap the saved .ics file and choose your calendar app.', vi: 'Android: chạm vào tệp .ics đã lưu và chọn ứng dụng lịch.' },
+    'plan.ics.howPC': { en: 'Computer: in Google Calendar, use Settings → Import.', vi: 'Máy tính: trong Google Calendar, vào Cài đặt → Nhập.' },
+    'plan.ics.privacy': { en: 'The file is made on this phone. Nothing is sent anywhere.', vi: 'Tệp được tạo ngay trên điện thoại này. Không gửi đi đâu cả.' },
+    'plan.ics.alarm': { en: 'You get a reminder at 9am the day before.', vi: 'Bạn được nhắc lúc 9 giờ sáng hôm trước.' },
+    'plan.ics.calName': { en: 'Leaving the Nest Map to-do', vi: 'Bản đồ Rời Tổ – việc cần làm' },
+    'plan.ics.leave': { en: 'Leaving day', vi: 'Ngày rời tổ' },
+    'plan.ics.entry': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
+    'plan.ics.group': { en: 'To do – {t}', vi: 'Việc cần làm – {t}' },
+    'plan.ics.prog': { en: 'Deadline (approx.): {name}', vi: 'Hạn (khoảng): {name}' },
+    'plan.ics.progOpen': { en: 'Applications open: {name}', vi: 'Thời gian nộp: {name}' },
+    'plan.ics.ask': { en: 'Ask at the desk', vi: 'Hỏi ở quầy' },
+    'plan.ics.foot': { en: 'Made with Leaving the Nest Map (Economix JP). Dates are a guide.', vi: 'Tạo bằng Bản đồ Rời Tổ (Economix JP). Ngày chỉ là gợi ý.' },
+    'plan.ics.made': { en: 'File created', vi: 'Đã tạo tệp' },
+    'plan.ics.plain': { en: 'Use plain, private names', vi: 'Dùng tên kín đáo' },
+    'plan.ics.plainSub': { en: 'Lock screens and shared calendars won’t show anything about care or support', vi: 'Màn hình khóa hay lịch dùng chung sẽ không lộ chuyện trung tâm hay hỗ trợ' },
+    'plan.ics.plainCal': { en: 'Plans', vi: 'Kế hoạch' },
+    'plan.ics.plainLeave': { en: 'Prep: big day', vi: 'Chuẩn bị: ngày quan trọng' },
+    'plan.ics.plainGroup': { en: 'Prep: check my list', vi: 'Chuẩn bị: xem danh sách' },
+    'plan.ics.plainProg': { en: 'Prep: paperwork check', vi: 'Chuẩn bị: kiểm tra giấy tờ' },
+    'plan.ics.plainDesc': { en: 'See your saved list for details.', vi: 'Xem chi tiết trong danh sách đã lưu.' },
+    'plan.ics.cloud': { en: 'Phone calendars may sync to Google or iCloud. Don’t add this to a calendar you share with family or staff.', vi: 'Lịch điện thoại có thể tự đồng bộ lên Google hay iCloud. Đừng thêm vào lịch bạn dùng chung với người nhà hay cô chú.' },
 
-    'plan.sheet.title': { ja: '相談シート', en: 'Talk sheet' },
-    'plan.sheet.lead': { ja: '職員・先生・窓口の人に見せるためのメモです。名前は入りません。', jr: '先生や職員、窓口の人に見せるメモです。名前は入りません。', en: 'A note to show staff, a teacher or a support desk. Your name is not included.' },
-    'plan.sheet.memo': { ja: '自分のメモ（書かなくてOK）', en: 'Your note (optional)' },
-    'plan.sheet.memoPh': { ja: '例：4月から専門学校。家賃が心配。電話が苦手なので、いっしょに来てほしい。', jr: '例：高校のお金が心配。塾代の支援のことを聞きたい。', en: 'e.g. Starting college in April. Worried about rent. Phone calls are hard, can someone come with me?' },
-    'plan.sheet.memoHelp': { ja: 'このスマホの中だけに保存されます。', en: 'Saved only on this phone.' },
-    'plan.sheet.preview': { ja: 'シートの中身', en: 'What the sheet says' },
-    'plan.sheet.copy': { ja: 'コピーする', en: 'Copy' },
-    'plan.sheet.copiedShort': { ja: 'コピーしました', en: 'Copied' },
-    'plan.sheet.copied': { ja: '相談シートをコピーしました。LINEやメールに貼れます', en: 'Copied. You can paste it into LINE or email' },
-    'plan.sheet.print': { ja: '印刷する', en: 'Print' },
-    'plan.sheet.emptyHint': { ja: '支援を保存したり、質問に答えたりすると、シートの中身が増えます。', jr: '支援を保存したり、質問に答えたりすると、シートに書くことが増えます。', en: 'Save programs or answer the questions to fill the sheet.' },
-    'plan.sheet.findLink': { ja: '質問に答える', en: 'Answer questions' },
+    'plan.sheet.title': { en: 'Talk sheet', vi: 'Phiếu trao đổi' },
+    'plan.sheet.lead': { en: 'A note to show staff, a teacher or a support desk. Your name is not included.', vi: 'Tờ ghi chú để đưa cô chú, thầy cô hoặc người ở quầy hỗ trợ xem. Không có tên bạn.' },
+    'plan.sheet.memo': { en: 'Your note (optional)', vi: 'Ghi chú của bạn (không bắt buộc)' },
+    'plan.sheet.memoPh': { en: 'e.g. Starting vocational school in September. Worried about rent. Phone calls are hard, can someone come with me?', vi: 'Ví dụ: Tháng 9 em vào trường nghề. Em lo tiền nhà. Em ngại gọi điện, có ai đi cùng em được không?' },
+    'plan.sheet.memoHelp': { en: 'Saved only on this phone.', vi: 'Chỉ lưu trên điện thoại này.' },
+    'plan.sheet.preview': { en: 'What the sheet says', vi: 'Nội dung phiếu' },
+    'plan.sheet.copy': { en: 'Copy', vi: 'Sao chép' },
+    'plan.sheet.copiedShort': { en: 'Copied', vi: 'Đã sao chép' },
+    'plan.sheet.copied': { en: 'Copied. You can paste it into Zalo, Messenger or email', vi: 'Đã sao chép. Bạn dán được vào Zalo, Messenger hay email' },
+    'plan.sheet.print': { en: 'Print', vi: 'In' },
+    'plan.sheet.emptyHint': { en: 'Save supports or answer the questions to fill the sheet.', vi: 'Lưu hỗ trợ hoặc trả lời câu hỏi thì phiếu sẽ có thêm nội dung.' },
+    'plan.sheet.findLink': { en: 'Answer questions', vi: 'Trả lời câu hỏi' },
 
-    'plan.s.head': { ja: '【相談シート】巣立ちマップ', en: '[Talk sheet] Sudachi Map' },
-    'plan.s.made': { ja: '作成日', en: 'Made on' },
-    'plan.s.me': { ja: 'わたしのこと', en: 'About me' },
-    'plan.s.leave': { ja: '巣立ちの日', en: 'Leaving day' },
-    'plan.s.leaveAssumed': { ja: '{date}（まだ決まっていない）', en: '{date} (not decided yet)' },
-    'plan.s.entry': { ja: '高校入学（予定）', en: 'Starting high school' },
-    'plan.s.stage': { ja: '今の状況', en: 'Now' },
-    'plan.s.path': { ja: '次にしたいこと', en: 'Next step' },
-    'plan.s.area': { ja: '住む（予定の）区市町村', en: 'City / ward' },
-    'plan.s.concerns': { ja: '気になること', en: 'Worries' },
-    'plan.s.age': { ja: '年齢', en: 'Age' },
-    'plan.s.memo': { ja: '自分のメモ', en: 'My note' },
-    'plan.s.progs': { ja: '知りたい支援と、聞きたいこと', en: 'Programs I want to ask about' },
-    'plan.s.where': { ja: '窓口', en: 'Where' },
-    'plan.s.deadline': { ja: '締切', en: 'Deadline' },
-    'plan.s.phone': { ja: '電話', en: 'Phone' },
-    'plan.s.noProgs': { ja: '（まだ保存した支援はありません）', en: '(No saved programs yet)' },
-    'plan.s.next': { ja: 'これからのやること', en: 'Coming up' },
-    'plan.s.staff': { ja: '相談した人のメモ', en: 'Notes from the person I talked to' },
-    'plan.s.foot': { ja: '※本人が巣立ちマップでつくったシートです。制度の内容は窓口で確かめてください。', en: '* Made by the young person with Sudachi Map. Please confirm details with the office.' }
+    'plan.s.head': { en: '[Talk sheet] Leaving the Nest Map', vi: '[Phiếu trao đổi] Bản đồ Rời Tổ' },
+    'plan.s.made': { en: 'Made on', vi: 'Ngày tạo' },
+    'plan.s.me': { en: 'About me', vi: 'Về mình' },
+    'plan.s.leave': { en: 'Leaving day', vi: 'Ngày rời tổ' },
+    'plan.s.leaveAssumed': { en: '{date} (not decided yet)', vi: '{date} (chưa chắc chắn)' },
+    'plan.s.entry': { en: 'Starting grade 10', vi: 'Vào lớp 10 (dự kiến)' },
+    'plan.s.stage': { en: 'Now', vi: 'Hiện tại' },
+    'plan.s.path': { en: 'Next step', vi: 'Muốn làm tiếp' },
+    'plan.s.area': { en: 'Province / city', vi: 'Tỉnh, thành (sẽ) sống' },
+    'plan.s.concerns': { en: 'Worries', vi: 'Điều lo lắng' },
+    'plan.s.age': { en: 'Age', vi: 'Tuổi' },
+    'plan.s.memo': { en: 'My note', vi: 'Ghi chú của mình' },
+    'plan.s.progs': { en: 'Supports I want to ask about', vi: 'Hỗ trợ mình muốn hỏi' },
+    'plan.s.where': { en: 'Where', vi: 'Nơi hỏi' },
+    'plan.s.deadline': { en: 'Deadline', vi: 'Hạn' },
+    'plan.s.phone': { en: 'Phone', vi: 'Điện thoại' },
+    'plan.s.noProgs': { en: '(No saved supports yet)', vi: '(Chưa lưu hỗ trợ nào)' },
+    'plan.s.next': { en: 'Coming up', vi: 'Việc sắp tới' },
+    'plan.s.staff': { en: 'Notes from the person I talked to', vi: 'Ghi chú của người mình đã trao đổi' },
+    'plan.s.foot': { en: '* Made by the young person with Leaving the Nest Map. Please confirm details with the office.', vi: '* Bạn trẻ tự làm phiếu này bằng Bản đồ Rời Tổ. Vui lòng kiểm tra lại thông tin chính sách tại nơi tiếp nhận.' }
   });
 
   /* ------------------------------------------------------------------ helpers */
@@ -250,7 +247,7 @@
   function t(k, v) { return SM.t(k, v); }
   function L(o) { return SM.L(o); }
   function ic(n, c) { try { return SM.icon ? SM.icon(n, c) : ''; } catch (e) { return ''; } }
-  function en() { return SM.lang() === 'en'; }
+  function en() { return SM.lang() === 'en'; }   // TEXT choice only; the layout is always Latin (SM.latin())
   function state() { return SM.state; }
   function answers() { return (SM.state && SM.state.answers) || {}; }
   function M() { return SM.motion || null; }
@@ -268,7 +265,7 @@
   function view() { var v = document.getElementById('view'); return v && v.classList.contains('v-plan') ? v : null; }
   function isPlanRoute() { return !!(SM.route && SM.route.key === 'plan'); }
   function focusQuiet(el) { if (el) try { el.focus({ preventScroll: true }); } catch (e) { } }
-  function rubyOn() { return !!(SM.state && SM.state.settings && SM.state.settings.ruby) && !en(); }
+  function rubyOn() { return false; }   // furigana is gone (VN edition)
   function applyRuby(el) { try { if (SM.applyRuby) SM.applyRuby(el); } catch (e) { } }
   function wide() { try { return !!(window.matchMedia && window.matchMedia('(min-width: 1100px)').matches); } catch (e) { return false; } }
 
@@ -292,24 +289,24 @@
   function dayNum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   function daysBetween(a, b) { return dayNum(b) - dayNum(a); }
   var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var WD_JA = ['日', '月', '火', '水', '木', '金', '土'];
+  var WD_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
   var WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  function fmtMonth(d) { return en() ? MON_EN[d.getMonth()] + ' ' + d.getFullYear() : d.getFullYear() + '年' + (d.getMonth() + 1) + '月'; }
+  function fmtMonth(d) { return en() ? MON_EN[d.getMonth()] + ' ' + d.getFullYear() : 'tháng ' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
   function fmtDate(d) { return SM.fmtDate ? SM.fmtDate(d) : iso(d); }
-  function fmtDateW(d) { return fmtDate(d) + (en() ? ' (' + WD_EN[d.getDay()] + ')' : '（' + WD_JA[d.getDay()] + '）'); }
-  function fmtShort(d) { return en() ? MON_EN[d.getMonth()] + ' ' + d.getDate() : (d.getMonth() + 1) + '/' + d.getDate(); }
+  function fmtDateW(d) { return fmtDate(d) + ' (' + (en() ? WD_EN : WD_VI)[d.getDay()] + ')'; }
+  function fmtShort(d) { return en() ? d.getDate() + ' ' + MON_EN[d.getMonth()] : d.getDate() + '/' + (d.getMonth() + 1); }   // 9 Dec · 9/12
   /* "2026年10月〜12月" / "Oct–Dec 2026" (end = any day in the last month) */
   function fmtRange(start, end) {
     if (!end) return fmtMonth(start);
     var sy = start.getFullYear(), ey = end.getFullYear(), sm = start.getMonth(), em = end.getMonth();
     if (sy === ey && sm === em) return fmtMonth(start);
     if (en()) return MON_EN[sm] + (sy !== ey ? ' ' + sy : '') + '–' + MON_EN[em] + ' ' + ey;
-    return sy + '年' + (sm + 1) + '月〜' + (sy !== ey ? ey + '年' : '') + (em + 1) + '月';
+    return sy !== ey ? 'tháng ' + (sm + 1) + '/' + sy + '–' + (em + 1) + '/' + ey : 'tháng ' + (sm + 1) + '–' + (em + 1) + '/' + ey;
   }
   function fmtNum(n) {
     var m = M();
     if (m && m.format) { try { return m.format(n); } catch (e) { } }
-    try { return Number(n).toLocaleString(en() ? 'en-US' : 'ja-JP'); } catch (e) { return String(n); }
+    try { return Number(n).toLocaleString(en() ? 'en-US' : 'vi-VN'); } catch (e) { return String(n); }
   }
 
   /* v9 EXTRAS: 自分のやること — SM.store 'plan:own' = [{ id, group, text, done }] (this phone only) */
@@ -374,48 +371,9 @@
   /* v9 INTEGRATOR: an override carries its own short contract (title / why / who / say) so the drawer is as full
      outside Tokyo as inside it; a field left out keeps the data's. `due` is dropped unless the override says 'keep'
      (Tokyo-only dates never travel). */
-  var LOCAL_TASK = {
-    'tl:start': { ja: '住む都県に、ひとり暮らしをはじめるときの支援があるか聞く', en: 'Ask whether your prefecture has support for starting life on your own',
-      title: { ja: '引っ越し代の支援を職員に聞く', jr: '引っ越し代の制度を聞く', en: 'Ask staff about moving-cost help' },
-      why: { ja: '住む都県にも、引っ越し代などを借りられる支援があることがあります。', jr: '住む県にも、引っ越し代をかりられる支援があることがあります。', en: 'Your prefecture may also have support that lends moving costs and more.' },
-      who: 'staff',
-      say: { ja: '「住む都県に、引っ越し代を借りられる支援はありますか？」', jr: '「住む県に、引っ越し代をかりられる支援はありますか？」', en: 'Does my prefecture have support that lends moving costs?' } },
-    'jr:challenge': { ja: '塾代や受験料が心配なら、区市町村の窓口で使える支援がないか聞く', jr: '塾代や受験料が心配なら、窓口で支援がないか聞く', en: 'Worried about cram school or exam fees? Ask your city office what help there is',
-      title: { ja: '塾代の支援を窓口で聞く', jr: '塾代の助けを窓口で聞く', en: 'Ask the city about cram-school help' },
-      why: { ja: '塾代や受験料の支援は、住む区市町村によってちがいます。', jr: '塾代や受験料の助けは、住む市や区によってちがいます。', en: 'Help with cram-school and exam fees differs from city to city.' },
-      who: 'city',
-      say: { ja: '「塾代や受験料の支援は、この市にありますか？」', jr: '「塾代や受験料の助けは、この市にありますか？」', en: 'Does this city have help with cram-school or exam fees?' } },
-    'jr:hikaku': { ja: '公立と私立で、授業料と支援がどうちがうか知る', jr: '公立と私立で、お金がどうちがうか知る', en: 'Learn how tuition and support differ between public and private schools',
-      title: { ja: '公立と私立のお金のちがいを知る', jr: '公立と私立のお金をくらべる', en: 'Compare public and private costs' },
-      why: { ja: '公立の授業料は就学支援金で実質0円。私立にも国の支援があります。', jr: '公立の授業料は実質0円。私立にも国の助けがあります。', en: 'Public tuition is effectively ¥0 with tuition support, and private schools get national support too.' },
-      who: 'self' },
-    'jr:ryoshusho': HIDE, 'jr:jukenryo': HIDE, 'jr:ryoshusho2': HIDE, 'jr:menjo': HIDE,
-    'jr:nyugaku': { ja: '合格したら入学の手続き。入学料の金額と払う期限を、合格の案内で確かめる', jr: '合格したら、入学の手つづき。入学料の期限をたしかめる', en: 'After passing, enrol. Check the entry fee and when it is due in your acceptance papers',
-      title: { ja: '合格したら入学の手続きをする', jr: '合格したら入学の手つづき', en: 'After passing, do the entry paperwork' },
-      why: { ja: '入学料の金額と払う期限は、合格の案内で確かめます。', jr: '入学料と、はらう期限は、合格の案内でたしかめます。', en: 'The entry fee and its deadline are in your acceptance papers.' },
-      who: 'school',
-      say: { ja: '「入学の手続きで、いつまでに何を出して、いくら払いますか？」', jr: '「入学の手つづきで、いつまでに何を出しますか？」', en: 'For enrolment, what do I hand in, by when, and how much do I pay?' } },
-    'jr:shugakushien': { ja: '学校から案内が来たら「就学支援金」を申請する', en: 'When school sends instructions, apply for the tuition support fund', due: 'keep' },
-    'jr:souki': { ja: '奨学給付金の「新入生の早めの申請」ができるか、学校に聞く', jr: '奨学給付金を早めにもらえるか、学校に聞く', en: 'Ask school whether you can claim the scholarship benefit early as a new student',
-      why: { ja: '教科書代などの「奨学給付金」を、新入生だけ早めにもらえる都県があります。', jr: '教科書代などの「奨学給付金」を、1年生だけ早めにもらえる県があります。', en: 'Some prefectures let new students claim part of the scholarship benefit early.' },
-      say: { ja: '「奨学給付金の新入生の早期給付は、ありますか？」', jr: '「奨学給付金を早めにもらう申しこみは、ありますか？」', en: 'Is there an early payment of the scholarship benefit for new students?' } },
-    'jr:kyufukin': { ja: '「奨学給付金」を申請する（時期と方法は、学校や都県の案内で確かめる）', jr: '「奨学給付金」を申請する', en: 'Apply for the scholarship benefit (check when and how with your school or prefecture)' },
-    'jr:shiritsu': { ja: '私立高校の人は、住む都県に授業料の独自の支援があるか、学校に聞く', jr: '私立の人は、授業料の支援があるか学校に聞く', en: 'At a private school? Ask whether your prefecture adds its own tuition support',
-      title: { ja: '私立の授業料の支援を学校に聞く', jr: '私立の授業料の助けを聞く', en: 'Private school? Ask about tuition help' },
-      why: { ja: '私立高校には、国の支援に都県が足す授業料の支援があることがあります。', jr: '私立の授業料には、国の助けに県が足す助けがあることがあります。', en: 'Some prefectures add their own tuition support on top of the national one.' },
-      who: 'school',
-      say: { ja: '「私立の授業料に、住む県の支援はありますか？」', jr: '「私立の授業料に、県の助けはありますか？」', en: 'Does my prefecture add tuition support for private schools?' } },
-    'jr:maitoshi': { ja: '奨学給付金は毎年の申請が必要。就学支援金も、学校から案内が来たら必ず手続きする', jr: '給付金の申請は毎年。来年の分もカレンダーに入れる', en: 'The scholarship benefit needs a new application every year. For the tuition support fund, always act when school sends instructions',
-      why: { ja: '奨学給付金は毎年の申請が必要で、忘れた年はもらえません。', jr: '給付金の申しこみは毎年あって、わすれた年はもらえません。', en: 'The benefit needs a fresh application every year; a missed year is money lost.' } }
-  };
+  var LOCAL_TASK = {};   // VN edition: no province-specific task wording (the Tokyo overrides are gone)
   function myArea() { var a = answers().area; return typeof a === 'string' && a ? a : null; }
-  function outsideTokyo() {
-    var a = myArea();
-    if (!a) return false;
-    if (a === 'other') return true;
-    var mu = SM.matchUtil, pf = mu && mu.prefOf ? mu.prefOf(a) : (/^(\d{2})(\d{3})?$/.exec(a) || [])[1];
-    return !!pf && pf !== '13';
-  }
+  function outsideTokyo() { return false; }   // VN edition: every task reads the same in all 34 provinces
   /* can this person use the program at all (their area)? unknown area / no helper: yes */
   function usable(id) {
     var p = SM.program(id);
@@ -427,7 +385,7 @@
   /* v7: one support, one link. A national scheme each 都県 runs itself (自立支援資金貸付, サポステ) links the person's
      prefecture's version (match.js ownVersion: kanagawa-jiritsu-shikin …; area unknown or outside Kanto: the national
      record); the aftercare place adds the prefecture's own place first (existing records only). */
-  var KYOTEN = { '14': 'kanagawa-asunaro', '11': 'saitama-clover-house', '12': 'chiba-cans', '10': 'gunma-ippo' };
+  var KYOTEN = {};
   function ownIds(ids) {
     var a = myArea(), mu = SM.matchUtil || {}, out = [];
     var known = a && a !== 'other';
@@ -459,20 +417,22 @@
   function assumedLeave(now, stage) {
     now = now || today0();
     var y = now.getFullYear();
-    var thisMar = new Date(y, 2, 31);
-    var next = now <= thisMar ? thisMar : new Date(y + 1, 2, 31);
-    var prev = now > thisMar ? thisMar : new Date(y - 1, 2, 31);
+    // VN: the end of the school year (31 May) stands in for an unknown leaving day
+    var thisMar = new Date(y, 4, 31);
+    var next = now <= thisMar ? thisMar : new Date(y + 1, 4, 31);
+    var prev = now > thisMar ? thisMar : new Date(y - 1, 4, 31);
     if (stage === 'left0') return prev;
-    if (stage === 'left1') return new Date(prev.getFullYear() - 1, 2, 31);
+    if (stage === 'left1') return new Date(prev.getFullYear() - 1, 4, 31);
     return next;
   }
   /* 高校入学 we assume when not set: the next April 1 (中3), or one year later for 中1・中2 (assume 中2). */
   function assumedEntry(now, stage) {
     now = now || today0();
     var y = now.getFullYear();
-    var nextApr = now < new Date(y, 3, 1) ? y : y + 1;
+    // VN: grade 10 opens on 5 September (ngày khai giảng)
+    var nextApr = now < new Date(y, 8, 5) ? y : y + 1;
     if (stage === 'jhs12') nextApr += 1;
-    return new Date(nextApr, 3, 1);
+    return new Date(nextApr, 8, 5);
   }
   function leaveInfo() {
     var d = parseISO(state().leaveDate);
@@ -512,13 +472,13 @@
     return { date: best, open: false, label: label };
   }
   function fmtMonths(keys, starts) {
-    var f = function (m) { return en() ? MON_EN[m - 1] : m + '月'; };
+    var f = function (m) { return en() ? MON_EN[m - 1] : String(m); };
     var runs = starts.map(function (s) {
       var e = s, n = 0;
       while (n < 12) { var nx = e === 12 ? 1 : e + 1; if (keys.indexOf(nx) === -1) break; e = nx; n++; }
-      return s === e ? f(s) : f(s) + (en() ? '–' : '〜') + f(e);
+      return s === e ? f(s) : f(s) + '–' + f(e);
     });
-    return runs.join(en() ? ', ' : '・');
+    return (en() ? '' : 'tháng ') + runs.join(', ');
   }
 
   function relLabel(m) {
@@ -538,14 +498,14 @@
     if (val) m[key] = val; else delete m[key];
     SM.store.set('plan:skip', m);
   }
-  function WHO() { return ['staff', 'teacher', 'city', 'jiso', 'school', 'self', 'org']; }
+  function WHO() { return ['staff', 'teacher', 'school', 'city', 'police', 'bank', 'self', 'org']; }
   /* the task contract (SPEC-v9): title / why / who / say / due are optional; the long line (ja/en) stays the fallback */
   function mkTask(key, tk) {
     var title = tk.title ? L(tk.title) : '';
     var who = typeof tk.who === 'string' && WHO().indexOf(tk.who) !== -1 ? tk.who : null;
     return {
       key: key, kind: 'task', text: L(tk), title: title || L(tk), hasTitle: !!title,
-      why: tk.why ? L(tk.why) : '', who: who, say: tk.say ? L(tk.say) : '', due: tk.due && typeof tk.due === 'object' ? tk.due : null,
+      why: tk.why ? L(tk.why) : '', who: who, src: [tk.src, tk.src2].filter(function (o) { return o && o.url; }), say: tk.say ? L(tk.say) : '', due: tk.due && typeof tk.due === 'object' ? tk.due : null,
       href: tk.href || null, hrefLabel: tk.hrefLabel ? L(tk.hrefLabel) : '', p: ownIds(tk.p).filter(usable), done: isDone(key),
       skip: skipMap()[key] || null
     };
@@ -598,7 +558,7 @@
     groups.forEach(function (g) { own.forEach(function (o) { if (o.group === g.key) g.tasks.push(mkOwn(o)); }); });
   }
   /* v9 EXTRAS: already left (stage left0/left1, or the leaving day is in the past) */
-  var PULL = ['kokuho', 'nenkin', 'kyoten', 'renraku'];   // still useful after leaving: 国保 · 年金 · 帰る場所 · 連絡先
+  var PULL = ['bhyt', 'cutru', 'contacts', 'bank'];   // still useful after leaving: health insurance · residence · contacts · bank account
   function leftMode(track, anchor, now) {
     if (track !== 'leaving') return false;
     var st = answers().stage;
@@ -634,7 +594,7 @@
         .map(function (tk) { return mkTask('tl:' + g.m + ':' + tk.id, tk); });
       var short = g.short ? L(g.short) : '';
       return {
-        m: g.m, key: 'g' + g.m, title: L(g.title), short: short, name: short ? short.replace(/\|/g, '') : L(g.title), sub: g.sub ? L(g.sub) : '',
+        m: g.m, key: 'g' + g.m, title: L(g.title), short: short, name: short ? short.replace(/\s*\|\s*/g, ' ') : L(g.title), sub: g.sub ? L(g.sub) : '',
         when: relLabel(g.m), dateLabel: g.m === 0 ? fmtDateW(date) : fmtMonth(monthStart(date)),
         date: date, start: g.m === 0 ? date : monthStart(date), milestone: g.m === 0, after: g.m > 0, tasks: tasks, progs: []
       };
@@ -648,24 +608,24 @@
     list.forEach(function (g) {
       var start, end, dateLabel;
       if (g.months && g.months.length) {
-        var syStart = g.grade === 'hs1' ? Y : Y - 1;    // calendar year in which that school year starts (April)
+        var syStart = g.grade === 'hs1' ? Y : Y - 1;    // calendar year in which that school year starts (September)
         var m0 = g.months[0], m1 = g.months[g.months.length - 1];
-        start = new Date(m0 >= 4 ? syStart : syStart + 1, m0 - 1, 1);
-        end = new Date(m1 >= 4 ? syStart : syStart + 1, m1, 0);
+        start = new Date(m0 >= 9 ? syStart : syStart + 1, m0 - 1, 1);
+        end = new Date(m1 >= 9 ? syStart : syStart + 1, m1, 0);
         // 高1 periods never start before the entry day itself (keeps the order right for a late or odd date)
         if (g.grade === 'hs1' && start < entry) { start = entry; if (end < start) end = start; }
         // the data's `when` already names the months ("中3の4〜6月"), so only the year is added
-        dateLabel = g.when ? (en() ? String(start.getFullYear()) : start.getFullYear() + '年') : fmtRange(start, end);
+        dateLabel = g.when ? String(start.getFullYear()) : fmtRange(start, end);
       } else {                                          // 中1・中2: any time before 中3
-        start = new Date(Y - 3, 3, 1);
-        end = new Date(Y - 1, 2, 31);
+        start = new Date(Y - 4, 8, 1);                 // grade 6 starts in September, four years before grade 10
+        end = new Date(Y - 1, 7, 31);
         dateLabel = t('plan.jr.until', { date: fmtMonth(end) });
       }
       if (g.grade === 'hs1' && milestoneAt === -1) milestoneAt = out.length;
       var tasks = (g.tasks || []).map(function (tk) { return localTask('jr:', tk); }).filter(Boolean)
         .map(function (tk) { return mkTask('jr:' + g.id + ':' + tk.id, tk); });
       var short = g.short ? L(g.short) : '';
-      out.push({ id: g.id, key: 'j-' + g.id, title: L(g.title), short: short, name: short ? short.replace(/\|/g, '') : L(g.title), sub: g.sub ? L(g.sub) : '', when: L(g.when), dateLabel: dateLabel,
+      out.push({ id: g.id, key: 'j-' + g.id, title: L(g.title), short: short, name: short ? short.replace(/\s*\|\s*/g, ' ') : L(g.title), sub: g.sub ? L(g.sub) : '', when: L(g.when), dateLabel: dateLabel,
         date: start, start: start, end: end, milestone: false, after: g.grade === 'hs1', tasks: tasks, progs: [] });
     });
     var ms = { id: 'entry', key: 'j-entry', title: t('plan.jr.anchor'), short: '', name: t('plan.jr.anchor'), sub: '', when: '', dateLabel: fmtDateW(entry),
@@ -727,7 +687,7 @@
         if (w && w.date) {
           var tg = groups[0];
           groups.forEach(function (g) { if ((!g.milestone || g.tasks.length) && monthStart(g.start) <= w.date) tg = g; });
-          item = { date: w.date, open: w.open, label: w.open ? t('plan.tl.openNow') + '・' + t('plan.tl.open', { m: w.label }) : t('plan.tl.open', { m: w.label }), short: w.label, target: tg, window: true };
+          item = { date: w.date, open: w.open, label: w.open ? t('plan.tl.openNow') + ' · ' + t('plan.tl.open', { m: w.label }) : t('plan.tl.open', { m: w.label }), short: w.label, target: tg, window: true };
         }
       }
       if (!item) return;
@@ -789,7 +749,7 @@
     var L1 = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Economix JP//Sudachi Map 4.0//JA',
+      'PRODID:-//Economix JP//Leaving the Nest Map 1.0//VI',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'X-WR-CALNAME:' + icsEscape(t(opts.plain ? 'plan.ics.plainCal' : 'plan.ics.calName'))
@@ -831,7 +791,7 @@
       var progsOpen = g.progs.filter(function (x) { return !x.done; });
       if (g.milestone) {
         if (g.date >= now) {
-          var lines0 = open.map(function (x) { return '・' + (x.title || x.text); });
+          var lines0 = open.map(function (x) { return '• ' + (x.title || x.text); });
           evs.push({ type: 'anchor', uid: (jr ? 'hsentry' : 'leave') + lk, date: g.date, summary: t(jr ? 'plan.ics.entry' : 'plan.ics.leave'), description: lines0.concat(lines0.length ? [''] : []).concat([foot]).join('\n') });
         }
       } else if (open.length) {
@@ -839,7 +799,7 @@
         var end = nx ? nx.start : (jr && g.end ? new Date(g.end.getFullYear(), g.end.getMonth(), g.end.getDate() + 1) : null);
         if (!end || end > now) {
           var d = g.start < now ? now : g.start;
-          var lines = open.map(function (x) { return '・' + (x.title || x.text); });
+          var lines = open.map(function (x) { return '• ' + (x.title || x.text); });
           evs.push({ type: 'group', uid: (jr ? 'jr-' + g.id : 'tl' + g.m) + lk, date: d, summary: t('plan.ics.group', { t: g.title }), description: lines.concat(['', foot]).join('\n') });
         }
       }
@@ -847,7 +807,7 @@
         if (x.date < now) return;
         var p = x.p, desc = [];
         if (x.deadlineText) desc.push(x.deadlineText);
-        if (p.ask && p.ask.length) { desc.push(''); desc.push(t('plan.ics.ask') + '：'); p.ask.forEach(function (q) { desc.push('・' + q); }); }
+        if (p.ask && p.ask.length) { desc.push(''); desc.push(t('plan.ics.ask') + ':'); p.ask.forEach(function (q) { desc.push('• ' + L(q)); }); }
         var url = (p.contact && p.contact.web) || (p.source && p.source.url) || '';
         if (url) { desc.push(''); desc.push(url); }
         desc.push(''); desc.push(foot);
@@ -896,8 +856,9 @@
         if (x.done) return;
         // the current station's items are 「いま」, not the month the period began in (which may have passed)
         var when = k === 0 && model.cur >= 0 && !model.beyond && !g.milestone ? t('plan.tl.now') :
-          g.milestone ? fmtDate(g.date) : model.track === 'junior' && g.when ? g.when + (g.dateLabel ? '・' + g.dateLabel : '') : fmtMonth(g.start);
-        out.push({ when: when, text: x.kind === 'prog' ? x.text + '（' + x.label + '）' : (x.title || x.text) });
+          g.milestone ? fmtDate(g.date) : model.track === 'junior' && g.when ? g.when + (g.dateLabel ? ' · ' + g.dateLabel : '') : fmtMonth(g.start);
+        when = when ? when.charAt(0).toUpperCase() + when.slice(1) : when;   // "tháng 1/2027" opens a line here
+        out.push({ when: when, text: x.kind === 'prog' ? x.text + ' (' + x.label + ')' : (x.title || x.text) });
       });
     });
     // v9 EXTRAS: long after leaving, the still-useful items sit under the end row
@@ -910,10 +871,10 @@
     model = model || build();
     var o = [];
     o.push(t('plan.s.head'));
-    o.push(t('plan.s.made') + '：' + fmtDate(today0()));
+    o.push(t('plan.s.made') + ': ' + fmtDate(today0()));
     o.push('');
     o.push('■ ' + t('plan.s.me'));
-    aboutRows(model).forEach(function (r) { o.push(r[0] + '：' + r[1]); });
+    aboutRows(model).forEach(function (r) { o.push(r[0] + ': ' + r[1]); });
     var m = memo().trim();
     if (m) { o.push(''); o.push('■ ' + t('plan.s.memo')); o.push(m); }
     o.push('');
@@ -922,16 +883,16 @@
     model.saved.forEach(function (p, i) {
       o.push('');
       o.push((i + 1) + '. ' + L(p.name));
-      var w = whereOf(p); if (w) o.push('   ' + t('plan.s.where') + '：' + w);
-      var dl = p.deadline ? L(p.deadline) : ''; if (dl) o.push('   ' + t('plan.s.deadline') + '：' + dl);
-      var ph = p.contact && p.contact.phone; if (ph) o.push('   ' + t('plan.s.phone') + '：' + ph);
-      (p.ask || []).forEach(function (q) { o.push('   ・' + q); });
+      var w = whereOf(p); if (w) o.push('   ' + t('plan.s.where') + ': ' + w);
+      var dl = p.deadline ? L(p.deadline) : ''; if (dl) o.push('   ' + t('plan.s.deadline') + ': ' + dl);
+      var ph = p.contact && p.contact.phone; if (ph) o.push('   ' + t('plan.s.phone') + ': ' + ph);
+      (p.ask || []).forEach(function (q) { o.push('   • ' + L(q)); });
     });
     var up = upcoming(model, 8);
     if (up.length) {
       o.push('');
       o.push('■ ' + t('plan.s.next'));
-      up.forEach(function (x) { o.push('□ ' + x.when + '　' + x.text); });
+      up.forEach(function (x) { o.push('□ ' + x.when + ' · ' + x.text); });
     }
     o.push('');
     o.push(t('plan.s.foot'));
@@ -940,7 +901,7 @@
 
   function brandHtml() {
     try { if (SM.brand && SM.brand.lockup) return SM.brand.lockup({ cls: 'pp-lockup' }); } catch (e) { }
-    return ic('logo') + '<span>' + esc(en() ? 'Sudachi Map' : '巣立ちマップ') + '</span>';
+    return ic('logo') + '<span>' + esc(SM.tx('Leaving the Nest Map', 'Bản đồ Rời Tổ')) + '</span>';
   }
   function printHtml(model) {
     var rows = aboutRows(model);
@@ -949,7 +910,7 @@
     var h = '';
     h += '<header class="pp-head"><p class="pp-brand">' + brandHtml() + '</p>' +
       '<h2 class="pp-title">' + esc(t('plan.sheet.title')) + '</h2>' +
-      '<p class="pp-meta">' + esc(t('plan.s.made')) + '：' + esc(fmtDate(today0())) + '</p></header>';
+      '<p class="pp-meta">' + esc(t('plan.s.made')) + ': ' + esc(fmtDate(today0())) + '</p></header>';
     h += '<section class="pp-sec"><h2>' + esc(t('plan.s.me')) + '</h2><dl class="pp-kv">' +
       rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl></section>';
     h += '<section class="pp-sec"><h2>' + esc(t('plan.s.memo')) + '</h2>' +
@@ -958,9 +919,9 @@
       (model.saved.length ? '<ol class="pp-progs">' + model.saved.map(function (p) {
         var w = whereOf(p), dl = p.deadline ? L(p.deadline) : '', ph = p.contact && p.contact.phone;
         return '<li><p class="pp-pname">' + esc(L(p.name)) + '</p>' +
-          '<p class="pp-pmeta">' + (w ? '<span>' + esc(t('plan.s.where')) + '：' + esc(w) + '</span>' : '') +
-          (ph ? '<span>' + esc(t('plan.s.phone')) + '：' + esc(ph) + '</span>' : '') + (dl ? '<span>' + esc(t('plan.s.deadline')) + '：' + esc(dl) + '</span>' : '') + '</p>' +
-          ((p.ask || []).length ? '<ul class="pp-ask">' + p.ask.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') + '</li>';
+          '<p class="pp-pmeta">' + (w ? '<span>' + esc(t('plan.s.where')) + ': ' + esc(w) + '</span>' : '') +
+          (ph ? '<span>' + esc(t('plan.s.phone')) + ': ' + esc(ph) + '</span>' : '') + (dl ? '<span>' + esc(t('plan.s.deadline')) + ': ' + esc(dl) + '</span>' : '') + '</p>' +
+          ((p.ask || []).length ? '<ul class="pp-ask">' + p.ask.map(function (q) { return '<li>' + esc(L(q)) + '</li>'; }).join('') + '</ul>' : '') + '</li>';
       }).join('') + '</ol>' : '<p>' + esc(t('plan.s.noProgs')) + '</p>') + '</section>';
     if (up.length) {
       h += '<section class="pp-sec"><h2>' + esc(t('plan.s.next')) + '</h2><table class="pp-table"><tbody>' +
@@ -978,181 +939,181 @@
 
   /* ------------------------------------------------------------------ v8 strings (roadmap) */
   SM.strings({
-    'plan.rm.h': { ja: '巣立ちまでの道のり', en: 'Your road' },
-    'plan.open': { ja: '見る', en: 'Open' },
-    'plan.close': { ja: 'とじる', en: 'Close' },
-    'plan.doneWord': { ja: 'できた', en: 'done' },
-    'plan.station': { ja: '{when}・{title}・できたこと {done}/{total}', en: '{when}: {title}. Done {done} of {total}' },
-    'plan.stationOpen': { ja: 'この時期のやることを見る', en: 'Show this period’s tasks' },
-    'plan.rm.left': { ja: '巣立ちまで あと{n}日', en: '{n} days until you leave' },
-    'plan.rm.left1': { ja: '巣立ちまで あと1日', en: '1 day until you leave' },
-    'plan.rm.since': { ja: '巣立ってから {n}日', en: '{n} days since you left' },
-    'plan.rm.today': { ja: '巣立ちの日は 今日', en: 'Leaving day is today' },
-    'plan.rm.jrLeft': { ja: '高校入学まで あと{n}日', en: '{n} days until high school' },
-    'plan.rm.jrLeft1': { ja: '高校入学まで あと1日', en: '1 day until high school' },
-    'plan.rm.jrSince': { ja: '高校に入ってから {n}日', en: '{n} days since high school started' },
-    'plan.rm.jrToday': { ja: '高校入学は 今日', en: 'High school starts today' },
-    'plan.box.pre': { ja: 'あと', en: '' },
-    'plan.box.unit': { ja: '日', en: 'days left' },
-    'plan.box.unit1': { ja: '日', en: 'day left' },
-    'plan.box.unitAfter': { ja: '日前', en: 'days ago' },
-    'plan.box.unitAfter1': { ja: '日前', en: 'day ago' },
-    'plan.box.today': { ja: '今日', en: 'Today' },
-    'plan.next.k': { ja: 'つぎの駅', en: 'Next stop' },
-    'plan.next.none': { ja: 'ここが最後の駅', en: 'This is the last stop' },
-    'plan.saved.at': { ja: '{when}の駅', en: 'Stop: {when}' },
-    'plan.saved.anytime': { ja: 'いつでも', en: 'Any time' },
-    'plan.assumedShort': { ja: '決まるまで3月31日で計算', en: 'Counting to March 31 until set' },
-    'plan.jr.assumedShort': { ja: 'いま{g}として計算', en: 'Counting as if in {g}' },
-    'plan.tasksN': { ja: 'やること {n}こ', en: '{n} to-dos' },
+    'plan.rm.h': { en: 'Your road', vi: 'Lộ trình của bạn' },
+    'plan.open': { en: 'Open', vi: 'Xem' },
+    'plan.close': { en: 'Close', vi: 'Đóng' },
+    'plan.doneWord': { en: 'done', vi: 'xong' },
+    'plan.station': { en: '{when}: {title}. Done {done} of {total}', vi: '{when}: {title}. Đã xong {done}/{total}' },
+    'plan.stationOpen': { en: 'Show this period’s tasks', vi: 'Xem việc của giai đoạn này' },
+    'plan.rm.left': { en: '{n} days until you leave', vi: 'Còn {n} ngày đến ngày rời tổ' },
+    'plan.rm.left1': { en: '1 day until you leave', vi: 'Còn 1 ngày đến ngày rời tổ' },
+    'plan.rm.since': { en: '{n} days since you left', vi: 'Đã rời tổ {n} ngày' },
+    'plan.rm.today': { en: 'Leaving day is today', vi: 'Hôm nay là ngày rời tổ' },
+    'plan.rm.jrLeft': { en: '{n} days until grade 10', vi: 'Còn {n} ngày đến lớp 10' },
+    'plan.rm.jrLeft1': { en: '1 day until grade 10', vi: 'Còn 1 ngày đến lớp 10' },
+    'plan.rm.jrSince': { en: '{n} days since grade 10 started', vi: 'Đã vào lớp 10 được {n} ngày' },
+    'plan.rm.jrToday': { en: 'Grade 10 starts today', vi: 'Hôm nay vào lớp 10' },
+    'plan.box.pre': { en: '', vi: 'còn' },
+    'plan.box.unit': { en: 'days left', vi: 'ngày' },
+    'plan.box.unit1': { en: 'day left', vi: 'ngày' },
+    'plan.box.unitAfter': { en: 'days ago', vi: 'ngày trước' },
+    'plan.box.unitAfter1': { en: 'day ago', vi: 'ngày trước' },
+    'plan.box.today': { en: 'Today', vi: 'Hôm nay' },
+    'plan.next.k': { en: 'Next stop', vi: 'Trạm tiếp theo' },
+    'plan.next.none': { en: 'This is the last stop', vi: 'Đây là trạm cuối' },
+    'plan.saved.at': { en: 'Stop: {when}', vi: 'Trạm: {when}' },
+    'plan.saved.anytime': { en: 'Any time', vi: 'Lúc nào cũng được' },
+    'plan.assumedShort': { en: 'Counting to 31 May until set', vi: 'Tạm tính đến 31/5' },
+    'plan.jr.assumedShort': { en: 'Counting as if in {g}', vi: 'Tạm tính như đang học {g}' },
+    'plan.tasksN': { en: '{n} to-dos', vi: '{n} việc' },
 
-    /* v9 (SPEC-v9 workstream 1): the top card, the first-visit start, the folded road, task drawers, three states */
-    'plan.top.label': { ja: 'いまの状況', en: 'Where you are' },
-    'plan.top.cur': { ja: 'いまの駅', en: 'Current stop' },
-    'plan.top.curRel': { ja: 'いまの駅・{when}', jr: 'いまの駅・{when}', en: 'Current stop: {when}' },
-    'plan.top.next': { ja: 'つぎの駅：{t}（{from}）', en: 'Next stop: {t} ({from})' },
-    'plan.top.allDone': { ja: 'この駅は、ぜんぶできた', en: 'This stop is done' },
-    'plan.top.show': { ja: '職員に見せる', jr: '先生や家の人に見せる', en: 'Show to staff' },
-    'plan.top.cal': { ja: 'カレンダー', en: 'Calendar' },
-    'plan.top.all': { ja: '前の駅も見る', jr: '前の駅も見る', en: 'Earlier stops' },
-    'plan.top.untilK': { ja: '巣立ちの日まで', en: 'Until leaving day' },
-    'plan.top.sinceK': { ja: '巣立ってから', en: 'Since you left' },
-    'plan.top.todayK': { ja: '巣立ちの日は', en: 'Leaving day is' },
-    'plan.top.jrUntilK': { ja: '高校入学まで', en: 'Until high school' },
-    'plan.top.jrSinceK': { ja: '高校に入ってから', en: 'Since high school started' },
-    'plan.top.jrTodayK': { ja: '高校入学は', en: 'High school starts' },
-    'plan.top.pre': { ja: 'あと', en: '' },
-    'plan.top.unit': { ja: '日', en: 'days' },
-    'plan.top.unit1': { ja: '日', en: 'day' },
-    'plan.top.unitAfter': { ja: '日', en: 'days' },
-    'plan.top.today': { ja: '今日', en: 'today' },
-    'plan.top.assumed': { ja: '仮', en: 'TBD' },
-    'plan.top.assumedLabel': { ja: '仮の日付', en: 'Date not set yet' },
-    'plan.track.cap': { ja: '中学生は「高校受験」、高校生から上は「巣立ち」。', jr: '中学生は「高校受験」、高校生より上は「巣立ち」。', en: 'Junior high: “Starting high school”. High school and after: “Leaving care”.' },
+    'plan.top.label': { en: 'Where you are', vi: 'Bạn đang ở đâu' },
+    'plan.top.cur': { en: 'Current stop', vi: 'Trạm hiện tại' },
+    'plan.top.curRel': { en: 'Current stop: {when}', vi: 'Trạm hiện tại · {when}' },
+    'plan.top.next': { en: 'Next stop: {t} ({from})', vi: 'Trạm tiếp theo: {t} ({from})' },
+    'plan.top.allDone': { en: 'This stop is done', vi: 'Xong trạm này' },
+    'plan.top.show': { en: 'Show to staff', vi: 'Đưa cô chú xem' },
+    'plan.top.cal': { en: 'Calendar', vi: 'Lịch' },
+    'plan.top.all': { en: 'Earlier stops', vi: 'Các trạm trước' },
+    'plan.top.untilK': { en: 'Until leaving day', vi: 'Ngày rời tổ' },
+    'plan.top.sinceK': { en: 'Since you left', vi: 'Đã rời tổ' },
+    'plan.top.todayK': { en: 'Leaving day is', vi: 'Ngày rời tổ là' },
+    'plan.top.jrUntilK': { en: 'Until grade 10', vi: 'Vào lớp 10' },
+    'plan.top.jrSinceK': { en: 'Since grade 10 started', vi: 'Đã vào lớp 10' },
+    'plan.top.jrTodayK': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
+    'plan.top.pre': { en: '', vi: 'còn' },
+    'plan.top.unit': { en: 'days', vi: 'ngày' },
+    'plan.top.unit1': { en: 'day', vi: 'ngày' },
+    'plan.top.unitAfter': { en: 'days', vi: 'ngày' },
+    'plan.top.today': { en: 'today', vi: 'hôm nay' },
+    'plan.top.assumed': { en: 'TBD', vi: 'Tạm' },
+    'plan.top.assumedLabel': { en: 'Date not set yet', vi: 'Ngày tạm tính' },
+    'plan.track.cap': { en: 'Grades 6–9: “Into\u00a0grade\u00a010”. Grade 10 and up: “Leaving\u00a0care”.', vi: 'Lớp 6–9: “Vào\u00a0lớp\u00a010”. Từ lớp 10 trở lên: “Rời\u00a0tổ”.' },
 
-    'plan.start.q1': { ja: 'いまの状況は？', en: 'Where are you now?' },
-    'plan.start.jhs': { ja: '中学生', en: 'Junior high school' },
-    'plan.start.hs': { ja: '高校生', jr: '高校生', en: 'High school' },
-    'plan.start.left': { ja: 'もう出た', jr: 'もう出た', en: 'Already left care' },
-    'plan.start.hint': { ja: '答えはこのスマホの中だけに残ります。', jr: '答えはこのスマホの中だけにのこります。', en: 'Your answer stays on this phone.' },
-    'plan.intro.line': { ja: '巣立ちまでのやることが、駅のように並びます。', jr: '巣立ちまでのやることが、駅のようにならびます。', en: 'Your to-dos up to leaving day line up like stations, in order.' },
-    'plan.intro.sign': { ja: '巣立ちの日', jr: '巣立ちの日', en: 'Leaving day' },
-    'plan.start.q2': { ja: '巣立ちの日は？', en: 'Your leaving day?' },
-    'plan.start.jrQ2': { ja: '高校に入る日は？', en: 'When does high school start?' },
-    'plan.start.pick': { ja: '日にちを決める', en: 'Set the date' },
-    'plan.start.unknown': { ja: 'まだ決まっていない', en: 'Not decided yet' },
-    'plan.start.jrUnknown': { ja: 'まだわからない', en: 'Not sure yet' },
-    'plan.start.q2hint': { ja: '決まるまでは、3月31日として計算します。', jr: '決まるまでは、3月31日として数えます。', en: 'Until it is set, we count to March 31.' },
-    'plan.start.jrQ2hint': { ja: '決まるまでは、つぎの4月1日として計算します。', en: 'Until it is set, we count to next April 1.' },
-    /* v9 INTEGRATOR: Q2 for someone who already left (the day is in the past) and for a 中学生 (the grade, not a date) */
-    'plan.start.leftQ2': { ja: '出たのはいつ？', jr: '出たのはいつ？', en: 'When did you leave?' },
-    'plan.start.leftPick': { ja: '日にちを入れる', jr: '日にちを入れる', en: 'Enter the date' },
-    'plan.start.leftUnknown': { ja: 'おぼえていない', jr: 'おぼえていない', en: 'Not sure' },
-    'plan.start.leftQ2hint': { ja: 'わからないときは、前の3月31日として計算します。', jr: 'わからないときは、前の3月31日として数えます。', en: 'If you are not sure, we count from the last March 31.' },
-    'plan.start.gradeQ': { ja: 'いま何年生？', jr: 'いま何年生？', en: 'What year are you in?' },
-    'plan.start.g12': { ja: '中1・中2', jr: '中1・中2', en: '1st or 2nd year' },
-    'plan.start.g3': { ja: '中3', jr: '中3', en: '3rd year' },
-    'plan.start.back': { ja: 'もどる', jr: 'もどる', en: 'Back' },
-    'plan.start.gradeHint': { ja: '高校入学は、4月1日として計算します。', jr: '高校入学は、4月1日として数えます。', en: 'We count to April 1 as the day high school starts.' },
-    'plan.leftDate': { ja: '出た日を入れる', jr: '出た日を入れる', en: 'Enter the date' },
-    'plan.leftChange': { ja: '出た日を変える', jr: '出た日を変える', en: 'Change the date' },
-    'plan.date.fieldLeft': { ja: '施設や家を出た日', jr: '施設や家を出た日', en: 'The day you left' },
-    'plan.date.unknownSubLeft': { ja: '前の3月31日として計算します', jr: '前の3月31日として数えます', en: 'We will use the last March 31' },
+    'plan.start.q1': { en: 'Where are you now?', vi: 'Bây giờ bạn đang thế nào?' },
+    'plan.start.jhs': { en: 'Lower secondary (grades 6–9)', vi: 'Học THCS (lớp 6–9)' },
+    'plan.start.hs': { en: 'Upper secondary or older', vi: 'Học THPT hoặc lớn hơn' },
+    'plan.start.left': { en: 'Already left care', vi: 'Đã rời tổ' },
+    'plan.start.hint': { en: 'Your answer stays on this phone.', vi: 'Câu trả lời chỉ lưu trên điện thoại này.' },
+    'plan.intro.line': { en: 'Your to-dos up to leaving day line up like stations, in order.', vi: 'Việc cần làm đến ngày rời tổ xếp thành từng trạm, theo thứ tự.' },
+    'plan.intro.sign': { en: 'Leaving day', vi: 'Rời tổ' },
+    'plan.start.q2': { en: 'Your leaving day?', vi: 'Ngày rời tổ của bạn?' },
+    'plan.start.jrQ2': { en: 'When does grade 10 start?', vi: 'Khi nào bạn vào lớp 10?' },
+    'plan.start.pick': { en: 'Set the date', vi: 'Chọn ngày' },
+    'plan.start.unknown': { en: 'Not decided yet', vi: 'Chưa có ngày' },
+    'plan.start.jrUnknown': { en: 'Not sure yet', vi: 'Chưa biết' },
+    'plan.start.q2hint': { en: 'Until it is set, we count to 31 May, the end of the school year.', vi: 'Khi chưa có ngày, tạm tính đến 31/5, cuối năm học.' },
+    'plan.start.jrQ2hint': { en: 'Until it is set, we count to the next 5 September.', vi: 'Khi chưa có ngày, tạm tính đến ngày 5/9 sắp tới.' },
+    'plan.start.leftQ2': { en: 'When did you leave?', vi: 'Bạn rời tổ khi nào?' },
+    'plan.start.leftPick': { en: 'Enter the date', vi: 'Nhập ngày' },
+    'plan.start.leftUnknown': { en: 'Not sure', vi: 'Không nhớ rõ' },
+    'plan.start.leftQ2hint': { en: 'If you are not sure, we count from the last 31 May.', vi: 'Nếu không nhớ rõ, tạm tính từ ngày 31/5 gần nhất đã qua.' },
+    'plan.start.gradeQ': { en: 'What grade are you in?', vi: 'Bạn đang học lớp mấy?' },
+    'plan.start.g12': { en: 'Grade 6, 7 or 8', vi: 'Lớp 6, 7 hoặc 8' },
+    'plan.start.g3': { en: 'Grade 9', vi: 'Lớp 9' },
+    'plan.start.back': { en: 'Back', vi: 'Quay lại' },
+    'plan.start.gradeHint': { en: 'We count to 5 September as the day grade 10 starts.', vi: 'Ngày vào lớp 10 được tính là 5/9.' },
+    'plan.leftDate': { en: 'Enter the date', vi: 'Nhập ngày rời tổ' },
+    'plan.leftChange': { en: 'Change the date', vi: 'Đổi ngày' },
+    'plan.date.fieldLeft': { en: 'The day you left', vi: 'Ngày bạn đã rời đi' },
+    'plan.date.unknownSubLeft': { en: 'We will use the last 31 May', vi: 'Tạm tính là 31/5 gần nhất đã qua' },
 
-    'plan.fold.past': { ja: 'ここまでの{n}駅', en: '{n} stops so far' },
-    'plan.fold.past1': { ja: 'ここまでの1駅', en: '1 stop so far' },
-    'plan.fold.sinceLeft': { ja: '出てから、ここまでの{n}駅', jr: '出てから、ここまでの{n}駅', en: 'Since leaving: {n} stops' },
-    'plan.fold.sinceLeft1': { ja: '出てから、ここまでの1駅', jr: '出てから、ここまでの1駅', en: 'Since leaving: 1 stop' },
-    'plan.fold.open': { ja: 'ここまでの駅を見る', en: 'Show earlier stops' },
-    'plan.fold.close': { ja: 'ここまでの駅をとじる', en: 'Hide earlier stops' },
-    'plan.label.ahead': { ja: 'この先', en: 'Coming up' },
-    'plan.label.after': { ja: '巣立ったあと', en: 'After leaving' },
-    'plan.label.jrAfter': { ja: '入学したあと', en: 'After you start' },
-    'plan.next.flag': { ja: 'つぎ', en: 'Next' },
-    'plan.row.open': { ja: '{t}を見る', en: 'Open {t}' },
+    'plan.fold.past': { en: '{n} stops so far', vi: '{n} trạm đã qua' },
+    'plan.fold.past1': { en: '1 stop so far', vi: '1 trạm đã qua' },
+    'plan.fold.sinceLeft': { en: 'Since leaving: {n} stops', vi: 'Từ khi rời tổ: {n} trạm' },
+    'plan.fold.sinceLeft1': { en: 'Since leaving: 1 stop', vi: 'Từ khi rời tổ: 1 trạm' },
+    'plan.fold.open': { en: 'Show earlier stops', vi: 'Xem các trạm đã qua' },
+    'plan.fold.close': { en: 'Hide earlier stops', vi: 'Ẩn các trạm đã qua' },
+    'plan.label.ahead': { en: 'Coming up', vi: 'Sắp tới' },
+    'plan.label.after': { en: 'After leaving', vi: 'Sau khi rời tổ' },
+    'plan.label.jrAfter': { en: 'After you start', vi: 'Sau khi vào lớp 10' },
+    'plan.next.flag': { en: 'Next', vi: 'Tiếp' },
+    'plan.row.open': { en: 'Open {t}', vi: 'Xem {t}' },
 
-    'plan.dr.why': { ja: 'なぜ', en: 'Why' },
-    'plan.dr.who': { ja: 'だれに', en: 'Who to ask' },
-    'plan.dr.say': { ja: 'こう聞く', en: 'Say this' },
-    'plan.dr.due': { ja: 'いつまで', en: 'By when' },
-    'plan.dr.links': { ja: 'くわしく', jr: 'くわしく', en: 'More' },
-    'plan.dr.open': { ja: '{t}：くわしく見る', jr: '{t}：くわしく見る', en: '{t}: show details' },
-    'plan.dr.check': { ja: '{t}をできたにする', en: 'Mark “{t}” done' },
-    'plan.due.before': { ja: '{date}（巣立ちの{n}日前）', en: '{date} ({n} days before leaving)' },
-    'plan.due.after': { ja: '{date}（巣立ちの{n}日後）', en: '{date} ({n} days after leaving)' },
-    'plan.due.jrBefore': { ja: '{date}（入学の{n}日前）', en: '{date} ({n} days before entry)' },
-    'plan.due.jrAfter': { ja: '{date}（入学の{n}日後）', en: '{date} ({n} days after entry)' },
-    'plan.due.on': { ja: '{date}', en: '{date}' },
-    'plan.who.staff': { ja: '職員', en: 'Care staff' },
-    'plan.who.teacher': { ja: '先生', en: 'Teacher' },
-    'plan.who.city': { ja: '区市町村の窓口', jr: '市や区の窓口', en: 'City office' },
-    'plan.who.jiso': { ja: '児童相談所', jr: '児童相談所（児相）', en: 'Child guidance centre' },
-    'plan.who.school': { ja: '学校', en: 'School' },
-    'plan.who.self': { ja: '自分で', en: 'Yourself' },
-    'plan.who.org': { ja: '相談窓口・支援団体', jr: '相談できる窓口', en: 'Help desk or support group' },
+    'plan.dr.why': { en: 'Why', vi: 'Vì sao' },
+    'plan.dr.who': { en: 'Who to ask', vi: 'Hỏi ai' },
+    'plan.dr.say': { en: 'Say this', vi: 'Nói thế này' },
+    'plan.dr.due': { en: 'By when', vi: 'Hạn' },
+    'plan.dr.srcK': { en: 'Source', vi: 'Nguồn chính thức' },
+    'plan.dr.src': { en: 'Checked {date}', vi: 'Kiểm tra ngày {date}' },
+    'plan.dr.links': { en: 'More', vi: 'Thêm' },
+    'plan.dr.open': { en: '{t}: show details', vi: '{t}: xem chi tiết' },
+    'plan.dr.check': { en: 'Mark “{t}” done', vi: 'Đánh dấu xong “{t}”' },
+    'plan.due.before': { en: '{date} ({n} days before leaving)', vi: '{date} (trước ngày rời tổ {n} ngày)' },
+    'plan.due.after': { en: '{date} ({n} days after leaving)', vi: '{date} (sau ngày rời tổ {n} ngày)' },
+    'plan.due.jrBefore': { en: '{date} ({n} days before grade 10)', vi: '{date} (trước khi vào lớp 10 {n} ngày)' },
+    'plan.due.jrAfter': { en: '{date} ({n} days after grade 10 starts)', vi: '{date} (sau khi vào lớp 10 {n} ngày)' },
+    'plan.due.on': { en: '{date}', vi: '{date}' },
+    'plan.who.staff': { en: 'Care staff', vi: 'Cô chú ở trung tâm' },
+    'plan.who.teacher': { en: 'Teacher', vi: 'Thầy cô' },
+    'plan.who.city': { en: 'Commune / ward office', vi: 'UBND xã, phường' },
+    'plan.who.police': { en: 'Commune / ward police', vi: 'Công an xã, phường' },
+    'plan.who.bank': { en: 'Bank', vi: 'Ngân hàng' },
+    'plan.who.school': { en: 'School', vi: 'Nhà trường' },
+    'plan.who.self': { en: 'Yourself', vi: 'Tự bạn làm' },
+    'plan.who.org': { en: 'A help desk or support group', vi: 'Quầy hỗ trợ hoặc tổ chức' },
 
-    'plan.skip.na': { ja: '自分には関係ない', jr: '自分には関係ない', en: 'Not for me' },
-    'plan.skip.later': { ja: 'あとで', en: 'Later' },
-    'plan.skip.laterTo': { ja: 'あとで（{t}へ）', en: 'Later (move to {t})' },
-    'plan.skip.back': { ja: '戻す', en: 'Put back' },
-    'plan.skip.backLabel': { ja: '「{t}」を戻す', en: 'Put “{t}” back' },
-    'plan.skip.naLine': { ja: '関係ないにした{n}つ', en: '{n} marked “not for me”' },
-    'plan.skip.naLine1': { ja: '関係ないにした1つ', en: '1 marked “not for me”' },
-    'plan.skip.movedTag': { ja: 'あとで', en: 'Later' },
-    'plan.skip.movedFrom': { ja: '{t}の駅から', en: 'from the {t} stop' },
-    'plan.skip.naToast': { ja: '「関係ない」にしました。数に入れません', jr: '「関係ない」にしました。数に入れません', en: 'Marked “not for me”. It no longer counts' },
-    'plan.skip.laterToast': { ja: '「{t}」へ動かしました', en: 'Moved to “{t}”' },
-    'plan.skip.backToast': { ja: '戻しました', en: 'Put back' },
+    'plan.skip.na': { en: 'Not for me', vi: 'Không liên quan' },
+    'plan.skip.later': { en: 'Later', vi: 'Để sau' },
+    'plan.skip.laterTo': { en: 'Later (move to {t})', vi: 'Để sau (sang {t})' },
+    'plan.skip.back': { en: 'Put back', vi: 'Đưa lại' },
+    'plan.skip.backLabel': { en: 'Put “{t}” back', vi: 'Đưa “{t}” trở lại' },
+    'plan.skip.naLine': { en: '{n} marked “not for me”', vi: '{n} việc không liên quan' },
+    'plan.skip.naLine1': { en: '1 marked “not for me”', vi: '1 việc không liên quan' },
+    'plan.skip.movedTag': { en: 'Later', vi: 'Để sau' },
+    'plan.skip.movedFrom': { en: 'from the {t} stop', vi: 'từ trạm {t}' },
+    'plan.skip.naToast': { en: 'Marked “not for me”. It no longer counts', vi: 'Đã đánh dấu “không liên quan”. Không tính việc này nữa' },
+    'plan.skip.laterToast': { en: 'Moved to “{t}”', vi: 'Đã chuyển sang “{t}”' },
+    'plan.skip.backToast': { en: 'Put back', vi: 'Đã đưa lại' },
 
-    /* v9 (SPEC-v9 workstream 3, EXTRAS): own tasks · the already-left fold · the saved list · the sheet image · the calendar steps */
-    'plan.own.add': { ja: '自分のやることを足す', jr: '自分のやることを足す', en: 'Add my own to-do' },
-    'plan.own.field': { ja: '自分のやること', en: 'My own to-do' },
-    'plan.own.ph': { ja: '例：面接の服を用意する', jr: '例：面接の服を用意する', en: 'e.g. Get clothes for the interview' },
-    'plan.own.save': { ja: '足す', en: 'Add' },
-    'plan.own.cancel': { ja: 'やめる', en: 'Cancel' },
-    'plan.own.editSave': { ja: '保存', en: 'Save' },
-    'plan.own.del': { ja: '消す', en: 'Delete' },
-    'plan.own.tag': { ja: '自分の', en: 'Mine' },
-    'plan.own.open': { ja: '「{t}」を書きなおす・消す', en: 'Edit or delete “{t}”' },
-    'plan.own.empty': { ja: 'やることを書いてください', en: 'Write the to-do first' },
-    'plan.own.added': { ja: '足しました', en: 'Added' },
-    'plan.own.saved': { ja: '保存しました', en: 'Saved' },
-    'plan.own.deleted': { ja: '「{t}」を消しました', en: 'Deleted “{t}”' },
-    'plan.own.note': { ja: 'このスマホの中だけに残ります。', jr: 'このスマホの中だけに残ります。', en: 'Stays on this phone only.' },
+    'plan.own.add': { en: 'Add my own to-do', vi: 'Thêm việc của riêng bạn' },
+    'plan.own.field': { en: 'My own to-do', vi: 'Việc của riêng bạn' },
+    'plan.own.ph': { en: 'e.g. Get clothes for the interview', vi: 'Ví dụ: Chuẩn bị quần áo đi phỏng vấn' },
+    'plan.own.save': { en: 'Add', vi: 'Thêm' },
+    'plan.own.cancel': { en: 'Cancel', vi: 'Hủy' },
+    'plan.own.editSave': { en: 'Save', vi: 'Lưu' },
+    'plan.own.del': { en: 'Delete', vi: 'Xóa' },
+    'plan.own.tag': { en: 'Mine', vi: 'Của bạn' },
+    'plan.own.open': { en: 'Edit or delete “{t}”', vi: 'Sửa hoặc xóa “{t}”' },
+    'plan.own.empty': { en: 'Write the to-do first', vi: 'Hãy viết việc cần làm trước' },
+    'plan.own.added': { en: 'Added', vi: 'Đã thêm' },
+    'plan.own.saved': { en: 'Saved', vi: 'Đã lưu' },
+    'plan.own.deleted': { en: 'Deleted “{t}”', vi: 'Đã xóa “{t}”' },
+    'plan.own.note': { en: 'Stays on this phone only.', vi: 'Chỉ lưu trên điện thoại này.' },
 
-    'plan.left.fold': { ja: '巣立ち前（{n}駅）', jr: '巣立ち前（{n}駅）', en: 'Before leaving ({n} stops)' },
-    'plan.left.foldOpen': { ja: '巣立ち前の駅を見る', en: 'Show the stops before leaving' },
-    'plan.left.foldClose': { ja: '巣立ち前の駅をとじる', en: 'Hide the stops before leaving' },
-    'plan.left.note': { ja: 'いまでも役に立つことを、巣立ち前の駅から{n}つ持ってきました。', jr: 'いまでも役に立つことを、巣立ち前の駅から{n}つ持ってきました。', en: 'Still useful: {n} items brought here from the stops before leaving.' },
-    'plan.left.note1': { ja: 'いまでも役に立つことを、巣立ち前の駅から1つ持ってきました。', jr: 'いまでも役に立つことを、巣立ち前の駅から1つ持ってきました。', en: 'Still useful: 1 item brought here from the stops before leaving.' },
-    'plan.left.from': { ja: '巣立ち前の「{t}」の駅から', en: 'From the “{t}” stop, before leaving' },
-    'plan.left.tag': { ja: '巣立ち前', en: 'Pre-leaving' },
+    'plan.left.fold': { en: 'Before leaving ({n} stops)', vi: 'Trước khi rời tổ ({n} trạm)' },
+    'plan.left.foldOpen': { en: 'Show the stops before leaving', vi: 'Xem các trạm trước khi rời tổ' },
+    'plan.left.foldClose': { en: 'Hide the stops before leaving', vi: 'Ẩn các trạm trước khi rời tổ' },
+    'plan.left.note': { en: 'Still useful: {n} items brought here from the stops before leaving.', vi: 'Vẫn còn có ích: {n} việc từ các trạm trước khi rời tổ được đưa về đây.' },
+    'plan.left.note1': { en: 'Still useful: 1 item brought here from the stops before leaving.', vi: 'Vẫn còn có ích: 1 việc từ các trạm trước khi rời tổ được đưa về đây.' },
+    'plan.left.from': { en: 'From the “{t}” stop, before leaving', vi: 'Từ trạm “{t}”, trước khi rời tổ' },
+    'plan.left.tag': { en: 'Before leaving', vi: 'Trước khi rời tổ' },
 
-    'plan.sv.sug': { ja: 'いまとこの先の駅の支援', jr: 'いまとこの先の駅の支援', en: 'Supports at this stop and ahead' },
-    'plan.sv.sugN': { ja: 'いまとこの先の駅の支援（{n}）', jr: 'いまとこの先の駅の支援（{n}）', en: 'Supports at this stop and ahead ({n})' },
-    'plan.sv.sugAt': { ja: '{t}の駅', en: '{t} stop' },
-    'plan.sv.due': { ja: '期限 {v}', en: 'Due {v}' },
-    'plan.sv.apply': { ja: '申込 {v}', en: 'Apply {v}' },
-    'plan.sv.open': { ja: '「{t}」をひらく', en: 'Open “{t}”' },
+    'plan.sv.sug': { en: 'Supports at this stop and ahead', vi: 'Hỗ trợ ở trạm này và các trạm tới' },
+    'plan.sv.sugN': { en: 'Supports at this stop and ahead ({n})', vi: 'Hỗ trợ ở trạm này và các trạm tới ({n})' },
+    'plan.sv.sugAt': { en: '{t} stop', vi: 'Trạm {t}' },
+    'plan.sv.due': { en: 'Due {v}', vi: 'Hạn {v}' },
+    'plan.sv.apply': { en: 'Apply {v}', vi: 'Nộp {v}' },
+    'plan.sv.open': { en: 'Open “{t}”', vi: 'Mở “{t}”' },
 
-    'plan.sheet.img': { ja: '画像で保存', jr: '画像で保存', en: 'Save as image' },
-    'plan.sheet.imgMade': { ja: '画像をつくりました', en: 'Image ready' },
-    'plan.sheet.imgDl': { ja: '画像を保存する', en: 'Save the image' },
-    'plan.sheet.imgHint': { ja: '画像を長押ししても保存できます。LINEで送るときにも便利です。', jr: '画像を長押ししても保存できます。LINEで送るときにもべんり。', en: 'Long-press the image to save it too. Handy for sending on LINE.' },
-    'plan.sheet.imgAlt': { ja: '相談シートの画像', en: 'The talk sheet as an image' },
-    'plan.sheet.imgFail': { ja: '画像をつくれませんでした。コピーか印刷を使ってください。', en: 'Could not make the image. Use copy or print instead.' },
+    'plan.sheet.img': { en: 'Save as image', vi: 'Lưu thành ảnh' },
+    'plan.sheet.imgMade': { en: 'Image ready', vi: 'Đã tạo ảnh' },
+    'plan.sheet.imgDl': { en: 'Save the image', vi: 'Lưu ảnh' },
+    'plan.sheet.imgHint': { en: 'Long-press the image to save it too. Handy for sending on Zalo.', vi: 'Nhấn giữ vào ảnh cũng lưu được. Tiện để gửi qua Zalo.' },
+    'plan.sheet.imgAlt': { en: 'The talk sheet as an image', vi: 'Ảnh của phiếu trao đổi' },
+    'plan.sheet.imgFail': { en: 'Could not make the image. Use copy or print instead.', vi: 'Không tạo được ảnh. Hãy sao chép hoặc in.' },
 
-    'plan.ics.dev.ios': { ja: 'iPhone', en: 'iPhone' },
-    'plan.ics.dev.and': { ja: 'Android', en: 'Android' },
-    'plan.ics.devLabel': { ja: 'スマホの種類', en: 'Your phone' },
-    'plan.ics.ios1': { ja: '上のボタンを押す', jr: '上のボタンを押す', en: 'Tap the button above' },
-    'plan.ics.ios2': { ja: '「すべてを追加」を押す', jr: '「すべてを追加」を押す', en: 'Tap “Add All”' },
-    'plan.ics.ios3': { ja: 'カレンダーに入る', jr: 'カレンダーに入る', en: 'It is in your calendar' },
-    'plan.ics.iosNote': { ja: 'ファイルとして保存されたときは、「ファイル」アプリで開きます。', jr: 'ファイルとして保存されたときは、「ファイル」アプリでひらきます。', en: 'If it saves as a file, open it from the Files app.' },
-    'plan.ics.and1': { ja: '上のボタンでファイルを保存', jr: '上のボタンでファイルを保存', en: 'Save the file with the button above' },
-    'plan.ics.and2': { ja: '.icsファイルをタップして、カレンダーを選ぶ', jr: '.icsファイルをタップして、カレンダーをえらぶ', en: 'Tap the .ics file and pick your calendar' },
-    'plan.ics.and3': { ja: 'カレンダーに入る', jr: 'カレンダーに入る', en: 'It is in your calendar' },
-    'plan.ics.step': { ja: '手順{n}', en: 'Step {n}' }
+    'plan.ics.dev.ios': { en: 'iPhone', vi: 'iPhone' },
+    'plan.ics.dev.and': { en: 'Android', vi: 'Android' },
+    'plan.ics.devLabel': { en: 'Your phone', vi: 'Điện thoại của bạn' },
+    'plan.ics.ios1': { en: 'Tap the button above', vi: 'Bấm nút ở trên' },
+    'plan.ics.ios2': { en: 'Tap “Add All”', vi: 'Bấm “Thêm tất cả”' },
+    'plan.ics.ios3': { en: 'It is in your calendar', vi: 'Đã vào lịch của bạn' },
+    'plan.ics.iosNote': { en: 'If it saves as a file, open it from the Files app.', vi: 'Nếu nó lưu thành tệp, mở trong ứng dụng Tệp.' },
+    'plan.ics.and1': { en: 'Save the file with the button above', vi: 'Lưu tệp bằng nút ở trên' },
+    'plan.ics.and2': { en: 'Tap the .ics file and pick your calendar', vi: 'Chạm vào tệp .ics rồi chọn lịch' },
+    'plan.ics.and3': { en: 'It is in your calendar', vi: 'Đã vào lịch của bạn' },
+    'plan.ics.step': { en: 'Step {n}', vi: 'Bước {n}' }
   });
 
   /* ------------------------------------------------------------------ render pieces */
@@ -1223,6 +1184,8 @@
      far, two stations passed, いま with its flag, the 巣立ちの日 sign on the line, one station after, the line fading on.
      No example labels (Ryu). CSS draws the fill and stamps the marks in order (.pt-intro-svg, plan.css). */
   function introSvg() {
+    // VN edition: the いま flag grows with its word ("Bây giờ" is wider than the 2-character original)
+    var fw = Math.max(42, Math.round(t('plan.tl.now').length * 7.4 + 16));
     var st = function (x, y, cls, d) { return '<rect class="pi-st ' + cls + '" style="--d:' + d + 'ms" x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16"/>'; };
     // the line steps up after the 巣立ちの日 sign, as on the 駅名標 logo
     return '<svg class="pt-intro-svg" viewBox="0 0 320 76" aria-hidden="true" focusable="false">' +
@@ -1232,7 +1195,7 @@
       '<path class="pi-fill" d="M20 56 H132" pathLength="1"/>' +
       st(28, 56, 'is-past', 40) + st(80, 56, 'is-past', 320) +
       '<rect class="pi-st is-now" style="--d:640ms" x="121" y="45" width="22" height="22"/>' +
-      '<g class="pi-flag" style="--d:760ms"><rect x="111" y="10" width="42" height="20"/><polygon points="128,30 136,30 132,35"/>' +
+      '<g class="pi-flag" style="--d:760ms"><rect x="' + (132 - fw / 2) + '" y="10" width="' + fw + '" height="20"/><polygon points="128,30 136,30 132,35"/>' +
         '<text class="pi-t is-flag" x="132" y="24.5" text-anchor="middle">' + esc(t('plan.tl.now')) + '</text></g>' +
       '<g class="pi-sign" style="--d:860ms"><rect x="164" y="41" width="72" height="30"/>' +
         '<text class="pi-t is-sign" x="200" y="60.5" text-anchor="middle">' + esc(t('plan.intro.sign')) + '</text></g>' +
@@ -1342,9 +1305,7 @@
     return '<span class="tl-item-main">' + jaRuns(m[1]) + '</span><span class="tl-item-aside">' + jaRuns(m[2]) + '</span>';
   }
   function jaRuns(text) {
-    var h = esc(text);
-    if (!en()) return h;
-    return h.replace(/\(?[　-ヿ㐀-鿿＀-￯]+\)?/g, function (w) { return '<span class="plan-ja" lang="ja">' + w + '</span>'; });
+    return esc(text);   // VN edition: both languages are Latin script; nothing to tag
   }
   function itemId(key) { return 'pt-' + key.replace(/[^A-Za-z0-9-]/g, '_'); }
   function rowSel(key) { return '.tl-item[data-flip-key="' + String(key).replace(/["\\]/g, '') + '"]'; }
@@ -1362,6 +1323,13 @@
     if (x.say) rows += '<div class="tl-dr-row"><dt>' + esc(t('plan.dr.say')) + '</dt><dd class="tl-say">' + esc(x.say) + '</dd></div>';
     var due = x.due ? dueText(x.due, model) : '';
     if (due) rows += '<div class="tl-dr-row"><dt>' + esc(t('plan.dr.due')) + '</dt><dd class="num">' + esc(due) + '</dd></div>';
+    // VN edition: the page each fact was checked on (data/timeline.js `src` / `src2`)
+    var srcs = (x.src || []).map(function (o) {
+      var d = parseISO(o.checked);
+      return '<a class="tl-src-a" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">' + esc(o.org || o.url) + '</a>' +
+        (d ? '<span class="tl-src-d num">' + esc(t('plan.dr.src', { date: fmtDate(d) })) + '</span>' : '');
+    });
+    if (srcs.length) rows += '<div class="tl-dr-row tl-dr-src"><dt>' + esc(t('plan.dr.srcK')) + '</dt><dd>' + srcs.map(function (h) { return '<span class="tl-src">' + h + '</span>'; }).join('') + '</dd></div>';
     var links = (x.href ? '<a class="tl-link" href="' + esc(x.href) + '"><span>' + esc(x.hrefLabel || t('plan.tl.tool')) + '</span>' + arrow() + '</a>' : '') +
       (x.p || []).slice(0, 2).map(progLink).join('');
     var nx = x.moved || x.pulled ? null : nextWithTasks(model, x.key);
@@ -1508,8 +1476,7 @@
     var anchored = a && when.indexOf(a) === 0 && when.length > a.length;
     if (anchored) { head = a; rest = when.slice(a.length); }
     else {
-      var m = /^([^（(]{1,4}の)(.+)$/.exec(when);
-      if (m) { head = m[1]; rest = m[2]; }
+      // (the Japanese 「中3の」 anchor split is gone: Vietnamese/English labels read as one phrase)
     }
     var b = /^(.*?)([（(].*[）)])$/.exec(rest);
     if (b && b[1]) { rest = b[1]; tail = b[2]; }
@@ -1552,7 +1519,7 @@
       '<span class="rm-head-in' + (g.short ? ' has-short' : '') + (compact ? ' is-compact' : '') + '" data-reveal=""' + (delay ? ' data-reveal-delay="' + (delay + 40) + '"' : '') + '>' +
         (nextFlag ? '<span class="rm-when" data-noruby>' + nextFlag + (g.when ? '<span class="rm-rel">' + relHtml(g.when) + '</span>' : '') + '<span class="rm-date">' + esc(g.dateLabel) + '</span></span>' : whenHtml(g, isCur)) +
         '<span class="rm-title" id="rm-t-' + esc(g.key) + '">' + esc(g.title) + '</span>' +
-        (g.short ? '<span class="rm-short" aria-hidden="true">' + esc(g.short).replace(/\|/g, '<wbr>') + '</span>' : '') +
+        (g.short ? '<span class="rm-short" aria-hidden="true">' + esc(g.short).replace(/\s*\|\s*/g, ' <wbr>') + '</span>' : '') +
         // the short name: compact rows, and the phone's いま head (the same name as the card, see .is-cur in plan.css)
         (compact || role === 'cur' ? '<span class="rm-name" aria-hidden="true">' + esc(g.name) + '</span>' : '') +
         (role === 'next' && g.sub ? '<span class="rm-why" aria-hidden="true">' + esc(g.sub) + '</span>' : '') +
@@ -1575,7 +1542,7 @@
     return '<div class="rm-body" id="rm-b-' + esc(g.key) + '" role="region" aria-labelledby="rm-t-' + esc(g.key) + '"' + (open ? '' : ' hidden') + '>' +
       '<div class="rm-body-in">' +
         '<p class="rm-body-title" aria-hidden="true"' + fk('bt') + '>' + (isCur && !g.milestone ? '<span class="rm-now">' + esc(t('plan.tl.now')) + '</span>' : '') + esc(g.title) +
-          (g.milestone ? '' : '<span class="rm-body-when num" data-noruby>' + esc((g.when ? g.when + '・' : '') + g.dateLabel) + '</span>') + '</p>' +
+          (g.milestone ? '' : '<span class="rm-body-when num" data-noruby>' + esc((g.when ? g.when + ' · ' : '') + g.dateLabel) + '</span>') + '</p>' +
         // v9 POLISH: the period's why in every panel (the phone hides it on いま, where the card just said it)
         (g.sub ? '<p class="rm-sub"' + fk('sub') + '>' + esc(g.sub) + '</p>' : '') + note.replace('<p ', '<p' + fk('note') + ' ') + edit.replace('<p ', '<p' + fk('edit') + ' ') +
         (g.pulled ? '<p class="rm-pulled"' + fk('pulled') + '>' + esc(t(g.pulled === 1 ? 'plan.left.note1' : 'plan.left.note', { n: g.pulled })) + '</p>' : '') +
@@ -1789,7 +1756,7 @@
   function savedHeadHtml(model) {
     var n = model.saved.length;
     return SM.ui.sectionHeader(t('plan.saved.h'), {
-      sub: n ? t('plan.saved.sub', { n: '\u0001' }) + (en() ? ' · ' : '・') + t('plan.saved.why') : null,
+      sub: n ? t('plan.saved.sub', { n: '\u0001' }) + ' · ' + t('plan.saved.why') : null,
       action: n ? { label: t('plan.saved.more'), href: state().answered ? '#/find/results' : '#/find' } : null,
       id: 'plan-saved-h', cls: 'plan-side-head'
     }).replace('\u0001', '<span class="plan-saved-n num">' + n + '</span>');
@@ -1887,7 +1854,7 @@
 
   SM.views.plan = {
     tab: 'plan',
-    title: { ja: 'やること', en: 'My plan' },
+    title: { en: 'To-do', vi: 'Việc cần làm' },
     render: render,
     mount: mount,
     onSave: function () { calm = true; SM.render(); }
@@ -2757,7 +2724,18 @@
         if (nEl) m.seen('plan.days.' + model.track, +nEl.getAttribute('data-n'));
         m.seen('plan.done.' + model.track, model.done);
       }
-      rollNum(eDone, model.done); rollNum(eTotal, model.total);
+      // VN edition (fix): the top card belongs to the track too (countdown anchor, いまの駅, its n/N) — it used to keep
+      // the old track's card with the new total. Swap it with the body.
+      var top = root.querySelector('#plan-top');
+      if (top && !top.classList.contains('is-start')) {
+        var tt = document.createElement('div');
+        tt.innerHTML = topHtml(model);
+        var note = top.nextElementSibling && top.nextElementSibling.classList.contains('plan-top-note') ? top.nextElementSibling : null;
+        var nTop = tt.firstElementChild, nNote = nTop && nTop.nextElementSibling;
+        if (nTop) { top.parentNode.replaceChild(nTop, top); if (m && m.mount) m.mount(nTop, { instant: true }); }
+        if (note && nNote) { note.parentNode.replaceChild(nNote, note); if (m && m.mount) m.mount(nNote, { instant: true }); }
+      }
+      if (eDone && eDone.isConnected) { rollNum(eDone, model.done); rollNum(eTotal, model.total); }
       wireFill(root, { entrance: true });
       var pp = root.querySelector('.plan-print');
       if (pp) pp.innerHTML = '';
@@ -2789,7 +2767,7 @@
       var y0 = assumedEntry(now, null).getFullYear();
       var onOpt = false;
       var opts = [[y0, 'plan.jr.g3'], [y0 + 1, 'plan.jr.g2'], [y0 + 2, 'plan.jr.g1']].map(function (o) {
-        var v = o[0] + '-04-01';
+        var v = o[0] + '-09-05';
         var on = !ei.assumed && state().hsDate === v; if (on) onOpt = true;
         return optRow(t('plan.jr.date.opt', { y: o[0] }), t('plan.jr.date.optSub', { g: t(o[1]) }), 'plan-date-quick', v, on);
       }).join('');
@@ -2811,7 +2789,7 @@
     // already left: the common dates are the March 31s behind them
     var left = leftMode('leaving', li.date, now);
     var quick = (left ? [y1 - 1, y1 - 2] : [y1, y1 + 1]).map(function (y) {
-      var v = y + '-03-31';
+      var v = y + '-05-31';
       var on = !li.assumed && state().leaveDate === v; if (on) onChip = true;
       return SM.ui.chip(t('plan.date.fy', { y: y }), { act: 'plan-date-quick', pressed: on, attrs: 'data-value="' + v + '"' });
     }).join('');
@@ -3329,13 +3307,11 @@
   function wrapLine(ctx, text, max) {
     if (!text) return [''];
     var out = [], cur = '';
-    var noStart = '、。，．」』）】〕〉》!?！？:;：；…ー';
-    var tokens = en() ? text.split(/(\s+)/) : Array.from(text);
+    var tokens = text.split(/(\s+)/);   // Vietnamese and English both break at spaces only (never mid-word)
     tokens.forEach(function (tk) {
       if (!tk) return;
       var next = cur + tk;
       if (ctx.measureText(next).width <= max || !cur) { cur = next; return; }
-      if (!en() && noStart.indexOf(tk) !== -1) { cur = next; return; }
       out.push(cur.replace(/\s+$/, ''));
       cur = /^\s+$/.test(tk) ? '' : tk;
     });
@@ -3343,17 +3319,14 @@
     return out;
   }
   function drawLockup(ctx, x, y, h, color) {
-    var B = SM.brand && SM.brand.data;
-    if (!B || typeof Path2D === 'undefined') { ctx.fillStyle = color; ctx.font = '700 ' + Math.round(h * 0.9) + 'px ' + cssVar('--font-display', 'sans-serif'); ctx.fillText(en() ? 'Sudachi Map' : '巣立ちマップ', x, y + h * 0.85); return h * 6; }
-    var W = en() ? B.en : B.ja, s = h / 20;
-    ctx.save();
-    ctx.translate(x, y); ctx.scale(s, s);
+    // VN edition: the brand's path data is ENGINE's (nest mark, being redrawn); the sheet carries the app name as text
+    var name = SM.tx('Leaving the Nest Map', 'Bản đồ Rời Tổ');
     ctx.fillStyle = color;
-    ctx.fill(new Path2D(B.box), 'evenodd');
-    W.g.forEach(function (d) { ctx.fill(new Path2D(d)); });
-    ctx.restore();
-    return W.w * s;
+    ctx.font = '700 ' + Math.round(h * 0.8) + 'px ' + cssVar('--font-display', 'sans-serif');
+    ctx.fillText(name, x, y + h * 0.78);
+    return ctx.measureText(name).width;
   }
+
   /* the sheet text → a tall PNG. Paper white, ink, the one green: a line at the top, the brand, the title, the date,
      the sections (■ = a heading with a rule, □ = a box to tick), the footnote. Nothing leaves the device. */
   function sheetImage(model) {
@@ -3366,7 +3339,7 @@
     var F = { body: '400 30px ' + fb, bold: '700 30px ' + fb, head: '700 34px ' + fd, title: '700 56px ' + fd, meta: '500 26px ' + fd, foot: '400 24px ' + fb };
     var LH = { body: 50, head: 56, meta: 40, foot: 38 };
     var lines = sheetText(model).split('\n');
-    var title = t('plan.sheet.title'), made = t('plan.s.made') + '：' + fmtDate(today0());
+    var title = t('plan.sheet.title'), made = t('plan.s.made') + ': ' + fmtDate(today0());
     var foot = t('plan.s.foot');
     if (lines[0] === t('plan.s.head')) lines.shift();
     if (lines[0] && lines[0].indexOf(t('plan.s.made')) === 0) lines.shift();
@@ -3404,7 +3377,7 @@
         var ws = wrapLine(ctx, ln.slice(2), inner - 52);
         put({ k: 'box', x: pad, y: y + 11 });
         ws.forEach(function (s) { put({ k: 'text', f: 'body', c: INK, x: pad + 52, y: y + 36, s: s }); y += LH.body; });
-      } else if ((m = /^(\s+)(・?)(.*)$/.exec(ln))) {
+      } else if ((m = /^(\s+)(•?)\s?(.*)$/.exec(ln))) {
         var ind = m[2] ? 40 : 32;
         ctx.font = F.body;
         var sub = m[3];
@@ -3414,7 +3387,7 @@
           var kw = 120;
           wrapLine(ctx, kv[2].trim(), inner - ind - kw).forEach(function (s) { put({ k: 'text', f: 'body', c: INK, x: pad + ind + kw, y: y + 36, s: s }); y += LH.body; });
         } else {
-          if (m[2]) put({ k: 'text', f: 'body', c: INK2, x: pad + ind - 30, y: y + 36, s: '・' });
+          if (m[2]) put({ k: 'text', f: 'body', c: INK2, x: pad + ind - 30, y: y + 36, s: '•' });
           wrapLine(ctx, sub, inner - ind).forEach(function (s) { put({ k: 'text', f: 'body', c: INK, x: pad + ind, y: y + 36, s: s }); y += LH.body; });
         }
       } else if ((m = /^(\d+)\. (.*)$/.exec(ln))) {

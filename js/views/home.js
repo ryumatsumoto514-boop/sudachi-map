@@ -30,7 +30,7 @@
 
   function t(k, v) { return SM.t ? SM.t(k, v) : k; }
   function esc(s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function L(o) { return SM.L ? SM.L(o) : (o && o.ja) || o || ''; }
+  function L(o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en)) || o || ''; }
   function ic(n, c) { return SM.icon ? SM.icon(n, c) : ''; }
   function en() { try { return SM.lang() === 'en'; } catch (e) { return false; } }
   function junior() {
@@ -53,137 +53,121 @@
   }
 
   SM.strings && SM.strings({
-    'home.title': { ja: 'ホーム', en: 'Home' },
-
-    /* masthead */
-    'home.ed': { ja: '関東版', en: 'Kanto edition' },
-    'home.mast': { ja: 'このサイトについて', en: 'About this site' },
-    'home.mastCount': { ja: '支援 {n}件', en: '{n} programs' },
-    'home.f.login': { ja: 'ログインなし', en: 'No login' },
-    'home.unit': { ja: '件', en: '' },
+    'home.title': { en: 'Home', vi: 'Trang chủ' },
+    'home.unit': { en: '', vi: '' },
 
     /* hero */
-    'home.kicker': { ja: '施設や里親家庭でくらす人・出た人へ', en: 'For people living in or leaving care' },
-    'home.h1a': { ja: '支援を見つけて、', jr: '支援を見つけて、', en: 'Find support.' },
-    'home.h1b': { ja: 'やることに。', jr: 'やることに。', en: 'Make it your plan.' },
-    'home.sub': { ja: '名前もログインもいらない。', jr: '名前もログインもいらない。', en: 'No name, no login, nothing sent.' },
-    'home.pathLabel': { ja: 'この先の道のり', en: 'The path' },
-    'home.crisis': { ja: '今夜いる場所がない・家にいられない', jr: '家にいられない・帰れないとき', en: 'Nowhere to stay tonight?' },
+    'home.kicker': { en: 'For young people living in, or leaving, children’s homes and foster families', vi: 'Cho bạn đang sống ở trung tâm, mái ấm, gia đình nhận nuôi — và bạn đã rời đi' },
+    'home.h1a': { en: 'Find the help that’s yours,', vi: 'Tìm những hỗ trợ dành cho bạn,' },
+    'home.h1b': { en: 'then take it one step at a time.', vi: 'rồi làm từng việc một.' },
+    'home.sub': { en: 'No name, no login. Nothing you type is sent anywhere.', vi: 'Không cần tên, không cần đăng nhập. Những gì bạn nhập không được gửi đi đâu cả.' },
+    'home.pathLabel': { en: 'Your path', vi: 'Con đường của bạn' },
+    'home.crisis': { en: 'Nowhere to stay tonight?', vi: 'Tối nay không có chỗ ở?' },
 
     /* the three stations */
-    'home.st1': { ja: 'しらべる', jr: 'しらべる', en: 'Answer' },
-    'home.st2': { ja: '見つける', jr: '見つける', en: 'Find' },
-    'home.st3': { ja: 'やること', jr: 'やること', en: 'Do' },
-    'home.here': { ja: 'いまここ', jr: 'いまここ', en: 'You are here' },
-    'home.doneSr': { ja: 'おわった', en: 'done' },
-    'home.aheadSr': { ja: 'このあと', en: 'ahead' },
-    'home.st1.todo': { ja: '6つの質問・3分', jr: '6つの質問・3分', en: '6 questions · 3 min' },
-    'home.st1.change': { ja: '変える', en: 'Change' },
-    'home.st1.changeSr': { ja: '答えを変える', en: 'Change your answers' },
-    'home.st2.todo': { ja: 'あなたに合う支援が出る', jr: 'きみに合う支援が出る', en: 'See what fits you' },
-    'home.st2.fit': { ja: '合いそうな支援 {n}件', jr: '合いそうな支援 {n}件', en: '{n} may fit you' },
-    'home.st2.fitNone': { ja: '結果ができている', en: 'Your results are ready' },
-    'home.st2.saved': { ja: '保存 {n}件', en: '{n} saved' },
-    'home.st2.go': { ja: '結果', en: 'Results' },
-    'home.st3.todo': { ja: '保存して、順番にやる', jr: '保存して、順番にやる', en: 'Save it, do it in order' },
-    'home.st3.done': { ja: 'できた {d}／{t}', en: '{d} of {t} done' },
-    'home.st3.saved': { ja: '保存 {n}件', en: '{n} saved' },
-    'home.st3.next': { ja: 'つぎ', en: 'Next' },
-    'home.st3.allDone': { ja: 'ぜんぶできた', en: 'All done' },
-    'home.st3.noDate': { ja: '巣立ちの日は、やることで決める', jr: '高校入学の日は、やることで決める', en: 'Set the day in your to-do list' },
-    'home.cta': { ja: '質問に答える', jr: '質問に答える', en: 'Answer 6 questions' },
-    'home.seeResults': { ja: '結果を見る', en: 'See results' },
-    'home.planGo': { ja: 'やることをひらく', en: 'Open my to-do list' },
-    'home.daysTo': { ja: '巣立ちまで', jr: '高校入学まで', en: 'Until you leave' },
-    'home.daysToJr': { ja: '高校入学まで', en: 'Until high school' },
-    'home.daysPre': { ja: 'あと', en: '' },
-    'home.daysUnit': { ja: '日', en: 'days' },
-    'home.daysAssumed': { ja: '仮', en: 'est.' },
-    'home.daysToday': { ja: '今日が巣立ちの日。おめでとう。', en: 'Today is your leaving day.' },
-    'home.daysSince': { ja: '巣立って {n}日', en: '{n} days since you left' },
+    'home.st1': { en: 'Answer', vi: 'Trả lời' },
+    'home.st2': { en: 'Find', vi: 'Tìm thấy' },
+    'home.st3': { en: 'To-do', vi: 'Việc cần làm' },
+    'home.here': { en: 'You are here', vi: 'Bạn đang ở đây' },
+    'home.doneSr': { en: 'done', vi: 'đã xong' },
+    'home.aheadSr': { en: 'ahead', vi: 'bước sau' },
+    'home.st1.todo': { en: '6 questions · 3 minutes', vi: '6 câu hỏi · 3 phút' },
+    'home.st1.change': { en: 'Change', vi: 'Sửa' },
+    'home.st1.changeSr': { en: 'Change your answers', vi: 'Sửa câu trả lời' },
+    'home.st2.todo': { en: 'See what fits you', vi: 'Xem những gì hợp với bạn' },
+    'home.st2.fit': { en: '{n} may fit you', vi: '{n} hỗ trợ có thể hợp với bạn' },
+    'home.st2.fitNone': { en: 'Your results are ready', vi: 'Kết quả đã sẵn sàng' },
+    'home.st2.saved': { en: '{n} saved', vi: 'Đã lưu {n}' },
+    'home.st2.go': { en: 'Results', vi: 'Kết quả' },
+    'home.st3.todo': { en: 'Save what you need, do it in order', vi: 'Lưu điều bạn cần, làm lần lượt' },
+    'home.st3.done': { en: '{d} of {t} done', vi: 'Đã xong {d}/{t}' },
+    'home.st3.saved': { en: '{n} saved', vi: 'Đã lưu {n}' },
+    'home.st3.next': { en: 'Next', vi: 'Tiếp theo' },
+    'home.st3.allDone': { en: 'All done', vi: 'Đã xong hết' },
+    'home.st3.noDate': { en: 'Set your leaving day in your to-do list', vi: 'Chọn Ngày rời tổ trong Việc cần làm' },
+    'home.cta': { en: 'Answer 6 questions', vi: 'Trả lời 6 câu hỏi' },
+    'home.seeResults': { en: 'See results', vi: 'Xem kết quả' },
+    'home.planGo': { en: 'Open my to-do list', vi: 'Mở Việc cần làm' },
+    'home.daysTo': { en: 'Until leaving day', vi: 'Đến Ngày rời tổ' },
+    'home.daysToJr': { en: 'Until grade 10 starts', vi: 'Đến ngày vào lớp 10' },
+    'home.daysPre': { en: '', vi: 'còn' },
+    'home.daysUnit': { en: 'days', vi: 'ngày' },
+    'home.daysAssumed': { en: 'est.', vi: 'tạm tính' },
+    'home.daysToday': { en: 'Today is your leaving day.', vi: 'Hôm nay là Ngày rời tổ của bạn.' },
+    'home.daysSince': { en: '{n} days since you left', vi: 'Bạn đã rời tổ được {n} ngày' },
 
-    /* きく */
-    'home.askK': { ja: 'ことばで きく', en: 'Ask in your own words' },
-    'home.askPh': { ja: '例：家賃がはらえない', jr: '例：高校 お金', en: 'e.g. can’t pay rent' },
-    'home.askGo': { ja: 'きく', en: 'Ask' },
-    'home.askLabel': { ja: '困っていることを、ことばで入力', en: 'Type what is worrying you' },
+    /* Ask */
+    'home.askK': { en: 'Ask in your own words', vi: 'Hỏi bằng lời của bạn' },
+    'home.askPh': { en: 'e.g. can’t pay rent', vi: 'Ví dụ: không đủ tiền thuê trọ' },
+    'home.askGo': { en: 'Ask', vi: 'Hỏi' },
+    'home.askLabel': { en: 'Type what is worrying you', vi: 'Gõ điều bạn đang lo' },
 
-    /* 困りごと (the route) */
-    'home.catsTitle': { ja: '困りごとから見る', en: 'Browse by need' },
-    'home.catsAll': { ja: 'すべて見る', en: 'See all' },
-    'home.catsFor': { ja: '{area}の人に合う数', en: 'Counts for {area}' },
-    'home.catCount': { ja: '{name} {n}件', en: '{name}: {n}' },
+    /* needs (the route) */
+    'home.catsTitle': { en: 'Browse by need', vi: 'Xem theo điều bạn cần' },
+    'home.catsAll': { en: 'See all', vi: 'Xem tất cả' },
+    'home.catsFor': { en: 'Counts for {area}', vi: 'Số hỗ trợ dùng được ở {area}' },
+    'home.catCount': { en: '{name}: {n}', vi: '{name}: {n}' },
 
-    /* 今すぐ話したい */
-    'home.talkTitle': { ja: '今すぐ話したい', en: 'Want to talk now?' },
-    'home.talkBody': { ja: '名前を言わなくていい', en: "You don't have to give your name" },
-    'home.talkMore': { ja: '相談先をもっと見る', en: 'More places to talk' },
-    'home.talkSos': { ja: '命や体があぶないとき', en: 'If you are in danger' },
-    'home.talkSosBtn': { ja: '緊急の連絡先', en: 'Emergency numbers' },
-    'home.callShort': { ja: '電話する', en: 'Call' },
-    'home.chatShort': { ja: 'チャット', en: 'Chat' },
-    'home.lineShort': { ja: 'LINE', en: 'LINE' },
-    'home.free': { ja: '無料', en: 'Free' },
-    'home.t.yorisoi': { ja: '24時間・なんでも', en: '24 hours·Anything' },
-    'home.t.ibasho': { ja: '24時間・チャット', en: '24 hours·Chat' },
-    'home.t.wakanavi': { ja: '東京都・若者向け', en: 'Tokyo·Youth' },
-    'home.t.b4s': { ja: '施設・里親家庭の出身者', en: 'Grew up in care' },
-    'home.t.kodomoSos': { ja: '24時間・いじめ・家', en: '24 hours·Bullying·Home' },
-    'home.t.childline': { ja: '18歳まで', en: 'Up to 18' },
-    'home.t.prefYouth': { ja: '{pref}・若者向け', en: '{pref}·Youth' },
-    'home.t.prefKids': { ja: '{pref}・子ども向け', en: '{pref}·Children' },
-    'home.chatTalk': { ja: 'チャットで話す', en: 'Chat now' },
-    'home.lineTalk': { ja: 'LINEで話す', en: 'Talk on LINE' },
+    /* talk now (from data/sos.js) */
+    'home.talkTitle': { en: 'Want to talk now?', vi: 'Muốn nói chuyện ngay?' },
+    'home.talkBody': { en: 'You don’t have to give your name', vi: 'Bạn không cần nói tên' },
+    'home.talkMore': { en: 'More places to talk', vi: 'Thêm nơi để trò chuyện' },
+    'home.talkSos': { en: 'If your life or body is in danger', vi: 'Khi tính mạng, thân thể gặp nguy hiểm' },
+    'home.talkSosBtn': { en: 'Emergency numbers', vi: 'Số khẩn cấp' },
+    'home.callShort': { en: 'Call', vi: 'Gọi' },
+    'home.chatShort': { en: 'Chat', vi: 'Nhắn tin' },
+    'home.zaloShort': { en: 'Zalo', vi: 'Zalo' },
+    'home.free': { en: 'Free', vi: 'Miễn phí' },
 
-    /* まなぶ */
-    'home.learnTitle': { ja: 'まなぶ', en: 'Learn' },
-    'home.learnAll': { ja: 'すべて見る', en: 'All lessons' },
-    'home.learnDoneOf': { ja: '{total}本のうち {done}本おわった', en: '{done} of {total} done' },
-    'home.learnProgK': { ja: 'おわった', en: 'done' },
-    'home.learnNext': { ja: 'つぎ', en: 'Next' },
-    'home.learnFirst': { ja: 'ここから', en: 'Start here' },
-    'home.learnResumeK': { ja: 'とちゅう', en: 'In progress' },
-    'home.learnResume': { ja: '続きから', en: 'Continue' },
-    'home.learnStart': { ja: 'はじめる', en: 'Start' },
-    'home.learnAgain': { ja: 'もう一度', en: 'Read again' },
-    'home.learnAt': { ja: '{n}/{total}', en: '{n}/{total}' },
-    'home.learnMin': { ja: '{n}分', en: '{n} min' },
-    'home.learnAllDone': { ja: '全部おわった', en: 'All done' },
-    'home.learnDone': { ja: 'おわった', en: 'done' },
-    'home.learnFor': { ja: '中学生向け', en: 'Junior high' },
-    'home.learnUp': { ja: 'このあと', en: 'Up next' },
-    'home.learnIntro': { ja: '{n}のレッスン・1つ{min}分', jr: '{n}のレッスン・1つ{min}分', en: '{n} lessons · {min} min each' },
-    'home.learnIntroN': { ja: '{n}のレッスン', en: '{n} lessons' },
+    /* Learn */
+    'home.learnTitle': { en: 'Learn', vi: 'Học' },
+    'home.learnAll': { en: 'All lessons', vi: 'Tất cả bài học' },
+    'home.learnDoneOf': { en: '{done} of {total} done', vi: 'Đã xong {done}/{total} bài' },
+    'home.learnProgK': { en: 'done', vi: 'đã xong' },
+    'home.learnNext': { en: 'Next', vi: 'Tiếp theo' },
+    'home.learnFirst': { en: 'Start here', vi: 'Bắt đầu từ đây' },
+    'home.learnResumeK': { en: 'In progress', vi: 'Đang học dở' },
+    'home.learnResume': { en: 'Continue', vi: 'Học tiếp' },
+    'home.learnStart': { en: 'Start', vi: 'Bắt đầu' },
+    'home.learnAgain': { en: 'Read again', vi: 'Đọc lại' },
+    'home.learnAt': { en: '{n}/{total}', vi: '{n}/{total}' },
+    'home.learnMin': { en: '{n} min', vi: '{n} phút' },
+    'home.learnAllDone': { en: 'All done', vi: 'Đã học hết' },
+    'home.learnDone': { en: 'done', vi: 'đã xong' },
+    'home.learnFor': { en: 'Grades 6–9', vi: 'Cho học sinh lớp 6–9' },
+    'home.learnUp': { en: 'Up next', vi: 'Bài tiếp theo' },
+    'home.learnIntro': { en: '{n} lessons · {min} min each', vi: '{n} bài · mỗi bài {min} phút' },
+    'home.learnIntroN': { en: '{n} lessons', vi: '{n} bài' },
 
-    /* ツール */
-    'home.toolsTitle': { ja: 'べんりツール', en: 'Tools' },
-    'home.tool.script': { ja: '電話・窓口の台本', en: 'Phone & visit script' },
-    'home.tool.check': { ja: '契約チェック', en: 'Contract check' },
-    'home.tool.money': { ja: '生活費の計算', jr: 'お金のけいさん', en: 'Money calculator' },
+    /* tools */
+    'home.toolsTitle': { en: 'Tools', vi: 'Công cụ' },
+    'home.tool.script': { en: 'What to say on the phone or at the counter', vi: 'Cần nói gì khi gọi điện, khi đến quầy' },
+    'home.tool.check': { en: 'Contract check', vi: 'Kiểm tra hợp đồng' },
+    'home.tool.money': { en: 'Living-cost calculator', vi: 'Tính tiền sinh hoạt' },
 
-    /* 支援者 */
-    'home.staffTitle': { ja: '施設職員・先生・里親の方へ', en: 'For staff, teachers and foster carers' },
-    'home.staffBody': { ja: '設定で「支援者向けメモ」をオンにできます。', en: 'Turn on "notes for supporters" in Settings.' },
-    'home.staffBtn': { ja: '設定をひらく', en: 'Open settings' },
+    /* supporters */
+    'home.staffTitle': { en: 'For care staff, teachers, carers and social workers', vi: 'Dành cho cô chú ở trung tâm, thầy cô, người chăm sóc, cán bộ xã hội' },
+    'home.staffBody': { en: 'Turn on “Show supporter notes” in Settings to see the legal details (decree numbers) behind each program.', vi: 'Bật “Hiện ghi chú cho người hỗ trợ” trong Cài đặt để xem chi tiết pháp lý (số nghị định) của từng hỗ trợ.' },
+    'home.staffBtn': { en: 'Open settings', vi: 'Mở Cài đặt' },
 
-    /* オフライン */
-    'home.offline': { ja: 'いまオフラインです。', en: 'You are offline.' },
-    'home.offlineBody': { ja: '一覧・地図・やることは使えます。', en: 'The list, the map and your to-do list still work.' },
+    /* offline */
+    'home.offline': { en: 'You are offline.', vi: 'Bạn đang ngoại tuyến.' },
+    'home.offlineBody': { en: 'The list, the map and your to-do list still work.', vi: 'Danh sách, bản đồ và việc cần làm vẫn dùng được.' },
 
-    /* 奥付 */
-    'home.colo.title': { ja: '巣立ちマップ', en: 'Sudachi Map' },
-    'home.colo.ed': { ja: '関東版', en: 'Kanto edition' },
-    'home.colo.by': { ja: '運営', en: 'Operated by' },
-    'home.colo.byVal': { ja: 'Economix JP（東京の高校生による金融教育団体）', en: 'Economix JP, a financial-education organization run by high-school students in Tokyo' },
-    'home.colo.checked': { ja: '情報の最終確認日', en: 'Information last verified' },
-    'home.colo.listed': { ja: '掲載している支援制度', en: 'Programs listed' },
-    'home.colo.listedVal': { ja: '{n}件', en: '{n}' },
-    'home.colo.ads': { ja: '広告', en: 'Advertising' },
-    'home.colo.adsVal': { ja: '掲載していません', en: 'None' },
-    'home.colo.data': { ja: '入力内容の取り扱い', en: 'Your data' },
-    'home.colo.dataVal': { ja: 'お使いの端末内にのみ保存され、外部には送信されません', en: 'Stored only on your device and never sent anywhere' },
-    'home.colo.note': { ja: '各制度の申請前に、必ず公式ページで最新の情報をご確認ください。本サイトは相談窓口ではありません。', en: 'Before applying to any program, please confirm the latest details on its official page. This site is not a counselling service.' },
-    'home.colo.about': { ja: '掲載基準と運営について', en: 'Editorial standards and operation' }
+    /* colophon */
+    'home.colo.title': { en: 'Leaving the Nest Map', vi: 'Bản đồ Rời Tổ' },
+    'home.colo.ed': { en: 'Vietnam edition', vi: 'Phiên bản Việt Nam' },
+    'home.colo.by': { en: 'Run by', vi: 'Đơn vị thực hiện' },
+    'home.colo.byVal': { en: 'Economix JP, a financial-education group run by high-school students in Tokyo, Japan', vi: 'Economix JP — nhóm giáo dục tài chính do học sinh trung học phổ thông ở Tokyo (Nhật Bản) thực hiện' },
+    'home.colo.checked': { en: 'Information last checked', vi: 'Thông tin kiểm tra lần cuối' },
+    'home.colo.listed': { en: 'Programs listed', vi: 'Số hỗ trợ đang có' },
+    'home.colo.listedVal': { en: '{n}', vi: '{n}' },
+    'home.colo.ads': { en: 'Advertising', vi: 'Quảng cáo' },
+    'home.colo.adsVal': { en: 'None', vi: 'Không có' },
+    'home.colo.data': { en: 'What you type', vi: 'Những gì bạn nhập' },
+    'home.colo.dataVal': { en: 'Nothing you type is sent anywhere. It stays on your device.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mọi thứ chỉ nằm trên máy của bạn.' },
+    'home.colo.note': { en: 'Before you apply, check the latest details on the official page. This is an independent guide — not a government service and not a counselling service.', vi: 'Trước khi nộp hồ sơ, hãy xem lại thông tin mới nhất trên trang chính thức. Đây là trang hướng dẫn độc lập — không phải dịch vụ của nhà nước, cũng không phải nơi tư vấn.' },
+    'home.colo.about': { en: 'About us and how we choose information', vi: 'Về chúng tôi và cách chọn thông tin' }
   });
 
   /* ------------------------------------------------------------ helpers */
@@ -194,11 +178,10 @@
     return undefined;
   }
   function answers() { return (SM.state && SM.state.answers) || {}; }
-  function shortName(p) { return L(p.name).replace(/（[^）]*）\s*$/, ''); }
+  function shortName(p) { return L(p.name).replace(/\s*\([^)]*\)\s*$/, ''); }
   function pad2(n) { n = +n || 0; return n < 10 ? '0' + n : String(n); }
   function telHref(n) { return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23'); }
-  function isFreeDial(n) { return /^(0120|0800)/.test(String(n || '').replace(/\D/g, '')); }
-  function catLabel(k) { var c = SM.CATS && SM.CATS[k]; return c ? (en() ? c.en : c.ja) : k; }
+  function catLabel(k) { var c = SM.CATS && SM.CATS[k]; return c ? L(c.name) : k; }
   function catMark(k, size, vt) {
     if (SM.ui && SM.ui.catIcon) return SM.ui.catIcon(k, size, { vt: !!vt });
     var c = (SM.CATS && SM.CATS[k]) || {};
@@ -216,7 +199,7 @@
     if (d) h = h.replace('data-reveal="rule" data-reveal-delay="80"', 'data-reveal="rule" data-reveal-delay="' + (d + 40) + '"');
     return h;
   }
-  function updated() { return SM.updated || '2026-10-26'; }
+  function updated() { return SM.updated || '2026-12-08'; }
   function fmtDate(d) { try { return SM.fmtDate ? SM.fmtDate(d) : d; } catch (e) { return d; } }
   function todayISO() {
     var d = new Date();
@@ -259,10 +242,10 @@
     return c;
   }
   function areaName(code) {
-    try { var a = SM.area ? SM.area(code) : null; if (a) return en() ? (a.en || a.name) : a.name; } catch (e) { /* ignore */ }
+    try { var a = SM.area ? SM.area(code) : null; if (a) return en() ? (a.en || a.name) : (a.short || a.name); } catch (e) { /* ignore */ }
     try {
       var ps = (SM.data && SM.data.prefs) || [];
-      for (var i = 0; i < ps.length; i++) if (codeOf(ps[i].code) === codeOf(code)) return en() ? (ps[i].en || ps[i].name) : ps[i].name;
+      for (var i = 0; i < ps.length; i++) if (codeOf(ps[i].code) === codeOf(code)) return en() ? (ps[i].en || ps[i].name) : (ps[i].short || ps[i].name);
     } catch (e) { /* ignore */ }
     return '';
   }
@@ -364,7 +347,7 @@
       if (!SM.matchSummary) return '';
       return SM.matchSummary(answers()).filter(function (r) {
         return r.set && r.label && (r.key === 'stage' || r.key === 'path' || r.key === 'area');
-      }).map(function (r) { return r.label; }).join(en() ? ' · ' : '・');
+      }).map(function (r) { return r.label; }).join(' · ');
     } catch (e) { return ''; }
   }
   function numHtml(n, key, dur, delay) {
@@ -405,7 +388,7 @@
     var d = T ? T.path + 80 + (i - 1) * T.stop : 0;
     var no = '<span class="h-st-no"' + ha('stamp', d) + ' aria-hidden="true">' + (state === 'done' ? checkSvg() : '<span class="num">' + i + '</span>') + '</span>';
     var here = state === 'now' ? '<span class="h-st-here" aria-hidden="true">' + esc(t('home.here')) + '</span>' : '';
-    var nameHtml = '<h2 class="h-st-name" id="h-st' + i + '"><span class="sr-only">' + i + '. </span>' + esc(name) + '<span class="sr-only">（' + esc(sr) + '）</span>' + here + '</h2>';
+    var nameHtml = '<h2 class="h-st-name" id="h-st' + i + '"><span class="sr-only">' + i + '. </span>' + esc(name) + '<span class="sr-only"> (' + esc(sr) + ')</span>' + here + '</h2>';
     var body;
     if (o.href && state === 'done') {
       body = '<a class="h-st-a" href="' + esc(o.href) + '" data-press="ink">' +
@@ -547,67 +530,38 @@
     '</section>';
   }
 
-  /* ------------------------------------------------------------ 今すぐ話したい: a timetable */
-  var TALK = [
-    { id: 'yorisoi', sub: 'home.t.yorisoi' },
-    { id: 'anata-no-ibasho', sub: 'home.t.ibasho' },
-    { id: 'tokyo-wakanavi', sub: 'home.t.wakanavi', lineLabel: 'home.lineShort', pref: '13', unanswered: true },
-    { id: 'kanagawa-kowaka-line', sub: 'home.t.prefYouth', pref: '14' },
-    { id: 'chiba-lighthouse', sub: 'home.t.prefYouth', pref: '12' },
-    { id: 'tochigi-polaris', sub: 'home.t.prefYouth', pref: '09' },
-    { id: 'gunma-asunowa', sub: 'home.t.prefYouth', pref: '10' },
-    { id: 'b4s-line-soudan', sub: 'home.t.b4s' }
-  ];
-  var TALK_JR = [
-    { id: 'kodomo-sos', sub: 'home.t.kodomoSos' },
-    { id: 'childline', sub: 'home.t.childline' },
-    { id: 'kanagawa-kodomo-hotline', sub: 'home.t.prefKids', pref: '14' },
-    { id: 'saitama-smile-net', sub: 'home.t.prefKids', pref: '11' },
-    { id: 'chiba-kosapo-24h', sub: 'home.t.prefKids', pref: '12' },
-    { id: 'ibaraki-kodomo-hotline', sub: 'home.t.prefKids', pref: '08' },
-    { id: 'tochigi-tel-jidou', sub: 'home.t.prefKids', pref: '09' },
-    { id: 'gunma-kodomo-hotline24', sub: 'home.t.prefKids', pref: '10' },
-    { id: 'anata-no-ibasho', sub: 'home.t.ibasho' },
-    { id: 'yorisoi', sub: 'home.t.yorisoi' }
-  ];
-  function talkFor(x, area) {
-    var p = prog(x.id);
-    if (!p || !usable(p, area)) return false;
-    if (!x.pref) return true;
-    var pc = prefOfCode(area);
-    return pc ? pc === x.pref : !!(x.unanswered && area !== 'other');
+  /* ------------------------------------------------------------ talk now: a timetable
+     The lines come from data/sos.js (SM.data.sos, read through boot.js SM.sosData): the 'talk' group first, then
+     abuse / nowhere-to-stay / money lines (children: the abuse group — 111 — first). The urgent 'danger' pair stays in
+     the SOS sheet and the red button below. At most five rows; the sheet has them all. */
+  function talkLines(jr) {
+    var d = null;
+    try { d = SM.sosData ? SM.sosData() : null; } catch (e) { d = null; }
+    if (!d) return [];
+    var order = jr ? ['abuse', 'talk', 'home'] : ['talk', 'abuse', 'home', 'money'], out = [];
+    order.forEach(function (g) { d.lines.forEach(function (l) { if (l.group === g && out.indexOf(l) === -1) out.push(l); }); });
+    return out.slice(0, 5);
   }
-  function talkRow(x, i) {
-    var p = prog(x.id);
-    if (!p || !p.contact) return '';
-    var c = p.contact, name = shortName(p);
+  function safeUrl(u) { return /^https:\/\//i.test(String(u || '')) ? String(u) : ''; }
+  function talkRow(l, i) {
+    var name = L(l.name), num = String(l.num || l.tel || '');
+    if (!num) return '';
     var ext = ic('external', 'h-tt-ext') + '<span class="sr-only">' + esc(t('core.newtab')) + '</span>';
-    var hours = c.hours ? L(c.hours) : '';
-    var free = c.phone && isFreeDial(c.phone);
-    var pn = x.pref ? (U().prefName ? U().prefName(x.pref, en()) : '') : '';
-    var tags = [free ? t('home.free') : ''].concat(String(t(x.sub, { pref: pn }) || '').split(/[・·]/)).filter(Boolean);
-    var seen = {};
-    tags = tags.filter(function (s) { if (seen[s]) return false; seen[s] = 1; return true; });
-    var main = '', alt = '';
-    if (c.phone) {
-      main = '<a class="h-tt-num" href="' + esc(telHref(c.phone)) + '" aria-label="' + esc(t('home.callShort') + ' ' + name + ' ' + c.phone + (hours ? '. ' + hours : '')) + '">' +
-        '<span class="h-tt-ic">' + ic('phone') + '</span><span class="num" data-noruby>' + esc(c.phone) + '</span></a>';
-      var link = c.line || c.chat;
-      if (link) alt = '<a class="h-tt-alt" href="' + esc(link) + '" target="_blank" rel="noopener"><span>' + esc(t(c.line ? (x.lineLabel || 'home.lineShort') : 'home.chatShort')) + '</span>' + ext + '</a>';
-    } else if (c.chat || c.line) {
-      main = '<a class="h-tt-num is-chat" href="' + esc(c.chat || c.line) + '" target="_blank" rel="noopener">' +
-        '<span class="h-tt-ic">' + ic('chat') + '</span><span class="h-tt-chat">' + esc(t(c.chat ? 'home.chatTalk' : 'home.lineTalk')) + '</span>' + ext + '</a>';
-    } else return '';
-    return '<li class="h-tt" data-id="' + esc(p.id) + '" style="--i:' + i + '">' +
-      '<div class="h-tt-who"><h3 class="h-tt-name"><a href="#/p/' + encodeURIComponent(p.id) + '">' + esc(name) + '</a></h3>' +
-        '<p class="h-tt-tags">' + tags.map(function (s, k) { return '<span' + (k === 0 && free ? ' class="is-free"' : '') + '>' + esc(s) + '</span>'; }).join('') + '</p></div>' +
+    var hours = L(l.hours) || '';
+    var tags = [l.free === true ? t('home.free') : '', hours].filter(Boolean);
+    var also = l.also || {}, zalo = safeUrl(also.zalo), chat = safeUrl(also.chat);
+    var main = '<a class="h-tt-num" href="' + esc(telHref(l.tel || num)) + '" aria-label="' + esc(t('home.callShort') + ' ' + name + ' ' + num + (hours ? '. ' + hours : '')) + '">' +
+      '<span class="h-tt-ic">' + ic('phone') + '</span><span class="num">' + esc(num) + '</span></a>';
+    var alt = zalo || chat ? '<a class="h-tt-alt" href="' + esc(zalo || chat) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(t(zalo ? 'home.zaloShort' : 'home.chatShort')) + '</span>' + ext + '</a>' : '';
+    return '<li class="h-tt" data-id="' + esc(l.id || num) + '" style="--i:' + i + '">' +
+      '<div class="h-tt-who"><h3 class="h-tt-name">' + esc(name) + '</h3>' +
+        (tags.length ? '<p class="h-tt-tags">' + tags.map(function (s, k) { return '<span' + (k === 0 && l.free === true ? ' class="is-free"' : '') + '>' + esc(s) + '</span>'; }).join('') + '</p>' : '') + '</div>' +
       '<span class="h-tt-dots" aria-hidden="true"></span>' +
       '<div class="h-tt-act">' + main + alt + '</div>' +
     '</li>';
   }
   function talk(jr) {
-    var area = answers().area;
-    var rows = (jr ? TALK_JR : TALK).filter(function (x) { return talkFor(x, area); }).slice(0, 5).map(talkRow).join('');
+    var rows = talkLines(jr).map(talkRow).join('');
     return '<section class="h-sec h-talk" id="h-talk" aria-labelledby="h-talk-h">' +
       head(t('home.talkTitle'), { id: 'h-talk-h', sub: t('home.talkBody') }) +
       (rows ? '<ul class="h-tts" role="list" data-reveal="fade">' + rows + '</ul>' : '') +
@@ -686,7 +640,7 @@
     for (var j = 0; j < total; j++) stops += '<i class="h-ls' + (j < done ? ' is-done' : j === cur ? ' is-now' : '') + '" style="--i:' + j + '"></i>';
     var mins = every.map(function (l) { return +l.minutes || 0; }).filter(Boolean);
     var mn = mins.length ? Math.min.apply(null, mins) : 0, mx = mins.length ? Math.max.apply(null, mins) : 0;
-    var range = mn ? (mn === mx ? String(mn) : mn + (en() ? '–' : '〜') + mx) : '';
+    var range = mn ? (mn === mx ? String(mn) : mn + '–' + mx) : '';
     var count = done ? '<p class="h-lp-n"><b class="num">' + done + '</b><span class="h-lp-of num">/' + total + '</span><span class="h-lp-k">' + esc(t('home.learnProgK')) + '</span>' +
         '<span class="sr-only">' + esc(t('home.learnDoneOf', { done: done, total: total })) + '</span></p>' :
       '<p class="h-lp-n is-intro"><span class="h-lp-intro">' + esc(t(range ? 'home.learnIntro' : 'home.learnIntroN', { n: total, min: range })) + '</span></p>';
@@ -743,13 +697,13 @@
       '<dl class="kv">' + rows.map(function (r) { return '<div class="kv-row"><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
     var mark = '';
     if (SM.brand && SM.brand.lockup) {
-      mark = SM.brand.lockup({ line: !en(), cls: 'h-colo-logo' });
+      mark = SM.brand.lockup({ line: true, cls: 'h-colo-logo' });
       mark = mark.replace('<g class="lg-line"', '<g class="lg-line" data-reveal="rule"');
     } else mark = ic('logo') + '<span class="h-colo-name">' + esc(t('home.colo.title')) + '</span>';
     return '<footer class="h-colo" aria-labelledby="h-colo-h">' +
       '<h2 class="sr-only" id="h-colo-h">' + esc(t('home.colo.title')) + '</h2>' +
       '<div class="h-colo-head"><span class="h-colo-mark">' + mark + '</span>' +
-        '<span class="h-colo-ed">' + esc(t('home.colo.ed')) + ' <span class="num">v' + esc(SM.version || '8.0.0') + '</span></span></div>' +
+        '<span class="h-colo-ed">' + esc(t('home.colo.ed')) + '</span></div>' +
       '<div class="h-colo-body">' + kv +
         '<p class="h-colo-note">' + esc(t('home.colo.note')) + '</p>' +
         '<a class="btn btn-text h-more" href="#/about"><span>' + esc(t('home.colo.about')) + '</span>' + arrow() + '</a></div>' +
@@ -979,7 +933,7 @@
 
   SM.views.home = {
     tab: 'home',
-    title: { ja: 'ホーム', en: 'Home' },
+    title: { en: 'Home', vi: 'Trang chủ' },
     render: function () {
       try { if (SM.syncJunior) SM.syncJunior(); } catch (e) { /* ignore */ }
       var jr = junior();

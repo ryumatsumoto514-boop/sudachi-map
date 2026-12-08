@@ -16,7 +16,7 @@
 
   function t(k, v) { return SM.t ? SM.t(k, v) : k; }
   function esc(s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function L(o) { return SM.L ? SM.L(o) : (o && o.ja) || o || ''; }
+  function L(o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en)) || o || ''; }
   function ic(n, c) { return SM.icon ? SM.icon(n, c) : ''; }
   function en() { try { return SM.lang() === 'en'; } catch (e) { return false; } }
   function arrow(dir) {
@@ -29,144 +29,152 @@
   }
 
   var SITE = 'https://www.economixjp.org/';
-  var GSI_URL = 'https://maps.gsi.go.jp/development/vt.html';
-  var KSJ_URL = 'https://nlftp.mlit.go.jp/ksj/';
   var MAPLIBRE_URL = 'https://github.com/maplibre/maplibre-gl-js';
 
   SM.strings && SM.strings({
-    'about.title': { ja: 'このサイトについて', en: 'About' },
-    'about.eyebrow': { ja: 'Economix JP がつくっています', en: 'Made by Economix JP' },
-    'about.h1': { ja: '巣立ちマップについて', en: 'About Sudachi Map' },
-    'about.lead': { ja: 'だれが、どんな基準で作っているか。', jr: 'だれが、どうやって作っているか。', en: 'Who makes this site, and how.' },
-    'about.toc': { ja: '目次', en: 'On this page' },
-    'about.more': { ja: 'くわしく', en: 'More' },
-    'about.moreSrc': { ja: '出典の一覧', en: 'List of sources' },
-    'about.nav.who': { ja: '作っている人', en: 'Who we are' },
-    'about.nav.junior': { ja: '中学生のみなさんへ', en: 'For junior high students' },
-    'about.nav.learn': { ja: 'まなぶ — お金のきほん', en: 'Learn — money basics' },
-    'about.nav.rules': { ja: '掲載基準', en: 'What we list' },
-    'about.nav.area': { ja: 'のせている地域', en: 'Area covered' },
-    'about.nav.check': { ja: '情報の確認方法', en: 'How we check' },
-    'about.nav.privacy': { ja: 'プライバシー', en: 'Privacy' },
-    'about.nav.disclaimer': { ja: '免責', en: 'Disclaimer' },
-    'about.nav.contact': { ja: 'お問い合わせ', en: 'Contact' },
-    'about.nav.credits': { ja: '地図データ・出典', en: 'Map data & credits' },
+    'about.title': { en: 'About', vi: 'Giới thiệu' },
+    'about.h1': { en: 'About Leaving the Nest Map', vi: 'Về Bản đồ Rời Tổ' },
+    'about.lead': { en: 'Who makes this guide, and how we choose what goes in it.', vi: 'Ai làm trang này, và chúng tôi chọn thông tin như thế nào.' },
+    'about.indep': { en: 'This is an independent guide. It is not a government service, and it is not run by any centre, village or home.', vi: 'Đây là trang hướng dẫn độc lập. Đây không phải dịch vụ của nhà nước, cũng không do trung tâm, làng trẻ hay mái ấm nào điều hành.' },
+    'about.toc': { en: 'On this page', vi: 'Trong trang này' },
+    'about.more': { en: 'More', vi: 'Xem thêm' },
+    'about.nav.who': { en: 'Who we are', vi: 'Chúng tôi là ai' },
+    'about.nav.junior': { en: 'For younger readers', vi: 'Cho bạn nhỏ tuổi hơn' },
+    'about.nav.learn': { en: 'Learn — money basics', vi: 'Học — tiền bạc cơ bản' },
+    'about.nav.rules': { en: 'What we list', vi: 'Chúng tôi đưa gì lên' },
+    'about.nav.area': { en: 'Where it covers', vi: 'Phạm vi' },
+    'about.nav.check': { en: 'Sources and checking', vi: 'Nguồn và cách kiểm tra' },
+    'about.nav.privacy': { en: 'Privacy', vi: 'Quyền riêng tư' },
+    'about.nav.disclaimer': { en: 'Disclaimer', vi: 'Lưu ý' },
+    'about.nav.contact': { en: 'Contact', vi: 'Liên hệ' },
+    'about.nav.credits': { en: 'Credits', vi: 'Ghi công' },
 
-    'about.statsLabel': { ja: 'このサイトの数字', en: 'This site in numbers' },
-    'about.stat.total': { ja: 'のせている支援', en: 'Programs listed' },
-    'about.stat.free': { ja: '返さなくていい支援', en: 'Never paid back' },
-    'about.stat.local': { ja: '区市町村の制度・窓口', en: 'Local programs' },
-    'about.stat.lessons': { ja: 'お金のレッスン', en: 'Money lessons' },
-    'about.stat.date': { ja: '最終確認', en: 'Last checked' },
-    'about.unit': { ja: '件', en: '' },
-    'about.unitLesson': { ja: '本', en: '' },
+    'about.statsLabel': { en: 'This guide in numbers', vi: 'Trang này qua các con số' },
+    'about.stat.total': { en: 'Programs listed', vi: 'Hỗ trợ đang có' },
+    'about.stat.free': { en: 'Never paid back', vi: 'Không phải trả lại' },
+    'about.stat.pref': { en: 'Run by a province or city', vi: 'Của tỉnh, thành phố' },
+    'about.stat.lessons': { en: 'Money lessons', vi: 'Bài học về tiền' },
+    'about.stat.date': { en: 'Last checked', vi: 'Kiểm tra lần cuối' },
+    'about.unit': { en: '', vi: '' },
+    'about.unitLesson': { en: '', vi: '' },
 
-    'about.who.h': { ja: '誰が作っているか', en: 'Who makes this' },
-    'about.who.lead': { ja: '東京の高校生の団体「Economix JP」が作っています。', en: 'Made by Economix JP, a group run by high-school students in Tokyo.' },
-    'about.who.tags': { ja: '高校生が運営・NPOと作ったガイドがもと・まちがいはすぐ直す', en: 'Run by students・Built on a guide made with nonprofits・Mistakes fixed fast' },
-    'about.who.p1': { ja: '巣立ちマップは、東京の高校生が運営する団体「Economix JP」が作っています。Economix JP は、日本の若い人にお金の知識（金融リテラシー）を届ける活動をしています。', en: 'Sudachi Map is made by Economix JP, a group run by high-school students in Tokyo. Economix JP works to bring financial literacy to young people in Japan.' },
-    'about.who.p2': { ja: 'もとになっているのは、NPOのみなさんと一緒に作った自立支援ガイドです。支援の現場で働く人の知恵を、同じ世代の目線で、わかりやすく届けることが私たちの役割です。', en: 'It is based on an independence-support guide we made together with nonprofit partners. Our job is to take what people on the front line know, and make it easy to understand from the eyes of the same generation.' },
-    'about.who.p3': { ja: 'まちがいを見つけたら、すぐ直します。出典と確認日は、それぞれの支援のページの下にあります。', en: 'If we find a mistake, we fix it right away. The source and the date we checked are at the bottom of every program page.' },
-    'about.who.link': { ja: 'Economix JP の公式サイト', en: 'Economix JP website' },
+    'about.who.h': { en: 'Who makes this', vi: 'Ai làm trang này' },
+    'about.who.lead': { en: 'Economix JP, a group of high-school students in Tokyo, Japan.', vi: 'Economix JP, một nhóm học sinh trung học phổ thông ở Tokyo (Nhật Bản).' },
+    'about.who.tags': { en: 'Run by students · Free, no ads · Mistakes fixed fast', vi: 'Do học sinh thực hiện · Miễn phí, không quảng cáo · Sai là sửa ngay' },
+    'about.who.p1': { en: 'Leaving the Nest Map is made by Economix JP, an organisation run by high-school students in Tokyo. Economix JP works to bring money knowledge (financial literacy) to young people.', vi: 'Bản đồ Rời Tổ do Economix JP làm. Đây là một tổ chức do học sinh trung học phổ thông ở Tokyo điều hành, mang kiến thức về tiền bạc (giáo dục tài chính) đến với người trẻ.' },
+    'about.who.p2': { en: 'We first made this map for young people leaving care in Japan. This Vietnam edition uses the same app, with every program, hotline and amount replaced by information we found on Vietnamese official pages and on the sites of the organisations themselves.', vi: 'Lúc đầu chúng tôi làm bản đồ này cho các bạn trẻ rời nơi chăm sóc ở Nhật Bản. Phiên bản Việt Nam dùng cùng ứng dụng, nhưng mọi hỗ trợ, số điện thoại và số tiền đều được thay bằng thông tin chúng tôi tìm thấy trên các trang chính thức của Việt Nam và trang của chính các tổ chức.' },
+    'about.who.p3': { en: 'We are not social workers or lawyers. If we find a mistake, we fix it. Every program page shows its source and the date we checked it.', vi: 'Chúng tôi không phải cán bộ xã hội hay luật sư. Thấy sai là chúng tôi sửa. Mỗi trang hỗ trợ đều ghi nguồn và ngày chúng tôi kiểm tra.' },
+    'about.who.link': { en: 'Economix JP website', vi: 'Trang web của Economix JP' },
 
-    'about.junior.h': { ja: '中学生のみなさんへ', en: 'For junior high students' },
-    'about.junior.lead': { ja: '中学生から使えます。こんなことがわかります。', en: 'Works from junior high. You will find:' },
-    'about.junior.note': { ja: '1問目で「中1・中2」か「中3」をえらぶと、やさしいことばになります。', en: 'Pick your junior-high year in question 1 for simpler wording.' },
-    'about.junior.p1': { ja: '巣立ちマップは、中学生から使えます。施設や里親家庭でくらす中1〜中3の人も、質問に答えると、いま使える支援と、これから必要になる支援がわかります。', jr: '巣立ちマップは、中学生から使えます。質問に答えると、いま使える支援と、これから使える支援がわかります。', en: 'Sudachi Map works from junior high. If you live in a children\'s home or with a foster family and are in junior high, answer the questions to see support you can use now and later.' },
-    'about.junior.l1': { ja: '高校受験や入学にかかるお金の支援', en: 'Help with the costs of high-school entrance exams and starting school' },
-    'about.junior.l2': { ja: 'いじめ・学校・家のことを話せる相談先', en: 'Places to talk about bullying, school or home' },
-    'about.junior.l3': { ja: '「やること」に、高校受験の年のお金の予定', en: 'A money timeline for your exam year in "My to-do list"' },
-    'about.junior.l4': { ja: 'むずかしい漢字の ふりがな（設定でオン・オフ）', en: 'Furigana over hard kanji (on/off in Settings)' },
-    'about.junior.p2': { ja: '質問の1問目で「中1・中2」か「中3」をえらぶと、中学生向けの、やさしいことばになります。', en: 'Pick "Junior high yr 1–2" or "yr 3" in the first question for simpler wording made for junior high.' },
-    'about.junior.btn': { ja: '質問に答えてさがす', en: 'Answer the questions' },
+    'about.junior.h': { en: 'For younger readers', vi: 'Cho bạn nhỏ tuổi hơn' },
+    'about.junior.lead': { en: 'You can use this from grade 6. You will find:', vi: 'Bạn có thể dùng từ lớp 6. Ở đây có:' },
+    'about.junior.note': { en: 'Pick your grade in question 1: you then see only what fits your age.', vi: 'Chọn lớp của bạn ở câu hỏi 1: bạn sẽ chỉ thấy những gì hợp với tuổi mình.' },
+    'about.junior.p1': { en: 'If you live in a centre, a children’s village, a home or with a foster family and you are in grades 6–9, answer the questions to see the support you can use now, and what you will need for grade 10 and after.', vi: 'Nếu bạn đang sống ở trung tâm, làng trẻ, mái ấm hay với gia đình nhận chăm sóc và đang học lớp 6–9, hãy trả lời các câu hỏi để xem những hỗ trợ dùng được ngay, và những gì bạn sẽ cần khi lên lớp 10 trở đi.' },
+    'about.junior.l1': { en: 'Help with school costs and the grade-10 entrance year', vi: 'Hỗ trợ tiền học và năm thi vào lớp 10' },
+    'about.junior.l2': { en: 'Places to talk about bullying, school or home — 111 is free, day and night', vi: 'Nơi để kể chuyện bị bắt nạt, chuyện trường, chuyện nhà — gọi 111 miễn phí, cả ngày lẫn đêm' },
+    'about.junior.l3': { en: 'A to-do list for your grade-10 year', vi: 'Danh sách việc cần làm cho năm vào lớp 10' },
+    'about.junior.p2': { en: 'Things only for adults (for example loans) are hidden while you say you are 12–14.', vi: 'Khi bạn chọn tuổi 12–14, những mục chỉ dành cho người lớn (ví dụ vay vốn) sẽ được ẩn đi.' },
+    'about.junior.btn': { en: 'Answer the questions', vi: 'Trả lời câu hỏi' },
 
-    'about.learn.h': { ja: 'まなぶ — お金のきほん', en: 'Learn — money basics' },
-    'about.learn.lead': { ja: '1つ2〜3分のお金のレッスン。クイズや計算もあります。', jr: '1つ2〜3分で学べるお金のレッスン。クイズもあります。', en: '2–3 minute money lessons, with quizzes and calculators.' },
-    'about.learn.tags': { ja: '給付と貸付・利息・手取り・契約・家賃', jr: '返すお金・返さなくていいお金・利息・バイトと税金', en: 'Grants vs loans・Interest・Take-home pay・Contracts・Rent' },
-    'about.learn.p1': { ja: 'Economix JP は、若い人にお金の知識を届けるために活動しています。「まなぶ」では、給付と貸付のちがい、利息、手取り、契約、家賃など、巣立つ前に知っておくと安心なことを、1つ2〜3分のレッスンにまとめました。クイズや計算もあります。', jr: '「まなぶ」では、返すお金・返さなくていいお金、利息、バイトと税金など、知っておくと安心なお金のことを、1つ2〜3分で学べます。クイズもあります。', en: 'Economix JP exists to bring money knowledge to young people. "Learn" has 2–3 minute lessons on grants vs. loans, interest, take-home pay, contracts, rent and more — with quizzes and calculators.' },
-    'about.learn.p2': { ja: 'レッスンの数字や決まりは、公式のページで確かめ、それぞれのレッスンに出典をのせています。どこまで進んだかは、このスマホの中だけに記録されます。', en: 'Numbers and rules in the lessons are checked against official pages, and each lesson lists its sources. Your progress is saved only on this device.' },
-    'about.learn.srcH': { ja: 'レッスンのおもな出典', en: 'Main sources for lessons' },
-    'about.learn.btn': { ja: 'まなぶをひらく', en: 'Open Learn' },
+    'about.learn.h': { en: 'Learn — money basics', vi: 'Học — tiền bạc cơ bản' },
+    'about.learn.lead': { en: 'Short money lessons, 2–3 minutes each, with quizzes and calculators.', vi: 'Những bài học ngắn về tiền, mỗi bài 2–3 phút, có câu đố và công cụ tính.' },
+    'about.learn.tags': { en: 'Grants vs loans · Interest · Take-home pay · Contracts · Rent', vi: 'Tiền hỗ trợ và tiền vay · Lãi suất · Lương thực nhận · Hợp đồng · Tiền thuê nhà' },
+    'about.learn.p1': { en: 'Economix JP exists to bring money knowledge to young people. “Learn” explains, in short lessons, what is good to know before you leave: grants and loans, interest, take-home pay, contracts and rent.', vi: 'Economix JP được lập ra để mang kiến thức về tiền bạc đến người trẻ. Phần “Học” giải thích bằng những bài ngắn những điều nên biết trước khi rời tổ: tiền hỗ trợ và tiền vay, lãi suất, lương thực nhận, hợp đồng và tiền thuê nhà.' },
+    'about.learn.p2': { en: 'Numbers and rules in the lessons are checked on official pages, and each lesson lists its sources. Your progress is saved only on this device.', vi: 'Số liệu và quy định trong bài học được kiểm tra trên trang chính thức, và mỗi bài đều ghi nguồn. Tiến độ học chỉ được lưu trên máy này.' },
+    'about.learn.srcH': { en: 'Main sources for lessons', vi: 'Nguồn chính của bài học' },
+    'about.learn.btn': { en: 'Open Learn', vi: 'Mở phần Học' },
 
-    'about.rules.h': { ja: '掲載基準', en: 'What we list' },
-    'about.rules.yesH': { ja: 'のせるもの', en: 'We list' },
-    'about.rules.y1': { ja: '国・都県・区市町村などの<b>公的な制度と窓口</b>', en: '<b>Public programs and offices</b> run by the national government, the prefectures, and cities, wards and towns' },
+    'about.rules.h': { en: 'What we list', vi: 'Chúng tôi đưa gì lên' },
+    'about.rules.yesH': { en: 'We list', vi: 'Có đưa lên' },
+    'about.rules.y1': { en: '<b>Public programs and offices</b> of the State and of the provinces and cities', vi: '<b>Chính sách và nơi tiếp nhận của Nhà nước</b>, của tỉnh và thành phố' },
+    'about.rules.y2': { en: '<b>Free support from organisations that are active now</b> (SOS Children’s Villages, NGOs, homes, helplines)', vi: '<b>Hỗ trợ miễn phí của các tổ chức đang hoạt động</b> (Làng trẻ SOS, tổ chức phi chính phủ, mái ấm, đường dây nóng)' },
+    'about.rules.y3': { en: 'Only what we could confirm on an official page', vi: 'Chỉ những gì kiểm tra được trên trang chính thức' },
+    'about.rules.noH': { en: 'We never list', vi: 'Không bao giờ đưa lên' },
+    'about.rules.n1': { en: '<b>Paid or for-profit services</b>: paid counselling, company or app loans, brokers', vi: '<b>Dịch vụ thu tiền hoặc vì lợi nhuận</b>: tư vấn mất phí, vay qua công ty hay ứng dụng, môi giới' },
+    'about.rules.n2': { en: 'Ads. Nobody can pay to be shown higher', vi: 'Quảng cáo. Không ai trả tiền để được xếp cao hơn' },
+    'about.rules.n3': { en: 'Phone numbers, amounts or addresses we couldn’t confirm (we leave them blank)', vi: 'Số điện thoại, số tiền, địa chỉ chưa kiểm tra được (chúng tôi để trống)' },
+    'about.rules.rightH': { en: 'The “Your right” mark', vi: 'Dấu “Quyền của bạn”' },
+    'about.rules.right': { en: 'It is set by law: if you meet the conditions, you can ask for it. You don’t need to hold back.', vi: 'Điều này do pháp luật quy định: nếu bạn đủ điều kiện, bạn có quyền đề nghị. Bạn không cần ngại.' },
 
-    /* v7 (SYSTEM): the area covered — 関東 — with every number counted from the data */
-    'about.area.h': { ja: 'のせている地域', en: 'Area covered' },
-    'about.area.lead': { ja: '関東の1都6県です。', en: 'The seven prefectures of Kanto.' },
-    'about.area.note': { ja: '東京都は区市町村の窓口まで。ほかの6県は、県と政令市などのおもな支援です。', jr: '東京都は区市町村の窓口まで。ほかの6県は、県と大きな市のおもな支援です。', en: 'Tokyo down to its city and ward offices; the other six: the main programs of the prefecture and its big cities.' },
-    'about.area.all': { ja: '国・全国の団体', en: 'National & nationwide' },
-    'about.area.allSub': { ja: 'どこに住んでいても', en: 'Wherever you live' },
-    'about.area.label': { ja: '都県ごとの支援の数', en: 'Programs per prefecture' },
-    'about.area.p1': { ja: '質問で住んでいる都県・区市町村を答えると、そこで使える支援だけが出ます。関東の外に住んでいる人には、国の制度と全国の団体の支援が出ます。', jr: '質問で住んでいる所を答えると、そこで使える支援だけが出ます。', en: 'Answer where you live in the questions and you see only what you can use there. Outside Kanto, you see national programs and nationwide nonprofits.' },
-    'about.area.p2': { ja: '県の制度の中には、住んでいる所ではなく、どこの施設・里親家庭から巣立ったかで決まるものがあります。それぞれの支援のページの「対象」に書いています。', en: 'Some prefecture programs go by where you left care, not where you live now. Each program page says so under "Who can use it".' },
-    'about.rules.y2': { ja: '実績のある<b>NPOの無料の支援</b>（相談・居場所・住まいなど）', en: '<b>Free support from established nonprofits</b> (talking, drop-in places, housing)' },
-    'about.rules.y3': { ja: '公式のページで、内容をたしかめられたもの', en: 'Things we could confirm on an official page' },
-    'about.rules.noH': { ja: 'のせないもの', en: 'We never list' },
-    'about.rules.n1': { ja: '有料の相談、会社のローン、保証会社など、<b>お金もうけが目的のサービス</b>', en: '<b>Paid or for-profit services</b> such as paid counseling, company loans or guarantor companies' },
-    'about.rules.n2': { ja: '広告。お金をもらって順番を上げることもしません', en: 'Ads. Nobody can pay to be shown higher' },
-    'about.rules.n3': { ja: '公式の情報で確認できなかった電話番号・金額・住所（わからない所は空けています）', en: "Phone numbers, amounts or addresses we couldn't confirm (we leave them blank)" },
-    'about.rules.rightH': { ja: '「申請は権利」の印', en: 'The "Your right" mark' },
-    'about.rules.right': { ja: '法律や制度で決まっていて、条件に合えばだれでも申し込めるものです。', en: 'It is set by law or a public system — if you meet the conditions, you can apply. No need to hold back.' },
+    'about.area.h': { en: 'Where it covers', vi: 'Phạm vi' },
+    'about.area.lead': { en: 'All of Vietnam: the 34 provinces and cities (since 1 July 2025).', vi: 'Cả nước: 34 tỉnh, thành phố (từ ngày 1/7/2025).' },
+    'about.area.note': { en: 'National programs work everywhere. Provincial programs are listed where we could confirm them; many provinces still have few.', vi: 'Chính sách của Nhà nước dùng được ở mọi nơi. Chính sách riêng của tỉnh được đưa lên khi chúng tôi kiểm tra được; nhiều tỉnh vẫn còn ít.' },
+    'about.area.all': { en: 'National & nationwide', vi: 'Cả nước' },
+    'about.area.allSub': { en: 'Wherever you live', vi: 'Dù bạn sống ở đâu' },
+    'about.area.label': { en: 'Programs per province', vi: 'Số hỗ trợ theo tỉnh, thành phố' },
+    'about.area.p1': { en: 'Answer where you live in the questions and you see only what you can use there. Old province names (before the 2025 merger) still find the new province.', vi: 'Khi bạn trả lời nơi đang sống, bạn chỉ thấy những gì dùng được ở đó. Tên tỉnh cũ (trước khi sáp nhập năm 2025) vẫn tìm ra tỉnh mới.' },
+    'about.area.p2': { en: 'In 2025 Vietnam merged its provinces and removed the district level. Some offices and phone numbers moved; we only list what we could confirm after the change.', vi: 'Năm 2025, Việt Nam sáp nhập tỉnh và bỏ cấp huyện. Một số nơi tiếp nhận và số điện thoại đã thay đổi; chúng tôi chỉ đưa lên những gì kiểm tra được sau thay đổi.' },
 
-    'about.check.h': { ja: '情報の確認方法', en: 'How we check information' },
-    'about.check.s1h': { ja: '公式のページを読む', en: 'We read the official page' },
-    'about.check.s2h': { ja: '出典と確認日をのせる', en: 'We show the source and the date' },
-    'about.check.s3h': { ja: '年に1回以上、見直す', en: 'We review at least once a year' },
-    'about.check.s4h': { ja: 'まちがいは直す', en: 'We fix mistakes' },
-    'about.check.s1': { ja: '<b>公式のページを読む。</b>国・都県・区市町村・運営団体の、その支援のページそのものを読んで書いています。', en: '<b>We read the official page</b> for each program — the exact page, not just a homepage.' },
-    'about.check.s2': { ja: '<b>出典と確認日をのせる。</b>どの支援のページにも、読んだページへのリンクと、確認した日があります。', en: '<b>We show the source and the date.</b> Every program page links to its source and shows when we checked it.' },
-    'about.check.s3': { ja: '<b>年に1回以上、見直す。</b>金額や条件は4月（新年度）に変わることが多いので、その前後は特にていねいに確認します。', en: '<b>We review at least once a year,</b> with extra care around April, when amounts and rules often change.' },
-    'about.check.s4': { ja: '<b>まちがいは直す。</b>それぞれの支援のページにある「まちがいを報告」から教えてください。', en: '<b>We fix mistakes.</b> Use "Report a mistake" on any program page.' },
-    'about.check.srcH': { ja: '支援のおもな出典', en: 'Main sources for programs' },
-    'about.check.more': { ja: 'ほか {n}', en: '+{n} more' },
+    'about.check.h': { en: 'Sources and checking', vi: 'Nguồn và cách kiểm tra' },
+    'about.check.s1h': { en: 'We read the official page', vi: 'Đọc trang chính thức' },
+    'about.check.s2h': { en: 'We show the source and the date', vi: 'Ghi nguồn và ngày kiểm tra' },
+    'about.check.s3h': { en: 'We never fill a gap by guessing', vi: 'Không bao giờ đoán để điền chỗ trống' },
+    'about.check.s4h': { en: 'We fix mistakes', vi: 'Sai là sửa' },
+    'about.check.s1': { en: '<b>We read the official page</b>: the law (decrees and circulars on government law databases), the ministry or province portal, or the organisation’s own site — the exact page, not just a homepage.', vi: '<b>Đọc trang chính thức</b>: văn bản pháp luật (nghị định, thông tư trên cơ sở dữ liệu pháp luật), cổng thông tin của bộ, của tỉnh, hoặc trang của chính tổ chức — đúng trang đó, không chỉ trang chủ.' },
+    'about.check.s2': { en: '<b>We show the source and the date.</b> Every program and every hotline links to the page we read and says when we checked it.', vi: '<b>Ghi nguồn và ngày kiểm tra.</b> Mỗi hỗ trợ và mỗi đường dây nóng đều có đường dẫn đến trang chúng tôi đã đọc và ngày kiểm tra.' },
+    'about.check.s3': { en: '<b>We never fill a gap by guessing.</b> An amount, age limit or phone number we could not confirm is left out. An organisation we could not confirm as active in 2025–2026 is not listed.', vi: '<b>Không bao giờ đoán để điền chỗ trống.</b> Số tiền, giới hạn tuổi hay số điện thoại chưa kiểm tra được thì bỏ trống. Tổ chức chưa xác nhận được là còn hoạt động trong 2025–2026 thì không đưa lên.' },
+    'about.check.s4': { en: '<b>We fix mistakes.</b> Tell us through the Economix JP website.', vi: '<b>Sai là sửa.</b> Hãy báo cho chúng tôi qua trang web của Economix JP.' },
+    'about.check.srcH': { en: 'Main sources for programs', vi: 'Nguồn chính của các hỗ trợ' },
+    'about.check.more': { en: '+{n} more', vi: 'và {n} nguồn khác' },
 
-    'about.privacy.h': { ja: 'プライバシー', en: 'Privacy' },
-    'about.privacy.p1': { ja: '<b>名前・住所・連絡先は聞きません。</b>ログインもありません。', en: '<b>We never ask for your name, address or contact details.</b> There is no login.' },
-    'about.privacy.p2': { ja: '<b>答え・保存した支援・まなぶの記録は、このスマホの中だけ</b>に残ります。どこにも送信しません。', en: '<b>Your answers, saved items and lesson progress stay only on this device.</b> Nothing is sent anywhere.' },
-    'about.privacy.p3': { ja: 'アクセス解析や広告のしくみは入れていません。地図もこのサイトの中で描いています。', en: 'There are no analytics or ad trackers. The map is drawn inside this site.' },
-    'about.privacy.p4': { ja: '文字のフォントだけ Google Fonts から読みこみます（答えの中身は送られません）。「Google マップで開く」はタップしたときだけ開きます。', en: 'Only the fonts load from Google Fonts (your answers are not sent). "Open in Google Maps" opens only if you tap it.' },
-    'about.privacy.eraseH': { ja: '記録を消すには', en: 'To erase your data' },
-    'about.privacy.erase': { ja: '右上の「設定」→「このスマホの記録をすべて消す」で、答え・保存・チェック・まなぶの記録がすべて消えます。', en: 'Settings (top right) → "Erase everything on this device" deletes your answers, saved items, checks and lesson progress.' },
-    'about.privacy.shared': { ja: '施設や学校の共有パソコン・タブレットを使ったときは、終わったら消してください。', en: 'If you used a shared computer or tablet at a facility or school, please erase when you finish.' },
-    'about.privacy.exit': { ja: '人に見られたくないときは、右上の「すぐ閉じる」（パソコンは Esc を2回）で、すぐに別のページに切りかわります。', en: 'If you don\'t want someone to see, tap "Leave" at the top (or press Esc twice) to switch to another page right away.' },
-    'about.privacy.eraseBtn': { ja: 'このスマホの記録を消す', en: 'Erase data on this device' },
+    'about.privacy.h': { en: 'Privacy', vi: 'Quyền riêng tư' },
+    'about.privacy.p1': { en: '<b>We never ask for your name, address or phone number.</b> There is no login.', vi: '<b>Chúng tôi không hỏi tên, địa chỉ hay số điện thoại của bạn.</b> Không có đăng nhập.' },
+    'about.privacy.p2': { en: '<b>Nothing you type is sent anywhere.</b> Your answers, saved items and lesson progress stay only on this device.', vi: '<b>Những gì bạn nhập không được gửi đi đâu cả.</b> Câu trả lời, mục đã lưu và tiến độ học chỉ nằm trên máy này.' },
+    'about.privacy.p3': { en: 'There are no analytics or ad trackers. The fonts and the map are part of this site.', vi: 'Không có công cụ theo dõi hay quảng cáo. Phông chữ và bản đồ đều nằm sẵn trong trang này.' },
+    'about.privacy.p4': { en: 'A link to an official page, Zalo or Google Maps opens only when you tap it. From then on, that site’s own rules apply.', vi: 'Đường dẫn đến trang chính thức, Zalo hay Google Maps chỉ mở khi bạn chạm vào. Khi đó, quy định của trang ấy được áp dụng.' },
+    'about.privacy.eraseH': { en: 'To erase your data', vi: 'Để xóa dữ liệu' },
+    'about.privacy.erase': { en: 'Settings (top right) → “Erase everything on this device” deletes your answers, saved items, checks and lesson progress.', vi: 'Cài đặt (góc trên bên phải) → “Xóa hết dữ liệu trên máy này” sẽ xóa câu trả lời, mục đã lưu, dấu đã làm và tiến độ học.' },
+    'about.privacy.shared': { en: 'If you used a shared phone or computer at a centre or school, erase when you finish.', vi: 'Nếu bạn dùng chung điện thoại hay máy tính ở trung tâm hoặc trường, hãy xóa khi dùng xong.' },
+    'about.privacy.exit': { en: 'If you don’t want someone to see this page, tap “Quick exit” at the top (or press Esc twice): it switches to a weather search at once.', vi: 'Nếu không muốn người khác thấy trang này, hãy chạm “Thoát nhanh” ở trên cùng (hoặc nhấn Esc hai lần): trang sẽ chuyển ngay sang tìm kiếm thời tiết.' },
+    'about.privacy.eraseBtn': { en: 'Erase data on this device', vi: 'Xóa dữ liệu trên máy này' },
 
-    'about.disc.h': { ja: '免責', en: 'Disclaimer' },
-    'about.disc.lead': { ja: '申し込む前に、かならず公式ページや窓口で最新の内容を確認してください。', en: 'Before you apply, always check the official page or office for the latest.' },
-    'about.disc.p1': { ja: '金額・条件・受付時間などは変わることがあります。申し込む前に、かならず公式ページや窓口で最新の内容を確認してください。', en: 'Amounts, conditions and hours can change. Before you apply, always check the official page or office.' },
-    'about.disc.p2': { ja: '使えるかどうかを決めるのは、それぞれの窓口です。巣立ちマップは「入口」で、法律の相談の代わりにはなりません。', en: 'Each office decides who can use their program. This site is a starting point and is not legal advice.' },
-    'about.disc.p3': { ja: 'このサイトの情報だけをもとにして不利益があっても、Economix JP は責任を負うことができません。ご理解ください。', en: 'Economix JP cannot be responsible for any loss based only on this site\'s information.' },
-    'about.disc.sos': { ja: '命や体があぶないときは、すぐに 110・119、または「緊急」ボタンへ。', en: 'If you are in danger, call 110 or 119 now, or tap "Emergency".' },
-    'about.disc.sosBtn': { ja: '緊急の連絡先を見る', en: 'Emergency numbers' },
+    'about.disc.h': { en: 'Disclaimer', vi: 'Lưu ý' },
+    'about.disc.lead': { en: 'Before you apply, always check the official page or the office for the latest.', vi: 'Trước khi nộp hồ sơ, hãy luôn xem lại thông tin mới nhất trên trang chính thức hoặc tại nơi tiếp nhận.' },
+    'about.disc.p1': { en: 'Amounts, conditions and hours can change. Before you apply, always check the official page or the office.', vi: 'Số tiền, điều kiện và giờ làm việc có thể thay đổi. Trước khi nộp hồ sơ, hãy xem lại trang chính thức hoặc hỏi nơi tiếp nhận.' },
+    'about.disc.p2': { en: 'Each office decides who can use its program. This guide is a starting point; it is not legal advice.', vi: 'Mỗi nơi tự quyết định ai được nhận hỗ trợ. Trang này là điểm bắt đầu, không thay cho tư vấn pháp lý.' },
+    'about.disc.p3': { en: 'Economix JP cannot be responsible for a loss that comes only from the information on this site.', vi: 'Economix JP không thể chịu trách nhiệm nếu có thiệt hại chỉ dựa trên thông tin của trang này.' },
+    'about.disc.sos': { en: 'If you are in danger, call 113 (police) or 115 (ambulance) now. Children and young people under 18 can call 111, free, day and night.', vi: 'Khi gặp nguy hiểm, hãy gọi ngay 113 (công an) hoặc 115 (cấp cứu). Trẻ em và người dưới 18 tuổi có thể gọi 111, miễn phí, cả ngày lẫn đêm.' },
+    'about.disc.sosBtn': { en: 'Emergency numbers', vi: 'Xem số khẩn cấp' },
 
-    'about.contact.h': { ja: 'お問い合わせ', en: 'Contact' },
-    'about.contact.lead': { ja: 'まちがい、のせてほしい支援、使いにくい所を教えてください。', en: 'Tell us about mistakes, programs to add, or anything hard to use.' },
-    'about.contact.p1': { ja: 'まちがいの報告、のせてほしい支援、使いにくい所など、なんでも教えてください。Economix JP の公式サイトから連絡できます。', en: 'Tell us about mistakes, programs we should add, or anything hard to use. You can reach us through the Economix JP website.' },
-    'about.contact.p2': { ja: 'ここは相談窓口ではありません。困っていることの相談は「相談・こころ」の窓口へどうぞ。', en: 'This is not a helpline. To talk about a problem, please use the "Talk to someone" list.' },
-    'about.contact.btn': { ja: 'Economix JP に連絡する', en: 'Contact Economix JP' },
-    'about.contact.consult': { ja: '相談先を見る', en: 'Places to talk' },
+    'about.contact.h': { en: 'Contact', vi: 'Liên hệ' },
+    'about.contact.lead': { en: 'Tell us about mistakes, programs to add, or anything hard to use.', vi: 'Hãy cho chúng tôi biết chỗ sai, hỗ trợ nên thêm, hoặc chỗ nào khó dùng.' },
+    'about.contact.p1': { en: 'You can reach us through the Economix JP website. We read English and Japanese best; Vietnamese messages are welcome too.', vi: 'Bạn có thể liên hệ qua trang web của Economix JP. Chúng tôi đọc tiếng Anh và tiếng Nhật tốt nhất, nhưng tin nhắn tiếng Việt cũng rất được hoan nghênh.' },
+    'about.contact.p2': { en: 'This is not a helpline. To talk about a problem, please use the places in “Talk”.', vi: 'Đây không phải đường dây tư vấn. Nếu muốn kể về khó khăn, hãy dùng các nơi trong mục “Trò chuyện”.' },
+    'about.contact.btn': { en: 'Contact Economix JP', vi: 'Liên hệ Economix JP' },
+    'about.contact.consult': { en: 'Places to talk', vi: 'Nơi để trò chuyện' },
 
-    'about.credits.h': { ja: '地図データ・出典', en: 'Map data & credits' },
-    'about.credits.map': { ja: '地図', en: 'Map data' },
-    'about.credits.mapVal': { ja: '地理院ベクトルタイル・国土数値情報（行政区域・鉄道・駅別乗降客数・土地利用細分メッシュ）を加工して作成', en: 'Processed from GSI Vector Tiles and MLIT National Land Numerical Information' },
-    'about.credits.mapLinks': { ja: '国土地理院 地理院ベクトルタイル', en: 'GSI Vector Tiles' },
-    'about.credits.mapLinks2': { ja: '国土交通省 国土数値情報', en: 'MLIT National Land Numerical Information' },
-    'about.credits.engine': { ja: '地図の表示', en: 'Map rendering' },
-    'about.credits.engineVal': { ja: 'MapLibre GL JS（BSD-3-Clause）。このサイトの中に入れて使っています。', en: 'MapLibre GL JS (BSD-3-Clause), bundled with this site.' },
-    'about.credits.geo': { ja: '窓口の位置', en: 'Office locations' },
-    'about.credits.geoVal': { ja: '国土地理院「アドレス検索」で、公式の住所から位置を求めています。', en: 'From official addresses, using the GSI (Geospatial Information Authority of Japan) address search.' },
-    'about.credits.fonts': { ja: '文字', en: 'Fonts' },
-    'about.credits.fontsVal': { ja: 'BIZ UDPゴシック、IBM Plex Sans JP（SIL Open Font License 1.1）', en: 'BIZ UDPGothic, IBM Plex Sans JP (SIL Open Font License 1.1)' },
-    'about.credits.logo': { ja: 'ロゴ', en: 'Logo' },
-    'about.credits.logoVal': { ja: 'Zen Kaku Gothic New（SIL Open Font License 1.1）をもとに形を作っています。', en: 'Lettering drawn from Zen Kaku Gothic New (SIL Open Font License 1.1).' },
-    'about.credits.illus': { ja: 'イラスト', en: 'Illustrations' },
-    'about.credits.illusVal': { ja: '巣立ちマップのオリジナルです。', en: 'Original to Sudachi Map.' },
-    'about.credits.data': { ja: '支援の情報', en: 'Program info' },
-    'about.credits.dataVal': { ja: 'それぞれの支援のページに出典と確認日をのせています。', en: 'Each program page shows its source and check date.' },
+    'about.credits.h': { en: 'Credits', vi: 'Ghi công' },
+    'about.credits.map': { en: 'Map data', vi: 'Dữ liệu bản đồ' },
+    'about.credits.mapVal': { en: 'Shown on the map screen.', vi: 'Được ghi trên màn hình bản đồ.' },
+    'about.credits.engine': { en: 'Map rendering', vi: 'Hiển thị bản đồ' },
+    'about.credits.engineVal': { en: 'MapLibre GL JS (BSD-3-Clause), bundled with this site.', vi: 'MapLibre GL JS (giấy phép BSD-3-Clause), đi kèm trong trang này.' },
+    'about.credits.fonts': { en: 'Fonts', vi: 'Phông chữ' },
+    'about.credits.fontsVal': { en: 'Be Vietnam Pro and Noto Sans (SIL Open Font License 1.1), stored on this site.', vi: 'Be Vietnam Pro và Noto Sans (giấy phép SIL Open Font License 1.1), lưu sẵn trong trang này.' },
+    'about.credits.logo': { en: 'Logo', vi: 'Logo' },
+    'about.credits.logoVal': { en: 'The nest mark is drawn for this site; the lettering is Be Vietnam Pro Bold.', vi: 'Hình tổ chim được vẽ riêng cho trang này; chữ dùng phông Be Vietnam Pro Bold.' },
+    'about.credits.illus': { en: 'Illustrations', vi: 'Hình minh họa' },
+    'about.credits.illusVal': { en: 'Original to this site.', vi: 'Vẽ riêng cho trang này.' },
+    'about.credits.data': { en: 'Program info', vi: 'Thông tin hỗ trợ' },
+    'about.credits.dataVal': { en: 'Each program page and each hotline shows its source and check date.', vi: 'Mỗi trang hỗ trợ và mỗi đường dây nóng đều ghi nguồn và ngày kiểm tra.' },
 
-    'about.foot': { ja: '© 2026 Economix JP · 巣立ちマップ v{v} · 最終確認 {d}', en: '© 2026 Economix JP · Sudachi Map v{v} · Last checked {d}' }
+    /* colophon (the foot of the page) */
+    'about.colo.h': { en: 'Colophon', vi: 'Thông tin xuất bản' },
+    'about.colo.name': { en: 'Title', vi: 'Tên' },
+    'about.colo.nameVal': { en: 'Leaving the Nest Map — Vietnam edition', vi: 'Bản đồ Rời Tổ — phiên bản Việt Nam' },
+    'about.colo.by': { en: 'Operated by', vi: 'Đơn vị thực hiện' },
+    'about.colo.byVal': { en: 'Economix JP (a high-school student organisation in Tokyo, Japan)', vi: 'Economix JP (tổ chức của học sinh trung học phổ thông ở Tokyo, Nhật Bản)' },
+    'about.colo.checked': { en: 'Information last checked', vi: 'Thông tin kiểm tra lần cuối' },
+    'about.colo.listed': { en: 'Programs listed', vi: 'Số hỗ trợ đang có' },
+    'about.colo.lines': { en: 'Hotlines listed', vi: 'Số đường dây nóng' },
+    'about.colo.ads': { en: 'Advertising', vi: 'Quảng cáo' },
+    'about.colo.adsVal': { en: 'None', vi: 'Không có' },
+    'about.colo.data': { en: 'What you type', vi: 'Những gì bạn nhập' },
+    'about.colo.dataVal': { en: 'Nothing you type is sent anywhere', vi: 'Những gì bạn nhập không được gửi đi đâu cả' },
+    'about.colo.status': { en: 'Status', vi: 'Tính chất' },
+    'about.colo.statusVal': { en: 'An independent guide, not a government service', vi: 'Trang hướng dẫn độc lập, không phải dịch vụ của nhà nước' },
+    'about.colo.version': { en: 'Version', vi: 'Phiên bản' },
+
+    'about.foot': { en: '© 2026 Economix JP · Leaving the Nest Map v{v} · Last checked {d}', vi: '© 2026 Economix JP · Bản đồ Rời Tổ v{v} · Kiểm tra lần cuối {d}' }
   });
 
   function programs() { return (SM.data && SM.data.programs) || []; }
@@ -203,9 +211,9 @@
     var free = 0, local = 0;
     ps.forEach(function (p) {
       if (!p) return;
-      // same rule as the green 「返さなくていい」 line on every program row (SM.ui.repayLabel)
+      // same rule as the green "no need to pay back" line on every program row (SM.ui.repayLabel)
       if (p.repay === 'none' || (!p.repay && p.kind === 'grant')) free++;
-      if (p.basis === 'local') local++;
+      if (p.basis === 'pref') local++;   // Vietnam edition: a province's (or centrally-run city's) own program
     });
     var u = t('about.unit');
     var nl = lessons().length;
@@ -216,14 +224,14 @@
       if (C && typeof C === 'object') {
         if (typeof C.total === 'number') total = C.total;
         if (typeof C.free === 'number') free = C.free;
-        if (typeof C.local === 'number') local = C.local;
+        if (typeof C.pref === 'number') local = C.pref;
         if (typeof C.lessons === 'number') nl = C.lessons;
       }
     } catch (e) { /* keep the local counts */ }
     var cells = [
       ['total', total, u],
       ['free', free, u],
-      ['local', local, u]
+      ['pref', local, u]
     ];
     if (nl) cells.push(['lessons', nl, t('about.unitLesson')]);
     // dt first (screen readers: "のせている支援 222件"); the grid shows the number on top
@@ -237,7 +245,8 @@
       '<h2 class="sr-only" id="ab-num-h">' + esc(t('about.statsLabel')) + '</h2>' +
       '<dl class="ab-stats">' + grid + '</dl>' +
       '<p class="ab-checked"' + rv('fade', 360) + '><span class="ab-checked-k">' + esc(t('about.stat.date')) + '</span>' +
-        '<span class="ab-checked-v num">' + esc(fmtDate(SM.updated || '2026-10-17')) + '</span></p>' +
+        '<span class="ab-checked-v num">' + esc(fmtDate(SM.updated || '2026-12-08')) + '</span></p>' +
+      '<p class="ab-indep"' + rv('fade', 400) + '>' + esc(t('about.indep')) + '</p>' +
     '</section>';
   }
 
@@ -252,14 +261,14 @@
       var r = U.recPref ? U.recPref(x) : (x.pref || (x.basis === 'tokyo' || x.basis === 'local' ? '13' : null));
       if (r) n[r] = (n[r] || 0) + 1; else all++;
     });
-    prefs.sort(function (a, b) { return (a.code === '13' ? -1 : 0) - (b.code === '13' ? -1 : 0) || (a.code < b.code ? -1 : 1); });
+    prefs.sort(function (a, b) { return a.code < b.code ? -1 : a.code > b.code ? 1 : 0; });
     var u = t('about.unit');
     function row(k, v, cls, sub) {
       return '<li class="cov-row' + (cls ? ' ' + cls : '') + '"><span class="cov-k">' + esc(k) + (sub ? '<small class="cov-sub">' + esc(sub) + '</small>' : '') + '</span>' +
         '<span class="cov-v"><b class="num" data-count="' + v + '">' + v + '</b>' + (u ? '<span class="cov-u">' + esc(u) + '</span>' : '') + '</span></li>';
     }
     return '<ol class="cov" role="list" aria-label="' + esc(t('about.area.label')) + '">' +
-      prefs.map(function (pr) { return row(en() ? (pr.en || pr.name) : pr.name, n[pr.code] || 0, ''); }).join('') +
+      prefs.map(function (pr) { return row(en() ? (pr.en || pr.name) : (pr.short || pr.name), n[pr.code] || 0, ''); }).join('') +
       row(t('about.area.all'), all, 'is-all', t('about.area.allSub')) + '</ol>';
   }
 
@@ -267,11 +276,11 @@
     var counts = {};
     items.forEach(function (o) {
       if (!o) return;
-      o = String(o).split(/[「『（(]/)[0].replace(/\s+$/, '').trim();
+      o = String(o).split(/[(（]/)[0].replace(/\s+$/, '').trim();
       if (!o) return;
       counts[o] = (counts[o] || 0) + 1;
     });
-    var orgs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'ja'); });
+    var orgs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'vi'); });
     if (!orgs.length) return '';
     var top = orgs.slice(0, max);
     var rest = orgs.length - top.length;
@@ -292,9 +301,9 @@
   var NAV = ['who', 'junior', 'learn', 'rules', 'area', 'check', 'privacy', 'disclaimer', 'contact', 'credits'];
   function navList() { return NAV.filter(function (id) { return id !== 'learn' || lessons().length > 0; }); }
 
-  // facts as a row of small neutral tags ("a・b・c"), the way home shows them
+  // facts as a row of small neutral tags ("a · b · c"), the way home shows them
   function tags(str) {
-    return '<ul class="ab-tags" role="list">' + String(str || '').split('・').map(function (x) {
+    return '<ul class="ab-tags" role="list">' + String(str || '').split(/\s*·\s*/).map(function (x) {
       return '<li class="tag tag-neutral">' + esc(x) + '</li>';
     }).join('') + '</ul>';
   }
@@ -323,7 +332,7 @@
   function sections() {
     var hasLearn = lessons().length > 0;
     var meta = SM.data && SM.data.mapMeta && SM.data.mapMeta.attribution;
-    var mapVal = meta ? (en() ? meta.en : meta.ja) : '';
+    var mapVal = meta ? (typeof meta === 'string' ? meta : L(meta)) : '';
     if (!mapVal) mapVal = t('about.credits.mapVal');
 
     var who = sec('who', t('about.who.h'), {
@@ -335,7 +344,7 @@
 
     var junior = sec('junior', t('about.junior.h'), {
       lead: esc(t('about.junior.lead')),
-      body: bullets([esc(t('about.junior.l1')), esc(t('about.junior.l2')), esc(t('about.junior.l3')), esc(t('about.junior.l4'))]) +
+      body: bullets([esc(t('about.junior.l1')), esc(t('about.junior.l2')), esc(t('about.junior.l3'))]) +
         p('about.junior.note', 'ab-note'),
       more: p('about.junior.p1') + p('about.junior.p2'),
       actions: btn(t('about.junior.btn'), { href: '#/find/q/1', variant: 'primary', attrs: 'data-press' })
@@ -404,12 +413,10 @@
 
     var credits = sec('credits', t('about.credits.h'), {
       body: kv([
-        [t('about.credits.map'), '<span class="ab-cr">' + esc(mapVal) + '</span><span class="ab-cr-links">' +
-          ext(GSI_URL, t('about.credits.mapLinks')) + ext(KSJ_URL, t('about.credits.mapLinks2')) + '</span>'],
+        [t('about.credits.map'), '<span class="ab-cr">' + esc(mapVal) + '</span>'],
         [t('about.credits.engine'), '<span class="ab-cr">' + esc(t('about.credits.engineVal')) + '</span><span class="ab-cr-links">' + ext(MAPLIBRE_URL, 'MapLibre GL JS') + '</span>']
       ]),
       more: kv([
-        [t('about.credits.geo'), esc(t('about.credits.geoVal'))],
         [t('about.credits.data'), esc(t('about.credits.dataVal'))],
         [t('about.credits.fonts'), esc(t('about.credits.fontsVal'))],
         [t('about.credits.logo'), esc(t('about.credits.logoVal'))],
@@ -417,14 +424,28 @@
       ])
     });
 
-    // the signature: the full lockup, its green line drawn once (ja; English uses the plain lockup)
+    // the signature: the full lockup, its green line drawn once, then the formal colophon (every number counted)
     var mark = '';
     if (SM.brand && SM.brand.lockup) {
-      mark = SM.brand.lockup({ line: !en(), cls: 'ab-logo' });
+      mark = SM.brand.lockup({ line: true, cls: 'ab-logo' });
       mark = mark.replace('<g class="lg-line"', '<g class="lg-line" data-reveal="rule"');
     }
-    var foot = '<footer class="ab-foot">' + (mark ? '<div class="ab-foot-mark">' + mark + '</div>' : '') +
-      '<p>' + esc(t('about.foot', { v: SM.version || '4.0.0', d: fmtDate(SM.updated || '2026-10-17') })) + '</p></footer>';
+    var total = SM.ui && SM.ui.listedCount ? SM.ui.listedCount() : programs().length;
+    var sos = SM.data && SM.data.sos && Array.isArray(SM.data.sos.lines) ? SM.data.sos.lines.length : 0;
+    var colo = kv([
+      [t('about.colo.name'), esc(t('about.colo.nameVal'))],
+      [t('about.colo.by'), esc(t('about.colo.byVal'))],
+      [t('about.colo.status'), esc(t('about.colo.statusVal'))],
+      [t('about.colo.checked'), esc(fmtDate(SM.updated || '2026-12-08'))],
+      [t('about.colo.listed'), '<span class="num">' + total + '</span>']
+    ].concat(sos ? [[t('about.colo.lines'), '<span class="num">' + sos + '</span>']] : []).concat([
+      [t('about.colo.ads'), esc(t('about.colo.adsVal'))],
+      [t('about.colo.data'), esc(t('about.colo.dataVal'))],
+      [t('about.colo.version'), '<span class="num">' + esc(SM.version || '') + '</span>']
+    ]));
+    var foot = '<footer class="ab-foot" aria-labelledby="ab-colo-h">' + (mark ? '<div class="ab-foot-mark">' + mark + '</div>' : '') +
+      '<h2 class="sr-only" id="ab-colo-h">' + esc(t('about.colo.h')) + '</h2>' + '<div class="ab-colo">' + colo + '</div>' +
+      '<p>' + esc(t('about.foot', { v: SM.version || '', d: fmtDate(SM.updated || '2026-12-08') })) + '</p></footer>';
 
     return who + junior + learn + rules + area + check + privacy + disc + contact + credits + foot;
   }
@@ -512,7 +533,7 @@
   SM.views.about = {
     // no tab owns about: a sentinel value that matches no tab, so none is highlighted
     tab: 'about',
-    title: { ja: 'このサイトについて', en: 'About' },
+    title: { en: 'About', vi: 'Giới thiệu' },
     back: '#/',
     render: render,
     mount: function (main) {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* 巣立ちマップ — string-table check (SYSTEM, v7).
+/* Bản đồ Rời Tổ — string-table check (Vietnam edition).
    node tools/strings-check.js [--json]
    Loads every js/*.js and js/views/*.js the way the app does (one shared SM.strings table; a later file's key
    REPLACES an earlier one — core.js SM.strings is a plain Object.assign), then reports:
@@ -8,8 +8,9 @@
      missing       t('key') / SM.t('key') with a literal key that no table defines (the raw key would show)
      vars          a {placeholder} that one language has and another lacks, or a literal t('key', {…}) call that
                    does not pass a placeholder the string needs (it would be dropped)
-     ja-english    a ja / jr string with Latin words and no Japanese at all (English leaking into Japanese)
-     no-ja / no-en a table entry without its Japanese / English text
+     japanese      an en / vi string containing Japanese characters (left over from the Japanese edition) — error
+     vi-english    a vi string with English words and no Vietnamese letter at all (English leaking into Vietnamese)
+     no-vi / no-en a table entry without its Vietnamese / English text
    Exit code 1 when anything but the informational sections is found. Nothing here touches the network. */
 'use strict';
 const fs = require('fs');
@@ -53,7 +54,7 @@ let current = null;
 function makeCtx() {
   const SM = {
     data: { programs: [], areas: [], lessons: [], timeline: [] }, views: {}, acts: {}, ui: {},
-    t: k => k, L: o => (o && o.ja) || '', lang: () => 'ja', esc: s => String(s), on() { }, icon: () => '',
+    t: k => k, L: o => (o && (o.vi || o.en)) || '', lang: () => 'vi', tx: (en, vi) => vi, latin: () => true, esc: s => String(s), on() { }, icon: () => '',
     state: { answers: {}, settings: {}, saved: [], learned: [] }, isJunior: () => false, useJr: () => false
   };
   // core.js defines its own SM.strings: keep ours (a recorder), whatever a file assigns
@@ -72,10 +73,9 @@ function makeCtx() {
   return vm.createContext(ctx);
 }
 
-// deliberate exceptions, each checked by hand: the language switch names English in English; the calendar
-// phone-type switch names the products (iPhone / Android are written that way in Japanese too); the 中学生 line
-// leaves the interest amount out on purpose
-const ALLOW = { 'ja-english': ['set.lang', 'plan.ics.dev.ios', 'plan.ics.dev.and'], vars: ['ln.c.never'] };
+// deliberate exceptions, each checked by hand: product and proper names are written the same in Vietnamese
+// (iPhone, Android, Zalo, Economix JP…); the junior line leaves the interest amount out on purpose
+const ALLOW = { 'vi-english': ['plan.ics.dev.ios', 'plan.ics.dev.and'], vars: ['ln.c.never'] };
 
 const files = order();
 const ctx = makeCtx();
@@ -88,7 +88,7 @@ for (const f of files) {
   catch (e) { loadErr.push(f + ': ' + String(e && e.message).slice(0, 120)); }
 }
 
-const out = { dupInFile: [], collision: [], missing: [], vars: [], jaEnglish: [], noJa: [], noEn: [], dynamic: [], loadErr };
+const out = { dupInFile: [], collision: [], missing: [], vars: [], japanese: [], viEnglish: [], noVi: [], noEn: [], dynamic: [], loadErr };
 
 // 1. the same key twice in one file's source (JS keeps only the last; the first is lost without a trace)
 const KEY_RE = /(?:^|[{,(])\s*'([a-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_\-]+)+)'\s*:/gm;
@@ -109,27 +109,31 @@ for (const k of Object.keys(defs)) {
   if (fs2.length > 1) out.collision.push(k + '  ' + fs2.join(' + ') + '  (last wins: ' + defs[k][defs[k].length - 1].file + ')');
 }
 
-// 3. entries: placeholders per language, English leaking into Japanese, missing languages
+// 3. entries: placeholders per language, Japanese left over, English leaking into Vietnamese, missing languages
 const PH = /\{(\w+)\}/g;
 function phs(s) { return typeof s === 'string' ? [...s.matchAll(PH)].map(m => m[1]).sort() : []; }
-function hasJa(s) { return /[぀-ヿ㐀-鿿]/.test(s); }
+function hasJa(s) { return /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(s); }
+// a Vietnamese-only letter: đ, or a vowel with a tone mark / hook / breve / circumflex
+function hasVi(s) { return /[đĐăâêôơưĂÂÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(s); }
 const final = {};
 for (const k of Object.keys(defs)) final[k] = defs[k][defs[k].length - 1];
 for (const k of Object.keys(final)) {
   const { file, value: e } = final[k];
   if (typeof e === 'string') continue;
   if (!e || typeof e !== 'object') continue;
-  const langs = ['ja', 'jr', 'en'].filter(l => typeof e[l] === 'string');
-  if (typeof e.ja !== 'string') out.noJa.push(k + '  ' + file);
-  if (typeof e.en !== 'string' && e.ja) out.noEn.push(k + '  ' + file);
+  const langs = ['en', 'vi'].filter(l => typeof e[l] === 'string');
+  if (typeof e.vi !== 'string') out.noVi.push(k + '  ' + file);
+  if (typeof e.en !== 'string') out.noEn.push(k + '  ' + file);
   const sets = langs.map(l => [l, phs(e[l]).join(',')]);
   // an empty string is a deliberate "say nothing here" and carries no placeholders
   const filled = sets.filter(([l]) => e[l] !== '');
   if (new Set(filled.map(s => s[1])).size > 1 && !ALLOW.vars.includes(k)) out.vars.push(k + '  ' + filled.map(s => s[0] + ':{' + s[1] + '}').join(' ') + '  ' + file);
-  for (const l of ['ja', 'jr']) {
-    const s = e[l];
-    if (typeof s === 'string' && s.trim() && !hasJa(s) && !ALLOW['ja-english'].includes(k) && /[A-Za-z]{3,}/.test(s.replace(/\{\w+\}/g, '').replace(/<[^>]+>/g, '').replace(/LINE|SNS|SOS|URL|NPO|PDF|Esc|OK|Economix JP|Google|ID/g, ''))) out.jaEnglish.push(k + '.' + l + '  ' + JSON.stringify(s) + '  ' + file);
+  for (const l of ['en', 'vi']) {
+    if (typeof e[l] === 'string' && hasJa(e[l])) out.japanese.push(k + '.' + l + '  ' + JSON.stringify(e[l]).slice(0, 80) + '  ' + file);
   }
+  const v = e.vi;
+  if (typeof v === 'string' && v.trim() && !hasVi(v) && !ALLOW['vi-english'].includes(k) && /\b(the|and|you|your|with|for|this|that|from)\b/i.test(v.replace(/\{\w+\}/g, '').replace(/<[^>]+>/g, '')) && v !== e.en) out.viEnglish.push(k + '.vi  ' + JSON.stringify(v) + '  ' + file);
+  if (typeof v === 'string' && typeof e.en === 'string' && v === e.en && /[a-z]{4,}\s+[a-z]{3,}/i.test(v) && !hasVi(v)) out.viEnglish.push(k + '.vi same as en  ' + JSON.stringify(v).slice(0, 60) + '  ' + file);
 }
 
 // 4. literal keys used but never defined; literal calls missing a placeholder
@@ -143,7 +147,7 @@ for (const f of files) {
     const line = src[f].slice(0, m.index).split('\n').length;
     if (!final[k]) { out.missing.push(f + ':' + line + '  ' + k); continue; }
     const e = final[k].value;
-    const need = new Set([].concat(...['ja', 'jr', 'en'].map(l => phs(typeof e === 'string' ? e : e && e[l]))));
+    const need = new Set([].concat(...['en', 'vi'].map(l => phs(typeof e === 'string' ? e : e && e[l]))));
     if (!need.size) continue;
     if (m[2] === ')') { out.vars.push(f + ':' + line + '  t(\'' + k + '\') without vars, needs {' + [...need].join(',') + '}'); continue; }
     // the object literal right after the comma (best effort: one level of braces)
@@ -168,7 +172,8 @@ const titles = {
   loadErr: 'files that threw while loading (their later tables may be missing from this check)',
   dupInFile: 'same key twice in one file (first copy lost)', collision: 'same key in two files (last loaded wins)',
   missing: 't(\'…\') keys that no table defines (the raw key would show)', vars: 'placeholder mismatches',
-  jaEnglish: 'ja / jr strings that look English', noJa: 'entries without ja', noEn: 'entries without en',
+  japanese: 'en / vi strings with Japanese characters', viEnglish: 'vi strings that look English',
+  noVi: 'entries without vi', noEn: 'entries without en',
   dynamic: 'dynamic keys (informational: check the prefix has every key the code builds)'
 };
 let bad = 0;

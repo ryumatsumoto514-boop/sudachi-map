@@ -1,7 +1,7 @@
 /* =====================================================================
-   巣立ちマップ v4 — learn.css  (owner: LEARN) — まなぶ  #/learn  #/learn/ID
-   VISUAL-SPEC §7.9 · MOTION-SPEC §3.4 (cover morph), §3.5 (step axis), §4.2 Learn (quiz, calculators, 修了).
-   教科書と駅サイン: ruled rows, illustrated covers standing on the ground line, Plex numbers, flat tints.
+   Bản đồ Rời Tổ (Vietnam edition) — learn.css  (owner: LEARN) — Học  #/learn  #/learn/ID
+   VISUAL-SPEC §7.9 · MOTION-SPEC §3.4 (cover morph), §3.5 (step axis), §4.2 Learn (quiz, calculators, DONE seal).
+   Textbook and station signs: ruled rows, illustrated covers standing on the ground line, Plex numbers, flat tints.
    Radius 0 (2px on controls). No shadows, no gradients. Tokens + text styles from base.css only
    (no raw px font sizes, only the four tracking tokens, no weight 900). transform/opacity motion only.
    Everything scoped under .v-learn, except the view-transition pseudo-elements of the cover morph.
@@ -35,7 +35,7 @@
 .v-learn .ln-aside, .v-learn .ln-main { display: grid; gap: var(--s-7); align-content: start; min-width: 0; }
 
 .v-learn .ln-top { display: grid; gap: var(--s-3); }
-/* the subbar already names the screen (戻る ｜ まなぶ): no second 「まなぶ」 eyebrow over the title */
+/* the subbar already names the screen (Back | Learn): no second "Learn" eyebrow over the title */
 html:has(.subbar:not([hidden]) .subbar-title:not(:empty)) .v-learn .ln-top > .eyebrow { display: none; }
 .v-learn .ln-h1 { font-size: var(--t-h1); line-height: var(--lh-heading); }
 .v-learn .ln-lead { max-width: 30em; }
@@ -51,7 +51,7 @@ html:has(.subbar:not([hidden]) .subbar-title:not(:empty)) .v-learn .ln-top > .ey
 .v-learn .ln-pseg > i { position: absolute; inset: 0; background: var(--action); transform: scaleX(0); transform-origin: left center; }
 .v-learn .ln-pseg.is-done > i { transform: none; }
 
-/* まずはここから / つぎはこれ: a full-bleed band with the lesson's cover (3:2), the one solid green on the screen */
+/* Start here / Up next: a full-bleed band with the lesson's cover (3:2), the one solid green on the screen */
 .v-learn .ln-feature { display: grid; gap: var(--s-4); }
 .v-learn .ln-feature-k { font-family: var(--font-display); font-weight: 700; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink); }
 .v-learn .ln-feature-art { display: block; margin-bottom: var(--s-1); }
@@ -103,7 +103,7 @@ html:has(.subbar:not([hidden]) .subbar-title:not(:empty)) .v-learn .ln-top > .ey
 }
 .v-learn .ln-row-go { align-self: center; color: var(--ink-2); --arrow-s: 20px; }
 
-/* 済: a small hanko pressed over the thumb's corner (rests straight; SM.motion.stamp tilts it only while it presses) */
+/* done: a small check seal pressed over the thumb's corner (rests straight; SM.motion.stamp tilts it only while it presses) */
 .v-learn .ln-done {
   position: absolute; right: -7px; bottom: -7px; z-index: 1;
   display: grid; place-items: center; width: 28px; height: 28px;
@@ -209,7 +209,7 @@ html:has(.subbar:not([hidden]) .subbar-title:not(:empty)) .v-learn .ln-top > .ey
 body.lang-en .v-learn .ln-text { line-height: 1.65; }
 .v-learn .ln-text .marker { font-weight: 700; }
 
-/* step kind: くらべる · 計算 · 問 クイズ */
+/* step kind: Compare · Calculator · ? Quiz */
 .v-learn .ln-kind {
   display: flex; align-items: center; gap: 8px;
   font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink-3);
@@ -259,11 +259,11 @@ body.lang-en .v-learn .ln-text { line-height: 1.65; }
 }
 .v-learn .ln-note { padding-top: 10px; border-top: 1px solid var(--rule); font-size: var(--t-meta); line-height: 1.7; color: var(--ink-2); }
 
-/* ---------- quiz: lettered option rows (ア イ ウ), feedback in place ----------
-   right (you):  green frame; a hand-drawn ○ round the key letter (ja; en: the key fills, ✓); a 正解 seal stamps
+/* ---------- quiz: lettered option rows (A B C), feedback in place ----------
+   right (you):  green frame; the key fills and the ✓ draws; a Correct seal stamps
                  across the frame's top edge.
-   wrong (you):  the key's letter becomes a quiet amber ✕, the text steps back, an あなたの答え tag on the edge.
-   the answer (after a wrong pick): green frame, the ○ and a 正解 tag on the edge (en: ✓ + a 2px underline drawn under its text).
+   wrong (you):  the key's letter becomes a quiet amber ✕, the text steps back, a "your answer" tag on the edge.
+   the answer (after a wrong pick): green frame, the ✓ and a Correct tag on the edge, plus a 2px underline drawn under its text.
    Nothing reflows when you answer: the hint keeps its line, every verdict tag sits on the frame (absolute). */
 .v-learn .ln-q { font-size: var(--t-h1); line-height: var(--lh-heading); }
 .v-learn .ln-quiz-hint { font-size: var(--t-meta); color: var(--ink-3); transition: opacity var(--dur-quick) var(--ease-exit); }
@@ -332,7 +332,7 @@ body.lang-en .v-learn .ln-key-maru { display: none; }
 .v-learn .ln-opt.is-wrong .ln-key-x { opacity: 1; }
 .v-learn .ln-opt.is-wrong .ln-opt-t { color: var(--ink-3); }
 
-/* verdict tags: on the frame's top edge at the right (like a seal pressed across an edge — 割印), so the option
+/* verdict tags: on the frame's top edge at the right (like a seal pressed across an edge), so the option
    text never rewraps and nothing below moves. 20px tall from -10px: inside the 12px gap above. */
 .v-learn .ln-opt-res { position: absolute; top: -10px; right: 12px; z-index: 1; display: flex; pointer-events: none; }
 .v-learn .ln-opt-res:empty { display: none; }
@@ -468,7 +468,7 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-note-est { display: flex; align-items: baseline; gap: 10px; }
 .v-learn .ln-sim-link { justify-self: start; }
 
-/* ---------- finish: the learn-done picture, a 修了 seal on its ground line, the score, the learned count ----------
+/* ---------- finish: the learn-done picture, a DONE seal on its ground line, the score, the learned count ----------
    The picture's ground line (1.5px ink at 140/160 of its height) runs on to the column edge as .ln-fin-ground, and the
    seal stands on it — one line, like every illustration in the app (VISUAL-SPEC §5, §10). --fin-w is the picture's
    width; its height is 2/3 of that, so the line sits --fin-w / 12 above the box's bottom. */
@@ -486,7 +486,7 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-fin-ground.is-pre { transform: scaleX(0); }
 .v-learn .ln-hanko { flex: none; display: block; margin-bottom: calc(var(--fin-w) / 12 + 0.75px); }
 .v-learn .ln-fin-art.is-bare .ln-hanko { margin-bottom: 0; }
-/* 角印: a square seal, outer rule + inner hairline, 修 over 了 */
+/* a square seal, outer rule + inner hairline, one word across */
 .v-learn .ln-hanko-in {
   display: grid; place-content: center; justify-items: center; width: 64px; height: 64px;
   background: var(--paper); color: var(--action-text);
@@ -511,12 +511,15 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-cta .btn { max-width: 30rem; }
 .v-learn .ln-related { display: grid; gap: 0; }
 .v-learn .ln-related.cv { contain-intrinsic-width: none; contain-intrinsic-height: auto 720px; }
+/* hotlines named by a lesson (data/sos.js): call rows; the number never wraps */
+.v-learn .ln-hotlines { display: grid; gap: 0; }
+.v-learn .ln-hotlines .list-meta .num { white-space: nowrap; font-family: var(--font-num); }
 .v-learn .ln-more { border-top: 0; }
 .v-learn .ln-more > .pcards { padding: 0; }
 .v-learn .ln-alldone { font-weight: 700; }
 .v-learn .ln-fin-links { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 
-/* bottom bar: ← もどる | つぎへ → (.q-foot from base). On phones the tab bar steps aside during a lesson
+/* bottom bar: ← Back | Next → (.q-foot from base). On phones the tab bar steps aside during a lesson
    (base.css §10), so the bar sits on the bottom safe area */
 .v-learn .ln-nav { z-index: 6; }
 @media (max-width: 899px) {
@@ -530,13 +533,11 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-next-lbl { display: grid; gap: 1px; min-width: 0; line-height: 1.35; }
 .v-learn .ln-next-lbl small { font-family: var(--font-display); font-size: var(--t-label); font-weight: 500; letter-spacing: var(--ls-label); opacity: 0.9; }
 .v-learn .ln-next-lbl > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* with ふりがな the title wraps (an ellipsis would clip the readings), at most two lines in the sticky bar */
-body.is-ruby .v-learn .ln-next-lbl > span { white-space: normal; line-height: 1.75; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-/* the finish on a phone with big text or ふりがな: もどる shrinks to its arrow (the name stays for screen readers),
+/* the finish on a phone with big text: Back shrinks to its arrow (the name stays for screen readers),
    so the next lesson's title gets the room */
 @media (max-width: 379px) {
-  body:is(.is-big, .is-ruby) .v-learn .ln-nav-in.is-fin .ln-prev { width: 52px; padding: 0; justify-content: center; }
-  body:is(.is-big, .is-ruby) .v-learn .ln-nav-in.is-fin .ln-prev > span:not(.arrow) {
+  body.is-big .v-learn .ln-nav-in.is-fin .ln-prev { width: 52px; padding: 0; justify-content: center; }
+  body.is-big .v-learn .ln-nav-in.is-fin .ln-prev > span:not(.arrow) {
     position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
   }
 }
@@ -560,11 +561,6 @@ body.is-ruby .v-learn .ln-next-lbl > span { white-space: normal; line-height: 1.
 .v-learn .ln-src-ic { grid-column: 2; grid-row: 1 / span 2; width: 16px; height: 16px; stroke-width: 2.25; color: var(--ink-2); }
 @media (hover: hover) { .v-learn .ln-src-a:hover .ln-src-o { text-decoration: underline; text-underline-offset: 0.2em; } }
 
-/* ---------- ふりがな: room for the readings ---------- */
-body.is-ruby .v-learn .ln-text { line-height: 2.15; }
-body.is-ruby .v-learn :is(.ln-opt-t, .ln-row-title, .ln-feature-h, .ln-side-body, .ln-fb-box, .ln-recap-list) { line-height: 1.95; }
-body.is-ruby .v-learn :is(.ln-step-h, .ln-title, .ln-h1) { line-height: 1.6; }
-body.is-ruby .v-learn .ln-row-lead { -webkit-line-clamp: 3; line-height: 1.9; }
 
 /* ---------- the cover morph (MOTION-SPEC §3.4): the row thumb / band cover flies into the lesson cover ----------
    Both snapshots fill the travelling box with object-fit: cover, so the square thumb opens out into the 3:2
@@ -616,7 +612,7 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 .v-learn .ln-ghost { z-index: 0; will-change: transform, opacity; }
 .v-learn .ln-ghost > .ln-step { box-shadow: inset 0 0 0 1px var(--rule-2), 0 0 0 0 transparent; }
 
-/* 「くわしく」 under a step / an explanation */
+/* "More" under a step / an explanation */
 .v-learn .ln-more-in > .more-btn { font-size: var(--t-meta); color: var(--ink-2); }
 .v-learn .ln-more-in > .more-body { padding: 0 0 var(--s-2); font-size: var(--fs-md); }
 .v-learn .ln-text-rest { font-size: var(--fs-md); line-height: 1.85; color: var(--ink-2); }
@@ -634,7 +630,7 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 .v-learn .ln-opts .ln-opt.has-sweep { background: var(--paper); }
 .v-learn .ln-opt > :is(.ln-opt-key, .ln-opt-t) { position: relative; z-index: 1; }
 .v-learn .ln-opts .ln-opt.is-correct { box-shadow: inset 0 0 0 3px var(--action); }
-/* the 正解 seal: bigger, so it reads from arm's length */
+/* the Correct seal: bigger, so it reads from arm's length */
 .v-learn .ln-stamp-in { min-height: 30px; padding: 0 12px; font-size: var(--fs-md); box-shadow: inset 0 0 0 2.5px var(--action); }
 .v-learn .ln-opt-res:has(.ln-stamp) { top: -15px; }
 .v-learn .ln-fb-box .ln-fb-h { font-size: var(--t-h2); }
@@ -644,8 +640,8 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 @media (hover: none), (pointer: coarse) { .v-learn .ln-keys { display: none !important; } }
 
 /* ---------- FIX-B (v6) ---------- */
-/* F32: 「あなたの答え」 sits inside the tried option's frame (top right), not across its top edge where it looked
-   clipped; the 正解 seal keeps its 割印 place on the edge */
+/* F32: "your answer" sits inside the tried option's frame (top right), not across its top edge where it looked
+   clipped; the Correct seal keeps its place on the edge */
 .v-learn .ln-opt-res:has(> .ln-yours) { top: 6px; right: 8px; }
 .v-learn .ln-opt.is-tried, .v-learn .ln-opt.is-chosen.is-wrong { padding-top: 30px; }
 /* F33: a half-read lesson says it resumes, with the way back to step 1 */
@@ -662,7 +658,7 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 .v-learn .ln-resume-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* =====================================================================
-   v10 (SPEC-v10): signs you press, paper you read. Covers are one kind of panel everywhere; まずはここから is a
+   v10 (SPEC-v10): signs you press, paper you read. Covers are one kind of panel everywhere; Start here is a
    deliberate green-tinted sign panel; the step is printed on paper (no hairline frame); quiz options and compare
    sides are filled panels; progress is the green line; labels 13px Plex 700 ink-2. Tokens only.
    ===================================================================== */
@@ -685,7 +681,7 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
 .v-learn .ln-row-go { color: var(--ink); }
 .v-learn .ln-row.is-done .ln-row-title { color: var(--ink); }
 
-/* まずはここから: a sign panel — green-tinted ground, the green flag, the cover as its own panel, one green button */
+/* Start here: a sign panel — green-tinted ground, the green flag, the cover as its own panel, one green button */
 .v-learn .ln-feature.band { background: var(--action-tint); border-top: 6px solid var(--action); padding-top: var(--s-5); padding-bottom: var(--s-6); }
 .v-learn .ln-feature-k {
   justify-self: start; display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px;

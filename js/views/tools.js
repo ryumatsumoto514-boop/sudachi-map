@@ -1,20 +1,20 @@
-/* 巣立ちマップ v4 — tools (owner: PROGRAM)   VISUAL-SPEC §7.7 · MOTION-SPEC §4.2 Tools
+/* Bản đồ Rời Tổ (Vietnam edition) — tools (owner: LEARN)   VISUAL-SPEC §7.7 · MOTION-SPEC §4.2 Tools
  *   #/tools               hub: three ruled rows with 72px spot thumbs, 01–03, title, sub, arrow
- *   #/tools/script/ID?    電話・窓口の台本 (pre-filled for program ID) + 読みあげモード
- *   #/tools/check         契約チェック: a 12-segment gauge that fills one segment after another
- *   #/tools/money         生活費シミュレーター: ひとり暮らし / おこづかい・バイト, live bars
+ *   #/tools/script/ID?    phone / counter script (pre-filled for program ID) + reading mode
+ *   #/tools/check         contract check: a 12-segment gauge that fills one segment after another
+ *   #/tools/money         money calculator: living alone / pocket money & part-time pay, live bars
  * Data: data/tools.js (SM.data.scripts / checks / sim / simJr). Everything stays on this phone (SM.store).
  * Storage keys (unchanged): scriptFields, scriptMode, checks, sim, simJr, simMode, scriptSize.
  *
  * Motion (SM.motion is optional; every state is complete without it; html.m-reduce turns all of it off):
  *   page      H1 line-reveals at +80ms, lead fades at +200; the spot illustration plays its own entrance.
- *   台本      topic / mode change: the changed parts cross-fade in place (out 90 · in 220 from 8px, §3.5);
+ *   script    topic / mode change: the changed parts cross-fade in place (out 90 · in 220 from 8px, §3.5);
  *             the segment indicator slides (CSS); values you typed are underlined in the script.
- *   読みあげ   the list glides to the next line on the smooth spring (FLIP of the scroll), one ink indicator
+ *   reading   the list glides to the next line on the smooth spring (FLIP of the scroll), one ink indicator
  *             moves on snappy, the current line's marker fades in, the position rolls; the flash card is instant.
- *   契約      the box fills and the check draws; the gauge fills one segment per 70ms (scaleX 200ms each);
+ *   check     the box fills and the check draws; the gauge fills one segment per 70ms (scaleX 200ms each);
  *             a level change stamps the level label; the count rolls; help rows FLIP.
- *   生活費    while a slider is dragged everything follows the finger directly (no easing, no rolling);
+ *   money     while a slider is dragged everything follows the finger directly (no easing, no rolling);
  *             a keyboard step, a preset, a switch or typing settles the bars on snappy and rolls the totals.
  * Speed (MOTION-SPEC §6 rule 4): during a page transition the first screen renders first and the rest lands
  * in SM.motion.afterTransition, in the same DOM order. Desktop ≥1100: the result sits in a sticky right column. */
@@ -52,23 +52,27 @@
     return s || n;
   }
   function telHref(n) { return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23'); }
-  function fmt(n) { return Math.round(Math.abs(n || 0)).toLocaleString(en() ? 'en-US' : 'ja-JP'); }
-  function yen(n) { return en() ? '¥' + fmt(n) : fmt(n) + '円'; }
+  // VND: 5.000.000 (vi) / 5,000,000 (en); yen(n) adds the unit (SM.fmtVND in core, a local fallback otherwise)
+  function fmt(n) { return String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, en() ? ',' : '.'); }
+  function unit() { return en() ? 'VND' : '₫'; }
+  function yen(n) { return SM.fmtVND ? SM.fmtVND(Math.abs(n || 0)) : fmt(n) + ' ' + unit(); }
   function answers() { return (SM.state && SM.state.answers) || {}; }
-  /* v7 (Kanto): the person's prefecture from answers.area ('14100' → '14', '14' → '14'; null / 'other' → null) */
+  /* the person's province (2-digit code) from answers.area; null / 'other' → null */
   function myPref() {
     var a = answers().area, U = SM.matchUtil;
     if (U && U.prefOf) { try { return U.prefOf(a); } catch (e) { } }
     a = a == null ? '' : String(a);
     return /^\d{5}$/.test(a) ? a.slice(0, 2) : /^\d{2}$/.test(a) ? a : null;
   }
-  // may live in Tokyo: a Tokyo area, or no answer yet (Tokyo-only programs are offered, as before v7)
-  function tokyoSide() { var a = answers().area; return !a || myPref() === '13'; }
-  var PREF_SLUG = { '08': 'ibaraki', '09': 'tochigi', '10': 'gunma', '11': 'saitama', '12': 'chiba', '13': 'tokyo', '14': 'kanagawa' };
-  function prefSlug() { var p = answers().area ? myPref() : '13'; return (p && PREF_SLUG[p]) || ''; }
   function junior() { try { return !!(SM.isJunior && SM.isJunior()); } catch (e) { return false; } }
-  // under 18 (未成年): 中学生, age 15–17, or 高1・高2
+  // under 18: grades 6–9, age 15–17, or grades 10–11
   function minor() { var a = answers(); return junior() || a.age === 'a15' || a.stage === 'hs12'; }
+  // a hotline's short name from data/sos.js (used when the id is a hotline, not a program)
+  function sosName(id) {
+    var d = D().sos, ls = (d && d.lines) || [];
+    for (var i = 0; i < ls.length; i++) if (ls[i] && ls[i].id === id) return L(ls[i].name);
+    return '';
+  }
 
   function stamp(el, o) { if (el && M() && M().stamp) { try { M().stamp(el, o); } catch (e) { } } }
   function roll(el, n, o) {
@@ -78,8 +82,9 @@
     el.textContent = s;
     el._smOdoShown = s;
   }
-  function fitRuby(el) { if (el && SM.fitRuby && window.requestAnimationFrame) requestAnimationFrame(function () { try { SM.fitRuby(el); } catch (e) { } }); }
-  function ruby(el) { if (el && SM.applyRuby) { try { SM.applyRuby(el); } catch (e) { } fitRuby(el); } }
+  // no furigana in this edition: kept as no-ops so the call sites stay simple
+  function fitRuby() { }
+  function ruby() { }
   function mountIn(el) { ruby(el); if (M() && M().mount) { try { M().mount(el, { instant: true }); } catch (e) { } } }
 
   /* the in-place swap (MOTION-SPEC §3.5): the old content leaves in 90ms, the new one rises 8px in 220ms */
@@ -110,165 +115,153 @@
   }
 
   SM.strings({
-    'tl.kicker': { ja: 'べんりツール', en: 'Tools' },
-    'tl.hub': { ja: 'べんりツール', en: 'Tools' },
-    'tl.hub.lead': { ja: '窓口・契約・お金の前に', jr: '電話・約束・お金の前に', en: 'Before you call, sign or spend' },
-    'tl.script': { ja: '電話・窓口の台本', en: 'Phone & visit script' },
-    'tl.script.sub': { ja: '何を言えばいいか、そのまま読める台本を作る', jr: '何を言えばいいか、読むだけの台本を作る', en: 'Make a script you can read out loud' },
-    'tl.check': { ja: '契約チェック', en: 'Contract check' },
-    'tl.check.sub': { ja: 'サインする前に、危ないサインがないか確かめる', jr: 'お金の約束をする前に、あぶないサインがないか見る', en: 'Check for warning signs before you sign' },
-    'tl.money': { ja: '生活費の計算', jr: 'お金のけいさん', en: 'Money calculator' },
-    'tl.money.sub': { ja: 'ひと月にいくら残るか、ざっくり計算する。おこづかい・バイト用もあります', jr: 'おこづかいやバイト代で、1か月にいくら残るか計算する', en: 'See what is left each month — for living alone, or pocket money and part-time pay' },
-    'tl.private': { ja: '入力した内容は、どこにも送られません。このスマホの中だけで計算しています。', jr: '入力したことは、どこにも送られません。このスマホの中だけで計算しています。', en: 'Nothing you type is sent anywhere. It is all worked out on this phone.' },
-    'tl.privateScript': { ja: '入力した内容は、どこにも送られません。このスマホの中だけでつくっています。', jr: '入力したことは、どこにも送られません。このスマホの中だけでつくっています。', en: 'Nothing you type is sent anywhere. The script is made on this phone.' },
-    'tl.learnK': { ja: 'まなぶ', en: 'Learn' },
-    'tl.learnMin': { ja: '{n}分', en: '{n} min' },
-    'tl.learnDone': { ja: '読んだ', en: 'Read' },
-    'tl.more': { ja: 'ページを見る', en: 'Open page' },   // FIX-B (F21): it navigates, so it is not 「くわしく」
-    // FIX-B (v6)
-    'sc.peekK': { ja: '台本の書き出し', en: 'Script starts' },
-    'sc.peekGo': { ja: '台本を見る', en: 'See script' },
-    'mn.exTag': { ja: '例', en: 'Example' },
-    'mn.exTitle': { ja: '例の数字です', en: 'These are example numbers' },
-    'mn.exBody': { ja: '自分の数字に変えてみよう。入れた数字は、このスマホの中だけに残ります。', en: 'Change them to your own. What you enter stays on this phone only.' },
-    'tl.toResult': { ja: '結果へ', en: 'Result' },
+    'tl.kicker': { en: 'Tools', vi: 'Công cụ' },
+    'tl.hub': { en: 'Tools', vi: 'Công cụ' },
+    'tl.hub.lead': { en: 'Before you call, sign or spend', vi: 'Trước khi gọi điện, ký giấy hay tiêu tiền' },
+    'tl.script': { en: 'Phone & visit script', vi: 'Kịch bản gọi điện, đi hỏi' },
+    'tl.script.sub': { en: 'Make a script you can read out loud', vi: 'Soạn sẵn câu nói, chỉ cần đọc theo' },
+    'tl.check': { en: 'Contract check', vi: 'Kiểm tra trước khi ký' },
+    'tl.check.sub': { en: 'Check for warning signs before you sign', vi: 'Xem có dấu hiệu nguy hiểm nào trước khi ký hay chuyển tiền' },
+    'tl.money': { en: 'Money calculator', vi: 'Tính tiền hằng tháng' },
+    'tl.money.sub': { en: 'See what is left each month — for living alone, or pocket money and part-time pay', vi: 'Mỗi tháng còn dư bao nhiêu: khi sống một mình, hoặc với tiền tiêu vặt và tiền làm thêm' },
+    'tl.private': { en: 'Nothing you type is sent anywhere. It is all worked out on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mọi phép tính đều làm ngay trên điện thoại này.' },
+    'tl.privateScript': { en: 'Nothing you type is sent anywhere. The script is made on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Kịch bản được soạn ngay trên điện thoại này.' },
+    'tl.learnK': { en: 'Learn', vi: 'Học' },
+    'tl.learnMin': { en: '{n} min', vi: '{n} phút' },
+    'tl.learnDone': { en: 'Read', vi: 'Đã đọc' },
+    'tl.more': { en: 'Open page', vi: 'Mở trang' },
+    'sc.peekK': { en: 'Script starts', vi: 'Kịch bản bắt đầu' },
+    'sc.peekGo': { en: 'See script', vi: 'Xem kịch bản' },
+    'mn.exTag': { en: 'Example', vi: 'Ví dụ' },
+    'mn.exTitle': { en: 'These are example numbers', vi: 'Đây là số ví dụ' },
+    'mn.exBody': { en: 'Rent, utilities, phone and the rest start at 0: type your own. What you enter stays on this phone only.', vi: 'Tiền phòng, điện nước, điện thoại… đang để 0: hãy nhập số của bạn. Số bạn nhập chỉ nằm trên điện thoại này.' },
+    'tl.toResult': { en: 'Result', vi: 'Kết quả' },
 
     /* script */
-    'sc.lead': { ja: '用件をえらび、空らんを書きかえる', jr: '用件をえらんで、空らんを書きかえよう', en: 'Pick a topic, fill in the blanks' },
-    'sc.for': { ja: 'この制度用の台本', en: 'Script for this program' },
-    'sc.forOther': { ja: '制度をはずす', en: 'Remove program' },
-    'sc.step1': { ja: '用件をえらぶ', en: 'Pick a topic' },
-    'sc.mode': { ja: 'どうやって聞く？', en: 'How will you ask?' },
-    'sc.phone': { ja: '電話で', en: 'By phone' },
-    'sc.visit': { ja: '窓口で', en: 'In person' },
-    'sc.step2': { ja: '空らんをうめる', en: 'Fill in the blanks' },
-    'sc.step2sub': { ja: '例が入っています。自分のことに書きかえてください。', jr: '「れい」が入っています。自分のことに書きかえてね。', en: 'Examples are filled in. Change them to fit you.' },
-    'sc.step3': { ja: '台本', en: 'Your script' },
-    'sc.step3sub': { ja: '下線は、あなたが入れたことばです。', en: 'Underlined words are the ones you filled in.' },
-    'sc.read': { ja: '大きく読む', en: 'Read it out' },
-    'sc.readSub': { ja: '1行ずつ大きく出します。電話しながら使えます。', jr: '1行ずつ大きく出ます。電話しながら使えるよ。', en: 'Shows one line at a time, large. Use it while you call.' },
-    'sc.copy': { ja: 'コピー', en: 'Copy' },
-    'sc.copied': { ja: '台本をコピーしました', en: 'Script copied' },
-    'sc.reset': { ja: '例にもどす', en: 'Reset examples' },
-    'sc.asks': { ja: 'このことも聞きたいです。', en: 'このことも聞きたいです。' },
-    'sc.tips': { ja: '電話のコツ', en: 'Tips for calling' },
-    'sc.legendQ': { ja: '質問', en: 'Question' },
-    'sc.legendH': { ja: '困ったときの一言', en: 'If you get stuck' },
-    'sc.call': { ja: '電話する', en: 'Call' },
-    'sc.jaNote': { ja: '', en: 'Say this in Japanese — the script stays in Japanese so you can read it out or show it to the staff.' },
-    'sc.empty': { ja: '準備中です', en: 'Coming soon' },
-    'sc.updated': { ja: '台本を更新しました', en: 'Script updated' },
+    'sc.lead': { en: 'Pick a topic, fill in the blanks', vi: 'Chọn việc cần hỏi, rồi điền vào chỗ trống' },
+    'sc.for': { en: 'Script for this program', vi: 'Kịch bản cho chương trình này' },
+    'sc.forOther': { en: 'Remove program', vi: 'Bỏ chương trình' },
+    'sc.step1': { en: 'Pick a topic', vi: 'Chọn việc cần hỏi' },
+    'sc.mode': { en: 'How will you ask?', vi: 'Bạn hỏi bằng cách nào?' },
+    'sc.phone': { en: 'By phone', vi: 'Gọi điện' },
+    'sc.visit': { en: 'In person', vi: 'Đến tận nơi' },
+    'sc.step2': { en: 'Fill in the blanks', vi: 'Điền chỗ trống' },
+    'sc.step2sub': { en: 'Examples are filled in. Change them to fit you.', vi: 'Đã có sẵn ví dụ. Hãy sửa cho đúng với bạn.' },
+    'sc.step3': { en: 'Your script', vi: 'Kịch bản của bạn' },
+    'sc.step3sub': { en: 'Underlined words are the ones you filled in.', vi: 'Chữ gạch dưới là phần bạn đã điền.' },
+    'sc.read': { en: 'Read it out', vi: 'Đọc to' },
+    'sc.readSub': { en: 'Shows one line at a time, large. Use it while you call.', vi: 'Hiện từng dòng, chữ to. Dùng được trong lúc gọi điện.' },
+    'sc.copy': { en: 'Copy', vi: 'Sao chép' },
+    'sc.copied': { en: 'Script copied', vi: 'Đã sao chép kịch bản' },
+    'sc.reset': { en: 'Reset examples', vi: 'Trả lại ví dụ' },
+    'sc.asks': { en: 'Em cũng muốn hỏi thêm:', vi: 'Em cũng muốn hỏi thêm:' },
+    'sc.tips': { en: 'Tips for calling', vi: 'Mẹo khi gọi điện' },
+    'sc.legendQ': { en: 'Question', vi: 'Câu hỏi' },
+    'sc.legendH': { en: 'If you get stuck', vi: 'Khi bị lúng túng' },
+    'sc.call': { en: 'Call', vi: 'Gọi' },
+    'sc.viNote': { en: 'Say this in Vietnamese — the script stays in Vietnamese so you can read it out or show it to the staff.', vi: '' },
+    'sc.empty': { en: 'Coming soon', vi: 'Đang chuẩn bị' },
+    'sc.updated': { en: 'Script updated', vi: 'Đã cập nhật kịch bản' },
 
     /* reading mode */
-    'rd.title': { ja: '読みあげモード', en: 'Reading mode' },
-    'rd.of': { ja: '/ {total}', en: 'of {total}' },
-    'rd.next': { ja: '次へ', en: 'Next' },
-    'rd.prev': { ja: 'もどる', en: 'Back' },
-    'rd.finish': { ja: '読みおわった', en: 'Done' },
-    'rd.doneToast': { ja: 'おつかれさまでした。メモを見なおしておこう', en: 'Well done. Look over your notes.' },
-    'rd.help': { ja: '困ったら、これを読む', jr: 'こまったら、これを読む', en: 'If you get stuck, read one of these' },
-    'rd.flashBack': { ja: '台本にもどる', en: 'Back to script' },
-    'rd.smaller': { ja: '文字を小さく', en: 'Smaller text' },
-    'rd.bigger': { ja: '文字を大きく', en: 'Larger text' },
-    'rd.close': { ja: '読みあげモードを閉じる', en: 'Close reading mode' },
-    'rd.awake': { ja: '表示中は画面が消えにくくなります。行をタップするとそこへ移動します。', en: 'The screen stays on while this is open. Tap a line to jump to it.' },
+    'rd.title': { en: 'Reading mode', vi: 'Chế độ đọc to' },
+    'rd.of': { en: 'of {total}', vi: '/ {total}' },
+    'rd.next': { en: 'Next', vi: 'Tiếp' },
+    'rd.prev': { en: 'Back', vi: 'Quay lại' },
+    'rd.finish': { en: 'Done', vi: 'Đọc xong' },
+    'rd.doneToast': { en: 'Well done. Look over your notes.', vi: 'Bạn làm tốt lắm. Xem lại ghi chép nhé.' },
+    'rd.help': { en: 'If you get stuck, read one of these', vi: 'Khi lúng túng, đọc một câu dưới đây' },
+    'rd.flashBack': { en: 'Back to script', vi: 'Về kịch bản' },
+    'rd.smaller': { en: 'Smaller text', vi: 'Chữ nhỏ hơn' },
+    'rd.bigger': { en: 'Larger text', vi: 'Chữ to hơn' },
+    'rd.close': { en: 'Close reading mode', vi: 'Đóng chế độ đọc to' },
+    'rd.awake': { en: 'The screen stays on while this is open. Tap a line to jump to it.', vi: 'Màn hình sẽ không tắt khi đang mở. Chạm vào một dòng để nhảy tới đó.' },
 
     /* check */
-    'ck.lead': { ja: 'サインの前に、当てはまるものをチェック', jr: '約束の前に、当てはまるものをチェック', en: 'Before you sign, tick what applies' },
-    'ck.adult': { ja: '18歳からはひとりで契約でき、取り消しにくくなります。', en: 'From 18 you sign alone, and it is harder to cancel.' },
-    'ck.minor': { ja: '18歳までは、保護者の同意がない契約は取り消せることがあります。こまったら、すぐ大人に相談を。', jr: '18歳までは、保護者が「いいよ」と言っていない約束は取り消せることがあります。こまったら、すぐ大人に話してね。', en: 'Under 18, contracts without your guardian’s consent can often be cancelled. Worried? Tell an adult now.' },
-    'ck.result': { ja: 'チェックの結果', jr: 'けっか', en: 'Result' },
-    'ck.count': { ja: '{n}こ チェック', en: '{n} ticked' },
-    'ck.lv.safe': { ja: '大きなサインなし', jr: 'いまのところ大丈夫そう', en: 'No big warning signs' },
-    'ck.lv.caution': { ja: '注意', jr: 'ちょっと注意', en: 'Be careful' },
-    'ck.lv.danger': { ja: '危険', jr: 'あぶない', en: 'Danger' },
-    'ck.zone.safe': { ja: '大丈夫そう', en: 'OK' },
-    'ck.zone.caution': { ja: '注意', en: 'Careful' },
-    'ck.zone.danger': { ja: '危険', jr: 'あぶない', en: 'Danger' },
-    'ck.msg.safe': { ja: '控えを必ずもらい、サインの前にだれか1人に見せてください。', jr: 'お金の約束をする前に、だれか大人に見せよう。', en: 'Get a copy, and show someone before you sign.' },
-    'ck.msg.caution': { ja: '今日は決めないで。「相談してから返事します」と言って帰って大丈夫。188で相談できます。', jr: '今日は決めないで。「家の人に相談してから」と言ってOK。188にも相談できます。', en: 'Do not decide today. Say "I will answer after I talk to someone" and leave. You can call 188.' },
-    'ck.msg.danger': { ja: '進めないでください。払った・サインした後でも、取り返せることがあります。今日のうちに相談を。', jr: 'この話は進めないで。お金をはらっていても、とりもどせることがあります。今日のうちに大人に話そう。', en: 'Do not go ahead. Even if you paid or signed, you may get it back. Talk to someone today.' },
-    'ck.crime.t': { ja: 'あなたが犯罪に巻きこまれるおそれがあります', jr: '犯罪にまきこまれるかもしれません', en: 'You could be pulled into a crime' },
-    'ck.crime': { ja: '名前を貸す・口座やスマホをわたす・「受け取るだけ」の仕事は、あなたが犯罪をした人として扱われることがあります。もうやってしまっていても、早く相談するほど守られます。おどされている・今あぶないときは 110 へ。', jr: '名前をかす・口座やスマホをわたす・「受け取るだけ」「運ぶだけ」の仕事は、犯罪になります。もうやってしまっていても、早く話すほど守られます。おどされている・今あぶないときは 110 へ。', en: 'Lending your name, handing over an account or phone, or "just pick it up" jobs can make you treated as a criminal. Even if you already did it, the sooner you ask for help the better. If you are threatened or in danger now, call 110.' },
-    'ck.where': { ja: '相談できるところ', en: 'Where to get help' },
-    'ck.reset': { ja: '全部はずす', en: 'Clear all' },
-    'ck.short': { ja: 'あてはまる {n}', en: 'Apply {n}' },
-    'ck.info': { ja: '知っておくと守れること', jr: '知っておくと、自分を守れること', en: 'Good to know' },
-    'ck.src': { ja: '出典：{org}', en: 'Source: {org}' },
-    'ck.110': { ja: '警察（今あぶないとき）', en: 'Police (emergency)' },
-    'ck.learnH': { ja: 'サインする前に読んでおきたいこと', jr: '約束する前に、読んでおこう', en: 'Worth reading before you sign' },
+    'ck.lead': { en: 'Before you sign, tick what applies', vi: 'Trước khi ký hay chuyển tiền, đánh dấu những điều đúng với bạn' },
+    'ck.adult': { en: 'From 18 you sign alone, and you carry the result yourself.', vi: 'Từ 18 tuổi, bạn tự ký và tự chịu trách nhiệm về những gì đã ký.' },
+    'ck.minor': { en: 'Under 18, some deals need your guardian’s consent. Worried? Tell an adult now.', vi: 'Dưới 18 tuổi, có những giao dịch cần người đại diện đồng ý. Thấy lo, hãy nói ngay với người lớn.' },
+    'ck.result': { en: 'Result', vi: 'Kết quả' },
+    'ck.count': { en: '{n} ticked', vi: 'Đã đánh dấu {n}' },
+    'ck.lv.safe': { en: 'No big warning signs', vi: 'Chưa thấy dấu hiệu lớn' },
+    'ck.lv.caution': { en: 'Be careful', vi: 'Cẩn thận' },
+    'ck.lv.danger': { en: 'Danger', vi: 'Nguy hiểm' },
+    'ck.zone.safe': { en: 'OK', vi: 'Ổn' },
+    'ck.zone.caution': { en: 'Careful', vi: 'Cẩn thận' },
+    'ck.zone.danger': { en: 'Danger', vi: 'Nguy hiểm' },
+    'ck.msg.safe': { en: 'Get a copy, and show someone before you sign.', vi: 'Giữ một bản giấy tờ, và cho một người bạn tin xem trước khi ký.' },
+    'ck.msg.caution': { en: 'Do not decide today. Say "I will answer after I talk to someone" and leave. Free legal aid: 1800 1233.', vi: 'Đừng quyết hôm nay. Cứ nói "Em hỏi ý kiến người lớn rồi trả lời sau" rồi về. Trợ giúp pháp lý miễn phí: 1800 1233.' },
+    'ck.msg.danger': { en: 'Do not go ahead. Even if you paid or signed, ask for help today — the sooner, the more can be done.', vi: 'Đừng làm tiếp. Dù đã trả tiền hay đã ký, hãy nhờ giúp đỡ ngay hôm nay: càng sớm càng dễ xử lý.' },
+    'ck.crime.t': { en: 'You could be pulled into a crime', vi: 'Bạn có thể bị kéo vào một vụ phạm tội' },
+    'ck.crime': { en: 'Lending or selling an account, SIM or e-wallet, or "just pass it on" jobs can make you treated as part of a crime. Even if you already did it, the sooner you ask for help the better. If you are threatened or in danger now, call 113.', vi: 'Cho mượn, bán tài khoản, SIM, ví điện tử, hay nhận việc "chỉ chuyển hộ" có thể khiến bạn bị coi là tham gia phạm tội. Dù đã lỡ làm, càng nhờ giúp sớm càng được bảo vệ. Bị đe dọa hay đang gặp nguy hiểm, gọi 113.' },
+    'ck.where': { en: 'Where to get help', vi: 'Nơi nhờ giúp đỡ' },
+    'ck.reset': { en: 'Clear all', vi: 'Bỏ hết đánh dấu' },
+    'ck.short': { en: 'Apply {n}', vi: 'Đúng {n}' },
+    'ck.info': { en: 'Good to know', vi: 'Nên biết để tự bảo vệ' },
+    'ck.src': { en: 'Source: {org}', vi: 'Nguồn: {org}' },
+    'ck.110': { en: 'Police (emergency)', vi: 'Công an (khẩn cấp)' },
+    'ck.learnH': { en: 'Worth reading before you sign', vi: 'Nên đọc trước khi ký' },
 
     /* money */
-    'mn.lead': { ja: '入るお金と出るお金で、残りを計算', en: 'Money in minus money out, each month' },
-    'mn.leadJr': { ja: 'もらうお金と使うお金で、残りを計算', jr: 'もらうお金と使うお金で、残りを計算', en: 'Money in minus spending, each month' },
-    'mn.mode': { ja: 'どちらを計算する？', en: 'What to work out' },
-    'mn.mode.alone': { ja: 'ひとり暮らし', en: 'Living alone' },
-    'mn.mode.jr': { ja: 'おこづかい・バイト', en: 'Pocket money' },
-    'mn.preset': { ja: '住む場所の目安', en: 'Where you will live' },
-    'mn.presetJr': { ja: 'いまの学年の例', en: 'Example for your year' },
-    'mn.in': { ja: '入ってくるお金（月）', jr: 'もらうお金（1か月）', en: 'Money in (per month)' },
-    'mn.out': { ja: '出ていくお金（月）', jr: '使うお金（1か月）', en: 'Money out (per month)' },
-    'mn.outJr': { ja: '使うお金（1か月）', en: 'Spending (per month)' },
-    'mn.bal': { ja: 'ひと月の収支', jr: '1か月に残るお金', en: 'Monthly balance' },
-    'mn.balJr': { ja: '1か月に残るお金', en: 'Left each month' },
-    'mn.vs.in': { ja: '入る', jr: 'もらう', en: 'In' },
-    'mn.vs.out': { ja: '出る', jr: '使う', en: 'Out' },
-    'mn.bd': { ja: '出ていくお金の内わけ', jr: '使うお金の内わけ', en: 'Where it goes' },
-    'mn.year': { ja: '1年で {n}円 たまる', en: '¥{n} saved in a year' },
-    'mn.yearShort': { ja: '1年で {n}円 足りない', jr: '1年で {n}円 たりない', en: '¥{n} short over a year' },
-    'mn.sr': { ja: '{label}：{v}（入る {a} − 出る {b}）', en: '{label}: {v} (in {a} − out {b})' },
-    'mn.short': { ja: '毎月 {n} 足りません', jr: '毎月 {n} たりません', en: 'Short by {n} a month' },
-    'mn.shortBody': { ja: '貯金を使う前に、下の支援を見て。足りないのは、あなたのせいではありません。', en: 'Check the support below first. Being short is not your fault.' },
-    'mn.thin': { ja: '黒字ですが、よゆうは {n} です', en: 'In the black, but only {n} spare' },
-    'mn.thinBody': { ja: '病気や故障1回で赤字に。少しずつ「もしもの時のお金」を。', en: 'One illness could put you in the red. Start a small fund.' },
-    'mn.ok': { ja: '毎月 {n} のよゆうがあります', en: '{n} spare each month' },
-    'mn.okBody': { ja: '最初の目標は、家賃2か月分の貯金。', en: 'First goal: savings of 2 months\' rent.' },
-    'mn.jr.short': { ja: '毎月 {n} 足りません', jr: '毎月 {n} たりません', en: 'Short by {n} a month' },
-    'mn.jr.shortBody': { ja: '「必要？ほしいだけ？」で、へらせるものを。足りないときは大人に相談を。', jr: '「ひつよう？ほしいだけ？」で、へらせるものを。たりないときは大人に話してね。', en: 'Ask "need or want?". If you are short, talk to an adult.' },
-    'mn.jr.thin': { ja: 'のこりは {n} です', jr: 'のこりは {n} です', en: 'Only {n} left' },
-    'mn.jr.thinBody': { ja: 'ほぼ使い切り。買う前に「必要？ほしいだけ？」', jr: 'ほとんど使い切り。買う前に「ひつよう？ほしいだけ？」', en: 'Nearly all spent. Ask "need or want?"' },
-    'mn.jr.ok': { ja: '毎月 {n} 残ります', jr: '毎月 {n} 残るよ', en: '{n} left each month' },
-    'mn.jr.okBody': { ja: '1年で {y}。目標を決めてためよう。', jr: '1年で {y}。目標を決めてためよう。', en: 'A year: {y}. Pick a goal.' },
-    'mn.shien': { ja: '自立支援資金の「生活費」を入れる', en: 'Include the living-cost support (students)' },
-    'mn.shienSub': { ja: '進学する人 月{n}・借りる形', en: 'Students, {n}/mo, a loan' },
-    'mn.yachin': { ja: '自立支援資金の「家賃」を入れる', en: 'Include the rent support' },
-    'mn.yachinSub': { ja: '家賃と同じ額（地域の上限あり）', en: 'Your rent (local caps apply)' },
-    'mn.reset': { ja: '最初の数字にもどす', en: 'Reset' },
-    'mn.amount': { ja: '{label}の金額', en: '{label} amount' },
-    'mn.tips': { ja: '見ておきたい支援', jr: '知っておきたい支援', en: 'Support worth checking' },
-    'mn.learnH': { ja: 'お金のきほんを読む', jr: 'お金のきほんを読もう', en: 'Money basics' },
-    'mn.lessonLink': { ja: '「{title}」を読む', en: 'Read “{title}”' },
-    'mn.t.shikin': { ja: '生活費・家賃を借りられる', en: 'Living costs and rent' },
-    'mn.t.jukyo': { ja: '収入が減ったら家賃の支援', en: 'Rent help if income fell' },
-    'mn.t.hogo': { ja: 'それでも足りないとき。申請は権利', en: 'If still short — your right' },
-    'mn.t.sodan': { ja: 'お金の困りごとの相談窓口', en: 'Help with money problems' },
-    'mn.t.rent': { ja: '家賃が収入の35%超え', en: 'Rent over 35% of income' },
-    'mn.t.rent2': { ja: '借りにくい人向けの住まい', en: 'Homes for hard-to-rent' },
-    'mn.t.kokuho': { ja: '保険0円？収入が少ないと安く', en: '¥0 insurance? Cheaper on low pay' },
-    'mn.t.nenkin': { ja: '払えないときは免除を申請', en: 'Apply for an exemption' },
-    'mn.t.jasso': { ja: '返さなくていい奨学金', en: 'Grant scholarship' },
-    'mn.t.kyufukin': { ja: '教科書代などに。返さなくていい', en: 'For textbooks. No payback' },
-    'mn.t.juken': { ja: '塾・受験料。合格で返済なしも', en: 'Cram school, exam fees' },
-    'mn.wage': { ja: 'バイト代を時給から計算する', jr: 'バイト代を時給から計算する', en: 'Work out pay from an hourly wage' },
-    'mn.wage.yen': { ja: '時給', en: 'Hourly wage' },
-    'mn.wage.hours': { ja: '1日の時間', en: 'Hours a day' },
-    'mn.wage.days': { ja: '1か月の日数', en: 'Days a month' },
-    'mn.wage.unitH': { ja: '時間', en: 'h' },
-    'mn.wage.unitD': { ja: '日', en: 'days' },
-    'mn.wage.apply': { ja: 'バイト代に入れる', en: 'Use this' },
-    'mn.wage.applied': { ja: 'バイト代に入れました', en: 'Added as part-time pay' },
-    // v8: the wage follows the prefecture chosen in the box (SM.data.sim.minWage; default = the person's answers.area)
-    'mn.wage.pref': { ja: '働く都県', jr: '働く都県', en: 'Prefecture' },
-    'mn.wage.note': { ja: '{p}の最低賃金 時給{n}（{d}から）。これより低いのは違法。', jr: '{p}では、時給を{n}より下げてはいけないきまり（{d}から）。', en: '{p} minimum wage: {n}/h (from {d}). Less is illegal.' },
-    // said once for people who have not answered where they live (the box starts on Tokyo)
-    'mn.wage.other': { ja: '最低賃金は都道府県ごとに決まっています。', jr: '時給のきまりは、都道府県ごとに決まっています。', en: 'Each prefecture sets its own minimum wage.' },
-    // v8: one preset per Kanto prefecture; the exact statistic behind the rounded rent, and the sources under the calculator
-    'mn.preset.stat': { ja: '家賃の平均 {n}（{y}年の統計・6〜12畳）', jr: '家賃のへいきん {n}（{y}年・6〜12畳の部屋）', en: 'Average rent {n} ({y} survey, 6–12 tatami)' },
-    'mn.preset.statDerived': { ja: '家賃の平均 {n}（{y}年の統計から計算・6〜12畳）', jr: '家賃のへいきん {n}（{y}年の統計から計算・6〜12畳の部屋）', en: 'Average rent {n} (worked out from the {y} survey, 6–12 tatami)' },
-    'mn.src': { ja: '出典', en: 'Sources' },
-    'mn.src.rent': { ja: '家賃：{org}「{name}」{y}年。{basis}。', en: 'Rent: {org}, {name} {y}: {basis}.' },
-    'mn.src.living': { ja: '食費・光熱費・通信・交通・そのほか・遊び：{org}「{name}」{y}年。{basis}。', en: 'Food, utilities, phone, transport, other, fun: {org}, {name} {y}: {basis}.' },
-    'mn.src.wage': { ja: '時給：{org}「{name}」。{p}は{d}から。', jr: '時給：{org}「{name}」。{p}は{d}から。', en: 'Hourly wage: {org}, {name}; {p} from {d}.' }
+    'mn.lead': { en: 'Money in minus money out, each month', vi: 'Tiền vào trừ tiền ra, mỗi tháng' },
+    'mn.leadJr': { en: 'Money in minus spending, each month', vi: 'Tiền có trừ tiền tiêu, mỗi tháng' },
+    'mn.mode': { en: 'What to work out', vi: 'Bạn muốn tính gì' },
+    'mn.mode.alone': { en: 'Living alone', vi: 'Sống một mình' },
+    'mn.mode.jr': { en: 'Pocket money', vi: 'Tiền tiêu vặt' },
+    'mn.preset': { en: 'Minimum-wage region of your workplace', vi: 'Vùng lương tối thiểu nơi bạn làm' },
+    'mn.presetJr': { en: 'Example for your year', vi: 'Ví dụ theo lớp' },
+    'mn.in': { en: 'Money in (per month)', vi: 'Tiền vào (mỗi tháng)' },
+    'mn.out': { en: 'Money out (per month)', vi: 'Tiền ra (mỗi tháng)' },
+    'mn.outJr': { en: 'Spending (per month)', vi: 'Tiền tiêu (mỗi tháng)' },
+    'mn.bal': { en: 'Monthly balance', vi: 'Còn lại mỗi tháng' },
+    'mn.balJr': { en: 'Left each month', vi: 'Còn lại mỗi tháng' },
+    'mn.vs.in': { en: 'In', vi: 'Vào' },
+    'mn.vs.out': { en: 'Out', vi: 'Ra' },
+    'mn.bd': { en: 'Where it goes', vi: 'Tiền đi đâu' },
+    'mn.year': { en: '{n} VND saved in a year', vi: 'Một năm để dành được {n} ₫' },
+    'mn.yearShort': { en: '{n} VND short over a year', vi: 'Một năm thiếu {n} ₫' },
+    'mn.sr': { en: '{label}: {v} (in {a} − out {b})', vi: '{label}: {v} (vào {a} − ra {b})' },
+    'mn.short': { en: 'Short by {n} a month', vi: 'Mỗi tháng thiếu {n}' },
+    'mn.shortBody': { en: 'Check the support below first. Being short is not your fault.', vi: 'Xem các hỗ trợ bên dưới trước đã. Thiếu tiền không phải lỗi của bạn.' },
+    'mn.thin': { en: 'In the black, but only {n} spare', vi: 'Vẫn dư, nhưng chỉ còn {n}' },
+    'mn.thinBody': { en: 'One illness could put you in the red. Start a small fund.', vi: 'Một lần ốm là có thể thiếu. Hãy để dành dần một khoản phòng thân.' },
+    'mn.ok': { en: '{n} spare each month', vi: 'Mỗi tháng dư {n}' },
+    'mn.okBody': { en: 'First goal: savings of 2 months\' rent.', vi: 'Mục tiêu đầu tiên: để dành bằng 2 tháng tiền phòng.' },
+    'mn.jr.short': { en: 'Short by {n} a month', vi: 'Mỗi tháng thiếu {n}' },
+    'mn.jr.shortBody': { en: 'Ask "need or want?". If you are short, talk to an adult.', vi: 'Tự hỏi "cần hay chỉ muốn?". Nếu thiếu, hãy nói với người lớn.' },
+    'mn.jr.thin': { en: 'Only {n} left', vi: 'Chỉ còn {n}' },
+    'mn.jr.thinBody': { en: 'Nearly all spent. Ask "need or want?"', vi: 'Gần như tiêu hết. Trước khi mua, hỏi "cần hay chỉ muốn?"' },
+    'mn.jr.ok': { en: '{n} left each month', vi: 'Mỗi tháng còn {n}' },
+    'mn.jr.okBody': { en: 'A year: {y}. Pick a goal.', vi: 'Một năm: {y}. Hãy đặt một mục tiêu.' },
+    'mn.reset': { en: 'Reset', vi: 'Về số ban đầu' },
+    'mn.amount': { en: '{label} amount', vi: 'Số tiền {label}' },
+    'mn.tips': { en: 'Support worth checking', vi: 'Hỗ trợ nên xem' },
+    'mn.learnH': { en: 'Money basics', vi: 'Kiến thức tiền bạc cơ bản' },
+    'mn.lessonLink': { en: 'Read “{title}”', vi: 'Đọc “{title}”' },
+    'mn.t.trocap': { en: 'Monthly social allowance', vi: 'Trợ cấp xã hội hằng tháng' },
+    'mn.t.vay': { en: 'Student loans for living costs', vi: 'Vay vốn đi học, cả tiền sinh hoạt' },
+    'mn.t.luong': { en: 'Paid below the minimum wage?', vi: 'Lương thấp hơn mức tối thiểu?' },
+    'mn.t.phaply': { en: 'Free legal help with debts or a landlord', vi: 'Giúp miễn phí khi vướng nợ, chủ nhà' },
+    'mn.t.bhyt': { en: 'Health insurance: who pays for you', vi: 'Bảo hiểm y tế: ai đóng cho bạn' },
+    'mn.t.hocphi': { en: 'Tuition exemption and study support', vi: 'Miễn học phí, hỗ trợ chi phí học tập' },
+    'mn.wage': { en: 'Work out pay from an hourly wage', vi: 'Tính tiền làm thêm theo giờ' },
+    'mn.wage.yen': { en: 'Hourly wage', vi: 'Lương 1 giờ' },
+    'mn.wage.hours': { en: 'Hours a day', vi: 'Số giờ mỗi ngày' },
+    'mn.wage.days': { en: 'Days a month', vi: 'Số ngày mỗi tháng' },
+    'mn.wage.unitH': { en: 'h', vi: 'giờ' },
+    'mn.wage.unitD': { en: 'days', vi: 'ngày' },
+    'mn.wage.apply': { en: 'Use this', vi: 'Dùng số này' },
+    'mn.wage.applied': { en: 'Added as part-time pay', vi: 'Đã đưa vào tiền làm thêm' },
+    'mn.wage.pref': { en: 'Region of the workplace', vi: 'Vùng nơi làm việc' },
+    'mn.wage.region': { en: 'Region {r}', vi: 'Vùng {r}' },
+    'mn.wage.note': { en: 'Region {p} minimum wage: {n} an hour (from {d}). Less is illegal.', vi: 'Lương tối thiểu vùng {p}: {n} một giờ (từ {d}). Trả thấp hơn là trái luật.' },
+    'mn.wage.other': { en: 'The region depends on the commune or ward where the employer works, not where you live.', vi: 'Vùng được tính theo xã/phường nơi chủ sử dụng lao động hoạt động, không theo nơi bạn ở.' },
+    'mn.wage.mine': { en: 'Your province has regions {list}.', vi: 'Tỉnh/thành của bạn có vùng {list}.' },
+    'mn.preset.stat': { en: 'Region {r} minimum wage: {n} a month (Decree 293/2025, from {d}). The example pay is this minus 10.5% insurance.', vi: 'Lương tối thiểu vùng {r}: {n} một tháng (Nghị định 293/2025, từ {d}). Thu nhập ví dụ là số này trừ 10,5% bảo hiểm.' },
+    'mn.src': { en: 'Sources', vi: 'Nguồn' },
+    'mn.src.income': { en: 'Pay: {org}, {name}: {basis}.', vi: 'Thu nhập: {org}, {name}: {basis}.' },
+    'mn.src.living': { en: 'Food: {org}, {name} {y}: {basis}.', vi: 'Ăn uống: {org}, {name} năm {y}: {basis}.' },
+    'mn.src.wage': { en: 'Hourly wage: {org}, {name}; region {p} from {d}.', vi: 'Lương theo giờ: {org}, {name}; vùng {p} từ {d}.' }
   });
 
   /* ================================================================= shared pieces */
@@ -286,7 +279,7 @@
   }
   function secHead(n, id, title, o) {
     o = o || {};
-    // only the script tool's sections are a sequence (用件 → 空らん → 台本, o.seq): they keep their numerals;
+    // only the script tool's sections are a sequence (topic → blanks → script, o.seq): they keep their numerals;
     // the check's groups and the money tool's in / out are not steps, so they get none
     return SM.ui.sectionHeader(title, { num: n || null, seq: !!(n && o.seq), id: id, sub: o.sub, action: o.action });
   }
@@ -294,7 +287,7 @@
     return '<button type="button" class="section-action tl-act" data-act="' + act + '"' + (attrs || '') + '><span>' + esc(label) + '</span></button>';
   }
 
-  /* まなぶ: the same rows as the program page (72px cover thumb) */
+  /* Learn: the same rows as the program page (72px cover thumb) */
   function learnBlock(ids, heading) {
     var ls = (ids || []).map(lessonOf).filter(Boolean);
     if (!ls.length) return '';
@@ -304,7 +297,7 @@
         var thumb = illus('learn-cover-' + l.id, { size: 'thumb', animate: false }) || SM.ui.catIcon(l.cat || 'money', 'sm');
         return '<li><a class="pg-lesson" href="#/learn/' + encodeURIComponent(l.id) + '" data-press="ink">' +
           '<span class="pg-lesson-thumb">' + thumb + '</span>' +
-          '<span class="pg-lesson-text"><span class="pg-lesson-k"><span>' + esc(t('tl.learnK')) + '</span><span class="pg-sep" aria-hidden="true">／</span>' +
+          '<span class="pg-lesson-text"><span class="pg-lesson-k"><span>' + esc(t('tl.learnK')) + '</span><span class="pg-sep" aria-hidden="true">/</span>' +
             '<span>' + esc(t('tl.learnMin', { n: l.minutes || 2 })) + '</span>' + (done ? SM.ui.tag(t('tl.learnDone'), 'free') : '') + '</span>' +
             '<span class="pg-lesson-t">' + esc(L(l.title)) + '</span></span>' + arrow('r', 'pg-lesson-go') + '</a></li>';
       }).join('') + '</ul></section>';
@@ -337,7 +330,6 @@
       var html = d.parts[el.getAttribute('data-defer')];
       if (!html) return;
       el.innerHTML = html;
-      try { if (SM.applyRuby) SM.applyRuby(el); } catch (e) { }
       if (M() && M().mount) { try { M().mount(el, { instant: instant }); } catch (e) { } }
     });
     fitRuby(root);
@@ -445,11 +437,11 @@
   }
   function pickScript(p) {
     var S = scripts();
-    if (!p) return junior() && S.otona ? 'otona' : (S.madoguchi ? 'madoguchi' : scriptKeys()[0]);
+    if (!p) return junior() && S.nguoilon ? 'nguoilon' : (S.chinhsach ? 'chinhsach' : scriptKeys()[0]);
     var cat = (p.cat && p.cat[0]) || '';
-    if ((p.kind === 'hotline' || cat === 'consult') && S.sodan) return 'sodan';
-    if (cat === 'work' && p.kind === 'service' && S.hellowork) return 'hellowork';
-    return S.madoguchi ? 'madoguchi' : scriptKeys()[0];
+    if ((p.kind === 'hotline' || cat === 'consult') && S.tuvan) return 'tuvan';
+    if (cat === 'work' && p.kind === 'service' && S.timviec) return 'timviec';
+    return S.chinhsach ? 'chinhsach' : scriptKeys()[0];
   }
   function fieldStoreKey(key, p) { return p ? key + ':' + p.id : key; }
   function fieldVals(key, p) {
@@ -459,7 +451,7 @@
     var v = {};
     (s.fields || []).forEach(function (f) {
       var d = f.def;
-      if (p && f.k === 'seido') d = (p.name && p.name.ja ? p.name.ja : L(p.name)).replace(/（[^）]*）|\([^)]*\)/g, '').trim() || shortName(p); // the script is spoken in Japanese
+      if (p && f.k === 'ten') d = (p.name && p.name.vi ? p.name.vi : L(p.name)).replace(/\([^)]*\)/g, '').trim() || shortName(p); // the script is spoken in Vietnamese
       v[f.k] = Object.prototype.hasOwnProperty.call(saved, f.k) ? saved[f.k] : d;
     });
     return v;
@@ -470,14 +462,14 @@
     var txt = '';
     try { txt = s.tpl(fieldVals(key, p), { mode: mode, program: p }); } catch (e) { txt = ''; }
     var asks = p && Array.isArray(p.ask) ? p.ask.filter(Boolean).filter(function (q) {
-      var h = String(q && q.ja ? q.ja : L(q)).split(/？|\?/)[0].trim();
+      var h = String(q && q.vi ? q.vi : L(q)).split(/\?/)[0].trim();
       return h && txt.indexOf(h) === -1;
     }) : [];
-    if (asks.length && key !== 'yakusho') {
+    if (asks.length && key !== 'tamtru') {
       // insert the program's own questions before the closing help phrases
       var parts = txt.split('\n\n');
-      var tail = parts.length > 1 && /^（/.test(parts[parts.length - 1]) ? parts.pop() : null;
-      parts.push(SM.t('sc.asks') + '\n' + asks.map(function (q) { return q && q.ja ? q.ja : L(q); }).join('\n'));
+      var tail = parts.length > 1 && /^\(/.test(parts[parts.length - 1]) ? parts.pop() : null;
+      parts.push(SM.t('sc.asks') + '\n' + asks.map(function (q) { return q && q.vi ? q.vi : L(q); }).join('\n'));
       if (tail) parts.push(tail);
       txt = parts.join('\n\n');
     }
@@ -486,18 +478,18 @@
   function lineKind(line) {
     var s = line.trim();
     if (!s) return 'gap';
-    if (/^（.*）$/.test(s) && !/^（20歳/.test(s)) return 'help';
-    if (/？/.test(s)) return 'q';
+    if (/^\(.*\)$/.test(s)) return 'help';
+    if (/\?/.test(s)) return 'q';
     return 'say';
   }
   function parseLines(text) {
     return String(text || '').split('\n').map(function (line) { return { k: lineKind(line), s: line.trim() }; });
   }
-  function helpText(s) { return s.replace(/^（|）$/g, ''); }
-  // the words you typed, as they appear in the script (the template trims a final 。)
+  function helpText(s) { return s.replace(/^\(|\)$/g, ''); }
+  // the words you typed, as they appear in the script (the template trims a final full stop)
   function fillWords(key, p) {
     var v = fieldVals(key, p);
-    return Object.keys(v).map(function (k) { return String(v[k] == null ? '' : v[k]).trim().replace(/[。．.、]+$/, ''); })
+    return Object.keys(v).map(function (k) { return String(v[k] == null ? '' : v[k]).trim().replace(/[.,;:!]+$/, ''); })
       .filter(function (x) { return x.length >= 2; }).sort(function (a, b) { return b.length - a.length; });
   }
   function markFills(s, words) {
@@ -528,7 +520,7 @@
       if (x.k === 'help') { help.push(helpText(x.s)); return; }
       flush();
       if (x.k === 'gap') out += '<span class="scr-gap" aria-hidden="true"></span>';
-      else if (x.k === 'q') out += '<p class="scr-line scr-q"><span class="scr-q-mark" aria-hidden="true">問</span><span class="scr-q-t">' + markFills(x.s, words) + '</span></p>';
+      else if (x.k === 'q') out += '<p class="scr-line scr-q"><span class="scr-q-mark" aria-hidden="true">?</span><span class="scr-q-t">' + markFills(x.s, words) + '</span></p>';
       else out += '<p class="scr-line">' + markFills(x.s, words) + '</p>';
     });
     flush();
@@ -545,7 +537,7 @@
     return (s.fields || []).map(function (f) {
       var id = 'scr-f-' + f.k;
       return '<div class="field"><label for="' + id + '">' + esc(L(f.label)) + '</label>' +
-        '<input class="input" type="text" id="' + id + '" data-act="scr-field" data-k="' + esc(f.k) + '" value="' + esc(vals[f.k]) + '" autocomplete="off" enterkeyhint="done" lang="ja">' +
+        '<input class="input" type="text" id="' + id + '" data-act="scr-field" data-k="' + esc(f.k) + '" value="' + esc(vals[f.k]) + '" autocomplete="off" enterkeyhint="done" lang="vi">' +
         (f.hint ? '<p class="help">' + esc(L(f.hint)) + '</p>' : '') + '</div>';
     }).join('');
   }
@@ -586,8 +578,8 @@
         '<div class="scr-fields" id="scr-fields">' + fieldsHtml(key, p) + '</div></div>' +
       '</section>';
     var right = '<section class="tl-sec scr-out-wrap" aria-labelledby="scr-h3">' + secHead(3, 'scr-h3', t('sc.step3'), { seq: true }) +
-        '<div class="tl-sec-body">' + (en() ? '<p class="tl-sub scr-ja-note">' + esc(t('sc.jaNote')) + '</p>' : '') +
-        '<div class="scr-paper"><div class="scr-out" id="scr-out" lang="ja">' + scriptHtml(text, fillWords(key, p)) + '</div></div>' +
+        '<div class="tl-sec-body">' + (en() ? '<p class="tl-sub scr-ja-note">' + esc(t('sc.viNote')) + '</p>' : '') +
+        '<div class="scr-paper"><div class="scr-out" id="scr-out" lang="vi">' + scriptHtml(text, fillWords(key, p)) + '</div></div>' +
         '<p class="sr-only" role="status" id="scr-status"></p>' +
         '<div class="scr-actions">' +
           '<button type="button" class="btn btn-ink btn-lg btn-block scr-read-btn" data-act="scr-read" data-press aria-describedby="scr-read-d"><span class="btn-label"><span>' + esc(t('sc.read')) + '</span></span>' + arrow('r') + '</button>' +
@@ -606,14 +598,14 @@
   }
 
   /* FIX-B (F37): the script is two screens below the chips on a phone — its first line shows here, so a tap on
-     another 用件 visibly changes something where the eye is, with a jump to the whole script */
+     another topic visibly changes something where the eye is, with a jump to the whole script */
   function firstLine(text) {
     var l = parseLines(text).filter(function (x) { return x.k === 'say' || x.k === 'q'; })[0];
     return l ? l.s : '';
   }
   function peekHtml(text) {
     return '<div class="scr-peek" id="scr-peek"><p class="scr-peek-k">' + esc(t('sc.peekK')) + '</p>' +
-      '<p class="scr-peek-t" id="scr-peek-t" lang="ja">' + esc(firstLine(text)) + '</p>' +
+      '<p class="scr-peek-t" id="scr-peek-t" lang="vi">' + esc(firstLine(text)) + '</p>' +
       '<button type="button" class="scr-peek-go" data-act="tl-scroll" data-target="scr-h3"><span>' + esc(t('sc.peekGo')) + '</span>' + arrow('d') + '</button></div>';
   }
   function currentProgram() { return prog(SCR.pid); }
@@ -648,7 +640,7 @@
     });
     var p = currentProgram();
     swapIn(root.querySelector('#scr-label'), esc(L(S[k].label)));
-    // the 電話で / 窓口で segment only changes when the new topic has it and the old one did not (or the reverse)
+    // the phone / in-person segment only changes when the new topic has it and the old one did not (or the reverse)
     var md = root.querySelector('#scr-mode');
     if (md && !!S[k].modes !== !!md.querySelector('.seg')) swapIn(md, modeHtml(S[k]));
     swapIn(root.querySelector('#scr-fields'), fieldsHtml(k, p));
@@ -693,7 +685,7 @@
     refreshScript(true);
   });
 
-  /* ---- 読みあげモード: full screen, one line at a time, help phrases one tap away, screen kept awake ---- */
+  /* ---- reading mode: full screen, one line at a time, help phrases one tap away, screen kept awake ---- */
   var RD = { el: null, i: 0, n: 0, helps: [], opener: null, wake: null, size: 1 };
   (function () { var s = +SM.store.get('scriptSize', 1); RD.size = s >= 0 && s <= 3 ? s : 1; })();
   function requestWake() {
@@ -832,21 +824,21 @@
           '<button type="button" class="rd-btn rd-close" data-act="rd-close" aria-label="' + esc(t('rd.close')) + '">' + ic('close') + '</button>' +
         '</span>' +
       '</div>' +
-      '<div class="rd-scroll"><ol class="rd-lines" lang="ja"><li class="rd-ind-li" aria-hidden="true"><i class="rd-ind"></i></li>' + lines.map(function (l, i) {
+      '<div class="rd-scroll"><ol class="rd-lines" lang="vi"><li class="rd-ind-li" aria-hidden="true"><i class="rd-ind"></i></li>' + lines.map(function (l, i) {
         var np = l.p !== prevP; prevP = l.p;
         return '<li class="rd-li' + (l.q ? ' is-q' : '') + (np ? ' is-para' : '') + '" data-i="' + i + '">' +
           '<button type="button" class="rd-line" data-act="rd-go" data-i="' + i + '">' +
-          (l.q ? '<span class="rd-q" aria-hidden="true">問</span>' : '') + '<span class="rd-t">' + esc(l.s) + '</span></button></li>';
+          (l.q ? '<span class="rd-q" aria-hidden="true">?</span>' : '') + '<span class="rd-t">' + esc(l.s) + '</span></button></li>';
       }).join('') + '</ol>' +
       '<p class="rd-note">' + esc(t('rd.awake')) + '</p></div>' +
-      (RD.helps.length ? '<div class="rd-help"><p class="rd-help-k">' + esc(t('rd.help')) + '</p><div class="rd-help-list" lang="ja">' +
+      (RD.helps.length ? '<div class="rd-help"><p class="rd-help-k">' + esc(t('rd.help')) + '</p><div class="rd-help-list" lang="vi">' +
         RD.helps.map(function (h, i) { return '<button type="button" class="rd-help-b" data-act="rd-flash" data-i="' + i + '">' + esc(h) + '</button>'; }).join('') +
       '</div></div>' : '') +
       '<div class="rd-nav">' +
         '<button type="button" class="rd-prev" data-act="rd-step" data-d="-1" data-press>' + arrow('l') + '<span>' + esc(t('rd.prev')) + '</span></button>' +
         '<button type="button" class="rd-next" data-act="rd-step" data-d="1" data-press><span class="rd-next-t">' + esc(t('rd.next')) + '</span>' + arrow('r') + '</button>' +
       '</div>' +
-      '<div class="rd-flash" id="rd-flash" hidden><p class="rd-flash-t" id="rd-flash-t" lang="ja"></p>' +
+      '<div class="rd-flash" id="rd-flash" hidden><p class="rd-flash-t" id="rd-flash-t" lang="vi"></p>' +
         '<button type="button" class="rd-flash-x" data-act="rd-flash-close">' + arrow('l') + '<span>' + esc(t('rd.flashBack')) + '</span></button></div>';
     document.body.appendChild(el);
     RD.el = el;
@@ -901,7 +893,7 @@
   document.addEventListener('visibilitychange', function () { if (RD.el && !document.hidden && !RD.wake) requestWake(); });
 
   /* ================================================================= contract check */
-  var SEGS = 12; // gauge: 1–3 大丈夫そう, 4–7 注意, 8–12 危険
+  var SEGS = 12; // gauge: 1–3 OK, 4–7 careful, 8–12 danger
   function zoneOf(i) { return i < 3 ? 'safe' : i < 7 ? 'caution' : 'danger'; }
   function checkVals() { var v = SM.store.get('checks', {}); return v && typeof v === 'object' ? v : {}; }
   function checkScenes() {
@@ -948,12 +940,10 @@
     var crime = ev.crime ? SM.ui.callout(esc(t('ck.crime')), 'danger', { title: t('ck.crime.t') }) : '';
     var jr = junior();
     var rows = [];
-    if (ev.crime) rows.push(helpRow(null, '110', t('ck.110'), true));
-    if (jr && (ev.crime || ev.lvl === 'danger')) rows.push(helpRow('kodomo-sos', null, ''));
-    rows.push(helpRow('shohisha-188', '188', en() ? 'Consumer Hotline' : '消費者ホットライン'));
-    if (ev.crime || ev.lvl === 'danger') rows.push(helpRow('police-9110', '#9110', en() ? 'Police consultation' : '警察相談専用電話'));
-    if (ev.lvl === 'danger' && !jr) rows.push(helpRow('houterasu', null, ''));
-    if (ev.work) rows.push(helpRow('rodo-hotline', null, ''));
+    if (ev.crime) rows.push(helpRow('vn-113', '113', t('ck.110'), true));
+    if ((jr || minor()) && (ev.crime || ev.lvl === 'danger')) rows.push(helpRow('vn-111', '111', sosName('vn-111')));
+    rows.push(helpRow('vn-tgpl-1800', '1800 1233', sosName('vn-tgpl-1800')));
+    if (ev.work) rows.push(helpRow('vn-labour-hotline', null, ''));
     var help = rows.filter(Boolean).join('');
     return '<div class="ck-msgs">' + msg + crime + '</div>' +
       (help ? '<h3 class="ck-where">' + esc(t('ck.where')) + '</h3><ul class="ck-helps" id="ck-helps">' + help + '</ul>' : '');
@@ -969,9 +959,9 @@
       '<span class="tl-float-of"> / ' + checkItems().length + '</span>';
   }
   function checkFloat(ev) {
-    // short on purpose: must fit at 320px with 文字を大きく
+    // short on purpose: must fit at 320px with large text
     return '<span class="tl-float-dot lvl-' + ev.lvl + '" aria-hidden="true"></span>' +
-      '<span class="tl-float-main"><span class="sr-only" id="ck-float-lv">' + esc(t('ck.lv.' + ev.lvl)) + '・</span>' + floatCount(ev.hit.length) + '</span>' +
+      '<span class="tl-float-main"><span class="sr-only" id="ck-float-lv">' + esc(t('ck.lv.' + ev.lvl)) + ' · </span>' + floatCount(ev.hit.length) + '</span>' +
       '<span class="tl-float-mini" aria-hidden="true">' + miniGauge(ev) + '</span>' +
       '<span class="tl-float-go"><span>' + esc(t('tl.toResult')) + '</span>' + arrow('d') + '</span>';
   }
@@ -1082,7 +1072,7 @@
       // the level dot stamps when the level changes
       var dot = fl.querySelector('.tl-float-dot'), mini = fl.querySelector('.tl-float-mini');
       var flv = fl.querySelector('#ck-float-lv');
-      if (flv) flv.textContent = t('ck.lv.' + ev.lvl) + '・';
+      if (flv) flv.textContent = t('ck.lv.' + ev.lvl) + ' · ';
       roll(fl.querySelector('#ck-float-n'), String(ev.hit.length), { direct: still });
       if (dot && dot.className !== 'tl-float-dot lvl-' + ev.lvl) {
         dot.className = 'tl-float-dot lvl-' + ev.lvl;
@@ -1131,27 +1121,31 @@
   }
   function simCfg(mode) { return (mode === 'jr' ? D().simJr : D().sim) || {}; }
   function simKey(mode) { return mode === 'jr' ? 'simJr' : 'sim'; }
-  /* v8: 最低賃金 by prefecture (SM.data.sim.minWage, 厚生労働省); Tokyo falls back to the まなぶ fact so both say one number */
-  function minWageOf(pc) {
+  /* minimum wage by region I–IV (SM.data.sim.minWage, Decree 293/2025); the regions found in the person's province
+     come from SM.data.sim.regionsByPref (the region itself is set by the employer's commune / ward) */
+  var REGIONS = ['I', 'II', 'III', 'IV'];
+  function minWageOf(r) {
     var mw = (D().sim && D().sim.minWage) || {};
-    var w = (pc && mw[pc]) || null;
-    if (!w && (!pc || pc === '13')) { var tk = D().learnFacts && D().learnFacts.minWageTokyo; if (tk && tk.yen) w = { yen: tk.yen, from: tk.from }; }
-    return w || mw['13'] || null;
+    if (!mw[r]) { var lf = D().learnFacts && D().learnFacts.minWage; if (lf && lf.regions && lf.regions[r]) return { month: lf.regions[r].month, hour: lf.regions[r].hour, from: lf.from }; }
+    return mw[r] || mw.I || null;
   }
-  function wageCfg(pc) {
+  function myRegions() {
+    var pc = myPref(), m = (D().sim && D().sim.regionsByPref) || {};
+    return (pc && m[pc]) || null;
+  }
+  function wageCfg(r) {
     var c = simCfg('jr').wage || {};
-    pc = pc || myPref() || c.pref || '13';
-    var w = minWageOf(pc);
-    return { pref: pc, yen: (w && w.yen) || c.yen || 1280, from: (w && w.from) || c.from || '', hours: c.hours || 4, days: c.days || 8 };
+    var mine = myRegions();
+    r = REGIONS.indexOf(r) >= 0 ? r : (mine && mine[0]) || c.region || 'I';
+    var w = minWageOf(r);
+    return { pref: r, yen: (w && w.hour) || 0, from: (w && w.from) || '', hours: c.hours || 4, days: c.days || 8 };
   }
-  /* v8: the preset that stands for the person's prefecture (answers.area): Tokyo wards → 東京23区, other Tokyo codes → 多摩;
-     another Kanto prefecture → its preset; no area / outside Kanto → null (the data's default) */
+  /* the preset for the highest minimum-wage region in the person's province; no area → null (the data's default) */
   function presetForArea(c) {
-    var ps = c.presets || {}, pc = myPref(), a = String(answers().area || '');
-    if (!pc) return null;
-    if (pc === '13') return /^13\d{3}$/.test(a) && a >= '13201' && ps.tama ? 'tama' : (ps.ku23 ? 'ku23' : null);
+    var ps = c.presets || {}, mine = myRegions();
+    if (!mine) return null;
     var keys = Object.keys(ps);
-    for (var i = 0; i < keys.length; i++) if (ps[keys[i]] && ps[keys[i]].pref === pc && !ps[keys[i]].tokyo) return keys[i];
+    for (var i = 0; i < keys.length; i++) if (ps[keys[i]] && ps[keys[i]].region === mine[0]) return keys[i];
     return null;
   }
   function simDefault(mode) {
@@ -1170,8 +1164,6 @@
     var d = simDefault(mode);
     if (!v || typeof v !== 'object') return d;
     if (v.preset && !(simCfg(mode).presets || {})[v.preset]) v.preset = d.preset;   // a preset key from an older version
-    // v8: a saved jr sheet from before the prefecture box: the untouched Tokyo wage follows the person's prefecture
-    if (mode === 'jr' && v.wagePref == null) { var tk = minWageOf('13'); if (tk && +v.wage === tk.yen) v.wage = d.wage; }
     Object.keys(d).forEach(function (k) { if (v[k] == null) v[k] = d[k]; });
     return v;
   }
@@ -1180,37 +1172,30 @@
     var out = 0, inc = 0;
     (c.expenses || []).forEach(function (e) { out += +v[e.k] || 0; });
     (c.incomes || []).forEach(function (e) { inc += +v[e.k] || 0; });
-    if (mode !== 'jr') {
-      if (v.shien) inc += c.shienAmount || 0;
-      if (v.yachin) inc += +v.rent || 0;
-    }
     return { inc: inc, out: out, bal: inc - out };
   }
-  /* FIX-B (F36): nothing entered yet = the example numbers. The hero says 例 in grey and the message invites an
-     edit, instead of an amber 「毎月 8,000円 足りません」 that read like the person's own verdict. */
+  /* FIX-B (F36): nothing entered yet = the example numbers. The hero says "Example" in grey and the message invites
+     an edit, instead of an amber "short by …" that read like the person's own verdict. */
   function isEx(mode) { try { return SM.store.get(simKey(mode), null) == null; } catch (e) { return false; } }
   function markOf(st) { return st === 'ex' ? '' : st === 'short' ? '✕' : '✓'; }
-  function statusOf(r, mode) { return r.bal < 0 ? 'short' : r.bal < (mode === 'jr' ? 1000 : 20000) ? 'thin' : 'ok'; }
+  function statusOf(r, mode) { return r.bal < 0 ? 'short' : r.bal < (mode === 'jr' ? 50000 : 500000) ? 'thin' : 'ok'; }
   function simTips(v, r, mode) {
     var tips = [];
     var add = function (id, key) { var p = prog(id); if (p && !tips.some(function (x) { return x.p.id === id; })) tips.push({ p: p, text: t(key) }); };
+    var c = simCfg(mode);
     if (mode === 'jr') {
-      add('koko-kyufukin', 'mn.t.kyufukin');
-      if (tokyoSide()) add('tokyo-juken-challenge', 'mn.t.juken');
+      (c.programs || []).forEach(function (id) { add(id, 'mn.t.hocphi'); });
       return tips;
     }
-    var inTokyo = tokyoSide();
+    // ids from data/programs-vn-*.js (missing ids are skipped)
     if (r.bal < 0) {
-      // 自立支援資金貸付 is run by each 都県: the person's own one when the app has it, else the national page
-      var own = prefSlug() ? prefSlug() + '-jiritsu-shikin' : '';
-      if (!(v.shien && v.yachin)) add(own && prog(own) ? own : 'jiritsu-shikin', 'mn.t.shikin');
-      add('jukyo-kakuho', 'mn.t.jukyo');
-      add('jiritsu-sodan', 'mn.t.sodan');
-      add('seikatsu-hogo', 'mn.t.hogo');
+      add('vn-tro-giup-xa-hoi', 'mn.t.trocap');
+      add('vn-tgpl-1800', 'mn.t.phaply');
     }
-    if (r.inc > 0 && (+v.rent || 0) > r.inc * 0.35) { add('ur-chintai', 'mn.t.rent'); if (inTokyo) add('tokyo-sasaeru-jutaku', 'mn.t.rent2'); }
-    if (!(+v.ins)) { add('kokuho', 'mn.t.kokuho'); add('nenkin-menjo', 'mn.t.nenkin'); }
-    if (!(+v.scholarship) && answers().path === 'study') add('jasso-kyufu', 'mn.t.jasso');
+    if (answers().path === 'study' || r.bal < 0) add('vn-vbsp-hssv', 'mn.t.vay');
+    var pr = (c.presets || {})[v.preset] || {};
+    if (pr.income && (+v.income || 0) > 0 && (+v.income || 0) < pr.income) add('vn-labour-hotline', 'mn.t.luong');
+    if (!(+v.ins)) add('vn-bhyt', 'mn.t.bhyt');
     return tips;
   }
   function msgHtml(v, r, mode) {
@@ -1251,11 +1236,11 @@
         '<span class="mn-bd-track"><i class="mn-bar mn-bd-bar" style="transform:scaleX(' + pct(n / top) + ')"></i></span>' +
         '<span class="mn-bd-v">' + esc(fmt(n)) + '</span><span class="mn-bd-p">' + Math.round(share * 100) + '%</span></li>';
     }).join('');
-    var unit = en() ? '' : '<span class="mn-unit-big">円</span>';
+    var unitB = '<span class="mn-unit-big">' + unit() + '</span>';
     return '<div class="mn-big st-' + st + '" id="mn-big">' +
         '<p class="mn-big-k">' + (st === 'ex' ? '<span class="mn-ex-tag" id="mn-ex-tag">' + esc(t('mn.exTag')) + '</span>' : '') + esc(t(mode === 'jr' ? 'mn.balJr' : 'mn.bal')) + '</p>' +
-        '<p class="mn-big-v"><span class="mn-sign' + (r.bal < 0 ? ' is-minus' : '') + '" id="mn-sign">' + signOf(r.bal) + '</span>' + (en() ? '<span class="mn-unit-big is-pre">¥</span>' : '') +
-          '<b class="mn-n" id="mn-n" data-count="' + Math.abs(r.bal) + '">' + fmt(r.bal) + '</b>' + unit +
+        '<p class="mn-big-v"><span class="mn-sign' + (r.bal < 0 ? ' is-minus' : '') + '" id="mn-sign">' + signOf(r.bal) + '</span>' +
+          '<b class="mn-n" id="mn-n" data-count="' + Math.abs(r.bal) + '">' + fmt(r.bal) + '</b>' + unitB +
           '<span class="mn-mark" id="mn-mark" aria-hidden="true">' + markOf(st) + '</span></p>' +
         (mode === 'jr' ? '<p class="mn-year" id="mn-year" data-neg="' + (r.bal < 0) + '">' + yearHtml(r) + '</p>' : '') +
         '<p class="sr-only" id="mn-sr" aria-live="polite">' + esc(srText(r, mode)) + '</p>' +
@@ -1280,7 +1265,7 @@
     var r = simCalc(v, mode);
     var st = isEx(mode) ? 'ex' : statusOf(r, mode);
     return '<span class="tl-float-dot st-' + st + '" aria-hidden="true"></span><span class="tl-float-main">' + esc(t(mode === 'jr' ? 'mn.balJr' : 'mn.bal')) + '</span>' +
-      '<span class="tl-float-num"><span id="mn-float-s"' + (r.bal < 0 ? ' class="is-minus"' : '') + '>' + signOf(r.bal) + '</span>' + (en() ? '¥' : '') + '<b class="tl-float-n" id="mn-float-n">' + fmt(r.bal) + '</b>' + (en() ? '' : '円') + '</span>' +
+      '<span class="tl-float-num"><span id="mn-float-s"' + (r.bal < 0 ? ' class="is-minus"' : '') + '>' + signOf(r.bal) + '</span>' + '<b class="tl-float-n" id="mn-float-n">' + fmt(r.bal) + '</b> ' + unit() + '</span>' +
       '<span class="tl-float-go"><span>' + esc(t('tl.toResult')) + '</span>' + arrow('d') + '</span>';
   }
   function moneyRow(e, v, kind) {
@@ -1290,9 +1275,9 @@
     var lesson = e.lesson ? lessonOf(e.lesson) : null;
     return '<div class="mn-row is-' + kind + '">' +
       '<div class="mn-row-top"><label class="mn-label" for="' + id + '"><span>' + esc(L(e.label)) + '</span>' + (e.hint ? '<span class="mn-hint">' + esc(L(e.hint)) + '</span>' : '') + '</label>' +
-        '<span class="mn-input">' + (en() ? '<span class="mn-unit">¥</span>' : '') +
+        '<span class="mn-input">' +
         '<input class="input mn-num" type="text" inputmode="numeric" id="' + id + '" data-act="mn-num" data-k="' + esc(e.k) + '" value="' + fmt(val) + '" autocomplete="off">' +
-        (en() ? '' : '<span class="mn-unit">円</span>') + '</span></div>' +
+        '<span class="mn-unit">' + unit() + '</span></span></div>' +
       '<div class="mn-slider"><span class="mn-track" aria-hidden="true"><i class="mn-fill" id="' + id + '-f" style="transform:scaleX(' + pct(val / max) + ')"></i></span>' +
         '<input class="mn-range" type="range" min="0" max="' + max + '" step="' + (e.step || 1000) + '" value="' + val + '" id="' + id + '-r" data-act="mn-range" data-k="' + esc(e.k) + '" aria-label="' + esc(t('mn.amount', { label: L(e.label) })) + '"></div>' +
       (e.wageCalc || (kind === 'in' && e.k === 'baito') ? wageHtml(v) : '') +
@@ -1300,15 +1285,15 @@
     '</div>';
   }
   function wageTotal(v) { return Math.round((+v.wage || 0) * (+v.hours || 0) * (+v.days || 0)); }
-  /* v8: the seven Kanto prefectures as <option>s (東京 first, then code order), from SM.matchUtil.prefs() */
+  /* the four minimum-wage regions as <option>s */
   function prefOpts(sel) {
-    var U = SM.matchUtil, list = (U && U.prefs ? U.prefs() : []).slice();
-    list.sort(function (a, b) { return (a.code === '13' ? -1 : b.code === '13' ? 1 : 0) || (a.code < b.code ? -1 : a.code > b.code ? 1 : 0); });
-    return list.map(function (p) { return '<option value="' + esc(p.code) + '"' + (p.code === sel ? ' selected' : '') + '>' + esc(en() ? (p.en || p.name) : p.name) + '</option>'; }).join('');
+    return REGIONS.map(function (r) { return '<option value="' + r + '"' + (r === sel ? ' selected' : '') + '>' + esc(t('mn.wage.region', { r: r })) + '</option>'; }).join('');
   }
-  function prefLabel(pc) { var U = SM.matchUtil; return U && U.prefName ? U.prefName(pc, en()) : pc; }
+  function prefLabel(r) { return r; }
   function wageNote(w) {
-    return t('mn.wage.note', { p: prefLabel(w.pref), n: yen(w.yen), d: w.from ? SM.fmtDate(w.from) : '' }) + (answers().area ? '' : ' ' + t('mn.wage.other'));
+    var mine = myRegions();
+    return t('mn.wage.note', { p: prefLabel(w.pref), n: yen(w.yen), d: w.from ? SM.fmtDate(w.from) : '' }) + ' ' + t('mn.wage.other') +
+      (mine ? ' ' + t('mn.wage.mine', { list: mine.join(', ') }) : '');
   }
   function wageHtml(v) {
     var w = wageCfg(v.wagePref);
@@ -1317,19 +1302,19 @@
         '<input class="input mn-num" type="text" inputmode="numeric" id="mn-w-' + k + '" data-act="mn-wage" data-k="' + k + '" value="' + fmt(+v[k] || 0) + '" autocomplete="off">' +
         (unit ? '<span class="mn-unit">' + esc(unit) + '</span>' : '') + '</span></label>';
     };
-    return '<details class="disclose mn-wage"' + (v.preset === 'hs' ? ' open' : '') + '><summary><span>' + esc(t('mn.wage')) + '</span></summary>' +
+    return '<details class="disclose mn-wage"' + (v.preset === 'thpt' ? ' open' : '') + '><summary><span>' + esc(t('mn.wage')) + '</span></summary>' +
       '<label class="mn-w-pref" for="mn-w-pref"><span class="mn-w-l">' + esc(t('mn.wage.pref')) + '</span><select class="select" id="mn-w-pref" data-act="mn-wage-pref">' + prefOpts(w.pref) + '</select></label>' +
       '<div class="mn-w-grid">' +
-        f('wage', t('mn.wage.yen'), en() ? '' : '円', en() ? '¥' : '') + '<span class="mn-w-x" aria-hidden="true">×</span>' +
+        f('wage', t('mn.wage.yen'), unit(), '') + '<span class="mn-w-x" aria-hidden="true">×</span>' +
         f('hours', t('mn.wage.hours'), t('mn.wage.unitH')) + '<span class="mn-w-x" aria-hidden="true">×</span>' +
         f('days', t('mn.wage.days'), t('mn.wage.unitD')) +
       '</div>' +
-      '<div class="mn-w-out"><p class="mn-w-sum"><span aria-hidden="true">＝</span>' + (en() ? '<span class="mn-unit">¥</span>' : '') + '<b class="mn-w-total" id="mn-w-total">' + fmt(wageTotal(v)) + '</b>' + (en() ? '' : '<span class="mn-unit">円</span>') + '</p>' +
+      '<div class="mn-w-out"><p class="mn-w-sum"><span aria-hidden="true">=</span>' + '<b class="mn-w-total" id="mn-w-total">' + fmt(wageTotal(v)) + '</b>' + '<span class="mn-unit">' + unit() + '</span></p>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-act="mn-wage-apply" data-press>' + esc(t('mn.wage.apply')) + '</button></div>' +
       '<p class="help" id="mn-w-note">' + esc(wageNote(w)) + '</p>' +
     '</details>';
   }
-  /* v8: up to 4 presets = joined segments; more (the 8 Kanto places) = a native select, which fits a phone and reads as one word */
+  /* up to 4 presets = joined segments; more = a native select, which fits a phone and reads as one word */
   function presetCtl(mode, v) {
     var presets = simCfg(mode).presets || {}, keys = Object.keys(presets);
     if (keys.length > 4) {
@@ -1339,14 +1324,15 @@
     }
     return SM.ui.seg(keys.map(function (k) { return { label: L(presets[k].label), value: k, pressed: v.preset === k }; }), { act: 'mn-preset', label: t(mode === 'jr' ? 'mn.presetJr' : 'mn.preset') });
   }
-  // the exact statistic behind the rounded rent of the chosen preset ('' when the preset has none)
+  // the official figure behind the chosen preset: the region's monthly minimum wage ('' when the preset has none)
   function presetStat(mode, v) {
     if (mode === 'jr') return '';
-    var c = simCfg(mode), pr = (c.presets || {})[v.preset] || {}, s = c.sources && c.sources.rent;
-    if (!pr.stat || !pr.stat.rent || !s) return '';
-    return t(pr.stat.derived ? 'mn.preset.statDerived' : 'mn.preset.stat', { n: yen(pr.stat.rent), y: s.year });
+    var c = simCfg(mode), pr = (c.presets || {})[v.preset] || {};
+    if (!pr.stat || !pr.stat.minWage) return '';
+    var w = minWageOf(pr.region) || {};
+    return t('mn.preset.stat', { r: pr.region, n: yen(pr.stat.minWage), d: w.from ? SM.fmtDate(w.from) : '' });
   }
-  // 出典 under the calculator: the statistic behind each line (data/tools.js sim.sources), then the data's own note
+  // sources under the calculator: the statistic behind each line (data/tools.js sim.sources), then the data's own note
   function srcHtml(mode) {
     var c = simCfg(mode), S = (D().sim || {}).sources || {}, lines = [];
     var src = function (key, s, extra) {
@@ -1358,7 +1344,7 @@
     if (mode === 'jr') {
       var w = wageCfg(simVals('jr').wagePref);
       src('mn.src.wage', S.wage, { p: prefLabel(w.pref), d: w.from ? SM.fmtDate(w.from) : '' });
-    } else { src('mn.src.rent', S.rent); src('mn.src.living', S.living); }
+    } else { src('mn.src.income', S.wage); src('mn.src.living', S.living); }
     if (c.note) lines.push(L(c.note));
     if (!lines.length) return '';
     return '<div class="mn-src tl-note"><p class="tl-label">' + esc(t('mn.src')) + '</p>' + lines.map(function (s) { return '<p>' + esc(s) + '</p>'; }).join('') + '</div>';
@@ -1367,10 +1353,7 @@
   function moneyBody(mode, defer) {
     var c = simCfg(mode);
     var v = simVals(mode);
-    var switches = mode === 'jr' ? '' : '<div class="mn-switches">' +
-      SM.ui.switchRow(t('mn.shien'), { sub: t('mn.shienSub', { n: yen(c.shienAmount || 50000) }), checked: !!v.shien, act: 'mn-toggle', id: 'mn-shien', attrs: 'data-k="shien"' }) +
-      SM.ui.switchRow(t('mn.yachin'), { sub: t('mn.yachinSub'), checked: !!v.yachin, act: 'mn-toggle', id: 'mn-yachin', attrs: 'data-k="yachin"' }) +
-    '</div>';
+    var switches = '';   // no optional support switches in this edition (no national living-cost loan amount to add)
     var inputs = '<section class="tl-sec mn-in-sec" aria-labelledby="mn-h-in">' + secHead(1, 'mn-h-in', t('mn.in')) +
         '<div class="mn-rows">' + (c.incomes || []).map(function (e) { return moneyRow(e, v, 'in'); }).join('') + '</div>' + switches +
       '</section>' +
@@ -1379,7 +1362,7 @@
       '</section>';
     var result = '<section class="tl-sec mn-result" id="mn-result" aria-labelledby="mn-h-res" tabindex="-1"><h2 class="sr-only" id="mn-h-res">' + esc(t(mode === 'jr' ? 'mn.balJr' : 'mn.bal')) + '</h2>' +
         '<div class="mn-res-body" id="mn-res-body">' + moneyResult(v, mode) + '</div></section>';
-    // 知っておきたい支援 follows the form in the main column: the side column holds only the result, which always fits
+    // "support worth checking" follows the form in the main column: the side column holds only the result, which always fits
     var tips = '<div class="mn-tips" id="mn-tips">' + tipsHtml(v, mode) + '</div>';
     var rest = learnBlock(c.lessons || [], t('mn.learnH')) +
       '<div class="mn-foot">' + '<button type="button" class="tl-reset" data-act="mn-reset">' + esc(t('mn.reset')) + '</button>' + '</div>' +
@@ -1441,7 +1424,7 @@
         else roll(root.querySelector('#mn-year-n'), r.bal * 12, { direct: direct });
       }
       if (was && was !== st && !direct) stamp(root.querySelector('#mn-sign'), { ring: false });
-      // the 例 tag leaves on the first edit (or comes back after リセット)
+      // the Example tag leaves on the first edit (or comes back after Reset)
       var tag = root.querySelector('#mn-ex-tag'), bk = big.querySelector('.mn-big-k');
       if (st !== 'ex' && tag) tag.parentNode.removeChild(tag);
       else if (st === 'ex' && !tag && bk) bk.insertAdjacentHTML('afterbegin', '<span class="mn-ex-tag" id="mn-ex-tag">' + esc(t('mn.exTag')) + '</span>');
@@ -1509,7 +1492,7 @@
   }
   function toInt(s) {
     var raw = String(s || '').replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); }).replace(/[^\d]/g, '');
-    return Math.min(raw ? parseInt(raw, 10) : 0, 9999999);
+    return Math.min(raw ? parseInt(raw, 10) : 0, 999999999);
   }
   function curMode() { var el = document.querySelector('#view .tl-moneypage[data-mode]'); return el ? el.getAttribute('data-mode') : simMode(); }
   function saveVals(mode, v) { SM.store.set(simKey(mode), v); }
@@ -1551,7 +1534,7 @@
     saveVals(mode, v);
     roll(document.getElementById('mn-w-total'), wageTotal(v));
   });
-  // v8: another prefecture: its 最低賃金 lands in the 時給 box (stamped), the note and the total follow
+  // another region: its hourly minimum wage lands in the wage box (stamped), the note and the total follow
   SM.on('mn-wage-pref', function (el) {
     var mode = 'jr', pc = el.value, w = wageCfg(pc);
     var v = simVals(mode);
@@ -1651,7 +1634,7 @@
   SM.on('mn-reset', function () {
     var mode = curMode();
     var d = simDefault(mode);
-    // FIX-B (F36): back to the example numbers, shown as 例 again
+    // FIX-B (F36): back to the example numbers, shown as Example again
     try { SM.store.remove(simKey(mode)); } catch (e) { saveVals(mode, d); }
     var segEl = document.getElementById('mn-preset-seg');
     if (segEl) Array.prototype.forEach.call(segEl.querySelectorAll('[data-value]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-value') === d.preset ? 'true' : 'false'); });
@@ -1675,10 +1658,10 @@
     tab: 'home',
     title: function (args) {
       var s = args && args[0];
-      if (s === 'script') return { ja: '電話・窓口の台本', en: 'Phone & visit script' };
-      if (s === 'check') return { ja: '契約チェック', en: 'Contract check' };
-      if (s === 'money') return { ja: '生活費の計算', jr: 'お金のけいさん', en: 'Money calculator' };
-      return { ja: 'べんりツール', en: 'Tools' };
+      if (s === 'script') return { vi: 'Kịch bản gọi điện, đi hỏi', en: 'Phone & visit script' };
+      if (s === 'check') return { vi: 'Kiểm tra trước khi ký', en: 'Contract check' };
+      if (s === 'money') return { vi: 'Tính tiền hằng tháng', en: 'Money calculator' };
+      return { vi: 'Công cụ', en: 'Tools' };
     },
     back: function (args) {
       var s = args && args[0];

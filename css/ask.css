@@ -198,3 +198,14 @@ html.m-reduce .v-ask .ask-best.is-new::before { animation: none; }
   .v-ask .ask-out.is-empty ~ .ask-side .ask-ways { display: none; }
   .v-ask .ask-out .ask-start > .ask-ways { margin-top: var(--s-2); }
 }
+
+/* Vietnam edition (FIND): Vietnamese / English amounts are long ("810,000 VND", "5 triệu đồng/năm") — on a
+   narrow phone the category mark goes above the answer, so the amount has the whole width */
+.v-ask .ask-best-key .amt-g { white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 379px) {
+  .v-ask .ask-best { grid-template-columns: minmax(0, 1fr) auto; row-gap: var(--s-3); }
+  .v-ask .ask-best-mark { grid-column: 1; grid-row: 1; }
+  .v-ask .ask-best-main { grid-column: 1 / -1; grid-row: 2; }
+  .v-ask .ask-best-save { grid-column: 2; grid-row: 1; }
+}
+.v-ask .pcard .amt-g { white-space: normal; overflow-wrap: anywhere; }

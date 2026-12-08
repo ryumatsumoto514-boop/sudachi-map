@@ -1,350 +1,357 @@
-/* 巣立ちマップ v3 — data for the three tools (owner: PROGRAM; v8 money section: MONEY)
- *   SM.data.scripts  : 電話・窓口の台本   (#/tools/script)
- *   SM.data.checks   : 契約チェック       (#/tools/check)
- *   SM.data.sim      : 生活費シミュレーター・ひとり暮らし (#/tools/money)  — also read by learnCalc.budget (keep keys)
- *   SM.data.simJr    : おこづかい・バイト（中学生・高校生）  (#/tools/money, mode "jr")
- * Extra (additive): SM.data.scriptTips, SM.data.checkScenes, SM.data.checkInfo.
- * Text objects may carry `jr` (simpler Japanese for 中学生); SM.L() picks it while body.is-junior.
- * Program links use ids from data/programs-*.js; the views skip any id that does not exist.
- * Scripts are Japanese only on purpose: they are read aloud at a Japanese counter / on the phone.
+/* Bản đồ Rời Tổ (Vietnam edition) — data/tools.js (owner: LEARN)
+ *   SM.data.scripts  : phone / counter scripts       (#/tools/script)
+ *   SM.data.checks   : contract & offer check         (#/tools/check)
+ *   SM.data.sim      : money calculator, living alone (#/tools/money) — also read by learnCalc.budget (keep keys)
+ *   SM.data.simJr    : pocket money & part-time pay, grades 6–12 (#/tools/money, mode "jr")
+ * Extra: SM.data.scriptTips, SM.data.checkScenes, SM.data.checkInfo.
+ * Every text object is {vi, en}. Program links use ids from data/programs-vn-*.js or data/sos.js lines; the views
+ * skip any id that does not exist.
+ * Scripts are Vietnamese only on purpose: they are read aloud at a counter or on the phone in Vietnam. The young
+ * person says "em" and calls staff "anh/chị" (or "thầy/cô" for teachers), the usual polite form.
+ * All facts were checked on 2026-12-08 against the pages named next to them.
  */
 (function () {
   'use strict';
   var SM = window.SM = window.SM || {};
   SM.data = SM.data || {};
 
-  /* trim trailing 。 so the template can add its own */
-  function c(v) { return String(v == null ? '' : v).trim().replace(/[。．.、]+$/, ''); }
+  var CHECKED = '2026-12-08';
+  function t(vi, en) { return { vi: vi, en: en }; }
+  /* trim a trailing full stop / comma so the template can add its own */
+  function c(v) { return String(v == null ? '' : v).trim().replace(/[.,;:!]+$/, ''); }
   function open(mode, phone, visit) { return mode === 'visit' ? visit : phone; }
 
+  var SRC = {
+    blld: { org: 'Bộ luật Lao động 2019 (văn bản hợp nhất 125/VBHN-VPQH)', url: 'https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/9/s_125_vbhn_vpqh_2025_110925084034.pdf' },
+    civilMinor: { org: 'LuatVietnam — Điều 21 Bộ luật Dân sự', url: 'https://luatvietnam.vn/dan-su/nang-luc-hanh-vi-dan-su-cua-nguoi-chua-thanh-nien-568-93299-article.html' },
+    accCase: { org: 'Bộ Công an', url: 'https://bocongan.gov.vn/bai-viet/cong-an-tinh-khanh-hoa-xu-phat-125-trieu-dong-truong-hop-cho-muon-tai-khoan-ngan-hang-1792658594' },
+    scam: { org: 'Bộ Công an', url: 'https://bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412' },
+    deposit: { org: 'LuatVietnam — Điều 328 Bộ luật Dân sự', url: 'https://luatvietnam.vn/dan-su/doi-lai-tien-dat-coc-khi-chu-tro-khong-chiu-tra-568-35604-article.html' },
+    abroadWarn: { org: 'VietnamPlus (TTXVN)', url: 'https://en.vietnamplus.vn/vietnam-warns-citizens-against-suspicious-online-job-offers-abroad-post342811.vnp' }
+  };
+
   /* ===================================================================== scripts
-   * fields: [{ k, label:{ja,en}, def (example value), hint? }]
-   * tpl(f, o) -> string. o.mode = 'phone' | 'visit'. Lines in （ ） are "help phrases",
-   * lines ending in ？ are questions — the view styles them differently.
-   * jr: true = written for 中学生 (listed first while body.is-junior). */
+   * fields: [{ k, label:{vi,en}, def (example value, Vietnamese), hint? }]
+   * tpl(f, o) -> string. o.mode = 'phone' | 'visit'. A line wholly in ( ) is a "help phrase", a line with ?
+   * is a question — the view styles them differently. Field `ten` is pre-filled with a program's name.
+   * jr: true = written for grades 6–9 (listed first for them). */
   SM.data.scripts = {
-    madoguchi: {
-      label: { ja: '役所・社協などに制度のことを聞く', en: 'Ask a city office about a program' },
-      short: { ja: '制度のことを聞く', en: 'Ask about a program' },
+    chinhsach: {
+      label: t('Hỏi UBND xã/phường về một chính sách hỗ trợ', 'Ask the commune or ward office about a program'),
+      short: t('Hỏi về chính sách', 'Ask about a program'),
       icon: 'document',
       modes: true,
       fields: [
-        { k: 'seido', label: { ja: '聞きたい制度の名前', en: 'Program name' }, def: '自立支援資金貸付' },
-        { k: 'jokyo', label: { ja: '自分の状況', en: 'Your situation' }, def: '来年の3月に施設を出る予定で、4月から専門学校に通います', hint: { ja: '「いつ・どこを出るか」「進学か仕事か」があると伝わりやすい', en: 'When you leave, and school or work' } },
-        { k: 'komari', label: { ja: 'いちばん知りたいこと', en: 'What you most want to know' }, def: '家賃の支援を受けられるか' }
+        { k: 'ten', label: t('Tên chính sách', 'Program name'), def: 'trợ cấp xã hội hằng tháng' },
+        { k: 'hoancanh', label: t('Hoàn cảnh của bạn', 'Your situation'), def: '16 tuổi, sắp rời trung tâm bảo trợ, tháng 9 em đi học nghề', hint: t('Nói khi nào bạn rời nơi đang ở, và bạn đi học hay đi làm', 'When you leave, and whether you will study or work') },
+        { k: 'can', label: t('Điều bạn muốn biết nhất', 'What you most want to know'), def: 'em có được hỗ trợ tiền thuê nhà không' }
       ],
       tpl: function (f, o) {
         return open(o.mode,
-          'お忙しいところすみません。\n' + c(f.seido) + 'のことで、教えてほしくて電話しました。',
-          'すみません。\n' + c(f.seido) + 'のことで、聞きたいことがあって来ました。') +
-          '\n\n私は、' + c(f.jokyo) + '。\n' + c(f.komari) + 'を知りたいです。' +
-          '\n\n私は対象になりますか？\n必要な書類と、手続きの流れを教えてください。' +
-          '\n\n（メモを取るので、ゆっくりお願いします）\n（もう一度お願いします）\n（担当の方のお名前を教えてください）';
+          'Chào anh/chị, em gọi để hỏi về ' + c(f.ten) + ' ạ.',
+          'Chào anh/chị, em đến để hỏi về ' + c(f.ten) + ' ạ.') +
+          '\n\nEm ' + c(f.hoancanh) + '.\nEm muốn biết ' + c(f.can) + '.' +
+          '\n\nEm có thuộc diện được hưởng không ạ?\nEm cần những giấy tờ gì, và làm theo các bước nào ạ?' +
+          '\n\n(Anh/chị nói chậm giúp em, em ghi lại ạ)\n(Anh/chị nhắc lại giúp em được không ạ)\n(Cho em xin tên của anh/chị ạ)';
       }
     },
 
-    sodan: {
-      label: { ja: '相談窓口に、はじめて電話する', en: 'Call a helpline for the first time' },
-      short: { ja: 'はじめて相談する', en: 'First call to a helpline' },
+    tuvan: {
+      label: t('Gọi đường dây tư vấn lần đầu', 'Call a helpline for the first time'),
+      short: t('Tư vấn lần đầu', 'First call to a helpline'),
       icon: 'heart',
       modes: true,
       fields: [
-        { k: 'nayami', label: { ja: '話したいこと', en: 'What you want to talk about' }, def: 'ひとり暮らしのお金', hint: { ja: 'ざっくりで大丈夫。「なんとなく不安」でもOK', en: 'Rough is fine' } },
-        { k: 'kibo', label: { ja: 'どうしてほしいか', en: 'What you would like' }, def: 'まずは話を聞いてほしい' }
+        { k: 'chuyen', label: t('Điều bạn muốn nói', 'What you want to talk about'), def: 'chuyện tiền bạc khi sống một mình', hint: t('Nói đại khái là được. "Em thấy lo lo" cũng được', 'Rough is fine') },
+        { k: 'mong', label: t('Bạn mong họ làm gì', 'What you would like'), def: 'nghe em kể trước đã' }
       ],
       tpl: function (f, o) {
         return open(o.mode,
-          'はじめて電話します。\n' + c(f.nayami) + 'のことで、相談したくて電話しました。',
-          'はじめて来ました。\n' + c(f.nayami) + 'のことで、相談したくて来ました。') +
-          '\nうまく話せないかもしれませんが、聞いてもらえますか？' +
-          '\n\n' + c(f.kibo) + 'です。' +
-          '\n\n（名前は言わなくても大丈夫ですか？）\n（少し考える時間をください）\n（今日はここまでにします。また連絡してもいいですか？）';
+          'Em gọi lần đầu ạ.\nEm muốn được tư vấn về ' + c(f.chuyen) + '.',
+          'Em đến lần đầu ạ.\nEm muốn được tư vấn về ' + c(f.chuyen) + '.') +
+          '\nEm có thể nói không rõ lắm, anh/chị nghe em được không ạ?' +
+          '\n\nEm mong anh/chị ' + c(f.mong) + '.' +
+          '\n\n(Em không nói tên có được không ạ)\n(Cho em một chút để suy nghĩ)\n(Hôm nay em dừng ở đây, em liên lạc lại sau được không ạ)';
       }
     },
 
-    otona: {
+    nguoilon: {
       jr: true,
-      label: { ja: '先生や施設の人に、相談を切り出す', jr: '先生や施設の人に「相談したい」と言う', en: 'Ask a teacher or carer for a talk' },
-      short: { ja: '大人に相談する', jr: '大人に相談する', en: 'Talk to an adult' },
+      label: t('Nói với thầy cô hoặc cô chú ở trung tâm: em muốn nói chuyện', 'Ask a teacher or carer for a talk'),
+      short: t('Nói với người lớn', 'Talk to an adult'),
       icon: 'users',
       modes: false,
       fields: [
-        { k: 'dare', label: { ja: '相談したい人', jr: '話したい人', en: 'Who' }, def: '先生', hint: { ja: '担任の先生、施設の職員さん、スクールカウンセラーなど', jr: '先生、施設の人、スクールカウンセラーなど', en: 'Teacher, care worker, school counsellor' } },
-        { k: 'nayami', label: { ja: '話したいこと', en: 'What about' }, def: '高校に行くお金のこと', hint: { ja: 'ざっくりで大丈夫', jr: 'ざっくりでOK', en: 'Rough is fine' } }
+        { k: 'ai', label: t('Người bạn muốn nói', 'Who'), def: 'cô', hint: t('Thầy cô chủ nhiệm, cô chú ở trung tâm, thầy cô tư vấn học đường…', 'Class teacher, care worker, school counsellor') },
+        { k: 'chuyen', label: t('Chuyện gì', 'What about'), def: 'tiền học lớp 10', hint: t('Nói đại khái là được', 'Rough is fine') }
       ],
       tpl: function (f) {
-        return c(f.dare) + '、少し時間をもらえますか？\n' + c(f.nayami) + 'で、相談したいことがあります。' +
-          '\n\nうまく話せないかもしれないけど、聞いてもらえますか？' +
-          '\n\n（今すぐじゃなくて大丈夫です。話せる時間を教えてください）\n（ほかの人に話すときは、先に教えてください）';
+        var ai = c(f.ai) || 'cô';
+        return 'Thưa ' + ai + ', ' + ai + ' cho em xin ít phút được không ạ?\nEm có chuyện về ' + c(f.chuyen) + ' muốn nói.' +
+          '\n\nEm có thể nói không rõ lắm, ' + ai + ' nghe em được không ạ?' +
+          '\n\n(Không cần ngay bây giờ đâu ạ, lúc nào rảnh mình nói chuyện)\n(Nếu phải kể cho người khác, xin báo trước với em ạ)';
       }
     },
 
-    koko: {
+    lop10: {
       jr: true,
-      label: { ja: '先生に、高校にかかるお金と支援を聞く', jr: '先生に、高校のお金と支援のことを聞く', en: 'Ask a teacher about high school costs' },
-      short: { ja: '高校のお金を聞く', jr: '高校のお金を聞く', en: 'High school costs' },
+      label: t('Hỏi thầy cô về chi phí học lớp 10 và hỗ trợ', 'Ask a teacher about upper-secondary costs'),
+      short: t('Chi phí lớp 10', 'Grade 10 costs'),
       icon: 'school',
       modes: false,
       fields: [
-        { k: 'gakko', label: { ja: '行きたい高校', jr: '行きたい高校', en: 'School you want' }, def: '都立高校' },
-        { k: 'fuan', label: { ja: '心配なこと', jr: '心配なこと', en: 'What worries you' }, def: '入学のときと、毎月かかるお金' }
+        { k: 'truong', label: t('Trường bạn muốn vào', 'School you want'), def: 'trường THPT công lập gần nhà' },
+        { k: 'lo', label: t('Điều bạn lo', 'What worries you'), def: 'tiền đóng lúc nhập học và chi phí hằng tháng' }
       ],
       tpl: function (f) {
-        return '先生、相談したいことがあります。\n' + c(f.gakko) + 'に行きたいと思っています。\n' + c(f.fuan) + 'が心配です。' +
-          '\n\n授業料の支援（就学支援金）や、奨学給付金は、私も使えますか？\n受験料や塾のお金を借りられる制度（受験生チャレンジ支援貸付）は、私も使えますか？\nいつまでに、何をすればいいですか？' +
-          '\n\n（締切を、メモに書いてもらえますか）\n（施設の人や家の人にも、いっしょに説明してもらえますか）';
+        return 'Thưa thầy/cô, em muốn hỏi một chuyện ạ.\nEm muốn vào ' + c(f.truong) + '.\nEm lo về ' + c(f.lo) + '.' +
+          '\n\nNgoài học phí, em cần đóng những khoản nào, khoảng bao nhiêu ạ?\nEm có thuộc diện được hỗ trợ chi phí học tập không ạ?\nBảo hiểm y tế học sinh của em ai đóng, em cần làm gì ạ?\nEm cần làm gì, trước ngày nào ạ?' +
+          '\n\n(Thầy/cô ghi hạn chót ra giấy giúp em ạ)\n(Thầy/cô giải thích cùng với cô chú ở trung tâm giúp em ạ)';
       }
     },
 
-    fudosan: {
-      label: { ja: '不動産会社に部屋のことを聞く', en: 'Ask a real estate agent about a room' },
-      short: { ja: '部屋をさがす', en: 'Find a room' },
+    thuephong: {
+      label: t('Hỏi chủ nhà hoặc môi giới về một phòng trọ', 'Ask a landlord or agent about a room'),
+      short: t('Tìm phòng trọ', 'Find a room'),
       icon: 'home-heart',
       modes: true,
       fields: [
-        { k: 'bukken', label: { ja: '物件や希望', en: 'What you are looking for' }, def: '家賃5万円くらいの1Kで、○○駅のまわり' },
-        { k: 'hosho', label: { ja: '保証人のこと', en: 'About a guarantor' }, def: '親に頼めないので、施設の保証の制度を使いたい' }
+        { k: 'phong', label: t('Phòng bạn tìm', 'What you are looking for'), def: 'phòng trọ khoảng 2 triệu một tháng, gần chỗ làm' },
+        { k: 've', label: t('Nói thêm về bạn', 'About you'), def: 'mới đi làm và ở một mình' }
       ],
       tpl: function (f, o) {
-        return open(o.mode, 'すみません、部屋を探していて電話しました。', 'すみません、部屋を探しています。') +
-          '\n' + c(f.bukken) + 'を探しています。' +
-          '\n\n保証人のことですが、' + c(f.hosho) + 'です。\nそれでも申し込める部屋はありますか？' +
-          '\n\n初期費用は、全部でいくらくらいになりますか？\n内わけ（敷金・礼金・仲介手数料・保証会社・火災保険）を教えてください。' +
-          '\n\n（見積もりを紙かメールでもらえますか）\n（今日は決めずに、相談してから連絡します）';
+        return open(o.mode, 'Chào anh/chị, em thấy tin cho thuê phòng nên gọi hỏi ạ.', 'Chào anh/chị, em đến hỏi thuê phòng ạ.') +
+          '\nEm đang tìm ' + c(f.phong) + '.\nEm ' + c(f.ve) + '.' +
+          '\n\nTiền cọc là bao nhiêu, và khi nào em được nhận lại cọc ạ?\nĐiện, nước tính giá bao nhiêu một số, một khối ạ?\nMình có làm hợp đồng thuê bằng giấy không ạ?\nAnh/chị có giúp em đăng ký tạm trú không ạ?' +
+          '\n\n(Cho em xem phòng trước rồi mới đặt cọc ạ)\n(Hôm nay em chưa quyết, em hỏi ý kiến người lớn rồi báo lại ạ)';
       }
     },
 
-    hellowork: {
-      label: { ja: 'ハローワーク・サポステに初めて行く', en: 'First visit to Hello Work / Saposute' },
-      short: { ja: '仕事の相談', en: 'Job support' },
+    timviec: {
+      label: t('Lần đầu đến Trung tâm dịch vụ việc làm', 'First visit to a public employment centre'),
+      short: t('Tìm việc', 'Job support'),
       icon: 'briefcase',
       modes: true,
       fields: [
-        { k: 'nenrei', label: { ja: '年齢と状況', en: 'Age and situation' }, def: '18歳で、今年の3月に高校を卒業しました' },
-        { k: 'kibo', label: { ja: '希望', en: 'What you want' }, def: '寮か社宅がある仕事を探しています' }
+        { k: 'tuoi', label: t('Tuổi và hoàn cảnh', 'Age and situation'), def: '18 tuổi, vừa học xong lớp 12' },
+        { k: 'muon', label: t('Bạn muốn gì', 'What you want'), def: 'tìm việc có chỗ ở, hoặc học nghề' }
       ],
       tpl: function (f, o) {
-        return open(o.mode, 'すみません、はじめて利用したくて電話しました。', 'すみません、はじめて利用します。') +
-          '\n' + c(f.nenrei) + '。\n' + c(f.kibo) + '。' +
-          '\n\n予約はいりますか？\n持ち物は何が必要ですか？\n同じ担当の方に、続けて相談できますか？' +
-          '\n\n（最初は相談だけでも大丈夫ですか）';
+        return open(o.mode, 'Chào anh/chị, em muốn được tư vấn tìm việc, em gọi hỏi trước ạ.', 'Chào anh/chị, em đến lần đầu, em muốn được tư vấn tìm việc ạ.') +
+          '\nEm ' + c(f.tuoi) + '.\nEm muốn ' + c(f.muon) + '.' +
+          '\n\nEm có cần đặt lịch trước không ạ?\nEm cần mang giấy tờ gì ạ?\nTư vấn ở đây có mất phí không ạ?' +
+          '\n\n(Hôm nay em chỉ hỏi thôi có được không ạ)';
       }
     },
 
-    gakko: {
-      label: { ja: '先生に奨学金のことを相談する', en: 'Talk to a teacher about scholarships' },
-      short: { ja: '奨学金を先生に', en: 'Scholarships' },
+    hocphi: {
+      label: t('Hỏi thầy cô về học bổng, miễn giảm học phí và vay vốn', 'Ask a teacher about scholarships, fee exemption and loans'),
+      short: t('Học phí và vay vốn', 'Fees and loans'),
       icon: 'school',
       modes: false,
       fields: [
-        { k: 'shinro', label: { ja: '進路', en: 'Your plan' }, def: '○○専門学校に進みたい' },
-        { k: 'fuan', label: { ja: '不安なこと', en: 'What worries you' }, def: '学費と、ひとり暮らしの生活費' }
+        { k: 'dinh', label: t('Dự định của bạn', 'Your plan'), def: 'học cao đẳng nghề điều dưỡng' },
+        { k: 'lo', label: t('Điều bạn lo', 'What worries you'), def: 'học phí và tiền sinh hoạt khi ở một mình' }
       ],
       tpl: function (f) {
-        return '先生、相談したいことがあります。\n' + c(f.shinro) + 'と思っています。\n不安なのは、' + c(f.fuan) + 'です。' +
-          '\n\n給付型奨学金の予約採用は、いつまでに、何を出せばいいですか？\n施設や里親家庭で育ったことで、申し込みの区分が変わると聞きました。確認してもらえますか？' +
-          '\n\n（締切を、メモに書いてもらえますか）';
+        return 'Thưa thầy/cô, em muốn hỏi một chuyện ạ.\nEm định ' + c(f.dinh) + '.\nEm lo về ' + c(f.lo) + '.' +
+          '\n\nEm lớn lên ở cơ sở bảo trợ xã hội, em có thuộc diện được miễn, giảm học phí không ạ?\nVay vốn học sinh, sinh viên ở Ngân hàng Chính sách xã hội thì làm ở đâu, cần giấy tờ gì ạ?\nCó học bổng nào em nên nộp sớm không ạ?' +
+          '\n\n(Thầy/cô ghi hạn chót ra giấy giúp em ạ)';
       }
     },
 
-    yakusho: {
-      label: { ja: '役所で住民票・保険・年金の手続き', en: 'City hall: residence, insurance, pension' },
-      short: { ja: '引っ越しの手続き', en: 'Moving paperwork' },
+    tamtru: {
+      label: t('Đăng ký tạm trú ở Công an xã/phường', 'Register temporary residence at the police station'),
+      short: t('Đăng ký tạm trú', 'Register your address'),
       icon: 'document',
       modes: false,
       fields: [
-        { k: 'hikkoshi', label: { ja: '引っ越した日', en: 'Moving day' }, def: '3月31日' },
-        { k: 'jotai', label: { ja: '今の状態', en: 'Your situation' }, def: '学生で、会社の保険には入りません' }
+        { k: 'ngay', label: t('Ngày chuyển đến', 'Moving day'), def: '1/9' },
+        { k: 'noi', label: t('Chỗ ở mới', 'New address'), def: 'phòng trọ số 12, hẻm 5' }
       ],
       tpl: function (f) {
-        return 'すみません。' + c(f.hikkoshi) + 'に引っ越してきました。\n転入届をお願いします。' +
-          '\n\n' + c(f.jotai) + '。\n国民健康保険にも入りたいです。\n保険料が安くなる対象か、見てもらえますか？' +
-          '\n\n（20歳以上なら）国民年金の免除か、学生納付特例の申請もしたいです。' +
-          '\n\n（今日できない手続きがあれば、次に何を持ってくればいいか教えてください）';
+        return 'Chào anh/chị, em mới chuyển đến ở từ ngày ' + c(f.ngay) + '.\nEm ở ' + c(f.noi) + '.\nEm muốn đăng ký tạm trú ạ.' +
+          '\n\nEm cần mang giấy tờ gì ạ?\nEm có thể đăng ký trên ứng dụng VNeID không ạ?\nChủ nhà có cần ký giấy gì không ạ?' +
+          '\n\n(Nếu hôm nay chưa làm được, cho em biết lần sau cần mang gì ạ)';
       }
     }
   };
 
   SM.data.scriptTips = [
-    { ja: 'かける前に、この画面と紙とペンを用意する', jr: 'かける前に、この画面と紙とペンを用意しよう', en: 'Have this screen, paper and a pen ready' },
-    { ja: '名前を言わなくても、相談できることが多い', jr: '名前を言わなくても、相談できることが多いよ', en: 'You can often ask without giving your name' },
-    { ja: '「メモを取るので、ゆっくりお願いします」と言っていい', en: 'It is OK to ask them to speak slowly' },
-    { ja: '聞き取れなかったら「もう一度お願いします」。何回でもOK', en: '"Could you say that again?" — as many times as you need' },
-    { ja: '最後に「担当の方のお名前」と「次にすること」を聞く', jr: 'さいごに「相手の名前」と「次にすること」を聞こう', en: 'At the end, ask their name and what to do next' },
-    { ja: '緊張するときは、職員や相談員に横にいてもらう', jr: 'きんちょうするときは、大人に横にいてもらおう', en: 'If you are nervous, ask a staff member to sit with you' }
+    t('Trước khi gọi, chuẩn bị màn hình này, giấy và bút', 'Have this screen, paper and a pen ready'),
+    t('Nhiều nơi cho bạn hỏi mà không cần nói tên', 'You can often ask without giving your name'),
+    t('Cứ nói: "Anh/chị nói chậm giúp em, em ghi lại"', 'It is OK to ask them to speak slowly'),
+    t('Nghe không rõ thì nói "anh/chị nhắc lại giúp em". Bao nhiêu lần cũng được', '"Could you say that again?" — as many times as you need'),
+    t('Cuối cùng, hỏi tên người tiếp bạn và việc cần làm tiếp theo', 'At the end, ask their name and what to do next'),
+    t('Nếu hồi hộp, nhờ thầy cô hoặc cô chú ngồi cạnh', 'If you are nervous, ask an adult to sit with you')
   ];
 
-  /* ===================================================================== contract check
-   * w = weight. crime = could make YOU part of a crime (名義貸し・闇バイト). minor = only shown to under-18s.
-   * Scenes: jrRank orders them while body.is-junior (lower = first). */
+  /* ===================================================================== contract & offer check
+   * w = weight. crime = could make YOU part of a crime (lending accounts, "just pass it on" jobs).
+   * minor = only shown to under-18s. Scenes: jrRank orders them for grades 6–9 (lower = first). */
   SM.data.checkScenes = [
-    { key: 'room', label: { ja: '部屋・お金を払う契約', jr: '部屋や、お金をはらう約束', en: 'Rooms and paid contracts' }, icon: 'home-heart', jrRank: 4 },
-    { key: 'work', label: { ja: '仕事・アルバイト', jr: 'バイト・仕事のさそい', en: 'Jobs' }, icon: 'briefcase', jrRank: 3 },
-    { key: 'net', label: { ja: 'ネット・ゲーム・買い物', jr: 'ネット・ゲーム・買い物', en: 'Online, games and shopping' }, icon: 'globe', jrRank: 1 },
-    { key: 'sns', label: { ja: 'もうけ話・SNS', jr: 'もうけ話・SNSのさそい', en: 'Money offers and social media' }, icon: 'alert', jrRank: 2 }
+    { key: 'room', label: t('Thuê phòng, hợp đồng phải trả tiền', 'Rooms and paid contracts'), icon: 'home-heart', jrRank: 4 },
+    { key: 'work', label: t('Việc làm, làm thêm', 'Jobs'), icon: 'briefcase', jrRank: 3 },
+    { key: 'net', label: t('Mạng, game, mua sắm', 'Online, games and shopping'), icon: 'globe', jrRank: 1 },
+    { key: 'sns', label: t('Lời mời kiếm tiền, mạng xã hội', 'Money offers and social media'), icon: 'alert', jrRank: 2 }
   ];
 
   SM.data.checks = [
-    { k: 'isoge', scene: 'room', w: 2, t: { ja: '「今日中に決めて」「今だけ」と急かされている', jr: '「今日中に決めて」「今だけ」とせかされている', en: 'They push you to decide today' } },
-    { k: 'kami', scene: 'room', w: 3, t: { ja: '契約書や見積もりの控えを、もらえない・見せてくれない', jr: '約束の紙（契約書）を、もらえない・見せてくれない', en: 'They will not give or show you the contract or quote' } },
-    { k: 'shoki', scene: 'room', w: 2, t: { ja: '部屋の初期費用が、家賃の6か月分より多い', en: 'Move-in costs are more than 6 months of rent' } },
-    { k: 'sokujitsu', scene: 'room', w: 2, t: { ja: '「保証人なし・審査なし・身分証なし」で、すぐOKと言われた', en: '"No guarantor, no check, no ID — OK today"' } },
-    { k: 'kari', scene: 'room', w: 2, t: { ja: '契約のために、別の所でお金を借りるよう言われた', jr: 'はらうために、どこかでお金を借りてと言われた', en: 'They told you to borrow money elsewhere to sign' } },
-    { k: 'chigau', scene: 'work', w: 1, t: { ja: '仕事の中身や給料が、聞いていた話とちがう', en: 'The job or pay is different from what you were told' } },
-    { k: 'tenbiki', scene: 'work', w: 2, t: { ja: '給料から、理由のわからないお金が引かれる・寮費がとても高い', en: 'Unclear deductions from pay, or very high dorm fees' } },
-    { k: 'iyaku', scene: 'work', w: 2, t: { ja: 'やめたいと言ったら「違約金」「損害賠償」と言われた', jr: 'やめたいと言ったら「お金をはらえ」と言われた', en: 'They threaten fines when you want to quit' } },
-    { k: 'yami', scene: 'work', w: 4, crime: true, t: { ja: '「受け取るだけ」「運ぶだけ」で高いお金がもらえる仕事にさそわれた', jr: '「受け取るだけ」「運ぶだけ」でたくさんお金がもらえる、とさそわれた', en: 'A job paying a lot "just to pick up or carry" something' } },
-    { k: 'muryo', scene: 'net', w: 3, t: { ja: '「無料」のはずが、あとから「料金をはらって」と画面やメールで言われた', jr: '「無料」だったのに、あとから「お金をはらって」と出てきた', en: 'It said "free", then a screen or email told you to pay' } },
-    { k: 'rmt', scene: 'net', w: 2, t: { ja: 'ゲームのアイテムやアカウントを、知らない人と売り買いしようとしている', jr: 'ゲームのアイテムやアカウントを、知らない人と売り買いしようとしている', en: 'Buying or selling game items or accounts with a stranger' } },
-    { k: 'naisho', scene: 'net', w: 1, minor: true, t: { ja: '家の人や施設の人にないしょで、課金やネットの買い物をした・しようとしている', jr: '家の人や施設の人にないしょで、課金やネットの買い物をした・しようとしている', en: 'Paying in games or shopping online without telling your carers' } },
-    { k: 'mokaru', scene: 'sns', w: 3, t: { ja: '「必ずもうかる」「友だちを誘えばお金が戻る」と言われた', jr: '「ぜったいもうかる」「友だちをさそえばお金がもどる」と言われた', en: '"Guaranteed profit" or "invite friends to earn it back"' } },
-    { k: 'meigi', scene: 'sns', w: 4, crime: true, t: { ja: '自分の名前で、スマホ・口座・カードを作って「貸して」「売って」と言われた', jr: '自分の名前でスマホや口座を作って「かして」「売って」と言われた', en: 'Asked to open a phone, bank account or card and lend or sell it' } },
-    { k: 'sns', scene: 'sns', w: 1, t: { ja: 'SNS・マッチングアプリ・知らない人から来た話だ', jr: 'SNSや、知らない人から来た話だ', en: 'It came from social media, a dating app or a stranger' } }
+    { k: 'voi', scene: 'room', w: 2, t: t('Họ hối bạn "quyết ngay hôm nay", "chỉ còn hôm nay thôi"', 'They push you to decide today') },
+    { k: 'giay', scene: 'room', w: 3, t: t('Không có hợp đồng bằng giấy, hoặc không đưa giấy biên nhận tiền cọc', 'No written contract, or no receipt for the deposit') },
+    { k: 'cocTruoc', scene: 'room', w: 3, t: t('Họ bảo chuyển tiền cọc qua mạng trước khi bạn được xem phòng', 'They want a deposit sent online before you have seen the room') },
+    { k: 'matCoc', scene: 'room', w: 1, t: t('Hợp đồng ghi "trả phòng sớm thì mất hết cọc" mà không ai giải thích', 'The contract says you lose the whole deposit if you leave early, and nobody explained it') },
+    { k: 'vay', scene: 'room', w: 2, t: t('Họ bảo bạn đi vay (app vay, thẻ tín dụng) để trả', 'They told you to borrow (a loan app, a credit card) to pay') },
+    { k: 'khac', scene: 'work', w: 1, t: t('Công việc hay tiền lương khác với lúc đầu họ nói', 'The job or pay is different from what you were told') },
+    { k: 'giuGiay', scene: 'work', w: 3, t: t('Chủ giữ bản chính căn cước, bằng cấp của bạn, hoặc bắt nộp tiền cọc để được nhận việc', 'The employer keeps your original ID or diplomas, or wants a deposit for the job') },
+    { k: 'khongHD', scene: 'work', w: 2, t: t('Làm từ 1 tháng trở lên mà không có hợp đồng lao động bằng văn bản', 'Working a month or more without a written labour contract') },
+    { k: 'phat', scene: 'work', w: 2, t: t('Đi trễ, làm hỏng hay muốn nghỉ thì bị phạt tiền, trừ lương, giữ lương', 'They fine you, cut or hold back your pay when you are late, break something or want to quit') },
+    { k: 'nuocNgoai', scene: 'work', w: 4, t: t('Được mời đi làm nước ngoài "việc nhẹ lương cao", được lo hết vé, không cần ngoại ngữ', 'An "easy job, high pay" abroad, tickets paid, no language needed') },
+    { k: 'chuyenHo', scene: 'work', w: 4, crime: true, t: t('Được trả nhiều tiền "chỉ để nhận hộ", "chuyển hộ" tiền hay hàng', 'Paid a lot "just to receive or pass on" money or parcels') },
+    { k: 'mienPhi', scene: 'net', w: 3, t: t('Lúc đầu nói "miễn phí", sau lại đòi trả tiền hoặc đòi số thẻ', 'It said "free", then asked you to pay or for your card number') },
+    { k: 'otp', scene: 'net', w: 4, t: t('Có người xin mã OTP, mật khẩu, hoặc bảo bạn cài ứng dụng lạ, bấm đường link lạ', 'Someone asks for an OTP or password, or to install an app or tap a link') },
+    { k: 'game', scene: 'net', w: 2, t: t('Mua bán vật phẩm, tài khoản game với người lạ', 'Buying or selling game items or accounts with a stranger') },
+    { k: 'giau', scene: 'net', w: 1, minor: true, t: t('Nạp game hoặc mua hàng trên mạng mà giấu người lớn', 'Paying in games or shopping online without telling your carers') },
+    { k: 'lai', scene: 'sns', w: 3, t: t('"Chắc chắn có lãi", "đầu tư ít lời nhiều", "rủ bạn bè vào được hoa hồng"', '"Guaranteed profit", "small stake, big return" or "invite friends to earn"') },
+    { k: 'taiKhoan', scene: 'sns', w: 4, crime: true, t: t('Được nhờ hoặc trả tiền để mở, cho mượn, bán tài khoản ngân hàng, SIM, ví điện tử mang tên bạn', 'Asked or paid to open, lend or sell a bank account, SIM or e-wallet in your name') },
+    { k: 'congAn', scene: 'sns', w: 4, t: t('Người gọi tự xưng công an, tòa án, bảo bạn giữ bí mật, gọi video "làm việc" hoặc chuyển tiền', 'A caller says they are police or a court, tells you to keep it secret, to join a video "interview" or to send money') },
+    { k: 'nguoiLa', scene: 'sns', w: 1, t: t('Lời mời đến từ mạng xã hội, ứng dụng hẹn hò hay người lạ', 'It came from social media, a dating app or a stranger') }
   ];
 
-  /* junior: true = shown first while body.is-junior; adult: true = hidden while body.is-junior.
-     src = the official page the fact comes from (same pages LEARN-DATA read for the まなぶ lessons). */
+  /* junior: true = shown first for grades 6–9; adult: true = hidden for them.
+     ids = program / hotline ids (data/programs-vn-*.js or data/sos.js); src = the page the fact comes from. */
   SM.data.checkInfo = [
     { junior: true,
-      title: { ja: '18歳までの契約は、取り消せることがある', jr: '18歳までの約束（契約）は、取り消せることがある', en: 'Under 18? Contracts can often be cancelled' },
-      body: { ja: '18歳になるまでは、親や施設の人など（保護者）の同意がない契約は、あとから取り消せることがあります（未成年者取消し）。ただし、おこづかいの範囲の買い物や、年齢をうそをついてした契約などは取り消せないことがあります。', jr: '18歳になるまでは、保護者（親や施設の人など）が「いいよ」と言っていない約束（契約）は、あとから取り消せることがあります。でも、おこづかいで買える物や、年れいをうそをついた約束などは、取り消せないことがあります。', en: 'Until 18, a contract made without your guardian’s consent can often be cancelled. Small purchases within your pocket money, or contracts where you lied about your age, may not be.' },
-      ids: ['shohisha-188'], src: { org: '政府広報オンライン', url: 'https://www.gov-online.go.jp/article/201801/entry-8951.html' } },
-    { title: { ja: 'クーリング・オフ（8日以内なら取り消せることも）', en: 'Cooling-off period' },
-      body: { ja: '訪問販売・電話でのさそい・キャッチセールスなどは、書面を受け取った日から8日間（マルチ商法は20日間）なら、理由なしで取り消せます。お店やネット通販で自分から買ったものは対象外です。', jr: '家に来た人や電話・道でさそわれて買ったものは、紙をもらった日から8日間なら、理由がなくても取り消せます。お店やネットで自分から買ったものは、できません。', en: 'Door-to-door, phone and street sales can be cancelled within 8 days of getting the papers (20 days for multi-level marketing). Things you bought yourself in a shop or online are not covered.' },
-      ids: ['shohisha-188'] },
+      title: t('Dưới 18 tuổi: có giao dịch cần người lớn đồng ý', 'Under 18: some deals need your guardian’s consent'),
+      body: t('Theo Bộ luật Dân sự (Điều 21), dưới 15 tuổi bạn chỉ tự làm được những việc mua bán nhỏ hằng ngày hợp với tuổi. Từ đủ 15 đến dưới 18 tuổi bạn tự làm được nhiều việc hơn, nhưng giao dịch về nhà đất, xe và tài sản phải đăng ký thì cần người đại diện đồng ý. Ai ép bạn ký hay chuyển tiền, hãy nói ngay với người lớn.',
+        'Under the Civil Code (Article 21), under 15 you can only make small everyday purchases that suit your age. From 15 to under 18 you can do more, but deals about land, housing, vehicles and other registered property need your legal representative’s consent. If anyone pushes you to sign or send money, tell an adult now.'),
+      ids: ['vn-111', 'vn-tgpl-1800'], src: SRC.civilMinor },
+    { title: t('Chủ không được giữ giấy tờ hay đòi tiền cọc', 'An employer may not keep your papers or take a deposit'),
+      body: t('Bộ luật Lao động (Điều 17) cấm người sử dụng lao động giữ bản chính giấy tờ tùy thân, văn bằng, chứng chỉ của bạn, bắt bạn nộp tiền hay tài sản để bảo đảm, hoặc bắt làm việc để trừ nợ. Điều 127 cấm phạt tiền, cắt lương thay cho kỷ luật. Làm từ 1 tháng trở lên thì hợp đồng phải bằng văn bản (Điều 14).',
+        'The Labour Code (Article 17) bans employers from keeping your original ID or diplomas, from taking money or property as a guarantee, and from making you work to pay off a debt. Article 127 bans fines and pay cuts as punishment. A job of a month or more needs a written contract (Article 14).'),
+      ids: ['vn-labour-hotline', 'vn-tgpl-1800'], src: SRC.blld },
     { adult: true,
-      title: { ja: '部屋の初期費用の目安', en: 'Typical move-in costs' },
-      body: { ja: '敷金・礼金・仲介手数料・前家賃・保証会社・火災保険をあわせて、家賃の4〜6か月分くらいがよくある金額です。それより高いときは、内わけを紙でもらいましょう。', en: 'Deposit, key money, agent fee, first rent, guarantor company and insurance are usually 4–6 months of rent in total. If it is more, ask for a written breakdown.' },
-      ids: ['ur-chintai', 'mimoto-hosho'] },
+      title: t('Muốn nghỉ việc: báo trước là đủ', 'Quitting a job: give notice'),
+      body: t('Bạn có quyền tự nghỉ, chỉ cần báo trước: ít nhất 3 ngày làm việc nếu hợp đồng dưới 12 tháng, 30 ngày nếu hợp đồng 12–36 tháng, 45 ngày nếu không xác định thời hạn. Không cần báo trước nếu bị trả lương thiếu hay trễ, bị ngược đãi, đánh đập, quấy rối (Điều 35 Bộ luật Lao động). Bị dọa "bồi thường", hãy hỏi trợ giúp pháp lý.',
+        'You may quit on your own with notice: at least 3 working days on a contract under 12 months, 30 days on 12–36 months, 45 days with no end date. No notice is needed if you are not paid in full or on time, or are abused, beaten or harassed (Labour Code, Article 35). If they threaten you with "damages", ask free legal aid.'),
+      ids: ['vn-tgpl-1800', 'vn-labour-hotline'], src: SRC.blld },
+    { title: t('Không cho mượn, bán tài khoản, SIM', 'Never lend or sell an account or SIM'),
+      body: t('Mua, bán, cho thuê, cho mượn tài khoản ngân hàng có thể bị phạt đến 200 triệu đồng (Nghị định 340/2025/NĐ-CP), nặng thì bị xử lý hình sự. Tiền lừa đảo chảy qua tài khoản mang tên bạn thì bạn phải giải trình. Lỡ làm rồi, hãy báo ngân hàng khóa tài khoản và đến công an xã/phường càng sớm càng tốt.',
+        'Buying, selling, renting out or lending a bank account can be fined up to 200 million VND (Decree 340/2025), and serious cases are crimes. If scam money passes through an account in your name, you must explain it. If you already did it, ask the bank to lock the account and go to the local police as soon as you can.'),
+      ids: ['vn-113'], src: SRC.accCase },
+    { title: t('Công an không gọi điện bắt chuyển tiền', 'Police never ask for money by phone'),
+      body: t('Bộ Công an cảnh báo: công an không làm việc qua điện thoại hay gọi video, không bắt giữ bí mật, không yêu cầu chuyển tiền hay thuê phòng khách sạn để "làm việc". Gặp cuộc gọi như vậy, hãy cúp máy và nói với người lớn hoặc gọi 113.',
+        'The Ministry of Public Security warns: police do not deal with you by phone or video call, never ask you to keep it secret, to send money or to check into a hotel "for questioning". Hang up and tell an adult, or call 113.'),
+      ids: ['vn-113', 'vn-111'], src: SRC.scam },
     { adult: true,
-      title: { ja: '仕事をやめるとき', en: 'Quitting a job' },
-      body: { ja: '正社員でも、ふつうは2週間前に伝えればやめられます（民法）。「損害賠償」と言われても、ほとんどはおどしです。ひとりで抱えずに相談しましょう。', en: 'Even full-time workers can usually quit with 2 weeks\' notice (Civil Code). Threats of damages are usually empty. Talk to someone.' },
-      ids: ['rodo-hotline', 'tokyo-rodo-sodan'] },
+      title: t('Tiền cọc thuê phòng', 'Room deposits'),
+      body: t('Tiền cọc theo Điều 328 Bộ luật Dân sự: nếu bạn bỏ không thuê thì mất cọc; nếu chủ nhà không cho thuê như đã hẹn thì phải trả lại cọc và một khoản bằng tiền cọc, trừ khi hai bên thỏa thuận khác. Vì vậy hãy đọc kỹ điều khoản về cọc và giữ giấy biên nhận.',
+        'Under Article 328 of the Civil Code: if you back out, you lose the deposit; if the landlord backs out, they return it plus the same amount again, unless you agreed otherwise. Read the deposit terms and keep the receipt.'),
+      ids: ['vn-tgpl-1800'], src: SRC.deposit },
     { adult: true,
-      title: { ja: '18歳からは「おとな」の契約', en: 'At 18 you sign as an adult' },
-      body: { ja: '18歳になると、親や施設の同意なしで契約できます。そのかわり、サインした契約は取り消しにくくなります。サインの前に、だれか1人に見せてください。', en: 'From 18 you can sign contracts on your own, but they are harder to cancel. Show someone before you sign.' },
-      ids: ['tokyo-shohi-center'] }
+      title: t('"Việc nhẹ lương cao" ở nước ngoài', '"Easy job, high pay" abroad'),
+      body: t('Bộ Ngoại giao cảnh báo nhiều người bị lừa sang nước ngoài làm "việc nhẹ lương cao" rồi bị ép làm việc cho các nhóm lừa đảo. Đi làm nước ngoài hợp pháp phải qua doanh nghiệp được cấp phép và có hợp đồng rõ ràng. Nếu ai đó lo hết vé và hối bạn đi ngay, đó là dấu hiệu nguy hiểm.',
+        'The Ministry of Foreign Affairs warns that many people are tricked abroad by "easy job, high pay" offers and forced to work for scam gangs. Legal work abroad goes through a licensed company with a clear contract. Someone who pays all your tickets and rushes you is a danger sign.'),
+      ids: ['vn-111'], src: SRC.abroadWarn }
   ];
 
-  /* ===================================================================== money simulator: ひとり暮らし
-   * v8 (SPEC-v8 workstream 5): one preset per Kanto prefecture (東京 is split into 23区 / 多摩). Every number in a
-   * preset comes from an official table (fetched and read 2026-10-31) and is rounded to the nearest 1,000円 for the
-   * sliders; `stat` keeps the exact published figure. The reader edits them; they are a starting point.
+  /* ===================================================================== money calculator: living alone
+   * Presets = the four minimum-wage regions (vùng I–IV) of Nghị định 293/2025/NĐ-CP (from 2026-01-01; the region is
+   * set by where the EMPLOYER operates, by commune/ward). Vietnam has no official statistic of rents for one person
+   * by city, so every cost line starts at 0 and the person types their own, except food:
    *
-   * 家賃 (rent) — 総務省統計局 令和5年住宅・土地統計調査 住宅及び世帯に関する基本集計, 第112-1表
-   *   「居住室の畳数(6区分)、住宅の所有の関係(5区分)別住宅の１か月当たり家賃(19区分)別借家(専用住宅)数、住宅の１か月当たり家賃
-   *    及び１か月当たり共益費・管理費－全国、都道府県、21大都市」 (e-Stat statInfId=000040210045, Excel, sheet e112_1)
-   *   Row 住宅の種類「13_民営借家」× 居住室の畳数「2_6.0～11.9畳」(ワンルーム〜1DK相当), column 住宅の家賃の平均「2_家賃０円を含まない」:
-   *     13100_特別区部 76,586円 · 14000_神奈川県 60,890円 · 11000_埼玉県 54,065円 · 12000_千葉県 54,713円
-   *     08000_茨城県 42,015円 · 09000_栃木県 41,558円 · 10000_群馬県 41,657円 · (13000_東京都 72,835円, 00000_全国 54,881円)
-   *   多摩 (東京都の区部以外) is not a row of the table; it is computed from the same two rows:
-   *     (東京都 n×avg − 特別区部 n×avg) ÷ (n差), n = 借家数 − 0円 − 不詳 of that row
-   *     = (1,312,600×72,835 − 1,053,400×76,586) ÷ 259,200 = 57,591円
-   *   共益費・管理費 are not in these figures (the row hint says to add them).
-   * 食費・光熱費・通信・交通・そのほか・遊び — 総務省統計局 家計調査 家計収支編 2025年 単身世帯 詳細結果表 第2表
-   *   「男女，年齢階級別１世帯当たり１か月間の収入と支出」 (e-Stat statInfId=000040409816), column 単身世帯34歳以下 (全国):
-   *     食料 41,992 · 光熱・水道 8,291 · 通信 6,400 · 交通 7,817 (自動車等関係費 6,424 は含めない)
-   *     家具・家事用品 5,895 ＋ 被服及び履物 6,013 ＋ 保健医療 6,735 ＝ 18,643 (→ そのほか)
-   *     教養娯楽 24,242 ＋ 交際費 12,274 ＝ 36,516 (→ 遊び・つきあい)
-   *   These are national figures for one-person households aged 34 or under: the survey has no prefecture split for
-   *   単身世帯, so they are the same in every preset (the source line under the calculator says so).
-   * 最低賃金 (jr mode, 時給) — 厚生労働省「令和8年度地域別最低賃金の全国一覧」
-   *   https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/ (PDF 001753404.pdf), see minWage.
-   * Estimates that are NOT statistics (labelled 例 in the UI): defaults.income 150,000 (手取り), ins 0 (免除・会社の保険).
-   * data/learn.js learnCalc.budget reads presets + expenses: keep the keys (ku23 stays the lesson's example). */
+   * income (example) = the region's monthly minimum wage minus the worker's 10.5% insurance (BHXH 8% + BHYT 1.5% +
+   *   BHTN 1%, Luật BHXH 2024 / Luật Việc làm), rounded down to 1,000 VND. Not a statistic: a floor for full-time work.
+   *     I 5,310,000 → 4,752,000 · II 4,730,000 → 4,233,000 · III 4,140,000 → 3,705,000 · IV 3,700,000 → 3,311,000
+   * food = 1,400,000 VND — Cục Thống kê (NSO), Khảo sát mức sống dân cư 2024: spending on food and drink "gần 1,4 triệu
+   *   đồng" per person per month (national; NSO gives no split by region). Average spending was about 3.0 million
+   *   (urban 3.8, rural 2.5) per person per month — shown in the note, not used as a preset.
+   *   https://nso.gov.vn/tin-tuc-thong-ke/2025/05/thong-cao-bao-chi-ket-qua-khao-sat-muc-song-dan-cu-nam-2024/
+   * regionsByPref: which regions occur in each of the 34 provinces (Phụ lục of Nghị định 293/2025, by commune).
+   *   The view starts on the highest region of the person's province; the person can switch.
+   * data/learn.js learnCalc.budget reads presets + expenses: keep the keys. */
   SM.data.sim = {
     sources: {
-      rent: { org: { ja: '総務省統計局', en: 'Statistics Bureau of Japan' }, name: { ja: '住宅・土地統計調査', en: 'Housing and Land Survey' }, year: 2023,
-        table: '第112-1表（住宅及び世帯に関する基本集計）', url: 'https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040210045&fileKind=0',
-        basis: { ja: '民営借家・居住室6〜12畳の1か月当たり家賃の平均（家賃0円を除く）', jr: '民間のアパート（6〜12畳）の家賃のへいきん', en: 'average monthly rent of private rentals with 6–12 tatami of living space (excluding ¥0 rents)' } },
-      living: { org: { ja: '総務省統計局', en: 'Statistics Bureau of Japan' }, name: { ja: '家計調査', en: 'Family Income and Expenditure Survey' }, year: 2025,
-        table: '家計収支編 単身世帯 第2表', url: 'https://www.e-stat.go.jp/stat-search/file-download?statInfId=000040409816&fileKind=0',
-        basis: { ja: '単身世帯・34歳以下の全国平均', jr: 'ひとり暮らしの34歳以下の人の全国へいきん', en: 'national average for one-person households aged 34 or under' } },
-      wage: { org: { ja: '厚生労働省', en: 'Ministry of Health, Labour and Welfare' }, name: { ja: '令和8年度 地域別最低賃金の全国一覧', en: 'Regional minimum wages, FY2026' }, year: 2026,
-        url: 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/minimumichiran/', checked: '2026-10-31' }
+      wage: { org: t('Chính phủ', 'Government of Viet Nam'), name: t('Nghị định 293/2025/NĐ-CP về lương tối thiểu', 'Decree 293/2025 on minimum wages'), year: 2026,
+        url: 'https://static3.luatvietnam.vn/uploaded/others/2025/11/11/nghi_dinh-293-2025-nd-cp_1111074354.pdf', checked: CHECKED,
+        basis: t('lương tối thiểu tháng của vùng, trừ 10,5% bảo hiểm bắt buộc người lao động đóng', 'the region’s monthly minimum wage minus the worker’s 10.5% compulsory insurance') },
+      living: { org: t('Cục Thống kê', 'National Statistics Office'), name: t('Khảo sát mức sống dân cư', 'Household Living Standards Survey'), year: 2024,
+        url: 'https://nso.gov.vn/tin-tuc-thong-ke/2025/05/thong-cao-bao-chi-ket-qua-khao-sat-muc-song-dan-cu-nam-2024/', checked: CHECKED,
+        basis: t('chi cho ăn uống bình quân 1 người 1 tháng, cả nước: gần 1,4 triệu đồng', 'average spending on food and drink per person per month, whole country: about 1.4 million VND') }
     },
-    /* 厚生労働省 令和8年度地域別最低賃金 全国一覧 (改定額【円】・発効日; prev = 改定前の額). All seven are in force on 2026-10-31. */
+    /* Nghị định 293/2025/NĐ-CP, Điều 3 (VND). month = per month, hour = per hour. */
     minWage: {
-      '08': { yen: 1136, from: '2026-10-18', prev: 1074 },
-      '09': { yen: 1125, from: '2026-10-01', prev: 1068 },
-      '10': { yen: 1120, from: '2026-10-03', prev: 1063 },
-      '11': { yen: 1196, from: '2026-10-01', prev: 1141 },
-      '12': { yen: 1195, from: '2026-10-01', prev: 1140 },
-      '13': { yen: 1280, from: '2026-10-01', prev: 1226 },
-      '14': { yen: 1279, from: '2026-10-01', prev: 1225 }
+      I: { month: 5310000, hour: 25500, from: '2026-01-01' },
+      II: { month: 4730000, hour: 22700, from: '2026-01-01' },
+      III: { month: 4140000, hour: 20000, from: '2026-01-01' },
+      IV: { month: 3700000, hour: 17800, from: '2026-01-01' }
     },
-    /* pref = the prefecture the preset stands for (answers.area → SM.matchUtil.prefOf); Tokyo wards (131xx) → ku23, other Tokyo codes → tama.
-       stat.rent = the exact published rent (2023); the other lines are the same national figures in every preset (see above). */
+    regionsByPref: {
+      '01': ['I', 'II'], '79': ['I', 'II', 'III'], '31': ['I', 'II', 'III'], '22': ['I', 'II', 'III', 'IV'], '75': ['I', 'II', 'III', 'IV'], '80': ['I', 'II', 'III', 'IV'],
+      '15': ['II', 'III', 'IV'], '19': ['II', 'III', 'IV'], '24': ['II', 'III', 'IV'], '25': ['II', 'III', 'IV'], '33': ['II', 'III', 'IV'], '37': ['II', 'III', 'IV'],
+      '38': ['II', 'III', 'IV'], '40': ['II', 'III', 'IV'], '44': ['II', 'III', 'IV'], '46': ['II', 'III', 'IV'], '48': ['II', 'III', 'IV'], '56': ['II', 'III', 'IV'],
+      '68': ['II', 'III', 'IV'], '82': ['II', 'III', 'IV'], '86': ['II', 'III', 'IV'], '91': ['II', 'III', 'IV'], '92': ['II', 'III', 'IV'], '96': ['II', 'III', 'IV'],
+      '04': ['III', 'IV'], '08': ['III', 'IV'], '11': ['III', 'IV'], '12': ['III', 'IV'], '14': ['III', 'IV'], '20': ['III', 'IV'], '42': ['III', 'IV'],
+      '51': ['III', 'IV'], '52': ['III', 'IV'], '66': ['III', 'IV']
+    },
     presets: {
-      ku23:     { pref: '13', tokyo: 'ku',   label: { ja: '東京23区', en: 'Tokyo 23 wards' },  rent: 77000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 76586 } },
-      tama:     { pref: '13', tokyo: 'tama', label: { ja: '東京・多摩', en: 'Tokyo (Tama)' },   rent: 58000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 57591, derived: true } },
-      kanagawa: { pref: '14', label: { ja: '神奈川県', en: 'Kanagawa' }, rent: 61000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 60890 } },
-      saitama:  { pref: '11', label: { ja: '埼玉県', en: 'Saitama' },    rent: 54000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 54065 } },
-      chiba:    { pref: '12', label: { ja: '千葉県', en: 'Chiba' },      rent: 55000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 54713 } },
-      ibaraki:  { pref: '08', label: { ja: '茨城県', en: 'Ibaraki' },    rent: 42000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 42015 } },
-      tochigi:  { pref: '09', label: { ja: '栃木県', en: 'Tochigi' },    rent: 42000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 41558 } },
-      gunma:    { pref: '10', label: { ja: '群馬県', en: 'Gunma' },      rent: 42000, food: 42000, util: 8000, phone: 6000, trans: 8000, ins: 0, other: 19000, fun: 37000, stat: { rent: 41657 } }
+      r1: { region: 'I', label: t('Vùng I', 'Region I'), income: 4752000, rent: 0, food: 1400000, util: 0, phone: 0, trans: 0, ins: 0, other: 0, fun: 0, stat: { minWage: 5310000 } },
+      r2: { region: 'II', label: t('Vùng II', 'Region II'), income: 4233000, rent: 0, food: 1400000, util: 0, phone: 0, trans: 0, ins: 0, other: 0, fun: 0, stat: { minWage: 4730000 } },
+      r3: { region: 'III', label: t('Vùng III', 'Region III'), income: 3705000, rent: 0, food: 1400000, util: 0, phone: 0, trans: 0, ins: 0, other: 0, fun: 0, stat: { minWage: 4140000 } },
+      r4: { region: 'IV', label: t('Vùng IV', 'Region IV'), income: 3311000, rent: 0, food: 1400000, util: 0, phone: 0, trans: 0, ins: 0, other: 0, fun: 0, stat: { minWage: 3700000 } }
     },
-    defaultPreset: 'ku23',   // when the person has no area (the view picks by answers.area first)
-    defaults: { income: 150000, scholarship: 0, shien: false, yachin: false },
+    defaultPreset: 'r1',   // when the person has no area (the view picks by answers.area first)
+    defaults: { scholarship: 0 },
     expenses: [
-      { k: 'rent', label: { ja: '家賃', en: 'Rent' }, hint: { ja: '共益費・管理費は別に足す。寮なら寮費', jr: '管理費があれば足す。寮なら寮費', en: 'Add any building fees; dorm fee if in a dorm' }, max: 150000, tone: 'housing', src: 'rent' },
-      { k: 'food', label: { ja: '食費', en: 'Food' }, max: 80000, tone: 'money', src: 'living' },
-      { k: 'util', label: { ja: '電気・ガス・水道', en: 'Utilities' }, short: { ja: '光熱費', en: 'Utilities' }, max: 40000, tone: 'work', src: 'living' },
-      { k: 'phone', label: { ja: 'スマホ・ネット', en: 'Phone & internet' }, short: { ja: '通信', en: 'Phone' }, max: 20000, tone: 'education', src: 'living' },
-      { k: 'trans', label: { ja: '交通', en: 'Transport' }, hint: { ja: '電車・バス。車は別', jr: '電車・バス。車は別', en: 'Train and bus; a car is extra' }, max: 40000, tone: 'procedures', src: 'living' },
-      { k: 'ins', label: { ja: '保険・年金', en: 'Insurance & pension' }, short: { ja: '保険・年金', en: 'Insurance' }, hint: { ja: '国保＋年金。免除なら0に近い', en: 'Health + pension; ~0 if exempt' }, max: 40000, tone: 'consult' },
-      { k: 'other', label: { ja: 'そのほか', en: 'Other' }, hint: { ja: '日用品・服・病院など', jr: '日用品・服・病院など', en: 'Goods, clothes, doctor' }, max: 80000, tone: 'neutral', src: 'living' },
-      { k: 'fun', label: { ja: '遊び・つきあい', en: 'Fun & friends' }, hint: { ja: '趣味・友だち・推し活など。へらしやすい', jr: '趣味・友だち・推し活など。へらしやすい', en: 'Hobbies, going out, fandom — the easiest to trim' }, max: 80000, tone: 'neutral', src: 'living' }
+      { k: 'rent', label: t('Tiền thuê phòng', 'Rent'), hint: t('Hỏi chủ nhà xem điện nước có tính riêng không', 'Ask whether electricity and water are extra'), max: 15000000, step: 50000, tone: 'housing' },
+      { k: 'food', label: t('Ăn uống', 'Food'), max: 6000000, step: 50000, tone: 'money', src: 'living' },
+      { k: 'util', label: t('Điện, nước', 'Electricity & water'), short: t('Điện, nước', 'Utilities'), hint: t('Phòng trọ thường tính giá điện do chủ nhà đặt', 'Rooms often charge a landlord’s own power price'), max: 3000000, step: 50000, tone: 'work' },
+      { k: 'phone', label: t('Điện thoại, mạng', 'Phone & internet'), short: t('Điện thoại', 'Phone'), max: 1000000, step: 10000, tone: 'education' },
+      { k: 'trans', label: t('Đi lại', 'Transport'), hint: t('Xăng xe máy, xe buýt, gửi xe', 'Motorbike fuel, bus, parking'), max: 3000000, step: 50000, tone: 'procedures' },
+      { k: 'ins', label: t('Bảo hiểm y tế tự mua', 'Health insurance (if you buy it)'), short: t('Bảo hiểm', 'Insurance'), hint: t('Đi làm có hợp đồng thì công ty đã trừ trong lương', 'With a job contract it is already taken from your pay'), max: 1000000, step: 10000, tone: 'consult' },
+      { k: 'other', label: t('Khác', 'Other'), hint: t('Đồ dùng, quần áo, thuốc men', 'Goods, clothes, medicine'), max: 5000000, step: 50000, tone: 'neutral' },
+      { k: 'fun', label: t('Giải trí, bạn bè', 'Fun & friends'), hint: t('Cà phê, đi chơi, game. Dễ cắt giảm nhất', 'Coffee, going out, games — the easiest to trim'), max: 5000000, step: 50000, tone: 'neutral' }
     ],
     incomes: [
-      { k: 'income', label: { ja: '給料・バイト代（手取り）', en: 'Take-home pay' }, hint: { ja: '税金などを引いたあと。15万円は例', jr: '税金などを引いたあと。15万円はれい', en: 'After tax. ¥150,000 is an example' }, max: 400000, lesson: 'tedori' },
-      { k: 'scholarship', label: { ja: '奨学金・仕送りなど', en: 'Scholarship / other support' }, max: 200000 }
+      { k: 'income', label: t('Lương, tiền làm thêm (thực nhận)', 'Take-home pay'), hint: t('Sau khi trừ bảo hiểm. Số có sẵn là lương tối thiểu vùng trừ 10,5%', 'After insurance. The example is the regional minimum wage minus 10.5%'), max: 40000000, step: 50000, lesson: 'phieu-luong-bao-hiem' },
+      { k: 'scholarship', label: t('Học bổng, trợ cấp, người thân gửi', 'Scholarship, allowance, family support'), max: 10000000, step: 50000 }
     ],
-    /* optional support from 自立支援資金貸付 (see program jiritsu-shikin: 生活費 月5万円 for students, 家賃 up to a local cap) */
-    shienAmount: 50000,
-    shienId: 'jiritsu-shikin',
-    lessons: ['seikatsuhi', 'tedori', 'komattara'],
-    note: { ja: '家賃と生活費は国の統計の平均（千円単位に丸めています）。給料・保険・年金は例。自分の数字に変えてください。', jr: '家賃と生活費は国の統計のへいきん。給料・保険・年金はれい。自分の数字に変えてね。', en: 'Rent and living costs are official averages (rounded to ¥1,000). Pay, insurance and pension are examples. Change them to your own.' }
+    lessons: ['ngan-sach-thang', 'phieu-luong-bao-hiem', 'thue-phong-dat-coc'],
+    note: t('Thu nhập có sẵn là ví dụ tính từ lương tối thiểu vùng. Ăn uống là số trung bình cả nước của Cục Thống kê (năm 2024, bình quân một người chi tiêu khoảng 3 triệu đồng/tháng: thành thị 3,8 triệu, nông thôn 2,5 triệu). Việt Nam chưa có thống kê chính thức về tiền thuê phòng của người ở một mình, nên các dòng khác để 0: hãy nhập số của bạn.',
+      'The example income comes from the regional minimum wage. Food is the national average from the National Statistics Office (in 2024 one person spent about 3 million VND a month on average: 3.8 million in towns, 2.5 million in the countryside). There is no official statistic on rent for people living alone, so the other lines start at 0: type your own.')
   };
 
-  /* ===================================================================== money simulator: おこづかい・バイト
-   * For 中学生 and 高校生. Example numbers only (not statistics) — the reader changes them.
-   * Facts used: 中学生は原則アルバイトできない（労働基準法・年少者）; the 最低賃金 of the person's prefecture from SM.data.sim.minWage
-   * (厚生労働省 令和8年度地域別最低賃金; 東京都 1,280円 from 2026-10-01 — the same figure as the まなぶ lesson jr-baito-zeikin /
-   * SM.data.learnFacts.minWageTokyo). `wage` below is the Tokyo fallback plus the example hours. */
+  /* ===================================================================== money calculator: pocket money & part-time pay
+   * Grades 6–12. Example numbers only (not statistics) — the reader changes them.
+   * Facts used (Bộ luật Lao động 2019): under 15 — only light work from a set list, with a written contract signed
+   * also by the legal representative, max 4 h/day and 20 h/week, no overtime or night work (Điều 145–146); 15 to
+   * under 18 — max 8 h/day and 40 h/week (Điều 146). Hourly minimum wage by region: SM.data.sim.minWage. */
   SM.data.simJr = {
     presets: {
-      jhs: { label: { ja: '中学生', en: 'Junior high' }, allowance: 2000, gift: 2000, baito: 0, snack: 1500, phone: 0, trans: 0, fun: 1000, school: 500, game: 500 },
-      hs: { label: { ja: '高校生（バイトあり）', jr: '高校生（バイトあり）', en: 'High school (part-time job)' }, allowance: 3000, gift: 1500, baito: 40000, snack: 6000, phone: 3000, trans: 3000, fun: 8000, school: 2000, game: 2000 }
+      thcs: { label: t('Lớp 6–9', 'Grades 6–9'), allowance: 200000, gift: 100000, baito: 0, snack: 150000, phone: 0, trans: 0, fun: 50000, school: 50000, game: 0 },
+      thpt: { label: t('Lớp 10–12, có làm thêm', 'Grades 10–12, part-time job'), allowance: 300000, gift: 100000, baito: 800000, snack: 400000, phone: 100000, trans: 200000, fun: 300000, school: 150000, game: 100000 }
     },
-    defaultPreset: 'jhs',
+    defaultPreset: 'thcs',
     defaults: {},
     incomes: [
-      { k: 'allowance', label: { ja: 'おこづかい', en: 'Allowance' }, max: 20000, step: 500 },
-      { k: 'gift', label: { ja: 'お年玉・お祝い（1か月分）', jr: 'お年玉・お祝い（1か月分）', en: 'Gifts (per month)' }, hint: { ja: '1年分を12で割った額', jr: '1年分を12でわった額', en: 'A year’s total ÷ 12' }, max: 20000, step: 500 },
-      { k: 'baito', label: { ja: 'バイト代（高校生から）', en: 'Part-time pay (from high school)' }, hint: { ja: '中学生は、ふつうアルバイトできません', jr: '中学生は、ふつうバイトできません', en: 'Junior high: usually not allowed' }, max: 150000, step: 1000, wageCalc: true }
+      { k: 'allowance', label: t('Tiền tiêu vặt', 'Pocket money'), max: 2000000, step: 10000 },
+      { k: 'gift', label: t('Tiền lì xì, quà (chia theo tháng)', 'Lucky money & gifts (per month)'), hint: t('Tổng cả năm chia cho 12', 'A year’s total ÷ 12'), max: 2000000, step: 10000 },
+      { k: 'baito', label: t('Tiền làm thêm', 'Part-time pay'), hint: t('Dưới 15 tuổi chỉ được làm việc nhẹ, tối đa 4 giờ/ngày', 'Under 15: only light work, 4 hours a day at most'), max: 5000000, step: 10000, wageCalc: true }
     ],
     expenses: [
-      { k: 'snack', label: { ja: '食べもの・おやつ', en: 'Snacks & food' }, short: { ja: '食べもの', en: 'Food' }, max: 30000, step: 500 },
-      { k: 'phone', label: { ja: 'スマホ代（自分ではらう分）', jr: 'スマホ代（自分ではらう分）', en: 'Phone (your share)' }, short: { ja: 'スマホ代', en: 'Phone' }, max: 15000, step: 500 },
-      { k: 'trans', label: { ja: '電車・バス', en: 'Train & bus' }, max: 20000, step: 500 },
-      { k: 'fun', label: { ja: '服・遊び', en: 'Clothes & fun' }, max: 40000, step: 500 },
-      { k: 'school', label: { ja: '本・学用品', en: 'Books & school things' }, max: 15000, step: 500 },
-      { k: 'game', label: { ja: 'ゲーム・課金', en: 'Games & in-app' }, max: 20000, step: 500 }
+      { k: 'snack', label: t('Ăn vặt, ăn sáng', 'Snacks & breakfast'), short: t('Ăn uống', 'Food'), max: 3000000, step: 10000 },
+      { k: 'phone', label: t('Tiền điện thoại (phần bạn tự trả)', 'Phone (your share)'), short: t('Điện thoại', 'Phone'), max: 500000, step: 10000 },
+      { k: 'trans', label: t('Đi lại', 'Getting around'), max: 1000000, step: 10000 },
+      { k: 'fun', label: t('Quần áo, đi chơi', 'Clothes & fun'), max: 2000000, step: 10000 },
+      { k: 'school', label: t('Sách vở, đồ dùng học tập', 'Books & school things'), short: t('Học tập', 'School'), max: 1000000, step: 10000 },
+      { k: 'game', label: t('Nạp game, mua trong app', 'Games & in-app'), short: t('Game', 'Games'), max: 1000000, step: 10000 }
     ],
-    wage: { yen: 1280, from: '2026-10-01', pref: '13', hours: 4, days: 8 },   // 東京都の最低賃金（厚生労働省）; per prefecture: SM.data.sim.minWage
-    goal: 30000,
-    lessons: ['jr-baito-zeikin', 'jr-koko-okane', 'kyufu-kashitsuke'],
-    programs: ['koko-kyufukin', 'tokyo-juken-challenge'],
-    note: { ja: '数字は「例」です。自分の数字に変えて使ってください。', jr: '数字は「れい」です。自分の数字に変えてね。', en: 'These are example numbers. Change them to your own.' }
+    // example hours for the wage box; the hourly amount comes from SM.data.sim.minWage[region].hour
+    wage: { region: 'I', hours: 4, days: 8 },
+    goal: 1000000,
+    lessons: ['duoi-18-di-lam', 'nap-game', 'tiet-kiem-lai-suat'],
+    programs: ['vn-mien-hoc-phi'],
+    note: t('Các số là ví dụ. Hãy đổi thành số của bạn. Dưới 15 tuổi chỉ được làm việc nhẹ, có hợp đồng ký cùng người đại diện, tối đa 4 giờ/ngày, 20 giờ/tuần; từ 15 đến dưới 18 tuổi tối đa 8 giờ/ngày, 40 giờ/tuần (Bộ luật Lao động, Điều 145–146).',
+      'These are example numbers. Change them to your own. Under 15: light work only, with a contract also signed by your legal representative, 4 hours a day and 20 a week at most; from 15 to under 18: 8 hours a day and 40 a week at most (Labour Code, Articles 145–146).')
   };
-  /* keep the Tokyo wage in step with the まなぶ facts when they are loaded later (both must say the same number) */
-  try {
-    var mw = SM.data.learnFacts && SM.data.learnFacts.minWageTokyo;
-    if (mw && mw.yen) {
-      SM.data.simJr.wage.yen = mw.yen; SM.data.simJr.wage.from = mw.from || SM.data.simJr.wage.from;
-      SM.data.sim.minWage['13'] = { yen: mw.yen, from: mw.from || SM.data.sim.minWage['13'].from, prev: mw.prev || SM.data.sim.minWage['13'].prev };
-    }
-  } catch (e) { /* ignore */ }
 })();

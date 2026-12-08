@@ -1,10 +1,10 @@
-/* 巣立ちマップ v10 — launch.js (LAUNCH). Classic script, loaded last (after boot.js).
-   SPEC-v10 Opening, MOTION-SPEC §2. Reads window.__lx from the head gate in index.html.
+/* Bản đồ Rời Tổ (Vietnam edition of 巣立ちマップ v10) — launch.js (LAUNCH). Classic script, loaded last (after boot.js).
+   SPEC-v10 Opening, SPEC-vn §4, MOTION-SPEC §2. Reads window.__lx from the head gate in index.html.
 
    1. html.lx-full — the hand-off. The opening already runs on the inline CSS in index.html from frame 1 ("the route
-      turns into the logo": the 巣 box stamps, the line draws, six stations 住金学働手話 rise, a train runs along the
-      line and each station sinks as 立ちマップ rises in its place, the step pops and the train rides off; ≈1.9s, or
-      ×0.6 for the 急行 version, html.lx-x, L.k). This script:
+      turns into the logo": the nest box stamps, the line draws, six category-word stations rise, a train runs along
+      the line and each station sinks as the letters of Rời Tổ (en: the words of Leaving the Nest) rise in their place,
+      the step pops and the train rides off; ≈1.9s, or ×0.6 for the express version, html.lx-x, L.k). This script:
         - holds the view's entrance (SM.motion.hold) while the splash is up,
         - waits for H = max(intro end 1900ms × k, first render, the web fonts if they are in by then); on a slow network
           the splash holds with a train looping along the line (CSS) until the app is ready,
@@ -180,10 +180,10 @@
       L.done = true;
       emit('sm:launched', { mode: 'short' });
     };
-    // the brand line's step has popped (≈760ms; English has no step: the bar's line has drawn, ≈460ms). What is left
-    // is exactly the static bar, so dropping the class changes no pixel.
+    // the brand line's step has popped (≈760ms; both languages have the line and its step). What is left is exactly
+    // the static bar, so dropping the class changes no pixel.
     if (bar) bar.addEventListener('animationend', function (e) {
-      if (e.animationName === 'lx-s-pop' || (e.animationName === 'lx-draw' && e.target === bar && de.classList.contains('lx-en'))) setTimeout(tidy, 20);
+      if (e.animationName === 'lx-s-pop') setTimeout(tidy, 20);
     });
     setTimeout(tidy, 1600);
   }
@@ -284,17 +284,12 @@
   // home.js listens: an entrance that was set up for the full opening switches to the short one
   L.onskip = function () { emit('sm:lxskip'); schedule(false); };
 
-  // web fonts: the first view should paint in Plex / BIZ, but never wait past FONT_DEADLINE
+  // fonts (self-hosted): the first view should paint in Be Vietnam Pro / Noto Sans, but never wait past FONT_DEADLINE
   function fontGate() {
-    var link = d.getElementById('sm-fonts');
     function ok() { if (!fontsOk) { fontsOk = true; schedule(false); } }
-    if (!link || !d.fonts || !d.fonts.ready || L.fontsCss === -1) { ok(); return; }
-    function settle() {
-      // two frames: the rendered view has asked for the faces it uses, so fonts.ready now waits for them
-      raf(function () { raf(function () { d.fonts.ready.then(ok, ok); }); });
-    }
-    if (L.fontsCss === 1) settle();
-    else { link.addEventListener('load', settle); link.addEventListener('error', ok); }
+    if (!d.fonts || !d.fonts.ready) { ok(); return; }
+    // two frames: the rendered view has asked for the faces it uses, so fonts.ready now waits for them
+    raf(function () { raf(function () { d.fonts.ready.then(ok, ok); }); });
   }
 
   whenReady(function () { ready = true; fontGate(); schedule(true); });
@@ -307,12 +302,14 @@
     var paper = root.querySelector('.lx-paper'), cap = root.querySelector('.lx-cap');
     var runner = root.querySelector('.lx-run'), train = root.querySelector('.lx-train');
     var step = root.querySelector('.lx-step'), stub = root.querySelector('.lx-l3');
-    var line = lock && lock.querySelector('.lx-ll'), head = lock && lock.querySelector('.lx-l0'), word = lock && lock.querySelector('.lx-clip');
     var appbar = d.querySelector('.appbar'), brand = appbar && appbar.querySelector('.brand');
     var tBox = brand && (brand.querySelector('.lg-box') || brand.querySelector('svg'));
     var tabbar = d.querySelector('.tabbar');
-    var en = de.classList.contains('lx-en') || !!(brand && brand.querySelector('.logo-lockup.is-en'));
-    var capIn = cap && cap.querySelector(en ? '.lx-cap-en' : '.lx-cap-ja');
+    // the splash shows the language the head gate saw (html.lx-en); the bar may have been repainted since
+    var en = de.classList.contains('lx-en');
+    var lg = en ? '.lx-en' : '.lx-vi';
+    var line = lock && lock.querySelector('.lx-ll' + lg), head = lock && lock.querySelector('.lx-l0'), word = lock && lock.querySelector('.lx-clip' + lg);
+    var capIn = cap && cap.querySelector(en ? '.lx-cap-en' : '.lx-cap-vi');
     var kick = d.querySelector('#view .h-kicker .h-ln-i');
     var rs;
     try { rs = getComputedStyle(root); } catch (e) { rs = null; }
@@ -376,14 +373,16 @@
     var s = tb.height / side, dx = tb.left - la.left, dy = tb.top - la.top;
     L.geom = { from: [la.left, la.top, side], to: [tb.left, tb.top, tb.height], line: [lineY, ab.bottom], wide: wide, k: K, cap: flip };
     /* the flight is split by axis: it shrinks toward its top-left (and moves across) a little ahead of its rise, so
-       its far end clears すぐ閉じる on the way up */
+       its far end clears Thoát nhanh on the way up */
     run(lock, [{ translate: '0 0' }, { translate: '0 ' + dy + 'px' }], { duration: dur, easing: EASE_Y, fill: 'forwards' });
     run(lock, [{ transform: 'none' }, { transform: 'translateX(' + dx + 'px) scale(' + s + ')' }],
       { duration: dur, easing: EASE_X, fill: 'forwards' });
-    /* the logo's own green line (under 立ちマップ, ending in the step) flies with the lockup (HTML layers, composited)
+    /* the logo's own green line (under the word, ending in the step) flies with the lockup (HTML layers, composited)
        and lands on the bar's brand line (base.css .brand::after), which takes over in the landing frame. The run under
-       the box lets go. English and bars without the line: it all lets go. */
-    if (line && hasBarLine && !en) {
+       the box lets go. A bar without the line (or a bar painted in the other language): it all lets go. */
+    var barLang = brand && brand.querySelector('.logo-lockup.is-en') ? 'en' : 'vi';
+    var same = barLang === (en ? 'en' : 'vi');
+    if (line && hasBarLine && same) {
       var uEnd = tb.height / 20;                        // px per lockup unit once docked
       // the bar's brand line: 2px tall, 2px under the box → its centre at 20u + 3px; the lockup's centre is at 22u
       var gapU = 3 / uEnd - 2, thick = Math.max(0.5, Math.min(1.2, 1 / uEnd));
@@ -393,8 +392,8 @@
         { duration: dur, easing: EASE, fill: 'forwards' });
       run(head, [{ opacity: 1 }, { opacity: 0 }], { duration: 160, easing: 'linear', fill: 'forwards' });
     }
-    if (en) {
-      // English: only the box travels. The JP wordmark fades; "Sudachi Map" fades in, in place.
+    if (!same) {
+      // the language changed while the splash was up: only the box travels; the old word fades, the bar's fades in
       run(word, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear', fill: 'forwards' });
       var tWord = brand.querySelector('.lg-word'), tBoxEl = brand.querySelector('.lg-box');
       run(brand, [{ opacity: 1 }, { opacity: 1 }], { duration: 10000, fill: 'forwards' }, true);

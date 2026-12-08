@@ -1,8 +1,15 @@
-# 巣立ちマップ (Sudachi Map)
+# Bản đồ Rời Tổ — Leaving the Nest Map (Vietnam edition)
 
-Economix JP の静的ウェブアプリ。児童養護施設・里親家庭から巣立つ若者と中学生が、使える支援を探し、地図で見て、計画し、お金のきほんを学べます。
+A static web app by Economix JP (a financial-education group run by high-school students in Tokyo) for young
+people in Vietnam who live in, or are leaving, children's homes, social protection centres and foster families.
+It helps them find support they can use, see it on a map, turn it into a to-do list, and learn money basics.
+Vietnamese first, with English.
 
-- ビルド不要の静的サイト（`index.html` を開くだけで動きます）
-- ログインなし、データ送信なし（入力は端末の中だけ）
-- 地図データ：地理院ベクトルタイルを加工して作成、国土数値情報
-- 地図ライブラリ：MapLibre GL JS（BSD-3-Clause, `js/vendor/maplibre-gl.LICENSE.txt`）
+- No build step needed: open `index.html` through any static server (`python3 -m http.server`).
+  `python3 tools/build.py` writes an optional bundled copy to `dist/`.
+- No login, no tracking, no ads. Nothing you type is sent anywhere; answers stay on the device.
+- Fonts are self-hosted: Be Vietnam Pro and Noto Sans (SIL Open Font License, `assets/fonts/OFL-*.txt`).
+- Map library: MapLibre GL JS (BSD-3-Clause, `js/vendor/maplibre-gl.LICENSE.txt`).
+- Every program and hotline links to its official source with the date it was last checked.
+  This is an independent guide, not a government or counselling service.
+- Checks: `node tools/strings-check.js` (string tables in English and Vietnamese).
