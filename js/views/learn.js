@@ -125,7 +125,7 @@
   /* ------------------------------------------------------------------ strings */
   SM.strings({
     'ln.title': { en: 'Learn', vi: 'Học' },
-    'ln.h1': { en: 'Money basics', vi: 'Tiền bạc và giấy tờ cơ bản' },
+    'ln.h1': { en: 'Money and papers: the basics', vi: 'Tiền bạc và giấy tờ cơ bản' },
     'ln.lead': { en: '{m} each. Things worth knowing before you sign or spend — check them with quizzes and calculators.', vi: 'Mỗi bài {m}. Những điều nên biết trước khi ký giấy hay tiêu tiền, có câu đố và máy tính để thử.' },
     'ln.leadMark': { en: '2–3 minutes', vi: '2–3 phút' },
     'ln.doneLabel': { en: 'lessons done', vi: 'bài đã học' },
@@ -153,7 +153,7 @@
     'ln.doneMark': { en: 'Done', vi: 'Xong' },
     'ln.doneSr': { en: 'done', vi: 'đã xong' },
     'ln.at': { en: '{n} / {total}', vi: '{n} / {total}' },
-    'ln.atSr': { en: 'step {n} of {total}', vi: 'bước {n} trên {total}' },
+    'ln.atSr': { en: 'step {n} of {total}', vi: 'bước {n}/{total}' },
     'ln.empty': { en: 'No lessons here', vi: 'Không có bài nào ở đây' },
     'ln.emptyBody': { en: 'Choose “All” to see every lesson.', vi: 'Chọn “Tất cả” để xem mọi bài.' },
     'ln.noData': { en: 'Lessons could not be loaded', vi: 'Không tải được bài học' },
@@ -332,7 +332,7 @@
   }
   function numMeta(l) {
     var n = numOf(l);
-    return n ? '<span class="num">' + n + '</span><span class="ln-sep" aria-hidden="true">／</span>' : '';
+    return n ? '<span class="num">' + n + '</span><span class="ln-sep" aria-hidden="true">/</span>' : '';
   }
 
   /* ------------------------------------------------------------------ covers
@@ -1442,8 +1442,8 @@
     return '<article class="ln-lesson" data-id="' + esc(l.id) + '" data-cat="' + esc(l.cat || '') + '">' +
       '<header class="ln-head">' +
         '<p class="ln-eyebrow">' + SM.ui.catIcon(l.cat || 'money', 'xs') +
-          '<span>' + esc(SM.ui.catLabel(l.cat)) + '</span><span class="ln-sep" aria-hidden="true">／</span>' +
-          (numOf(l) ? '<span class="num">' + esc(t('ln.lessonN', { n: numOf(l) })) + '</span><span class="ln-sep" aria-hidden="true">／</span>' : '') +
+          '<span>' + esc(SM.ui.catLabel(l.cat)) + '</span><span class="ln-sep" aria-hidden="true">/</span>' +
+          (numOf(l) ? '<span class="num">' + esc(t('ln.lessonN', { n: numOf(l) })) + '</span><span class="ln-sep" aria-hidden="true">/</span>' : '') +
           '<span class="num">' + esc(t('ln.min', { n: l.minutes || 2 })) + '</span></p>' +
         '<h1 class="ln-title" data-reveal="line" data-reveal-delay="60">' + esc(L(l.title)) + '</h1>' +
         '<div id="ln-prog">' + progHtml(l, idx) + '</div>' +

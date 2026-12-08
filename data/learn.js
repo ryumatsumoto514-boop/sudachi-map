@@ -785,8 +785,8 @@
         'The deposit is often the biggest cost of moving in. Know the rules so you get it back.'),
       steps: [
         { type: 'text', head: t('Luật nói gì về tiền cọc', 'What the law says'),
-          vi: 'Khi hợp đồng thuê được thực hiện, tiền cọc được trả lại cho bạn hoặc trừ vào tiền thuê, trừ khi hai bên thỏa thuận khác (Điều 328 Bộ luật Dân sự).',
-          en: 'When the rental goes ahead, the deposit is returned to you or set against the rent, unless both sides agreed otherwise (Civil Code, Article 328).',
+          vi: 'Khi hai bên đã ký và làm đúng hợp đồng thuê, tiền cọc được trả lại cho bạn hoặc trừ vào tiền thuê, trừ khi hai bên thỏa thuận khác (Điều 328 Bộ luật Dân sự).',
+          en: 'When both sides sign and keep to the rental contract, the deposit is returned to you or set against the rent, unless both sides agreed otherwise (Civil Code, Article 328).',
           mark: t('trừ khi hai bên thỏa thuận khác', 'unless both sides agreed otherwise') },
         { type: 'compare', head: t('Nếu một bên đổi ý', 'If one side backs out'),
           left: { title: t('Bạn không thuê nữa', 'You back out'), tone: 'loan',

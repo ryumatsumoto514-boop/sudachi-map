@@ -21,7 +21,7 @@
   /* ------------------------------------------------------------------ strings */
   var STR = {
     'map.title': { en: 'Map', vi: 'Bản đồ' },
-    'map.h1': { en: 'Where to get help', vi: 'Nơi bạn có thể đến nhờ giúp' },
+    'map.h1': { en: 'Where to get help', vi: 'Nơi bạn có thể đến nhờ giúp đỡ' },
     'map.lead': { en: 'Pick your province to see offices and centres near you, with their phone numbers.', vi: 'Chọn tỉnh, thành phố nơi bạn sống để xem các văn phòng, trung tâm gần bạn và số điện thoại.' },
     'map.area': { en: 'Showing', vi: 'Đang xem' },
     'map.yours': { en: 'Your province', vi: 'Tỉnh, thành của bạn' },
@@ -54,7 +54,7 @@
     'map.zoomIn': { en: 'Zoom in', vi: 'Phóng to' },
     'map.zoomOut': { en: 'Zoom out', vi: 'Thu nhỏ' },
     'map.fit': { en: 'Show all of Vietnam', vi: 'Xem cả nước' },
-    'map.fitShort': { en: 'All', vi: 'Cả' },
+    'map.fitShort': { en: 'All', vi: 'Cả nước' },
     'map.fitArea': { en: 'Show {name}', vi: 'Xem {name}' },
     'map.north': { en: 'N', vi: 'B' },
     'map.unit': { en: 'places', vi: 'nơi' },

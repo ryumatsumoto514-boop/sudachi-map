@@ -102,6 +102,19 @@
         source: src('CSAGA', 'https://csaga.org.vn/')
       },
       {
+        id: 'vn-hagar-1800', group: 'abuse',
+        name: { en: 'Hagar hotline (trafficking, violence)', vi: 'Đường dây nóng Hagar (mua bán người, bạo lực)' },
+        num: '1800 8284', tel: '18008284',
+        desc: {
+          en: 'You were sold, forced to work, or badly hurt, and need a safe place. Hagar can arrange shelter and counselling. Calls only from inside Vietnam; Zalo 0934 111 967.',
+          vi: 'Bạn bị bán, bị ép làm việc hay bị làm hại nặng và cần chỗ an toàn. Hagar có thể giúp nơi tạm lánh và tư vấn. Chỉ gọi được trong Việt Nam; Zalo 0934 111 967.'
+        },
+        hours: { en: '24 hours, every day', vi: '24 giờ, tất cả các ngày' },
+        free: true,
+        also: { web: 'https://hagarinternational.org/about-hagar/where-we-work/vietnam' },
+        source: src('Hagar International', 'https://hagarinternational.org/about-hagar/where-we-work/vietnam')
+      },
+      {
         id: 'vn-tgpl-1800', group: 'money',
         name: { en: 'Free state legal aid hotline', vi: 'Đường dây nóng trợ giúp pháp lý miễn phí' },
         num: '1800 1233', tel: '18001233',

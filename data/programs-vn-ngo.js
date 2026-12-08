@@ -125,8 +125,8 @@
       T('Can I move to the youth house when I am older?', 'Lớn hơn mình có được chuyển sang lưu xá thanh niên không?'),
       T('Will anything change for me because of the reorganisation in 2026?', 'Việc sắp xếp lại năm 2026 có làm thay đổi gì với mình không?')
     ],
-    caution: T('SOS Vietnam is being reorganised. Eight villages (Vinh, Thái Bình, Việt Trì, Đồng Hới, Pleiku, Nha Trang, Hà Nội, Huế) were handed to local government by 30 June 2026, and talks on the other nine are going on. Ask your village what this means for you.',
-      'SOS Việt Nam đang được sắp xếp lại. 8 Làng (Vinh, Thái Bình, Việt Trì, Đồng Hới, Pleiku, Nha Trang, Hà Nội, Huế) đã chuyển về địa phương trước 30/6/2026, 9 Làng còn lại đang được bàn tiếp. Hãy hỏi Làng của bạn xem việc này ảnh hưởng gì đến bạn.'),
+    caution: T('SOS Vietnam is being reorganised. Eight villages (Vinh, Thái Bình, Việt Trì, Đồng Hới, Pleiku, Nha Trang, Hà Nội, Huế) were handed to local government by 30 June 2026, and talks on the other nine are going on. If your village was handed over, it is now run by the province: ask whether the rules for state social protection centres now apply to you. Ask your village what this means for you.',
+      'SOS Việt Nam đang được sắp xếp lại. 8 Làng (Vinh, Thái Bình, Việt Trì, Đồng Hới, Pleiku, Nha Trang, Hà Nội, Huế) đã chuyển về địa phương trước 30/6/2026, 9 Làng còn lại đang được bàn tiếp. Nếu Làng của bạn đã chuyển giao, Làng nay do tỉnh, thành quản lý: hãy hỏi xem quy định của trung tâm bảo trợ xã hội Nhà nước có áp dụng cho bạn không. Hãy hỏi Làng của bạn xem việc này ảnh hưởng gì đến bạn.'),
     supporter: T('SOS Children\'s Villages Vietnam: 17 villages under the 1987 agreement between MOLISA and SOS Children\'s Villages International. Decision 735/QĐ-TTg (24 Apr 2026) approved the reorganisation; 8 villages handed over in full to local management by 30/6/2026. For the remaining 9, the Ministry of Health and SOS International continue to discuss the arrangement (SOS open letter, 18 Nov 2026). The 10 Hermann Gmeiner schools, 14 SOS kindergartens and the Việt Trì vocational school were transferred to local management in June 2026. National office: Ngõ 59 Phạm Văn Đồng, phường Phú Diễn, Hà Nội, tel. +84 24 3764 4019, office@sosvietnam.org.',
       'Làng trẻ em SOS Việt Nam: 17 Làng theo Hiệp định năm 1987 giữa Bộ LĐ-TB&XH và SOS Quốc tế. Quyết định 735/QĐ-TTg ngày 24/4/2026 phê duyệt phương án sắp xếp; 08 Làng bàn giao nguyên trạng về địa phương, hoàn thành trước 30/6/2026. Với 09 Làng còn lại, Bộ Y tế và SOS Quốc tế tiếp tục thảo luận phương án (Thư ngỏ của Văn phòng SOS Việt Nam, 18/11/2026). 10 trường PT Hermann Gmeiner, 14 trường mầm non SOS và Trường Trung cấp nghề Hermann Gmeiner Việt Trì đã chuyển giao về địa phương trong tháng 6/2026. Văn phòng quốc gia: Ngõ 59 Phạm Văn Đồng, phường Phú Diễn, Hà Nội, ĐT +84 24 3764 4019, office@sosvietnam.org.'),
     effort: 'low',
@@ -142,7 +142,7 @@
 
   {
     id: 'vn-ngo-sos-youth-house',
-    name: T('SOS youth house (Lưu xá thanh niên)', 'Lưu xá thanh niên SOS'),
+    name: T('SOS youth house (boys from 14)', 'Lưu xá thanh niên SOS (cho bạn nam từ 14 tuổi)'),
     hook: T('I am a boy of 14 or older in an SOS Village and want more independence', 'Mình là con trai từ 14 tuổi ở Làng SOS và muốn tự lập hơn'),
     summary: T(
       'From about 14, boys move from their SOS family house to the village youth house. There you learn to live more on your own, with staff close by, while you keep studying.',
@@ -363,7 +363,7 @@
       'Bạn trẻ 18–24 tuổi chưa học nghề nhà hàng – khách sạn, ưu tiên bạn có hoàn cảnh khó khăn hoặc ở vùng xa.'),
     how: T('Fill in KOTO\'s online form, then come to an interview. Applications are open all year; courses start in May, August and November. Call or Zalo 0866 564 468 or email tuyensinh@koto.com.au.',
       'Điền mẫu đơn trực tuyến của KOTO rồi đi phỏng vấn. Nhận hồ sơ quanh năm; khai giảng tháng 5, tháng 8 và tháng 11. Gọi hoặc nhắn Zalo 0866 564 468, hoặc email tuyensinh@koto.com.au.'),
-    where: T('KOTO Training Centre, Tiên Du commune, Bắc Ninh province.', 'Trung tâm Dạy nghề Nhân đạo KOTO, xã Tiên Du, tỉnh Bắc Ninh.'),
+    where: T('KOTO Training Centre, Tiên Du commune, Bắc Ninh.', 'Trung tâm Dạy nghề Nhân đạo KOTO, xã Tiên Du, Bắc Ninh.'),
     docs: [],
     ask: [
       T('When is the next intake and when should I apply?', 'Đợt tuyển tiếp theo là khi nào, mình nên nộp hồ sơ lúc nào?'),
@@ -378,7 +378,7 @@
     deadline: { en: 'Applications all year; courses start in May, August and November.', vi: 'Nhận hồ sơ quanh năm; khai giảng tháng 5, 8 và 11.', leaveMonths: -6, months: null, always: true },
     contact: { phone: '0866 564 468', phoneLabel: T('KOTO trainee recruitment (call, SMS or Zalo)', 'Tuyển sinh KOTO (gọi, SMS hoặc Zalo)'), line: null, chat: null,
       web: 'https://koto.com.au/koto-foundation/become-a-trainee', hours: null, zalo: null, facebook: 'https://www.facebook.com/know.one.teach.one' },
-    locations: [loc('Trung tâm Dạy nghề Nhân đạo KOTO', '24', 'Xã Tiên Du, tỉnh Bắc Ninh', null, null, '0866 564 468', null,
+    locations: [loc('Trung tâm Dạy nghề Nhân đạo KOTO', '24', 'Xã Tiên Du, Bắc Ninh', null, null, '0866 564 468', null,
       T('Exact address not published; ask when you apply.', 'Địa chỉ cụ thể không công bố; hỏi khi nộp hồ sơ.'))],
     source: src('KOTO', 'https://koto.com.au/koto-foundation/become-a-trainee'),
     sources2: [{ org: 'KOTO – News', url: 'https://koto.com.au/news-media' }],

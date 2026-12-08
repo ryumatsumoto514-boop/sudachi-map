@@ -229,9 +229,13 @@
     });
     // a child hurt at home hears the child line (111) first; the 113 / 115 / 114 cards follow it
     var urgentFirst = !want111 && kinds.some(function (k) { return k === 'violence' || k === 'sexual' || k === 'emergency' || k === 'suicide' || k === 'selfharm'; });
+    // suicide / self-harm words: ambulance first, then police; the fire line (114) only adds noise there
+    var selfOnly = kinds.some(function (k) { return k === 'suicide' || k === 'selfharm'; }) &&
+      !kinds.some(function (k) { return k === 'emergency' || k === 'violence'; });
+    var nums = selfOnly ? ['115', '113'] : URGENT_NUMS;
     var urgent = function (big) {
       return '<ul class="sos-list ask-cr-urgent' + (big ? ' is-big' : '') + '" aria-label="' + esc(t('ask.cr.urgentK')) + '">' +
-        URGENT_NUMS.map(function (n) {
+        nums.map(function (n) {
           return crRow({ key: 'crisis:' + n, name: t('ask.cr.' + n), num: n, href: 'tel:' + n, desc: big ? t('ask.cr.' + n + 'd') : '', urgent: true });
         }).join('') + '</ul>';
     };

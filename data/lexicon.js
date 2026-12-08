@@ -93,7 +93,7 @@
       w: 'lừa đảo việc làm|việc nhẹ lương cao|đi nước ngoài làm việc|xuất khẩu lao động|bị lừa đi làm|bị lừa|mua bán người|job scam|scam job|trafficking|human trafficking' },
 
     /* ------------------------------------------------------------------ Giấy tờ / Papers */
-    { id: 'idcard', p: 'vn-the-can-cuoc', q: { en: 'Citizen ID card', vi: 'Căn cước công dân' }, cat: 'procedures', kind: 'procedure',
+    { id: 'idcard', p: 'vn-the-can-cuoc', q: { en: 'Citizen ID card', vi: 'Thẻ căn cước' }, cat: 'procedures', kind: 'procedure',
       w: 'căn cước|căn cước công dân|cccd|chứng minh nhân dân|cmnd|làm căn cước|mất căn cước|id card|citizen id|identity card|lost my id',
       k: 'm-12:cccd j12:cccd14 m6:cccd25' },
     { id: 'birthcert', q: { en: 'Birth certificate', vi: 'Giấy khai sinh' }, cat: 'procedures', kind: 'procedure',
@@ -170,7 +170,7 @@
         { en: 'Scholarships', vi: 'Học bổng' },
         { en: 'Vocational training', vi: 'Học nghề' },
         { en: 'Finding a job', vi: 'Tìm việc làm' },
-        { en: 'Citizen ID card', vi: 'Căn cước công dân' },
+        { en: 'Citizen ID card', vi: 'Thẻ căn cước' },
         { en: 'Someone to talk to', vi: 'Cần người nói chuyện' }
       ],
       jr: [
@@ -179,7 +179,7 @@
         { en: 'Vocational training', vi: 'Học nghề' },
         { en: 'Bullying', vi: 'Bị bắt nạt' },
         { en: 'Scholarships', vi: 'Học bổng' },
-        { en: 'Citizen ID card', vi: 'Căn cước công dân' },
+        { en: 'Citizen ID card', vi: 'Thẻ căn cước' },
         { en: 'Someone to talk to', vi: 'Cần người nói chuyện' },
         { en: 'Someone is hurting me', vi: 'Có người làm hại em' }
       ]

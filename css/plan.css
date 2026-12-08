@@ -302,8 +302,8 @@ body.lang-en .tl-item .tl-seal { font-size: var(--t-micro); padding: 0 4px; }
   letter-spacing: var(--ls-label); color: var(--ink-2);
 }
 .v-plan .tl-related-k::-webkit-details-marker { display: none; }
-.v-plan .tl-related-k::before { content: "＋"; font-weight: 700; color: var(--ink); }
-.v-plan .tl-related[open] > .tl-related-k::before { content: "－"; }
+.v-plan .tl-related-k::before { content: "+"; font-weight: 700; color: var(--ink); }
+.v-plan .tl-related[open] > .tl-related-k::before { content: "\2212"; }
 .v-plan .tl-related-k:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .v-plan .tl-related-links { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0; padding: 0; list-style: none; }
 .v-plan .tl-related-links > li { min-width: 0; max-width: 100%; }

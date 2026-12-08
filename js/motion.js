@@ -438,7 +438,7 @@
   var fmtCache = {};   // toLocaleString builds a new Intl formatter per call: keep one per locale/decimals
   function fmtNum(n, decimals) {
     var d = decimals || 0;
-    var loc = (SM.lang && SM.lang() === 'en') ? 'en-US' : 'ja-JP';
+    var loc = (SM.lang && SM.lang() === 'en') ? 'en-US' : 'vi-VN';   // vi: 3.352.000 (dot thousands)
     try {
       var k = loc + d, nf = fmtCache[k] || (fmtCache[k] = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }));
       return nf.format(Number(n));
@@ -453,7 +453,10 @@
     if (lx && lx.mode && !lx.done) document.addEventListener('sm:launched', idle, { once: true }); else idle();
   })();
   function parseNum(s) {
-    var n = parseFloat(String(s == null ? '' : s).replace(/\u2212/g, '-').replace(/[^\d.\-]/g, ''));
+    var str = String(s == null ? '' : s).replace(/\u2212/g, '-');
+    // vi numbers use dots for thousands and a comma for decimals (3.352.000 / 1,5)
+    if (!(SM.lang && SM.lang() === 'en')) str = str.replace(/\./g, '').replace(/,/g, '.');
+    var n = parseFloat(str.replace(/[^\d.\-]/g, ''));
     return isFinite(n) ? n : NaN;
   }
 

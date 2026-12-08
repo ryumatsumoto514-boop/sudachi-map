@@ -118,20 +118,20 @@
     'tl.kicker': { en: 'Tools', vi: 'Công cụ' },
     'tl.hub': { en: 'Tools', vi: 'Công cụ' },
     'tl.hub.lead': { en: 'Before you call, sign or spend', vi: 'Trước khi gọi điện, ký giấy hay tiêu tiền' },
-    'tl.script': { en: 'Phone & visit script', vi: 'Kịch bản gọi điện, đi hỏi' },
+    'tl.script': { en: 'Phone & visit script', vi: 'Mẫu câu khi gọi điện, đi hỏi' },
     'tl.script.sub': { en: 'Make a script you can read out loud', vi: 'Soạn sẵn câu nói, chỉ cần đọc theo' },
     'tl.check': { en: 'Contract check', vi: 'Kiểm tra trước khi ký' },
     'tl.check.sub': { en: 'Check for warning signs before you sign', vi: 'Xem có dấu hiệu nguy hiểm nào trước khi ký hay chuyển tiền' },
     'tl.money': { en: 'Money calculator', vi: 'Tính tiền hằng tháng' },
     'tl.money.sub': { en: 'See what is left each month — for living alone, or pocket money and part-time pay', vi: 'Mỗi tháng còn dư bao nhiêu: khi sống một mình, hoặc với tiền tiêu vặt và tiền làm thêm' },
     'tl.private': { en: 'Nothing you type is sent anywhere. It is all worked out on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mọi phép tính đều làm ngay trên điện thoại này.' },
-    'tl.privateScript': { en: 'Nothing you type is sent anywhere. The script is made on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Kịch bản được soạn ngay trên điện thoại này.' },
+    'tl.privateScript': { en: 'Nothing you type is sent anywhere. The script is made on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mẫu câu được soạn ngay trên điện thoại này.' },
     'tl.learnK': { en: 'Learn', vi: 'Học' },
     'tl.learnMin': { en: '{n} min', vi: '{n} phút' },
     'tl.learnDone': { en: 'Read', vi: 'Đã đọc' },
     'tl.more': { en: 'Open page', vi: 'Mở trang' },
-    'sc.peekK': { en: 'Script starts', vi: 'Kịch bản bắt đầu' },
-    'sc.peekGo': { en: 'See script', vi: 'Xem kịch bản' },
+    'sc.peekK': { en: 'It starts with', vi: 'Câu mở đầu' },
+    'sc.peekGo': { en: 'See script', vi: 'Xem mẫu câu' },
     'mn.exTag': { en: 'Example', vi: 'Ví dụ' },
     'mn.exTitle': { en: 'These are example numbers', vi: 'Đây là số ví dụ' },
     'mn.exBody': { en: 'Rent, utilities, phone and the rest start at 0: type your own. What you enter stays on this phone only.', vi: 'Tiền phòng, điện nước, điện thoại… đang để 0: hãy nhập số của bạn. Số bạn nhập chỉ nằm trên điện thoại này.' },
@@ -139,21 +139,21 @@
 
     /* script */
     'sc.lead': { en: 'Pick a topic, fill in the blanks', vi: 'Chọn việc cần hỏi, rồi điền vào chỗ trống' },
-    'sc.for': { en: 'Script for this program', vi: 'Kịch bản cho chương trình này' },
-    'sc.forOther': { en: 'Remove program', vi: 'Bỏ chương trình' },
+    'sc.for': { en: 'Script for this support', vi: 'Mẫu câu cho hỗ trợ này' },
+    'sc.forOther': { en: 'Remove this support', vi: 'Bỏ hỗ trợ này' },
     'sc.step1': { en: 'Pick a topic', vi: 'Chọn việc cần hỏi' },
     'sc.mode': { en: 'How will you ask?', vi: 'Bạn hỏi bằng cách nào?' },
     'sc.phone': { en: 'By phone', vi: 'Gọi điện' },
     'sc.visit': { en: 'In person', vi: 'Đến tận nơi' },
     'sc.step2': { en: 'Fill in the blanks', vi: 'Điền chỗ trống' },
     'sc.step2sub': { en: 'Examples are filled in. Change them to fit you.', vi: 'Đã có sẵn ví dụ. Hãy sửa cho đúng với bạn.' },
-    'sc.step3': { en: 'Your script', vi: 'Kịch bản của bạn' },
+    'sc.step3': { en: 'Your script', vi: 'Mẫu câu của bạn' },
     'sc.step3sub': { en: 'Underlined words are the ones you filled in.', vi: 'Chữ gạch dưới là phần bạn đã điền.' },
     'sc.read': { en: 'Read it out', vi: 'Đọc to' },
     'sc.readSub': { en: 'Shows one line at a time, large. Use it while you call.', vi: 'Hiện từng dòng, chữ to. Dùng được trong lúc gọi điện.' },
     'sc.copy': { en: 'Copy', vi: 'Sao chép' },
-    'sc.copied': { en: 'Script copied', vi: 'Đã sao chép kịch bản' },
-    'sc.reset': { en: 'Reset examples', vi: 'Trả lại ví dụ' },
+    'sc.copied': { en: 'Script copied', vi: 'Đã sao chép mẫu câu' },
+    'sc.reset': { en: 'Reset examples', vi: 'Về lại ví dụ' },
     'sc.asks': { en: 'Em cũng muốn hỏi thêm:', vi: 'Em cũng muốn hỏi thêm:' },
     'sc.tips': { en: 'Tips for calling', vi: 'Mẹo khi gọi điện' },
     'sc.legendQ': { en: 'Question', vi: 'Câu hỏi' },
@@ -161,7 +161,7 @@
     'sc.call': { en: 'Call', vi: 'Gọi' },
     'sc.viNote': { en: 'Say this in Vietnamese — the script stays in Vietnamese so you can read it out or show it to the staff.', vi: '' },
     'sc.empty': { en: 'Coming soon', vi: 'Đang chuẩn bị' },
-    'sc.updated': { en: 'Script updated', vi: 'Đã cập nhật kịch bản' },
+    'sc.updated': { en: 'Script updated', vi: 'Đã cập nhật mẫu câu' },
 
     /* reading mode */
     'rd.title': { en: 'Reading mode', vi: 'Chế độ đọc to' },
@@ -171,7 +171,7 @@
     'rd.finish': { en: 'Done', vi: 'Đọc xong' },
     'rd.doneToast': { en: 'Well done. Look over your notes.', vi: 'Bạn làm tốt lắm. Xem lại ghi chép nhé.' },
     'rd.help': { en: 'If you get stuck, read one of these', vi: 'Khi lúng túng, đọc một câu dưới đây' },
-    'rd.flashBack': { en: 'Back to script', vi: 'Về kịch bản' },
+    'rd.flashBack': { en: 'Back to script', vi: 'Về mẫu câu' },
     'rd.smaller': { en: 'Smaller text', vi: 'Chữ nhỏ hơn' },
     'rd.bigger': { en: 'Larger text', vi: 'Chữ to hơn' },
     'rd.close': { en: 'Close reading mode', vi: 'Đóng chế độ đọc to' },
@@ -196,7 +196,7 @@
     'ck.crime': { en: 'Lending or selling an account, SIM or e-wallet, or "just pass it on" jobs can make you treated as part of a crime. Even if you already did it, the sooner you ask for help the better. If you are threatened or in danger now, call 113.', vi: 'Cho mượn, bán tài khoản, SIM, ví điện tử, hay nhận việc "chỉ chuyển hộ" có thể khiến bạn bị coi là tham gia phạm tội. Dù đã lỡ làm, càng nhờ giúp sớm càng được bảo vệ. Bị đe dọa hay đang gặp nguy hiểm, gọi 113.' },
     'ck.where': { en: 'Where to get help', vi: 'Nơi nhờ giúp đỡ' },
     'ck.reset': { en: 'Clear all', vi: 'Bỏ hết đánh dấu' },
-    'ck.short': { en: 'Apply {n}', vi: 'Đúng {n}' },
+    'ck.short': { en: '{n} ticked', vi: 'Đã chọn {n}' },
     'ck.info': { en: 'Good to know', vi: 'Nên biết để tự bảo vệ' },
     'ck.src': { en: 'Source: {org}', vi: 'Nguồn: {org}' },
     'ck.110': { en: 'Police (emergency)', vi: 'Công an (khẩn cấp)' },
@@ -1657,7 +1657,7 @@
     tab: 'home',
     title: function (args) {
       var s = args && args[0];
-      if (s === 'script') return { vi: 'Kịch bản gọi điện, đi hỏi', en: 'Phone & visit script' };
+      if (s === 'script') return { vi: 'Mẫu câu khi gọi điện, đi hỏi', en: 'Phone & visit script' };
       if (s === 'check') return { vi: 'Kiểm tra trước khi ký', en: 'Contract check' };
       if (s === 'money') return { vi: 'Tính tiền hằng tháng', en: 'Money calculator' };
       return { vi: 'Công cụ', en: 'Tools' };
