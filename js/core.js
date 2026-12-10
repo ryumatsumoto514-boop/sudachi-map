@@ -137,7 +137,7 @@
       leaveDate: null,
       hsDate: null,             // 中学生 track: 高校入学 date 'YYYY-MM-DD' (set on やること)
       hints: { jrRuby: false }, // one-time banners the user already dismissed
-      settings: { big: false, ruby: false, lang: 'vi', supporter: false, dark: false, motion: 'auto' }
+      settings: { big: false, ruby: false, lang: 'ms', supporter: false, dark: false, motion: 'auto' }
     };
   }
   /* Type-safe merge (FIX-A S2): a stored value only replaces a default of the same type, so a
@@ -194,7 +194,7 @@
     if (s.hsDate !== null && !DATE_RE.test(s.hsDate)) s.hsDate = null;
     var st = s.settings;
     ['big', 'ruby', 'supporter', 'dark'].forEach(function (k) { st[k] = st[k] === true; });
-    if (st.lang !== 'vi' && st.lang !== 'en') st.lang = 'vi';
+    if (st.lang !== 'ms' && st.lang !== 'en') st.lang = 'ms';
     st.ruby = false; // Vietnam edition: no furigana
     if (['auto', 'reduce', 'full'].indexOf(st.motion) === -1) st.motion = 'auto';
     s.hints.jrRuby = s.hints.jrRuby === true;
@@ -316,7 +316,7 @@
   var STR = {};
   /* Vietnam edition: 'vi' (default) or 'en'. Both are Latin script, so SM.latin() is always true; code that used
      lang() === 'en' to pick a Latin layout asks SM.latin(), and code that picks TEXT uses SM.t / SM.L / SM.tx. */
-  SM.lang = function () { return SM.state.settings.lang === 'en' ? 'en' : 'vi'; };
+  SM.lang = function () { return SM.state.settings.lang === 'en' ? 'en' : 'ms'; }; // Malaysia edition: 'ms' (Bahasa Melayu, default) or 'en'
   SM.latin = function () { return true; };
   // inline two-language text: SM.tx('English', 'Tiếng Việt')
   SM.tx = function (en, vi) { return SM.lang() === 'en' ? en : (vi == null ? en : vi); };
@@ -655,9 +655,9 @@
     b.classList.toggle('is-big', !!s.big);
     b.classList.toggle('is-ruby', !!s.ruby);
     b.classList.toggle('lang-en', true); // Latin-script layout for both languages
-    b.classList.toggle('lang-vi', s.lang !== 'en');
+    b.classList.toggle('lang-ms', s.lang !== 'en');
     b.classList.toggle('supporter', !!s.supporter);
-    de.setAttribute('lang', s.lang === 'en' ? 'en' : 'vi');
+    de.setAttribute('lang', s.lang === 'en' ? 'en' : 'ms');
     // the head gate's language classes (the opening's word, the static bar) follow the setting
     de.classList.toggle('lx-en', s.lang === 'en');
     de.classList.toggle('lx-vi', s.lang !== 'en');
