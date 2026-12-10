@@ -75,8 +75,6 @@
     }
     return (neg ? '−' : '') + 'RM' + s;
   };
-  // old name, kept only until every caller uses SM.fmtRM (UI-B: tools.js, learn.js)
-  SM.fmtVND = SM.fmtRM;
 
   function icon(name, cls) {
     try { return typeof SM.icon === 'function' ? SM.icon(name, cls) : ''; } catch (e) { return ''; }
@@ -383,7 +381,7 @@
   };
 
   SM.strings({
-    'core.saved': { en: 'Saved (added to your to-do list)', ms: 'Disimpan (ditambah ke Tugasan)' },
+    'core.saved': { en: 'Saved (added to your to-do list)', ms: 'Disimpan (ditambah ke Senarai Tugas)' },
     'core.unsaved': { en: 'Removed from saved', ms: 'Dibuang daripada simpanan' },
     'core.savedTemp': { en: 'Saved for now, but it goes when you close this page', ms: 'Disimpan buat sementara, tetapi akan hilang bila kamu tutup halaman ini' },
     'core.copied': { en: 'Copied', ms: 'Disalin' },
@@ -403,7 +401,7 @@
     'core.noStore': { en: 'This browser can’t save here. Your answers go when you close it.', ms: 'Pelayar ini tidak dapat menyimpan. Jawapan kamu akan hilang bila halaman ditutup.' },
     'core.noStoreAct': { en: 'Settings', ms: 'Tetapan' },
     'core.notFound': { en: 'That page wasn’t found, so Home is open.', ms: 'Halaman itu tiada, jadi Utama dibuka.' },
-    'core.offline': { en: 'Offline: official pages won’t open (the list, map and to-do still work).', ms: 'Luar talian: laman rasmi tidak dapat dibuka (senarai, peta dan tugasan masih boleh digunakan).' }
+    'core.offline': { en: 'Offline: official pages won’t open (the list, map and to-do still work).', ms: 'Luar talian: laman rasmi tidak dapat dibuka (senarai bantuan, peta dan Senarai Tugas masih boleh digunakan).' }
   });
 
   /* ------------------------------------------------------------------ toast

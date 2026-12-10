@@ -67,7 +67,7 @@
     /* the three stations */
     'home.st1': { en: 'Answer', ms: 'Jawab' },
     'home.st2': { en: 'Find', ms: 'Cari' },
-    'home.st3': { en: 'To-do', ms: 'Tugasan' },
+    'home.st3': { en: 'To-do', ms: 'Senarai Tugas' },
     'home.here': { en: 'You are here', ms: 'Kamu di sini' },
     'home.doneSr': { en: 'done', ms: 'selesai' },
     'home.aheadSr': { en: 'ahead', ms: 'seterusnya' },
@@ -84,10 +84,10 @@
     'home.st3.saved': { en: '{n} saved', ms: '{n} disimpan' },
     'home.st3.next': { en: 'Next', ms: 'Seterusnya' },
     'home.st3.allDone': { en: 'All done', ms: 'Semua selesai' },
-    'home.st3.noDate': { en: 'Set your leaving day in your to-do list', ms: 'Tetapkan Hari keluar dalam Tugasan' },
+    'home.st3.noDate': { en: 'Set your leaving day in your to-do list', ms: 'Tetapkan Hari keluar dalam Senarai Tugas' },
     'home.cta': { en: 'Answer 6 questions', ms: 'Jawab 6 soalan' },
     'home.seeResults': { en: 'See results', ms: 'Lihat keputusan' },
-    'home.planGo': { en: 'Open my to-do list', ms: 'Buka Tugasan saya' },
+    'home.planGo': { en: 'Open my to-do list', ms: 'Buka Senarai Tugas saya' },
     'home.daysTo': { en: 'Until leaving day', ms: 'Hingga Hari keluar' },
     'home.daysToJr': { en: 'Until Form 4 starts', ms: 'Hingga Tingkatan 4 bermula' },
     'home.daysPre': { en: '', ms: 'lagi' },
@@ -152,7 +152,7 @@
 
     /* offline */
     'home.offline': { en: 'You are offline.', ms: 'Kamu di luar talian.' },
-    'home.offlineBody': { en: 'The list, the map and your to-do list still work.', ms: 'Senarai, peta dan Tugasan kamu masih berfungsi.' },
+    'home.offlineBody': { en: 'The list, the map and your to-do list still work.', ms: 'Senarai bantuan, peta dan Senarai Tugas kamu masih boleh digunakan.' },
 
     /* colophon */
     'home.colo.title': { en: 'Leaving the Nest Map', ms: 'Peta Keluar Sarang' },

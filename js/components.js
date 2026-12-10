@@ -50,7 +50,7 @@
     // F22: one verb for one action — 保存 (it lands on やること; the title and the toast say so)
     'ui.save': { en: 'Save', ms: 'Simpan' },
     'ui.saved': { en: 'Saved', ms: 'Disimpan' },
-    'ui.saveHint': { en: 'Save (adds it to your to-do list)', ms: 'Simpan (tambah ke Tugasan)' },
+    'ui.saveHint': { en: 'Save (adds it to your to-do list)', ms: 'Simpan (tambah ke Senarai Tugas)' },
     'ui.amount': { en: 'What you get', ms: 'Apa yang kamu dapat' },
     'ui.amountMore': { en: 'and more', ms: 'dan lagi' },
     'ui.repay.none': { en: 'No need to pay back', ms: 'Tidak perlu bayar balik' },

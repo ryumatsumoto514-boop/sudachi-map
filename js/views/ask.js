@@ -41,8 +41,8 @@
     'ask.title': { en: 'Ask', ms: 'Tanya' },
     'ask.h1': { en: 'What do you need?', ms: 'Kamu perlukan apa?' },
     'ask.sub': { en: 'Type it your way. Searched on this phone only — nothing you type is sent anywhere.', ms: 'Taip ikut cara kamu. Carian dibuat dalam telefon ini sahaja — apa yang kamu taip tidak dihantar ke mana-mana.' },
-    'ask.ph': { en: 'e.g. can\'t pay rent', ms: 'Contoh: tak cukup duit sewa' },
-    'ask.phJr': { en: 'e.g. school fees', ms: 'Contoh: yuran sekolah' },
+    'ask.ph': { en: 'e.g. can\'t pay rent', ms: 'cth. tak cukup duit sewa' },
+    'ask.phJr': { en: 'e.g. school fees', ms: 'cth. yuran sekolah' },
     'ask.label': { en: 'Type what you need', ms: 'Taip apa yang kamu perlukan' },
     'ask.clear': { en: 'Clear', ms: 'Padam' },
     'ask.try': { en: 'For example', ms: 'Contohnya' },
@@ -57,7 +57,7 @@
     'ask.g.learn': { en: 'Learn', ms: 'Belajar' },
     'ask.g.tools': { en: 'Tools', ms: 'Alat' },
     'ask.g.places': { en: 'Places', ms: 'Tempat' },
-    'ask.g.tasks': { en: 'To-dos', ms: 'Tugasan' },
+    'ask.g.tasks': { en: 'To-dos', ms: 'Senarai Tugas' },
     'ask.unit': { en: '', ms: '' },
     'ask.more': { en: 'Show {n} more', ms: 'Tunjuk {n} lagi' },
     'ask.less': { en: 'Show less', ms: 'Tunjuk kurang' },
@@ -180,7 +180,7 @@
       (o.desc ? '<span class="' + (o.urgent ? 'sos-desc' : 'sos-hours') + '">' + esc(o.desc) + '</span>' : '') + '</span></a></li>';
   }
   function lineRow(l) {
-    var free = l.free === true || (l.free == null && /^(1800|999$|112$|15999$|15555$)/.test(digits(l.num))) ? t('ui.free') : '';
+    var free = l.free === true || (l.free == null && /^(1800|999$|15999$)/.test(digits(l.num))) ? t('ui.free') : '';
     var desc = [L(l.hours), free].filter(Boolean).join(' · ');
     return crRow({ key: 'crisis:sos:' + (l.id || digits(l.num)), name: L(l.name), num: l.num, href: telHref(l.tel || l.num), desc: desc });
   }

@@ -120,11 +120,11 @@
     'pg.related.all': { en: 'See all', ms: 'Lihat semua' },
     'pg.bar': { en: 'Actions', ms: 'Tindakan' },
     'pg.bar.webFull': { en: 'Official page', ms: 'Laman rasmi' },
-    'pg.bar.webLong': { en: 'Open the official page (new tab)', ms: 'Buka laman rasmi (tab baru)' },
+    'pg.bar.webLong': { en: 'Open the official page (new tab)', ms: 'Buka laman rasmi (tab baharu)' },
     'pg.bar.save': { en: 'Save', ms: 'Simpan' },
     'pg.bar.saved': { en: 'Saved', ms: 'Disimpan' },
     'pg.hanko': { en: 'Saved', ms: 'Disimpan' },
-    'pg.newtab': { en: '(opens in a new tab)', ms: '(dibuka dalam tab baru)' },
+    'pg.newtab': { en: '(opens in a new tab)', ms: '(dibuka dalam tab baharu)' },
     'pg.call': { en: 'Call', ms: 'Telefon' },
     'pg.callLong': { en: 'Call {name} {num}', ms: 'Telefon {name} {num}' },
     'pg.web.go': { en: 'Official page', ms: 'Laman rasmi' },
@@ -228,7 +228,7 @@
   }
   SM.telHref = SM.telHref || telHref;
   // free to call: 1-800 numbers (toll-free in Malaysia) and the emergency / Talian Kasih / HEAL lines
-  function freeNum(n) { var d = String(n || '').replace(/\D/g, ''); return /^1800/.test(d) || /^(999|112|15999|15555)$/.test(d); }
+  function freeNum(n) { var d = String(n || '').replace(/\D/g, ''); return /^1800/.test(d) || /^(999|15999)$/.test(d); }
 
   // English on screen and a field with Malay only: say so (and mark it for screen readers)
   function viOnly(o) { return en() && !!o && typeof o === 'object' && !Array.isArray(o) && !o.en && !!o.ms; }

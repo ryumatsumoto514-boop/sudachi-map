@@ -301,13 +301,13 @@
     defaults: { scholarship: 0 },
     expenses: [
       { k: 'rent', label: t('Sewa bilik', 'Rent'), hint: t('Tanya sama ada elektrik, air dan internet termasuk', 'Ask whether electricity, water and internet are included'), max: 3000, step: 10, tone: 'housing' },
-      { k: 'food', label: t('Makan dan minum', 'Food'), hint: t('Termasuk makan di luar', 'Include eating out'), max: 2000, step: 10, tone: 'money', src: 'living' },
+      { k: 'food', label: t('Makan dan minum', 'Food'), short: t('Makanan', 'Food'), hint: t('Termasuk makan di luar', 'Include eating out'), max: 2000, step: 10, tone: 'money', src: 'living' },
       { k: 'util', label: t('Elektrik, air, internet', 'Electricity, water, internet'), short: t('Bil', 'Bills'), max: 500, step: 5, tone: 'work' },
       { k: 'phone', label: t('Telefon dan data', 'Phone & data'), short: t('Telefon', 'Phone'), max: 300, step: 5, tone: 'education' },
       { k: 'trans', label: t('Pengangkutan', 'Transport'), hint: t('Pas bulanan, minyak motosikal, e-hailing', 'Monthly pass, motorcycle fuel, e-hailing'), max: 1000, step: 10, tone: 'procedures' },
       { k: 'ptptn', label: t('Bayaran balik hutang', 'Debt repayments'), short: t('Hutang', 'Debts'), hint: t('PTPTN, BNPL, ansuran telefon', 'PTPTN, BNPL, phone instalments'), max: 1000, step: 10, tone: 'consult' },
       { k: 'other', label: t('Lain-lain', 'Other'), hint: t('Barang keperluan, pakaian, ubat', 'Essentials, clothes, medicine'), max: 1000, step: 10, tone: 'neutral' },
-      { k: 'fun', label: t('Hiburan dan kawan-kawan', 'Fun & friends'), hint: t('Kopi, keluar, game. Paling senang dikurangkan', 'Coffee, going out, games — the easiest to trim'), max: 1000, step: 10, tone: 'neutral' }
+      { k: 'fun', label: t('Hiburan dan kawan-kawan', 'Fun & friends'), short: t('Hiburan', 'Fun'), hint: t('Kopi, keluar, game. Paling senang dikurangkan', 'Coffee, going out, games — the easiest to trim'), max: 1000, step: 10, tone: 'neutral' }
     ],
     incomes: [
       { k: 'income', label: t('Gaji bersih', 'Take-home pay'), hint: t('Selepas potongan KWSP, PERKESO dan SIP. Contoh: gaji minimum RM1,700 tolak caruman', 'After EPF, SOCSO and EIS. Example: the RM1,700 minimum wage minus contributions'), max: 10000, step: 10, lesson: 'slip-gaji-kwsp-perkeso' },

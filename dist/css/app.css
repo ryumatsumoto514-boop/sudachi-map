@@ -1,6 +1,6 @@
 /* ---- css/base.css ---- */
 /* =====================================================================
-   Bản đồ Rời Tổ (Vietnam edition of 巣立ちマップ v10) — base.css  (owner: ENGINE)
+   Peta Keluar Sarang (Malaysia edition of 巣立ちマップ v10; from the Vietnam edition) — base.css  (owner: UI-A)
    "教科書と駅サイン" — textbook × station signage, v4 craft pass (VISUAL-SPEC.md).
    Paper + 墨 ink + ONE action colour. Flat, ruled, typographic.
    Type (self-hosted, assets/fonts, OFL): Be Vietnam Pro 500/700 (display, signs, buttons, numbers) + Noto Sans
@@ -124,7 +124,7 @@
   --t-badge: 10px;        /* tab badge (phone) */
   --t-badge-rail: 11px;   /* tab badge (rail) */
   /* line heights */
-  --lh-display: 1.28; --lh-heading: 1.34;   /* Vietnamese: room for stacked marks (Ể ỗ) over the line above */
+  --lh-display: 1.28; --lh-heading: 1.34;   /* room for stacked marks over the line above (kept from the Vietnam edition) */
   --lh-display-x: 1.2; --lh-title: 1.45; --lh-ui: 1.4; --lh: 1.75; --lh-meta: 1.6; --lh-num: 1;
   --lh-tight: var(--lh-heading);
   /* tracking — the only four */
@@ -561,17 +561,24 @@ body.lang-en :is(.eyebrow, .ts-label, .pcard-eyebrow, .section-num, .opt-group-l
    lockup's CSS height (= the box), one lockup unit = --lk / 20; the run starts under the word (23.333u) and the step
    ends where the lockup's line ends (--lw: W from js/icons.js, per language). The step is a fixed 10×6px mask so it
    never stretches. KEEP IN STEP with the inline copy in index.html <head>. */
-/* logo heights (the lockup's box, px). The header also holds Thoát nhanh · Khẩn cấp · VI|EN · settings, so on
+/* logo heights (the lockup's box, px). The header also holds Keluar cepat · Kecemasan · BM|EN · settings, so on
    phones the box is smaller than v10's and the word goes below 360px (the nest box alone stays, with its line). */
-.appbar .brand { --lk: 22px; --lw: 97.544; }
+.appbar .brand { --lk: 22px; --lw: 128.364; }
 .appbar .brand:has(> .logo-lockup.is-en) { --lw: 146.18; }
 @media (max-width: 389px) { .appbar .brand { --lk: 20px; } }
 @media (min-width: 420px) { .appbar .brand { --lk: 24px; } }
 @media (min-width: 900px) { .appbar .brand { --lk: 30px; } }
-@media (max-width: 419px) { .appbar .brand:has(> .logo-lockup.is-en) { --lk: 17px; } }
+@media (max-width: 419px) { .appbar .brand { --lk: 18px; } .appbar .brand:has(> .logo-lockup.is-en) { --lk: 17px; } }
+/* Malay: "Keluar cepat" and "Kecemasan" are long, so below 520px the Malay bar shows the nest box alone (with its
+   line); the name stays in the link's label. KEEP IN STEP with the inline copy in index.html <head>. */
+@media (max-width: 519px) {
+  .appbar .brand:has(> .logo-lockup.is-ms) { --ww: 116.493; --lw: 33; --lk: 20px; }
+  .appbar .brand:has(> .logo-lockup.is-ms) .logo-lockup .lg-word { visibility: hidden; }
+  .appbar .brand:has(> .logo-lockup.is-ms) .logo-lockup { margin-right: calc(var(--lk) * (20 - var(--ww)) / 20); }
+}
 @media (max-width: 359px) {
   /* the nest box alone: the word is hidden and the svg gives back its width (--ww = the word's end, per language) */
-  .appbar .brand { --ww: 85.673; --lw: 33; }
+  .appbar .brand { --ww: 116.493; --lw: 33; --lk: 20px; }
   .appbar .brand:has(> .logo-lockup.is-en) { --ww: 134.309; --lw: 33; --lk: 20px; }
   .appbar .brand .logo-lockup .lg-word { visibility: hidden; }
   .appbar .brand .logo-lockup { margin-right: calc(var(--lk) * (20 - var(--ww)) / 20); }
@@ -644,10 +651,10 @@ body.lang-en :is(.eyebrow, .ts-label, .pcard-eyebrow, .section-num, .opt-group-l
   .pill { font-size: 12px; }
   .pill .icon { width: 14px; height: 14px; }
 }
-/* Latin labels (Thoát nhanh · Khẩn cấp / Quick exit · SOS): no added tracking */
+/* Latin labels (Keluar cepat · Kecemasan / Quick exit · SOS): no added tracking */
 body.lang-en .pill { letter-spacing: 0; }
 @media (max-width: 419px) { body.lang-en .pill { padding: 0 7px; } body.lang-en .pill-sos { padding: 0 7px 0 6px; } }
-/* phones: the phone mark in Khẩn cấp goes (the red panel and the word carry it) so the bar fits at 360px */
+/* phones: the phone mark in Kecemasan goes (the red panel and the word carry it) so the bar fits at 360px */
 @media (max-width: 419px) { .appbar .pill-sos .icon { display: none; } .appbar .pill-sos { padding: 0 7px; } }
 @media (min-width: 900px) {
   .appbar { padding-left: max(24px, var(--safe-l)); padding-right: max(16px, var(--safe-r)); }
@@ -655,7 +662,7 @@ body.lang-en .pill { letter-spacing: 0; }
   .pill { height: 40px; padding: 0 16px; font-size: 15px; }
 }
 
-/* VI | EN — always in the header: two small letter panels on one paper-2 track; the current one is ink. Each half
+/* BM | EN — always in the header: two small letter panels on one paper-2 track; the current one is ink. Each half
    is ≥ 44px tall to tap (::before), 24–30px wide to see. */
 .lang-toggle { display: inline-flex; flex: none; height: 40px; align-items: stretch; border-radius: var(--r-ctl); background: var(--paper-2); }
 .lang-toggle > button {
@@ -757,9 +764,9 @@ body.lang-en .pill { letter-spacing: 0; }
    behind the icon (the icon's own box-shadows: 56×32, radius 4 — no extra element, so the slide stays one bar) */
 .tab .icon { width: 24px; height: 24px; stroke-width: 2; border-radius: var(--r-ctl); transition: background-color var(--dur-quick) var(--ease-standard), box-shadow var(--dur-quick) var(--ease-standard); }
 .tab-label, .tab > span:not(.tab-badge) { white-space: nowrap; }
-/* Vietnam: "Việc cần làm" is the longest tab word; on the narrowest phones it may take two lines (between words,
+/* the longest tab word may on the narrowest phones it may take two lines (between words,
    never inside one) instead of running under the next tab */
-@media (max-width: 379px) {
+@media (max-width: 479px) {
   .tabbar .tab .tab-label { white-space: normal; text-align: center; font-size: 0.6875rem; line-height: 1.1; padding: 0 2px; }
 }
 .tab.is-active, .tab[aria-current="page"] { color: var(--ink); font-weight: 700; }
@@ -1123,10 +1130,10 @@ body.is-big .tab { font-size: 0.6667rem; }   /* 12px: five labels fit at 320 */
 
 /* ---------- 15. Category signs — the category's WORD on its line colour. Sizes 24 · 32 (default) · 56 · 80 ----------
    <span class="cat-icon cat-money [is-xs|is-sm|is-lg|is-xl] [has-label]">
-     <span class="cat-stack"><span class="cat-mark" [data-vt="cat"|data-vt-hero="cat"] data-letter="T">Tiền</span></span>
-     <span class="cat-name">Tiền</span>
+     <span class="cat-stack"><span class="cat-mark" [data-vt="cat"|data-vt-hero="cat"] data-letter="W">Wang</span></span>
+     <span class="cat-name">Wang</span>
    </span>   The sign is the shared-morph tile (it travels between list rows and headers). It is --mark tall and
-   1.5 × --mark wide (one width for all six, so titles beside it line up); a two-syllable word (Học tập, Trò chuyện)
+   1.5 × --mark wide (one width for all six, so titles beside it line up); a two-syllable word (Pendidikan, Berbual)
    wraps onto two lines inside it. 24px (chips, tight rows) is too small for a word: the first letter shows. */
 .cat-icon {
   --mark: 32px;
@@ -1140,7 +1147,10 @@ body.is-big .tab { font-size: 0.6667rem; }   /* 12px: five labels fit at 320 */
   width: calc(var(--mark) * 1.5); height: var(--mark);
   padding: 0 calc(var(--mark) * 0.08);
   background: var(--cat-c); color: var(--on-cat);
-  font-family: var(--font-display); font-weight: 700; font-size: calc(var(--mark) * 0.3); line-height: 1.12;
+  font-family: var(--font-display); font-weight: 700; line-height: 1.12;
+  /* one word per sign: a long Malay word (Pendidikan, Dokumen) gets a smaller size so it stays inside the box
+     (--len = the word's letters, set by SM.ui.catIcon; ≈ 0.6em per letter in Be Vietnam Pro Bold) */
+  font-size: min(calc(var(--mark) * 0.3), calc(var(--mark) * 1.34 / (var(--len, 4) * 0.6)));
   letter-spacing: -0.01em; text-align: center; text-wrap: balance; overflow-wrap: normal; word-break: keep-all; hyphens: none;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
@@ -3004,7 +3014,7 @@ body.lang-en .v-home .h-lr-k { text-transform: uppercase; }
 .v-home .h-colo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-5); }
 .v-home .h-colo-mark { display: block; color: var(--ink); line-height: 0; }
 .v-home .h-colo-logo { display: block; width: auto; height: 44px; max-width: 100%; overflow: visible; }
-.v-home .h-colo-logo.is-en { height: 28px; }
+.v-home .h-colo-logo.is-en, .v-home .h-colo-logo.is-ms { height: 28px; }
 .v-home .h-colo-logo .lg-line { transform-box: view-box; }
 .v-home .h-colo-ed { font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink-3); }
 .v-home .h-colo-ed .num { color: var(--ink-2); }
@@ -3316,7 +3326,7 @@ html.m-reduce .v-about .ab-more-go { transition: none; }
 .v-about .ab-foot { margin-top: var(--sec-gap) !important; padding-top: var(--s-6); border-top: 2px solid var(--ink); display: grid; gap: var(--s-4); }
 .v-about .ab-foot-mark { color: var(--ink); line-height: 0; }
 .v-about .ab-logo { display: block; width: auto; height: 44px; max-width: 100%; overflow: visible; }
-.v-about .ab-logo.is-en { height: 28px; }
+.v-about .ab-logo.is-en, .v-about .ab-logo.is-ms { height: 28px; }
 .v-about .ab-logo .lg-line { transform-box: view-box; }
 .v-about .ab-foot p { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
@@ -3864,7 +3874,7 @@ html.motion-ready:not(.m-reduce) .v-find .m-pending .f-mark-ink { transform: sca
 }
 /* an answer wraps as a whole (never 練 / 馬区); the ／ rides at the end of the answer before it, so a wrapped
    line never starts with a separator */
-.v-find .f-answers-line > .f-ans-i { max-width: 100%; white-space: nowrap; }
+.v-find .f-answers-line > .f-ans-i { max-width: 100%; }
 .v-find .f-ans-sep { margin-right: 0.3em; color: var(--ink-4); font-weight: 400; }
 .v-find .f-ans-more { margin-left: 0.4em; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .v-find .f-answers-go {
@@ -4378,7 +4388,7 @@ body.is-big .v-find .f-area-grid > .f-area-b:nth-child(odd) { border-right: 0; }
 .v-program .pg-f dd {
   margin: 0; min-width: 0; color: var(--ink);
   font-family: var(--font-display); font-weight: 700; font-size: var(--t-h3); line-height: var(--lh-title); letter-spacing: var(--ls-0);
-  font-feature-settings: "palt" 1; overflow-wrap: anywhere;
+  font-feature-settings: "palt" 1; overflow-wrap: break-word;
 }
 :lang(ja) .v-program .pg-f dd { word-break: auto-phrase; text-wrap-style: balance; }
 .v-program .pg-f dd small {
@@ -4412,7 +4422,7 @@ body.is-big .v-find .f-area-grid > .f-area-b:nth-child(odd) { border-right: 0; }
 .v-program .pg-f.is-hours.is-open dd { color: var(--action-text); }
 .v-program .pg-f.is-hours.is-open .pg-dot { background: var(--action); }
 /* effort: three ink segments */
-.v-program .pg-meter-row { display: flex; align-items: center; gap: 10px; }
+.v-program .pg-meter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .v-program .pg-meter { display: inline-grid; grid-template-columns: repeat(3, 14px); gap: 3px; flex: none; }
 .v-program .pg-meter i { display: block; height: 8px; background: var(--paper-3); transform-origin: left center; }
 .v-program .pg-meter i.is-on { background: var(--ink); }
@@ -5737,7 +5747,7 @@ body.lang-en .v-tools :is(.tl-title, .tl-hub-t, .scr-label-title) { word-break: 
 .v-program .pg-amts .amt-n.is-xlong { font-size: var(--fs-lg, 1.25rem); }
 @media (max-width: 359px) { .v-program .pg-f.is-amount .amt-n.is-long { font-size: 2.25rem; } .v-program .pg-f.is-amount .amt-n.is-xlong { font-size: 1.75rem; } }
 /* ---- css/map.css ---- */
-/* Bản đồ Rời Tổ (Vietnam edition) — css/map.css (MAP). Scoped under .v-map; tokens only.
+/* Peta Keluar Sarang (Malaysia edition) — css/map.css (MAP). Scoped under .v-map; tokens only.
    Phone / tablet (< 1100px): title, controls and a Map | List switch, then the map frame (full bleed) and the
    list under it; "List" hides the frame. Desktop (≥ 1100px): the map fills the left of the screen (sticky, full
    height), the title, controls and list take a right column. Pins: the category letter in a flag of its colour.
@@ -5747,12 +5757,11 @@ body.lang-en .v-tools :is(.tl-title, .tl-hub-t, .scr-label-title) { word-break: 
   --m-land: #F7F6F2;        /* = SM.mapStyle.palettes.light.land */
   --m-other: #E6E4DD;       /* neighbouring countries (= palettes.light.other) */
   --m-sea: #DCE8F0;         /* = palettes.light.sea */
-  --m-border: #A9A69C;      /* province borders */
-  --m-isl: #0B6A41;         /* archipelago labels (= palettes.light.isl) */
+  --m-border: #A9A69C;      /* state borders */
   --m-pin: 28px;
   --m-h: clamp(380px, calc(100svh - var(--appbar-h) - var(--tabbar-h) - var(--safe-t) - var(--safe-b) - 56px), 620px);
 }
-:root[data-theme="dark"] .view.v-map { --m-land: #24241F; --m-other: #171715; --m-sea: #1A2630; --m-border: #5E5C55; --m-isl: #8FD3AE; }
+:root[data-theme="dark"] .view.v-map { --m-land: #24241F; --m-other: #171715; --m-sea: #1A2630; --m-border: #5E5C55; }
 
 /* ---------- header + controls ---------- */
 .v-map .m-layout { display: block; }
@@ -5811,7 +5820,6 @@ body.lang-en .v-tools :is(.tl-title, .tl-hub-t, .scr-label-title) { word-break: 
 @media (hover: hover) { .v-map .m-mapwrap.is-svg .m-prov:hover { fill: var(--paper-2); } }
 .v-map .m-prov.is-sel { fill: var(--action-tint); }
 .v-map .m-sel { fill: none; stroke: var(--ink); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
-.v-map .m-isl { fill: var(--m-land); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .v-map .m-svgwrap.is-ph .m-prov { cursor: default; }
 .v-map .m-svgwrap.is-ph ~ .m-labels { display: none; }
 .v-map .m-labels, .v-map .m-pins { position: absolute; inset: 0; pointer-events: none; }
@@ -5823,7 +5831,6 @@ body.lang-en .v-tools :is(.tl-title, .tl-hub-t, .scr-label-title) { word-break: 
   text-shadow: 0 0 3px var(--m-land), 0 0 3px var(--m-land), 0 0 2px var(--m-land);
 }
 .v-map .m-label.is-sel > span { font-weight: 700; font-size: 14px; color: var(--ink); }
-.v-map .m-label.is-isl > span { max-width: 140px; font-weight: 700; color: var(--m-isl); text-shadow: 0 0 3px var(--m-sea), 0 0 3px var(--m-sea); }
 .v-map .m-label.is-sea > span { font-size: 14px; letter-spacing: 0.2em; color: #3D5F80; text-shadow: none; }
 :root[data-theme="dark"] .v-map .m-label.is-sea > span { color: #8FB0CC; }
 
@@ -6980,7 +6987,7 @@ body.lang-en .v-plan .pi-t.is-sign { font-size: 11px; }
 .v-plan .sv-list.is-empty { border-bottom: 0; }
 .v-plan .sv-empty { padding: var(--s-3) 0 var(--s-2); font-size: var(--t-meta); line-height: var(--lh-meta); color: var(--ink-2); }
 /* the quiet group: a small label, rows in the second ink, an arrow instead of ✕ */
-.v-plan .sv-sug { display: grid; justify-items: start; }
+.v-plan .sv-sug { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 .v-plan .sv-sug-k { margin: var(--s-4) 0 0; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); line-height: var(--lh-ui); letter-spacing: var(--ls-label); color: var(--ink-3); }
 .v-plan .sv-sug-list { width: 100%; margin: var(--s-1) 0 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--rule); }
 .v-plan .sv-row.is-sug .sv-main { min-height: 52px; padding: var(--s-2) 0; }
@@ -7141,7 +7148,7 @@ body.lang-en .v-plan .pi-t.is-sign { font-size: 11px; }
 }
 /* ---- css/learn.css ---- */
 /* =====================================================================
-   Bản đồ Rời Tổ (Vietnam edition) — learn.css  (owner: LEARN) — Học  #/learn  #/learn/ID
+   Peta Keluar Sarang (Malaysia edition) — learn.css  (owner: UI-B) — Belajar  #/learn  #/learn/ID
    VISUAL-SPEC §7.9 · MOTION-SPEC §3.4 (cover morph), §3.5 (step axis), §4.2 Learn (quiz, calculators, DONE seal).
    Textbook and station signs: ruled rows, illustrated covers standing on the ground line, Plex numbers, flat tints.
    Radius 0 (2px on controls). No shadows, no gradients. Tokens + text styles from base.css only
@@ -7529,7 +7536,7 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-field .help { margin-top: -2px; }
 .v-learn .ln-field-seg { gap: 10px; }
 .v-learn .ln-field-seg .seg { max-width: 24rem; }
-.v-learn .ln-field-seg .select { max-width: 24rem; }   /* v8 (MONEY): the 8 Kanto presets as a select */
+.v-learn .ln-field-seg .select { max-width: 24rem; }   /* v8 (MONEY): many presets as a select */
 .v-learn .ln-slider { position: relative; height: 36px; }
 .v-learn .ln-slider-track { position: absolute; left: 0; right: 0; top: 16px; height: 4px; background: var(--paper-3); overflow: hidden; pointer-events: none; }
 .v-learn .ln-slider-track > i {
@@ -7581,6 +7588,9 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-out-big { font-family: var(--font-display); font-weight: 700; line-height: 1; min-height: 1em; color: var(--ink); transition: color var(--dur-quick) var(--ease-standard); }
 .v-learn .ln-out-big .ln-n { font-family: var(--font-num); font-weight: 700; font-size: var(--t-num-xl); letter-spacing: var(--ls-num); }
 .v-learn .ln-out-big .ln-u { margin-left: 0.08em; font-size: var(--fs-lg); font-weight: 500; color: inherit; }
+/* Malaysia: RM stands before the number */
+.v-learn .ln-yen.is-pre .ln-u { margin-left: 0; margin-right: 0.06em; }
+.v-learn .ln-out-big .ln-yen.is-pre .ln-u { margin-right: 0.1em; }
 .v-learn .ln-out-big .ln-sign { font-family: var(--font-num); font-size: var(--fs-3xl); }
 .v-learn .ln-out-never { display: inline-block; font-size: var(--t-h1); color: var(--amber-text); }
 .v-learn .ln-out-sub { font-family: var(--font-display); font-size: var(--t-ui); font-weight: 500; letter-spacing: var(--ls-0); color: var(--ink-2); }
@@ -7903,12 +7913,12 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
   .v-tools .mn-preset { grid-template-columns: max-content minmax(300px, 520px); }
   .v-tools #mn-preset-seg { min-width: 0; width: 100%; }
 }
-/* VND amounts ("12.345.000") need about 10 digits' room in the in/out and breakdown rows */
-.v-tools .mn-vs-row { grid-template-columns: 3.2em minmax(0, 1fr) 11ch; }
-.v-tools .mn-bd-row { grid-template-columns: minmax(4em, 7em) minmax(0, 1fr) 10.5ch 4ch; }
+/* RM amounts are short ("12,345"); the Malay labels "Masuk / Keluar" need their room */
+.v-tools .mn-vs-row { grid-template-columns: max-content minmax(0, 1fr) 8ch; }
+.v-tools .mn-bd-row { grid-template-columns: minmax(4em, 7em) minmax(0, 1fr) 8ch 4ch; }
 @media (max-width: 379px) {
-  .v-tools .mn-vs-row { grid-template-columns: 2.6em minmax(0, 1fr) 10.5ch; }
-  .v-tools .mn-bd-row { grid-template-columns: minmax(3.5em, 5.5em) minmax(0, 1fr) 10ch 3.5ch; }
+  .v-tools .mn-vs-row { grid-template-columns: max-content minmax(0, 1fr) 8ch; }
+  .v-tools .mn-bd-row { grid-template-columns: minmax(3.5em, 6.5em) minmax(0, 1fr) 7.5ch 3.5ch; }
 }
 /* the money bar on small phones: the VND balance keeps its room; the "to result" words hide, the arrow stays */
 .v-tools .tl-float-num { flex: none; }
@@ -8118,7 +8128,7 @@ html.m-reduce .v-ask .ask-best.is-new::before { animation: none; }
   .v-ask .ask-out .ask-start > .ask-ways { margin-top: var(--s-2); }
 }
 
-/* Vietnam edition (FIND): Vietnamese / English amounts are long ("810,000 VND", "5 triệu đồng/năm") — on a
+/* Long amounts ("RM1,700 a month, up to RM12,000 a year") — on a
    narrow phone the category mark goes above the answer, so the amount has the whole width */
 .v-ask .ask-best-key .amt-g { white-space: normal; overflow-wrap: anywhere; }
 @media (max-width: 379px) {

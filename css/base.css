@@ -765,7 +765,7 @@ body.lang-en .pill { letter-spacing: 0; }
 .tab-label, .tab > span:not(.tab-badge) { white-space: nowrap; }
 /* the longest tab word may on the narrowest phones it may take two lines (between words,
    never inside one) instead of running under the next tab */
-@media (max-width: 379px) {
+@media (max-width: 479px) {
   .tabbar .tab .tab-label { white-space: normal; text-align: center; font-size: 0.6875rem; line-height: 1.1; padding: 0 2px; }
 }
 .tab.is-active, .tab[aria-current="page"] { color: var(--ink); font-weight: 700; }

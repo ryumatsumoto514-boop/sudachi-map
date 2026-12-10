@@ -57,7 +57,7 @@
       'Talian WAO 03-3000 8858 (Isnin–Jumaat 9 pg–5 ptg, Sabtu–Ahad 8 pg–4 ptg); TINA SMS/WhatsApp 018-988 8058 (24 jam); pejabat 03-7957 5636. Akta Keganasan Rumah Tangga 1994 [Akta 521]: perintah perlindungan interim / perintah perlindungan melalui mahkamah. Laman aktif: hantaran 24 Nov 2026.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: null, areas: [] },
     deadline: ANYTIME,
-    contact: { phone: '0330008858', phoneLabel: T('Hotline (Mon–Fri 9–5, Sat–Sun 8–4)', 'Talian (Isnin–Jumaat 9–5, Sabtu–Ahad 8–4)'), whatsapp: 'https://wa.me/60189888058', web: 'https://wao.org.my/', hours: T('Hotline Mon–Fri 9am–5pm, Sat–Sun 8am–4pm; TINA 24 hours', 'Talian Isnin–Jumaat 9 pg–5 ptg, Sabtu–Ahad 8 pg–4 ptg; TINA 24 jam') },
+    contact: { phone: '03-3000 8858', phoneLabel: T('Hotline (Mon–Fri 9–5, Sat–Sun 8–4)', 'Talian (Isnin–Jumaat 9–5, Sabtu–Ahad 8–4)'), whatsapp: 'https://wa.me/60189888058', web: 'https://wao.org.my/', hours: T('Hotline Mon–Fri 9am–5pm, Sat–Sun 8am–4pm; TINA 24 hours', 'Talian Isnin–Jumaat 9 pg–5 ptg, Sabtu–Ahad 8 pg–4 ptg; TINA 24 jam') },
     source: src('Women\'s Aid Organisation', 'https://wao.org.my/'),
     sources2: [{ org: 'WAO — Contact us', url: 'https://wao.org.my/contact-us/' }]
   }),
@@ -77,7 +77,7 @@
       'Talian krisis +6018 236 3252; pejabat Isnin–Jumaat 8.30 pg–5.30 ptg, Menara Melawangi, Amcorp Mall, 46050 PJ. Pertubuhan berdaftar PPM-001-10-01092002. Akta Kesalahan-Kesalahan Seksual terhadap Kanak-Kanak 2017 [Akta 792]. Hantaran blog Mei 2026.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: { min: 12, max: 24 }, areas: [] },
     deadline: ANYTIME,
-    contact: { phone: '0182363252', phoneLabel: T('Crisis line', 'Talian krisis'), web: 'https://www.psthechildren.org.my/get-help-and-support', hours: T('Office Mon–Fri 8:30am–5:30pm', 'Pejabat Isnin–Jumaat 8.30 pg–5.30 ptg') },
+    contact: { phone: '018-236 3252', phoneLabel: T('Crisis line', 'Talian krisis'), web: 'https://www.psthechildren.org.my/get-help-and-support', hours: T('Office Mon–Fri 8:30am–5:30pm', 'Pejabat Isnin–Jumaat 8.30 pg–5.30 ptg') },
     locations: [loc('P.S. The Children (Menara Melawangi, Amcorp Mall)', '10', 'Menara Melawangi, Amcorp Mall, Amcorp Trade Centre, No. 18 Jalan Persiaran Barat, 46050 Petaling Jaya, Selangor', 3.105047, 101.647109, '0182363252', T('Mon–Fri 8:30–17:30', 'Isnin–Jumaat 8.30–17.30'))],
     source: src('P.S. The Children — Get help and support', 'https://www.psthechildren.org.my/get-help-and-support')
   }),
@@ -97,7 +97,7 @@
     supporter: T('Contact: enquiry@sukasociety.org, 03-7877 4227, P.O. Box 013 Jalan Sultan, 46700 PJ. Programmes on site: anti-trafficking (ATIP round 2026 uploads), community placement/case management, education access, foster care manuals.',
       'Hubungi: enquiry@sukasociety.org, 03-7877 4227, P.O. Box 013 Jalan Sultan, 46700 PJ. Program: antipemerdagangan (muat naik ATIP 2026), penempatan komuniti/pengurusan kes, akses pendidikan, manual jagaan pelihara.'),
     for: { stages: ALL_STAGES, paths: [], care: CARE_ALL, careOnly: false, age: { min: 12, max: 24 }, areas: [] },
-    contact: { phone: '0378774227', web: 'https://www.sukasociety.org/contact-us/' },
+    contact: { phone: '03-7877 4227', web: 'https://www.sukasociety.org/contact-us/' },
     source: src('SUKA Society — Contact us', 'https://www.sukasociety.org/contact-us/'),
     sources2: [{ org: 'SUKA Society — home', url: 'https://www.sukasociety.org/' }]
   }),
@@ -139,7 +139,7 @@
       '+603 2602 0492, admin@yck.org.my. Dua pusat singgah + rumah selamat; Pusat Sehenti Kanak-Kanak (perlindungan/pengurusan kes, psikososial, pendidikan, rujukan kesihatan). Hantaran 20 Mei 2026 dan 8 Okt 2026.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: { min: 12, max: 24 }, areas: ['14'] },
     deadline: ANYTIME,
-    contact: { phone: '0326020492', web: 'https://yck.org.my/' },
+    contact: { phone: '03-2602 0492', web: 'https://yck.org.my/' },
     locations: [loc('Yayasan Chow Kit', '14', 'No. 19, 2nd floor, Jalan Belia, off Jalan Tuanku Abdul Rahman, 50350 Kuala Lumpur', 3.16212, 101.696921, '0326020492', null,
       T('Location is the street (Jalan Belia).', 'Lokasi ialah jalan (Jalan Belia).'))],
     source: src('Yayasan Chow Kit', 'https://yck.org.my/')
@@ -164,7 +164,7 @@
       'Umur kemasukan 16–19; keutamaan anak yatim/ibu bapa tunggal/miskin; sumbangan ibu bapa ikut pendapatan (halaman joinus, © 2026). Shah Alam +603 5519 1735/6; Melaka +606 351 0114/5; Penampang +6088 755811/755815.'),
     effort: 'mid',
     for: { stages: ['jhs3', 'hs12', 'hs3', 'left0', 'nohs'], paths: ['work', 'unsure'], care: [], careOnly: false, age: { min: 16, max: 19 }, areas: ['10', '04', '12'] },
-    contact: { phone: '0355191735', phoneLabel: T('Montfort Boys Town, Shah Alam', 'Montfort Boys Town, Shah Alam'), web: 'https://www.montfort.org.my/joinus.aspx' },
+    contact: { phone: '03-5519 1735', phoneLabel: T('Montfort Boys Town, Shah Alam', 'Montfort Boys Town, Shah Alam'), web: 'https://www.montfort.org.my/joinus.aspx' },
     locations: [
       loc('Montfort Boys Town', '10', 'Jalan Montfort, 40150 Shah Alam, Selangor', 3.091518, 101.556295, '0355191735'),
       loc('Montfort Youth Centre', '04', 'Kg Baru Ayer Salak, 75250 Melaka', null, null, '063510114'),
@@ -189,7 +189,7 @@
     supporter: T('Front office 03-4044 1398 / 03-2303 1355, Mon–Fri 8am–4pm. Education for urban poor children since 1998. Site posts dated Oct and Nov 2025; Christmas meal 2026 appeal.',
       'Pejabat hadapan 03-4044 1398 / 03-2303 1355, Isnin–Jumaat 8 pg–4 ptg. Pendidikan untuk kanak-kanak miskin bandar sejak 1998. Hantaran Okt dan Nov 2025; rayuan Christmas meal 2026.'),
     for: { stages: ['jhs12', 'jhs3', 'hs12', 'hs3', 'nohs'], paths: ['hs', 'study', 'unsure'], care: [], careOnly: false, age: null, areas: ['14', '10'] },
-    contact: { phone: '0340441398', web: 'https://dignityforchildren.org/contact-us/', hours: T('Mon–Fri 8am–4pm', 'Isnin–Jumaat 8 pg–4 ptg') },
+    contact: { phone: '03-4044 1398', web: 'https://dignityforchildren.org/contact-us/', hours: T('Mon–Fri 8am–4pm', 'Isnin–Jumaat 8 pg–4 ptg') },
     locations: [loc('Dignity for Children Foundation', '14', '5-G Jalan 15/48a, Sentul Raya Boulevard, 51000 Kuala Lumpur', null, null, '0340441398', T('Mon–Fri 8:00–16:00', 'Isnin–Jumaat 8.00–16.00'))],
     source: src('Dignity for Children Foundation — Contact us', 'https://dignityforchildren.org/contact-us/'),
     sources2: [{ org: 'Dignity for Children Foundation — home', url: 'https://dignityforchildren.org/' }]
@@ -226,7 +226,7 @@
     hook: T('I feel like I cannot go on', 'Saya rasa saya tidak boleh teruskan lagi'),
     summary: T('Befrienders volunteers listen, without judging, to anyone who is lonely, in distress or thinking about suicide. Kuala Lumpur answers 24 hours; other centres answer in the evening.',
       'Sukarelawan Befrienders mendengar tanpa menghakimi sesiapa yang sunyi, tertekan atau terfikir untuk membunuh diri. Kuala Lumpur 24 jam; pusat lain menjawab pada waktu petang/malam.'),
-    cat: ['consult'], kind: 'hotline', repay: 'none',
+    cat: ['consult'], kind: 'hotline', repay: null,
     who: T('Anyone who needs to talk.', 'Sesiapa yang perlu bercakap.'),
     how: T('Call the KL line any time, or the centre in your state during its hours. Some centres take WhatsApp.', 'Telefon talian KL bila-bila masa, atau pusat di negeri kamu pada waktu operasinya. Sesetengah pusat terima WhatsApp.'),
     where: T('By phone; centres in KL, Penang, Ipoh, Seremban, Melaka, Muar, Johor Bahru, Kota Kinabalu, Kuching', 'Melalui telefon; pusat di KL, Pulau Pinang, Ipoh, Seremban, Melaka, Muar, Johor Bahru, Kota Kinabalu, Kuching'),
@@ -235,7 +235,7 @@
       'Senarai pusat dikemas kini 6 Jul 2025: KL 03-7627 2929 (24 jam); Pulau Pinang 04-291 0100 (3 ptg–12 mlm, WA 011-5670 6261); Ipoh 05-547 7933/7955 (1–10 mlm); Seremban 06-632 1772/1773 (7–10 mlm, WA 018-969 1772); Melaka 06-225 0791 (7 mlm–12 mlm); Muar 06-225 0792 (8–11 mlm); JB 07-267 0707 (1–10 mlm, WA 07-331 2300); KK 088-25 5788 (7–10 mlm, WA 016-803 6945); Kuching 082-24 2800 (6.30–9.30 mlm).'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: null, areas: [] },
     deadline: ANYTIME,
-    contact: { phone: '0376272929', phoneLabel: T('Befrienders KL (24 hours)', 'Befrienders KL (24 jam)'), web: 'https://befrienders.org.my/centre-in-malaysia/', hours: T('KL 24 hours; other centres evenings', 'KL 24 jam; pusat lain petang/malam') },
+    contact: { phone: '03-7627 2929', phoneLabel: T('Befrienders KL (24 hours)', 'Befrienders KL (24 jam)'), web: 'https://befrienders.org.my/centre-in-malaysia/', hours: T('KL 24 hours; other centres evenings', 'KL 24 jam; pusat lain petang/malam') },
     source: src('Befrienders Malaysia — Centres in Malaysia', 'https://befrienders.org.my/centre-in-malaysia/')
   }),
 
@@ -245,7 +245,7 @@
     hook: T('My mind is not okay and I cannot pay for counselling', 'Fikiran saya tidak okey dan saya tidak mampu bayar kaunseling'),
     summary: T('MIASA, a mental health peer-support group, has a 24-hour toll-free crisis line and free counselling for people from B40 households at its clubhouses in Petaling Jaya, Kuala Nerus (Terengganu) and Johor Bahru.',
       'MIASA, kumpulan sokongan rakan sebaya kesihatan mental, ada talian krisis bebas tol 24 jam dan kaunseling percuma untuk isi rumah B40 di clubhouse di Petaling Jaya, Kuala Nerus (Terengganu) dan Johor Bahru.'),
-    cat: ['consult'], kind: 'consult', repay: 'none',
+    cat: ['consult'], kind: 'consult', repay: null,
     amount: T('Counselling free for B40', 'Kaunseling percuma untuk B40'),
     who: T('Anyone with mental health worries; free counselling for B40 households.', 'Sesiapa yang ada masalah kesihatan mental; kaunseling percuma untuk isi rumah B40.'),
     how: T('Call the crisis line any time (1800 180 066), or call a clubhouse to book counselling.', 'Telefon talian krisis bila-bila masa (1800 180 066), atau telefon clubhouse untuk tempah kaunseling.'),
@@ -255,7 +255,7 @@
       'Talian krisis 1800 180 066 (24 jam, bebas tol), WhatsApp 03-9765 6088. Ibu pejabat Orchid Clubhouse 03-7932 1409 (Isnin–Jumaat 9.30–6.30, Sabtu 9.30–1.30). Kaunseling percuma B40 menurut halaman hubungi. Muat naik laman 2025.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: null, areas: [] },
     deadline: ANYTIME,
-    contact: { phone: '1800180066', phoneLabel: T('Crisis line (24h, toll-free)', 'Talian krisis (24 jam, bebas tol)'), whatsapp: 'https://wa.me/60397656088', web: 'https://miasa.org.my/contact-us/', hours: T('Crisis line 24 hours', 'Talian krisis 24 jam') },
+    contact: { phone: '1800 180 066', phoneLabel: T('Crisis line (24h, toll-free)', 'Talian krisis (24 jam, bebas tol)'), whatsapp: 'https://wa.me/60397656088', web: 'https://miasa.org.my/contact-us/', hours: T('Crisis line 24 hours', 'Talian krisis 24 jam') },
     locations: [
       loc('MIASA Orchid Clubhouse (HQ)', '10', '6 Lorong 16/9A, Seksyen 16, 46350 Petaling Jaya, Selangor', 3.12665, 101.647398, '0379321409', T('Mon–Fri 9:30–18:30, Sat 9:30–13:30', 'Isnin–Jumaat 9.30–18.30, Sabtu 9.30–13.30')),
       loc('MIASA Terengganu Clubhouse', '11', 'PT 39208 Jalan Tengku Mohamad, Kg Tok Mel, 21300 Kuala Nerus, Terengganu', null, null, '096674409'),
@@ -279,7 +279,7 @@
     caution: T('Fees were not shown on the page. Ask before booking.', 'Yuran tidak dinyatakan di laman. Tanya sebelum tempah.'),
     supporter: T('+603-2780 6803 / +6017-613 3039, Mon–Fri 9–5. © 2026 on site.', '+603-2780 6803 / +6017-613 3039, Isnin–Jumaat 9–5. © 2026 di laman.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: null, areas: ['14', '10', '08'] },
-    contact: { phone: '0327806803', whatsapp: 'https://wa.me/60176133039', web: 'https://www.mmha.org.my/', hours: T('Mon–Fri 9am–5pm', 'Isnin–Jumaat 9 pg–5 ptg') },
+    contact: { phone: '03-2780 6803', whatsapp: 'https://wa.me/60176133039', web: 'https://www.mmha.org.my/', hours: T('Mon–Fri 9am–5pm', 'Isnin–Jumaat 9 pg–5 ptg') },
     locations: [
       loc('MMHA The Mind Hub TTDI', '14', 'TTDI Plaza Block A Unit 2-8, Jalan Wan Kadir 3, Taman Tun Dr Ismail, 60000 Kuala Lumpur', 3.137275, 101.631038, '0327806803'),
       loc('MMHA Petaling Jaya', '10', 'No. 8 Jalan 4/33, off Jalan Othman, 46050 Petaling Jaya, Selangor', 3.088334, 101.64161, null),
@@ -301,7 +301,7 @@
     caution: T('Fees were not shown on the page. Ask before booking.', 'Yuran tidak dinyatakan di laman. Tanya sebelum tempah.'),
     supporter: T('03-7785 5955 / 03-7785 4833; Tue–Sat 9am–1pm, 2–6pm. © 2026 on site.', '03-7785 5955 / 03-7785 4833; Selasa–Sabtu 9 pg–1 ptg, 2–6 ptg. © 2026 di laman.'),
     for: { stages: ALL_STAGES, paths: [], care: [], careOnly: false, age: null, areas: ['10'] },
-    contact: { phone: '0377855955', web: 'https://agape.org.my/en/home/', hours: T('Tue–Sat 9am–1pm, 2pm–6pm', 'Selasa–Sabtu 9 pg–1 ptg, 2 ptg–6 ptg') },
+    contact: { phone: '03-7785 5955', web: 'https://agape.org.my/en/home/', hours: T('Tue–Sat 9am–1pm, 2pm–6pm', 'Selasa–Sabtu 9 pg–1 ptg, 2 ptg–6 ptg') },
     locations: [loc('Agape Counselling Centre Malaysia', '10', '56 Jalan PJS 1/46, Taman Petaling Utama, 46150 Petaling Jaya, Selangor', 3.079967, 101.650875, '0377855955', T('Tue–Sat 9:00–13:00, 14:00–18:00', 'Selasa–Sabtu 9.00–13.00, 14.00–18.00'))],
     source: src('Agape Counselling Centre Malaysia', 'https://agape.org.my/en/home/')
   })

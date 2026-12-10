@@ -39,7 +39,7 @@
   /* ------------------------------------------------------------------ strings */
   SM.strings({
     'find.browse.h1': { en: 'Find support', ms: 'Cari bantuan' },
-    'find.search.ph': { en: 'e.g. rent, scholarship, ID card', ms: 'Contoh: sewa rumah, biasiswa, MyKad' },
+    'find.search.ph': { en: 'e.g. rent, scholarship, ID card', ms: 'cth. sewa, biasiswa, MyKad' },
     'find.search.label': { en: 'Search support', ms: 'Cari bantuan' },
     'find.search.clear': { en: 'Clear', ms: 'Padam' },
     'find.search.count': { en: 'results for “{q}”', ms: 'hasil untuk “{q}”' },
@@ -57,7 +57,7 @@
     'find.search.g.support': { en: 'Support', ms: 'Bantuan' },
     'find.search.g.learn': { en: 'Learn', ms: 'Belajar' },
     'find.search.g.tools': { en: 'Tools', ms: 'Alat' },
-    'find.search.g.tasks': { en: 'To-dos', ms: 'Tugasan' },
+    'find.search.g.tasks': { en: 'To-dos', ms: 'Senarai Tugas' },
     'find.search.g.places': { en: 'Places', ms: 'Tempat' },
     'find.search.local': { en: 'Programs for one state ({n})', ms: 'Bantuan negeri ({n})' },
     'find.search.localPick': { en: 'Choose where you live', ms: 'Pilih tempat kamu tinggal' },
@@ -107,7 +107,7 @@
     'find.q.g.jhs': { en: 'Lower secondary (Form 1–3)', ms: 'Sekolah menengah rendah (Tingkatan 1–3)' },
     'find.q.g.hs': { en: 'Upper secondary (Form 4–5)', ms: 'Sekolah menengah atas (Tingkatan 4–5)' },
     'find.q.g.left': { en: 'After leaving care · other', ms: 'Selepas keluar dari jagaan · lain-lain' },
-    'find.area.search': { en: 'State, or another name (e.g. KL, Penang)', ms: 'Negeri, atau nama lain (cth. KL, Penang)' },
+    'find.area.search': { en: 'Type a state (e.g. KL, Penang)', ms: 'Taip negeri (cth. KL, Penang)' },
     'find.area.none': { en: 'No match. Try another spelling.', ms: 'Tiada padanan. Cuba ejaan lain.' },
     'find.area.unsure': { en: 'Not decided yet', ms: 'Belum pasti' },
     'find.area.unsureHint': { en: 'Support for all of Malaysia', ms: 'Bantuan untuk seluruh Malaysia' },
@@ -158,7 +158,7 @@
     'find.reset': { en: 'Clear answers and start over', ms: 'Padam jawapan dan mula semula' },
     'find.reset.done': { en: 'Answers cleared', ms: 'Jawapan dipadam' },
     'find.empty.filter': { en: 'Maybe too many filters', ms: 'Mungkin terlalu banyak tapisan' },
-    'find.empty.filterBody': { en: 'Remove one and more will show up.', ms: 'Buang satu dan lebih banyak akan keluar.' },
+    'find.empty.filterBody': { en: 'Remove one and more will show up.', ms: 'Buang satu tapisan untuk lihat lebih banyak.' },
     'find.empty.clear': { en: 'Remove filters', ms: 'Buang tapisan' },
     'find.empty.none': { en: 'No close match yet', ms: 'Belum ada yang betul-betul sesuai' },
     'find.empty.noneBody': { en: 'Change your answers, or browse by topic.', ms: 'Tukar jawapan kamu, atau cari ikut topik.' },
@@ -202,7 +202,7 @@
     'find.f.cond': { en: 'Show only', ms: 'Tunjuk sahaja' },
     'find.f.here': { en: 'Usable in {area}', ms: 'Boleh guna di {area}' },
     'find.f.hereAny': { en: 'Usable where you live', ms: 'Boleh guna di tempat kamu tinggal' },
-    'find.f.noArea': { en: 'State programs appear once you say where you live', ms: 'Bantuan negeri keluar bila kamu beritahu tempat tinggal' },
+    'find.f.noArea': { en: 'State programs appear once you say where you live', ms: 'Bantuan negeri muncul bila kamu beritahu tempat tinggal' },
     'find.f.noAreaGo': { en: 'Choose a state', ms: 'Pilih negeri' },
     'find.crisis.row': { en: 'Nowhere to stay tonight', ms: 'Tiada tempat tidur malam ini' },
     'find.crisis.rowJr': { en: 'Can’t stay at home', ms: 'Tak boleh tinggal di rumah' },
@@ -643,7 +643,7 @@
     return null;
   }
   SM.findSosLines = sosLines;
-  function isFreeNum(num) { return /^(1800|999$|112$|15999$)/.test(String(num || '').replace(/\D/g, '')); }
+  function isFreeNum(num) { return /^(1800|999$|15999$)/.test(String(num || '').replace(/\D/g, '')); }
   function telRow(num, label, opts) {
     opts = opts || {};
     var digits = String(opts.tel || num).replace(/[^\d+#*]/g, '');

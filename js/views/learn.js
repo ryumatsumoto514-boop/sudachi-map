@@ -126,7 +126,7 @@
   /* ------------------------------------------------------------------ strings */
   SM.strings({
     'ln.title': { en: 'Learn', ms: 'Belajar' },
-    'ln.h1': { en: 'Money and papers: the basics', ms: 'Wang dan dokumen: asasnya' },
+    'ln.h1': { en: 'Money and papers: the basics', ms: 'Asas wang dan dokumen' },
     'ln.lead': { en: '{m} each. Things worth knowing before you sign or spend — check them with quizzes and calculators.', ms: '{m} setiap satu. Perkara yang patut kamu tahu sebelum tandatangan atau berbelanja — uji dengan kuiz dan kalkulator.' },
     'ln.leadMark': { en: '2–3 minutes', ms: '2–3 minit' },
     'ln.doneLabel': { en: 'lessons done', ms: 'pelajaran selesai' },
@@ -195,7 +195,7 @@
     'ln.fin.related': { en: 'Related support', ms: 'Bantuan berkaitan' },
     'ln.fin.hotlines': { en: 'Where to call', ms: 'Tempat untuk dihubungi' },
     'ln.fin.tip': { en: 'The ones you missed are the ones you will remember. Have another look at the key points.', ms: 'Yang kamu salah itulah yang kamu akan ingat. Baca semula perkara penting.' },
-    'ln.fin.relatedSub': { en: 'Tap the star on the right to add one to your to-do list.', ms: 'Tekan bintang di kanan untuk tambah ke senarai tugasan.' },
+    'ln.fin.relatedSub': { en: 'Tap the star on the right to add one to your to-do list.', ms: 'Tekan bintang di kanan untuk tambah ke Senarai Tugas.' },
     'ln.fin.more': { en: '{n} more', ms: '{n} lagi' },
     'ln.fin.nextK': { en: 'Next lesson', ms: 'Pelajaran seterusnya' },
     'ln.fin.again': { en: 'Start over', ms: 'Mula semula' },

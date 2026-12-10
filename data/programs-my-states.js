@@ -33,7 +33,7 @@
     return {
       id: 'my-jbg-' + o.slug,
       name: T('Legal Aid Department (JBG) — ' + o.en, 'Jabatan Bantuan Guaman (JBG) ' + o.ms),
-      hook: T('I need free legal help in ' + o.en, 'Saya perlukan bantuan guaman percuma di ' + o.ms),
+      hook: T('I need a lawyer in ' + o.en + ' but cannot pay much', 'Saya perlukan peguam di ' + o.ms + ' tetapi tak mampu bayar mahal'),
       summary: T(
         'The government legal aid office for ' + o.en + '. Legal advice, a lawyer for civil, syariah and some criminal cases, and mediation, for people on low and middle incomes. Child victims of sexual crime get a free legal companion.',
         'Pejabat bantuan guaman kerajaan untuk ' + o.ms + '. Nasihat guaman, peguam untuk kes sivil, syariah dan sebahagian kes jenayah, serta pengantaraan, untuk orang berpendapatan rendah dan sederhana. Kanak-kanak mangsa jenayah seksual dapat pendamping guaman percuma.'
@@ -41,7 +41,7 @@
       cat: ['consult', 'procedures'],
       kind: 'place', basis: 'pref', pref: o.pref, right: true,
       amount: T('RM10 registration fee (full aid if yearly means ≤ RM50,000)', 'Fi pendaftaran RM10 (bantuan penuh jika sumber kewangan tahunan ≤ RM50,000)'),
-      repay: 'none',
+      repay: null,
       who: T('People whose yearly means pass the JBG means test; children under 18 who are victims of sexual crime (legal companion).',
         'Orang yang lulus ujian kemampuan JBG; kanak-kanak bawah 18 tahun mangsa jenayah seksual (pendamping guaman).'),
       how: T('Do the means test online, then call or go to the office with your MyKad and papers. You will be interviewed; a decision usually comes within about 3 days.',
@@ -71,74 +71,74 @@
 
     jbg({ slug: 'putrajaya', pref: '16', en: 'Putrajaya (head office)', ms: 'Putrajaya (Ibu Pejabat)',
       addr: 'Aras 1, Bangunan Hal Ehwal Undang Undang, Presint 3, 62692 Putrajaya', lat: 2.918063, lng: 101.682486,
-      phone: '0388851827', phoneLabel: PL('Civil; 03-8885 1826 for syariah', 'Sivil; 03-8885 1826 untuk syariah') }),
+      phone: '03-8885 1827', phoneLabel: PL('Civil; 03-8885 1826 for syariah', 'Sivil; 03-8885 1826 untuk syariah') }),
 
     jbg({ slug: 'kuala-lumpur', pref: '14', en: 'Kuala Lumpur', ms: 'W.P. Kuala Lumpur',
       addr: 'Tingkat 28, Menara TH Perdana, 1001 Jalan Sultan Ismail, 50250 Kuala Lumpur', lat: 3.159936, lng: 101.696142,
-      phone: '0326942700' }),
+      phone: '03-2694 2700' }),
 
     jbg({ slug: 'selangor', pref: '10', en: 'Selangor', ms: 'Negeri Selangor',
       addr: 'Lot F-50, Tingkat 1, Pusat Komersial IDCC, Jalan Pahat L 15/L, Seksyen 15, 40200 Shah Alam, Selangor', lat: 3.066062, lng: 101.526589,
-      phone: '0355453398', phoneLabel: PL('Also 03-5545 3497', 'Juga 03-5545 3497') }),
+      phone: '03-5545 3398', phoneLabel: PL('Also 03-5545 3497', 'Juga 03-5545 3497') }),
 
     jbg({ slug: 'negeri-sembilan', pref: '05', en: 'Negeri Sembilan', ms: 'Negeri Sembilan',
       addr: 'Tingkat 7, Wisma Persekutuan, Jalan Dato\' Abdul Kadir, 70000 Seremban, Negeri Sembilan', lat: 2.725218, lng: 101.942173,
-      phone: '067630457', phoneLabel: PL('Also 06-763 7230', 'Juga 06-763 7230') }),
+      phone: '06-763 0457', phoneLabel: PL('Also 06-763 7230', 'Juga 06-763 7230') }),
 
     jbg({ slug: 'melaka', pref: '04', en: 'Melaka', ms: 'Melaka',
       addr: 'Tingkat 6, Menara Persekutuan, Jalan Persekutuan, MITC, Hang Tuah Jaya, 75450 Ayer Keroh, Melaka', lat: 2.269565, lng: 102.286737,
-      phone: '062345277', phoneLabel: PL('Also 06-234 5288', 'Juga 06-234 5288') }),
+      phone: '06-234 5277', phoneLabel: PL('Also 06-234 5288', 'Juga 06-234 5288') }),
 
     jbg({ slug: 'johor', pref: '01', en: 'Johor', ms: 'Johor',
       addr: 'Lot L4-01, Tingkat 4, Menara Landmark, No. 12 Jalan Ngee Heng, 80888 Johor Bahru, Johor', lat: 1.465301, lng: 103.759719,
-      phone: '072234960', phoneLabel: PL('Johor Bahru; also 07-223 7073', 'Johor Bahru; juga 07-223 7073'),
+      phone: '07-223 4960', phoneLabel: PL('Johor Bahru; also 07-223 7073', 'Johor Bahru; juga 07-223 7073'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Muar', '01', 'Lot 2, Tingkat Mezzanine, Bangunan Muar Trade Centre, No. 16 Jalan Petrie, 84000 Muar, Johor', null, null, '069522410')],
       noteEn: 'Muar branch: 06-952 2410 / 06-952 8972.', noteMs: 'Cawangan Muar: 06-952 2410 / 06-952 8972.' }),
 
     jbg({ slug: 'pahang', pref: '06', en: 'Pahang', ms: 'Pahang',
       addr: 'Tingkat 8, Wisma Persekutuan, Jalan Gambut, Kuantan, Pahang', lat: 3.809007, lng: 103.326466,
-      phone: '095161135', phoneLabel: PL('Kuantan; also 09-516 2639', 'Kuantan; juga 09-516 2639'),
+      phone: '09-516 1135', phoneLabel: PL('Kuantan; also 09-516 2639', 'Kuantan; juga 09-516 2639'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Raub', '06', 'Tingkat 2, Bangunan Gunasama Persekutuan, Jalan Tengku Abdul Samad, 27600 Raub, Pahang', null, null, '093553677')] }),
 
     jbg({ slug: 'terengganu', pref: '11', en: 'Terengganu', ms: 'Terengganu',
       addr: 'Aras 1, Wisma PERKESO, Lot 2467 Jalan Air Jernih, 20538 Kuala Terengganu, Terengganu', lat: 5.326481, lng: 103.135687,
-      phone: '096203240', phoneLabel: PL('Lines 09-620 3240 to 3243', 'Talian 09-620 3240 hingga 3243') }),
+      phone: '09-620 3240', phoneLabel: PL('Lines 09-620 3240 to 3243', 'Talian 09-620 3240 hingga 3243') }),
 
     jbg({ slug: 'kelantan', pref: '03', en: 'Kelantan', ms: 'Kelantan',
       addr: 'Lot PT84 & PT85, Wisma Mustapha, Seksyen 15, Jalan Sultanah Zainab, 15050 Kota Bharu, Kelantan', lat: null, lng: null,
-      phone: '097482548', phoneLabel: PL('Kota Bharu', 'Kota Bharu'),
+      phone: '09-748 2548', phoneLabel: PL('Kota Bharu', 'Kota Bharu'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Gua Musang', '03', 'Lot 6, Tingkat 1, Bangunan Tabung Haji, Bandar Baru Gua Musang, 18300 Gua Musang, Kelantan', null, null, '099123688')] }),
 
     jbg({ slug: 'perak', pref: '08', en: 'Perak', ms: 'Perak',
       addr: 'Tingkat Bawah, Blok A (A2), Bangunan Persekutuan Ipoh, Jalan Dato\' Ahmad Said (Greentown), 30450 Ipoh, Perak', lat: 4.601181, lng: 101.092553,
-      phone: '052544027', phoneLabel: PL('Ipoh; also 05-255 2240', 'Ipoh; juga 05-255 2240'),
+      phone: '05-254 4027', phoneLabel: PL('Ipoh; also 05-255 2240', 'Ipoh; juga 05-255 2240'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Taiping', '08', 'Tingkat 1, Wisma Persekutuan, Jalan Istana Larut, 34000 Taiping, Perak', 4.857167, 100.739835, '058082701')],
       noteEn: 'Taiping branch: 05-808 2701 / 05-806 9452.', noteMs: 'Cawangan Taiping: 05-808 2701 / 05-806 9452.' }),
 
     jbg({ slug: 'pulau-pinang', pref: '07', en: 'Penang', ms: 'Pulau Pinang',
       addr: 'Aras 4, Bangunan Gunasama Persekutuan, Jalan Anson, 10400 George Town, Pulau Pinang', lat: null, lng: null,
-      phone: '042109100', phoneLabel: PL('Also 04-210 9107 / 9108', 'Juga 04-210 9107 / 9108') }),
+      phone: '04-210 9100', phoneLabel: PL('Also 04-210 9107 / 9108', 'Juga 04-210 9107 / 9108') }),
 
     jbg({ slug: 'kedah', pref: '02', en: 'Kedah', ms: 'Kedah',
       addr: 'Aras 3, Zon A, Wisma Persekutuan, Pusat Pentadbiran Kerajaan Persekutuan, 06550 Bandar Muadzam Shah, Kedah', lat: null, lng: null,
-      phone: '047001553', phoneLabel: PL('Alor Setar area (Bandar Muadzam Shah)', 'Kawasan Alor Setar (Bandar Muadzam Shah)'),
+      phone: '04-700 1553', phoneLabel: PL('Alor Setar area (Bandar Muadzam Shah)', 'Kawasan Alor Setar (Bandar Muadzam Shah)'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Langkawi', '02', 'Lot 10B & 11B, Tingkat Bawah, Kompleks Cayman, Pekan Baru Kuah, 07000 Langkawi, Kedah', null, null, '049698180')] }),
 
     jbg({ slug: 'perlis', pref: '09', en: 'Perlis', ms: 'Perlis',
       addr: 'No. 8, 10, 12 Taman Temak Jaya, Jalan Kangar-Alor Star, 01000 Kangar, Perlis', lat: null, lng: null,
-      phone: '049767739' }),
+      phone: '04-976 7739' }),
 
     jbg({ slug: 'sabah', pref: '12', en: 'Sabah', ms: 'Sabah',
       addr: 'Aras 2, Menara MAA, No. 6 Lorong Api-Api 1, 88814 Kota Kinabalu, Sabah', lat: 5.973879, lng: 116.069309,
-      phone: '088488434' }),
+      phone: '088-488 434' }),
 
     jbg({ slug: 'labuan', pref: '15', en: 'Labuan', ms: 'W.P. Labuan',
       addr: 'Tingkat 9(A), Blok 4, Menara Pejabat Ujana Kewangan, Jalan Merdeka, 87018 Labuan', lat: null, lng: null,
-      phone: '087412242' }),
+      phone: '087-412 242' }),
 
     jbg({ slug: 'sarawak', pref: '13', en: 'Sarawak', ms: 'Sarawak',
       addr: 'Tingkat 6, Bangunan Sultan Iskandar, Jalan Simpang Tiga, 93504 Kuching, Sarawak', lat: 1.532991, lng: 110.359107,
-      phone: '082258699', phoneLabel: PL('Kuching (admin/civil); 082-258416 or 082-238509 for syariah and mediation', 'Kuching (pentadbiran/sivil); 082-258416 atau 082-238509 untuk syariah dan pengantaraan'),
+      phone: '082-258 699', phoneLabel: PL('Kuching (admin/civil); 082-258416 or 082-238509 for syariah and mediation', 'Kuching (pentadbiran/sivil); 082-258416 atau 082-238509 untuk syariah dan pengantaraan'),
       more: [loc('Jabatan Bantuan Guaman Cawangan Miri', '13', 'Tingkat 13, Lot 97, Wisma Yulan, Jalan Brooke, 98008 Miri, Sarawak', null, null, '085423606'),
         loc('Jabatan Bantuan Guaman Cawangan Sibu', '13', 'Tingkat 10 (Section A), Wisma Vasty, Lot 445, Blok 5, No. 15 Jalan Pulau, 96000 Sibu, Sarawak', 2.288179, 111.825674, '084343978')] }),
 
@@ -167,7 +167,7 @@
       effort: 'low',
       for: { stages: [], paths: [], care: [], careOnly: false, age: null, areas: ['10'] },
       deadline: null,
-      contact: { phone: '0355452599', phoneLabel: null, line: null, chat: null, web: 'https://www.jkm.gov.my/main/location/pejabat-kebajikan-masyarakat-daerah', hours: null },
+      contact: { phone: '03-5545 2599', phoneLabel: null, line: null, chat: null, web: 'https://www.jkm.gov.my/main/location/pejabat-kebajikan-masyarakat-daerah', hours: null },
       locations: [loc('Jabatan Kebajikan Masyarakat Negeri Selangor', '10', 'Unit G6, Tingkat Bawah, IDCC Shah Alam, Jalan Pahat L 15/L, Seksyen 15, 40200 Shah Alam, Selangor', 3.066062, 101.526589, '0355452599')],
       source: { org: 'Kerajaan Negeri Selangor — Direktori Jabatan', url: 'https://www.selangor.gov.my/direktori-jabatan', checked: CHECKED },
       sources2: [],

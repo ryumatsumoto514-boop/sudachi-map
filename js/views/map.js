@@ -156,7 +156,7 @@
   function cssEsc(s) { return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&'); }
   function digits(n) { return String(n == null ? '' : n).replace(/[^\d+#*]/g, ''); }
   function telHref(n) { return 'tel:' + digits(n).replace(/#/g, '%23'); }
-  function isFree(n) { return /^(1800|999$|112$)/.test(digits(n)); }
+  function isFree(n) { return /^(1800|999$)/.test(digits(n)); }
   function fmtTel(n) {
     var d = digits(n).replace(/^\+?60(?=[1-9])/, '0');
     if (/^011\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 7) + ' ' + d.slice(7);          // 011-2345 6789 (mobile)

@@ -270,7 +270,7 @@
         out.push(mkDoc('task', gid + ':' + t.id, {
           title: title, href: '#/plan', cat: null, prior: -3, track: g.track,
           rec: { task: t, group: g, ps: t.p || [] },
-          f: [txt(title), txt({ en: t.en, ms: t.ms }), 'tugasan perlu buat to do ' + txt(g.title), txt(g.sub)]
+          f: [txt(title), txt({ en: t.en, ms: t.ms }), 'tugasan tugas senarai tugas perlu buat to do ' + txt(g.title), txt(g.sub)]
         }));
       });
     });

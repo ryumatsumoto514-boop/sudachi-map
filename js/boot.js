@@ -46,8 +46,8 @@
     'tab.find': { en: 'Find', ms: 'Cari' },
     'tab.ask': { en: 'Ask', ms: 'Tanya' },
     'tab.map': { en: 'Map', ms: 'Peta' },
-    'tab.plan': { en: 'To-do', ms: 'Tugasan' },
-    'tab.planCount': { en: 'To-do ({n} saved)', ms: 'Tugasan ({n} disimpan)' },
+    'tab.plan': { en: 'To-do', ms: 'Senarai Tugas' },
+    'tab.planCount': { en: 'To-do ({n} saved)', ms: 'Senarai Tugas ({n} disimpan)' },
     'tab.learn': { en: 'Learn', ms: 'Belajar' },
     'tab.learnSub': { en: 'Money basics', ms: 'Asas wang' },
 

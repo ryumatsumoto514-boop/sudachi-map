@@ -537,7 +537,7 @@ html.motion-ready:not(.m-reduce) .v-find .m-pending .f-mark-ink { transform: sca
 }
 /* an answer wraps as a whole (never 練 / 馬区); the ／ rides at the end of the answer before it, so a wrapped
    line never starts with a separator */
-.v-find .f-answers-line > .f-ans-i { max-width: 100%; white-space: nowrap; }
+.v-find .f-answers-line > .f-ans-i { max-width: 100%; }
 .v-find .f-ans-sep { margin-right: 0.3em; color: var(--ink-4); font-weight: 400; }
 .v-find .f-ans-more { margin-left: 0.4em; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
 .v-find .f-answers-go {

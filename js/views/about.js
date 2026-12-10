@@ -72,7 +72,7 @@
     'about.junior.p1': { en: 'If you live in a children’s home, a care centre or with a foster family and you are in Form 1–3, answer the questions to see the support you can use now, and what you will need for Form 4 and after.', ms: 'Jika kamu tinggal di rumah kanak-kanak, pusat jagaan atau dengan keluarga angkat dan berada di Tingkatan 1–3, jawab soalan-soalan untuk melihat bantuan yang boleh kamu guna sekarang, dan apa yang kamu perlukan untuk Tingkatan 4 dan seterusnya.' },
     'about.junior.l1': { en: 'Help with school costs and the move to Form 4', ms: 'Bantuan kos sekolah dan tahun peralihan ke Tingkatan 4' },
     'about.junior.l2': { en: 'Places to talk about bullying, school or home — Talian Kasih 15999 is free, day and night', ms: 'Tempat untuk bercerita tentang buli, sekolah atau rumah — Talian Kasih 15999 percuma, siang dan malam' },
-    'about.junior.l3': { en: 'A to-do list for the year you start Form 4', ms: 'Senarai tugasan untuk tahun masuk Tingkatan 4' },
+    'about.junior.l3': { en: 'A to-do list for the year you start Form 4', ms: 'Senarai Tugas untuk tahun kamu masuk Tingkatan 4' },
     'about.junior.p2': { en: 'Things only for adults (for example loans) are hidden while you say you are 12–14.', ms: 'Perkara untuk orang dewasa sahaja (contohnya pinjaman) disembunyikan bila kamu pilih umur 12–14.' },
     'about.junior.btn': { en: 'Answer the questions', ms: 'Jawab soalan' },
 

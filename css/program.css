@@ -75,7 +75,7 @@
 .v-program .pg-f dd {
   margin: 0; min-width: 0; color: var(--ink);
   font-family: var(--font-display); font-weight: 700; font-size: var(--t-h3); line-height: var(--lh-title); letter-spacing: var(--ls-0);
-  font-feature-settings: "palt" 1; overflow-wrap: anywhere;
+  font-feature-settings: "palt" 1; overflow-wrap: break-word;
 }
 :lang(ja) .v-program .pg-f dd { word-break: auto-phrase; text-wrap-style: balance; }
 .v-program .pg-f dd small {
@@ -109,7 +109,7 @@
 .v-program .pg-f.is-hours.is-open dd { color: var(--action-text); }
 .v-program .pg-f.is-hours.is-open .pg-dot { background: var(--action); }
 /* effort: three ink segments */
-.v-program .pg-meter-row { display: flex; align-items: center; gap: 10px; }
+.v-program .pg-meter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .v-program .pg-meter { display: inline-grid; grid-template-columns: repeat(3, 14px); gap: 3px; flex: none; }
 .v-program .pg-meter i { display: block; height: 8px; background: var(--paper-3); transform-origin: left center; }
 .v-program .pg-meter i.is-on { background: var(--ink); }

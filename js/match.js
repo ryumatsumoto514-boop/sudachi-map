@@ -44,7 +44,7 @@
       nohs: { en: 'Not in school', ms: 'Tidak bersekolah' }
     },
     path: {
-      hs: { en: 'Form 4 or vocational after Form 3', ms: 'Tingkatan 4 atau vokasional selepas Tingkatan 3' },
+      hs: { en: 'Form 4 or vocational', ms: 'Tingkatan 4 atau vokasional' },
       study: { en: 'Keep studying', ms: 'Sambung belajar' },
       work: { en: 'Work', ms: 'Bekerja' },
       unsure: { en: 'Not decided yet', ms: 'Belum pasti' }
