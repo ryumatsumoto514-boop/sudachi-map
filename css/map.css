@@ -1,4 +1,4 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — css/map.css (MAP). Scoped under .v-map; tokens only.
+/* Peta Keluar Sarang (Malaysia edition) — css/map.css (MAP). Scoped under .v-map; tokens only.
    Phone / tablet (< 1100px): title, controls and a Map | List switch, then the map frame (full bleed) and the
    list under it; "List" hides the frame. Desktop (≥ 1100px): the map fills the left of the screen (sticky, full
    height), the title, controls and list take a right column. Pins: the category letter in a flag of its colour.
@@ -8,12 +8,11 @@
   --m-land: #F7F6F2;        /* = SM.mapStyle.palettes.light.land */
   --m-other: #E6E4DD;       /* neighbouring countries (= palettes.light.other) */
   --m-sea: #DCE8F0;         /* = palettes.light.sea */
-  --m-border: #A9A69C;      /* province borders */
-  --m-isl: #0B6A41;         /* archipelago labels (= palettes.light.isl) */
+  --m-border: #A9A69C;      /* state borders */
   --m-pin: 28px;
   --m-h: clamp(380px, calc(100svh - var(--appbar-h) - var(--tabbar-h) - var(--safe-t) - var(--safe-b) - 56px), 620px);
 }
-:root[data-theme="dark"] .view.v-map { --m-land: #24241F; --m-other: #171715; --m-sea: #1A2630; --m-border: #5E5C55; --m-isl: #8FD3AE; }
+:root[data-theme="dark"] .view.v-map { --m-land: #24241F; --m-other: #171715; --m-sea: #1A2630; --m-border: #5E5C55; }
 
 /* ---------- header + controls ---------- */
 .v-map .m-layout { display: block; }
@@ -72,7 +71,6 @@
 @media (hover: hover) { .v-map .m-mapwrap.is-svg .m-prov:hover { fill: var(--paper-2); } }
 .v-map .m-prov.is-sel { fill: var(--action-tint); }
 .v-map .m-sel { fill: none; stroke: var(--ink); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
-.v-map .m-isl { fill: var(--m-land); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .v-map .m-svgwrap.is-ph .m-prov { cursor: default; }
 .v-map .m-svgwrap.is-ph ~ .m-labels { display: none; }
 .v-map .m-labels, .v-map .m-pins { position: absolute; inset: 0; pointer-events: none; }
@@ -84,7 +82,6 @@
   text-shadow: 0 0 3px var(--m-land), 0 0 3px var(--m-land), 0 0 2px var(--m-land);
 }
 .v-map .m-label.is-sel > span { font-weight: 700; font-size: 14px; color: var(--ink); }
-.v-map .m-label.is-isl > span { max-width: 140px; font-weight: 700; color: var(--m-isl); text-shadow: 0 0 3px var(--m-sea), 0 0 3px var(--m-sea); }
 .v-map .m-label.is-sea > span { font-size: 14px; letter-spacing: 0.2em; color: #3D5F80; text-shadow: none; }
 :root[data-theme="dark"] .v-map .m-label.is-sea > span { color: #8FB0CC; }
 

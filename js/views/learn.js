@@ -1,5 +1,5 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — js/views/learn.js (owner: LEARN)
- * Học (Learn): short money lessons. VISUAL-SPEC §7.9 · MOTION-SPEC §3.4, §3.5, §4.2.
+/* Peta Keluar Sarang (Malaysia edition) — js/views/learn.js (owner: UI-B)
+ * Belajar (Learn): short money lessons. VISUAL-SPEC §7.9 · MOTION-SPEC §3.4, §3.5, §4.2.
  *   #/learn       list — the learned count (num-xl, rolls when it changed), one segment per lesson, the
  *                 "Start here" band with its cover, a filter, ruled rows with 72px cover thumbs (done check)
  *   #/learn/ID    one lesson, step by step (text / compare / quiz / calc) → finish (learn-done picture, DONE seal,
@@ -51,11 +51,12 @@
   function byId(id) { return document.getElementById(id); }
   function each(list, fn) { Array.prototype.forEach.call(list || [], fn); }
   function pad(n) { n = Number(n) || 0; return n < 10 ? '0' + n : String(n); }
-  /* VND grouping: 5.000.000 (vi) / 5,000,000 (en). Grouped by hand: toLocaleString(locale) builds a formatter
+  /* RM grouping: 1,700 (both languages). Grouped by hand: toLocaleString(locale) builds a formatter
      per call, and the first one costs ~150ms on a slow phone (it ran inside the step swap and every drag frame). */
   function fmt(n) {
-    n = Math.round(Number(n) || 0);
-    var neg = n < 0, s = String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, en() ? ',' : '.');
+    n = Math.round((Number(n) || 0) * 100) / 100;          // sen kept when there are any (SOCSO RM8.50)
+    var neg = n < 0, a = Math.abs(n), i = Math.floor(a), c = Math.round((a - i) * 100);
+    var s = String(i).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (c ? '.' + (c < 10 ? '0' : '') + c : '');
     return neg ? '-' + s : s;
   }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
@@ -69,7 +70,7 @@
     return vis >= r.height * (frac || 0.5);
   }
 
-  /* SPEC-v5 Part B: one idea per step, ≤120 characters of text on screen (Latin script, vi and en alike). Whole
+  /* SPEC-v5 Part B: one idea per step, ≤120 characters of text on screen (Latin script, ms and en alike). Whole
      sentences are kept (never cut mid-sentence); what does not fit waits behind "More". This only chooses what
      to show first. */
   function budget() { return 120; }
@@ -95,7 +96,7 @@
   /* a note under a step / calculator: always behind "More" */
   function noteMore(text) { return text ? moreHtml('<p class="ln-note">' + esc(text) + '</p>', 'ln-note-more') : ''; }
 
-  /* emphasise digits in a short amount string: 5 triệu ₫ → <b>5</b> triệu ₫ */
+  /* emphasise digits in a short amount string: RM1,700 → RM<b>1,700</b> */
   function digits(s, cls) {
     return esc(s).replace(/([0-9][0-9,.]*[0-9]|[0-9])/g, '<b class="' + (cls || 'ln-dg') + '">$1</b>');
   }
@@ -108,153 +109,153 @@
     }
     return esc(text);
   }
-  /* VND with the number in its own element (so it can roll); the unit follows: 5.000.000 ₫ / 5,000,000 VND */
+  /* RM with the number in its own element (so it can roll); the unit comes first: RM1,700 */
   function yen(n, cls, attrs) {
     var neg = n < 0;
-    return '<span class="ln-yen' + (cls ? ' ' + cls : '') + '"' + (attrs || '') + '>' +
+    return '<span class="ln-yen is-pre' + (cls ? ' ' + cls : '') + '"' + (attrs || '') + '>' +
       '<span class="ln-sign" aria-hidden="' + (neg ? 'false' : 'true') + '">' + (neg ? '−' : '') + '</span>' +
-      '<b class="ln-n num">' + fmt(Math.abs(n)) + '</b>' +
-      '<span class="ln-u">' + unitTxt() + '</span>' + '</span>';
+      '<span class="ln-u">' + unitTxt() + '</span>' +
+      '<b class="ln-n num">' + fmt(Math.abs(n)) + '</b>' + '</span>';
   }
-  function unitTxt() { return en() ? 'VND' : '₫'; }
+  function unitTxt() { return 'RM'; }
   function yenText(n) {
-    if (SM.fmtVND) return (n < 0 ? '−' : '') + SM.fmtVND(Math.abs(n));
-    return (n < 0 ? '−' : '') + fmt(Math.abs(n)) + ' ' + unitTxt();
+    if (SM.fmtRM) return (n < 0 ? '−' : '') + SM.fmtRM(Math.abs(n));
+    return (n < 0 ? '−' : '') + 'RM' + fmt(Math.abs(n));
   }
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'ln.title': { en: 'Learn', vi: 'Học' },
-    'ln.h1': { en: 'Money and papers: the basics', vi: 'Tiền bạc và giấy tờ cơ bản' },
-    'ln.lead': { en: '{m} each. Things worth knowing before you sign or spend — check them with quizzes and calculators.', vi: 'Mỗi bài {m}. Những điều nên biết trước khi ký giấy hay tiêu tiền, có câu đố và máy tính để thử.' },
-    'ln.leadMark': { en: '2–3 minutes', vi: '2–3 phút' },
-    'ln.doneLabel': { en: 'lessons done', vi: 'bài đã học' },
-    'ln.filter': { en: 'Which lessons to show', vi: 'Xem bài cho ai' },
-    'ln.f.all': { en: 'All', vi: 'Tất cả' },
-    'ln.f.jr': { en: 'Grades 6–9', vi: 'Lớp 6–9' },
-    'ln.f.hs': { en: 'Grades 10–12', vi: 'Lớp 10–12' },
-    'ln.g.jr': { en: 'For grades 6–9', vi: 'Lớp 6–9' },
-    'ln.g.jrSub': { en: 'Before upper secondary school', vi: 'Trước khi lên cấp 3' },
-    'ln.g.all': { en: 'For everyone', vi: 'Cho mọi người' },
-    'ln.g.allSub': { en: 'Start here, whatever your age', vi: 'Bắt đầu từ đây, dù bạn bao nhiêu tuổi' },
-    'ln.g.hs': { en: 'Grades 10–12 and before leaving care', vi: 'Lớp 10–12, trước khi rời tổ' },
-    'ln.g.hsSub': { en: 'Before living alone or starting work', vi: 'Trước khi sống một mình hay đi làm' },
-    'ln.first': { en: 'Start here', vi: 'Bắt đầu từ đây' },
-    'ln.upnext': { en: 'Up next', vi: 'Bài tiếp theo' },
-    'ln.resumeK': { en: 'In progress', vi: 'Đang học dở' },
-    'ln.start': { en: 'Start', vi: 'Bắt đầu' },
-    'ln.resume': { en: 'Continue', vi: 'Học tiếp' },
-    'ln.review': { en: 'Review', vi: 'Xem lại' },
-    'ln.allDone': { en: 'You have finished every lesson here. Nice work.', vi: 'Bạn đã học xong tất cả các bài ở đây. Giỏi lắm.' },
-    'ln.min': { en: '{n} min', vi: '{n} phút' },
-    'ln.quizN': { en: '{n} quiz questions', vi: '{n} câu đố' },
-    'ln.home': { en: 'Home', vi: 'Trang chủ' },
-    'ln.lessonN': { en: 'Lesson {n}', vi: 'Bài {n}' },
-    'ln.doneMark': { en: 'Done', vi: 'Xong' },
-    'ln.doneSr': { en: 'done', vi: 'đã xong' },
-    'ln.at': { en: '{n} / {total}', vi: '{n} / {total}' },
-    'ln.atSr': { en: 'step {n} of {total}', vi: 'bước {n}/{total}' },
-    'ln.empty': { en: 'No lessons here', vi: 'Không có bài nào ở đây' },
-    'ln.emptyBody': { en: 'Choose “All” to see every lesson.', vi: 'Chọn “Tất cả” để xem mọi bài.' },
-    'ln.noData': { en: 'Lessons could not be loaded', vi: 'Không tải được bài học' },
-    'ln.noDataBody': { en: 'Please reload the page.', vi: 'Hãy tải lại trang.' },
-    'ln.notFound': { en: 'Lesson not found', vi: 'Không tìm thấy bài này' },
-    'ln.notFoundBody': { en: 'The link may be out of date. Pick one from the list.', vi: 'Có thể đường link đã cũ. Hãy chọn trong danh sách.' },
-    'ln.toList': { en: 'All lessons', vi: 'Tất cả bài học' },
+    'ln.title': { en: 'Learn', ms: 'Belajar' },
+    'ln.h1': { en: 'Money and papers: the basics', ms: 'Wang dan dokumen: asasnya' },
+    'ln.lead': { en: '{m} each. Things worth knowing before you sign or spend — check them with quizzes and calculators.', ms: '{m} setiap satu. Perkara yang patut kamu tahu sebelum tandatangan atau berbelanja — uji dengan kuiz dan kalkulator.' },
+    'ln.leadMark': { en: '2–3 minutes', ms: '2–3 minit' },
+    'ln.doneLabel': { en: 'lessons done', ms: 'pelajaran selesai' },
+    'ln.filter': { en: 'Which lessons to show', ms: 'Pelajaran yang ditunjuk' },
+    'ln.f.all': { en: 'All', ms: 'Semua' },
+    'ln.f.jr': { en: 'Form 1–3', ms: 'Tingkatan 1–3' },
+    'ln.f.hs': { en: 'Form 4–5', ms: 'Tingkatan 4–5' },
+    'ln.g.jr': { en: 'For Form 1–3', ms: 'Untuk Tingkatan 1–3' },
+    'ln.g.jrSub': { en: 'Before Form 4', ms: 'Sebelum Tingkatan 4' },
+    'ln.g.all': { en: 'For everyone', ms: 'Untuk semua' },
+    'ln.g.allSub': { en: 'Start here, whatever your age', ms: 'Mula di sini, berapa pun umur kamu' },
+    'ln.g.hs': { en: 'Form 4–5 and before leaving care', ms: 'Tingkatan 4–5 dan sebelum keluar dari jagaan' },
+    'ln.g.hsSub': { en: 'Before living alone or starting work', ms: 'Sebelum tinggal sendiri atau mula bekerja' },
+    'ln.first': { en: 'Start here', ms: 'Mula di sini' },
+    'ln.upnext': { en: 'Up next', ms: 'Seterusnya' },
+    'ln.resumeK': { en: 'In progress', ms: 'Sedang dibaca' },
+    'ln.start': { en: 'Start', ms: 'Mula' },
+    'ln.resume': { en: 'Continue', ms: 'Sambung' },
+    'ln.review': { en: 'Review', ms: 'Ulang kaji' },
+    'ln.allDone': { en: 'You have finished every lesson here. Nice work.', ms: 'Kamu sudah habiskan semua pelajaran di sini. Syabas.' },
+    'ln.min': { en: '{n} min', ms: '{n} minit' },
+    'ln.quizN': { en: '{n} quiz questions', ms: '{n} soalan kuiz' },
+    'ln.home': { en: 'Home', ms: 'Utama' },
+    'ln.lessonN': { en: 'Lesson {n}', ms: 'Pelajaran {n}' },
+    'ln.doneMark': { en: 'Done', ms: 'Selesai' },
+    'ln.doneSr': { en: 'done', ms: 'selesai' },
+    'ln.at': { en: '{n} / {total}', ms: '{n} / {total}' },
+    'ln.atSr': { en: 'step {n} of {total}', ms: 'langkah {n} daripada {total}' },
+    'ln.empty': { en: 'No lessons here', ms: 'Tiada pelajaran di sini' },
+    'ln.emptyBody': { en: 'Choose “All” to see every lesson.', ms: 'Pilih “Semua” untuk lihat semua pelajaran.' },
+    'ln.noData': { en: 'Lessons could not be loaded', ms: 'Pelajaran tidak dapat dimuatkan' },
+    'ln.noDataBody': { en: 'Please reload the page.', ms: 'Sila muat semula halaman.' },
+    'ln.notFound': { en: 'Lesson not found', ms: 'Pelajaran tidak dijumpai' },
+    'ln.notFoundBody': { en: 'The link may be out of date. Pick one from the list.', ms: 'Pautan ini mungkin sudah lama. Pilih satu daripada senarai.' },
+    'ln.toList': { en: 'All lessons', ms: 'Semua pelajaran' },
 
-    'ln.progress': { en: 'Progress', vi: 'Tiến độ' },
-    'ln.prev': { en: 'Back', vi: 'Quay lại' },
-    'ln.next': { en: 'Next', vi: 'Tiếp' },
-    'ln.skip': { en: 'Skip', vi: 'Bỏ qua' },
-    'ln.resumeAt': { en: 'Picking up where you left off ({n}/{total})', vi: 'Học tiếp từ chỗ cũ ({n}/{total})' },
-    'ln.resumeStart': { en: 'Start over', vi: 'Học lại từ đầu' },
-    'ln.toEnd': { en: 'See the summary', vi: 'Xem tóm tắt' },
-    'ln.keys': { en: 'You can also use the ← → keys', vi: 'Bạn cũng có thể dùng phím ← →' },
-    'ln.k.compare': { en: 'Compare', vi: 'So sánh' },
-    'ln.k.quiz': { en: 'Quiz', vi: 'Câu đố' },
-    'ln.k.calc': { en: 'Calculator', vi: 'Tính thử' },
-    'ln.quizHint': { en: 'Pick one to see the answer.', vi: 'Chọn một ý để xem đáp án.' },
-    'ln.optKeys': { en: 'ABCDE', vi: 'ABCDE' },
-    'ln.correct': { en: 'Correct', vi: 'Đúng' },
-    'ln.ok': { en: 'Correct!', vi: 'Đúng rồi!' },
-    'ln.ng': { en: 'Here’s the key point', vi: 'Điều cần nhớ' },
-    'ln.answerIs': { en: 'The answer: “{a}”', vi: 'Đáp án: “{a}”' },
-    'ln.yours': { en: 'Your answer (not quite)', vi: 'Bạn chọn (chưa đúng)' },
-    'ln.answerSr': { en: 'Answer: {a}', vi: 'Đáp án: {a}' },
-    'ln.tryBody': { en: 'Pick again from the other answers.', vi: 'Chọn lại trong các ý còn lại nhé.' },
-    'ln.retry': { en: 'Try again', vi: 'Chọn lại' },
-    'ln.reveal': { en: 'Show the answer', vi: 'Xem đáp án' },
+    'ln.progress': { en: 'Progress', ms: 'Kemajuan' },
+    'ln.prev': { en: 'Back', ms: 'Kembali' },
+    'ln.next': { en: 'Next', ms: 'Seterusnya' },
+    'ln.skip': { en: 'Skip', ms: 'Langkau' },
+    'ln.resumeAt': { en: 'Picking up where you left off ({n}/{total})', ms: 'Sambung dari tempat kamu berhenti ({n}/{total})' },
+    'ln.resumeStart': { en: 'Start over', ms: 'Mula semula' },
+    'ln.toEnd': { en: 'See the summary', ms: 'Lihat ringkasan' },
+    'ln.keys': { en: 'You can also use the ← → keys', ms: 'Kamu juga boleh guna kekunci ← →' },
+    'ln.k.compare': { en: 'Compare', ms: 'Banding' },
+    'ln.k.quiz': { en: 'Quiz', ms: 'Kuiz' },
+    'ln.k.calc': { en: 'Calculator', ms: 'Kalkulator' },
+    'ln.quizHint': { en: 'Pick one to see the answer.', ms: 'Pilih satu untuk lihat jawapan.' },
+    'ln.optKeys': { en: 'ABCDE', ms: 'ABCDE' },
+    'ln.correct': { en: 'Correct', ms: 'Betul' },
+    'ln.ok': { en: 'Correct!', ms: 'Betul!' },
+    'ln.ng': { en: 'Here’s the key point', ms: 'Ini perkara pentingnya' },
+    'ln.answerIs': { en: 'The answer: “{a}”', ms: 'Jawapannya: “{a}”' },
+    'ln.yours': { en: 'Your answer (not quite)', ms: 'Jawapan kamu (belum tepat)' },
+    'ln.answerSr': { en: 'Answer: {a}', ms: 'Jawapan: {a}' },
+    'ln.tryBody': { en: 'Pick again from the other answers.', ms: 'Pilih lagi daripada jawapan lain.' },
+    'ln.retry': { en: 'Try again', ms: 'Cuba lagi' },
+    'ln.reveal': { en: 'Show the answer', ms: 'Tunjuk jawapan' },
 
-    'ln.fin.k': { en: 'Lesson complete', vi: 'Hoàn thành bài' },
-    'ln.fin.stamp': { en: 'DONE', vi: 'XONG' },
-    'ln.fin.h': { en: 'Nice work.', vi: 'Bạn làm tốt lắm.' },
-    'ln.fin.score': { en: 'Quiz: {c} of {n} correct', vi: 'Câu đố: đúng {c}/{n}' },
-    'ln.fin.scoreAll': { en: 'Quiz: {c} of {n} correct. Full marks.', vi: 'Câu đố: đúng {c}/{n}. Đúng hết!' },
-    'ln.fin.recap': { en: 'Key points', vi: 'Điều cần nhớ' },
-    'ln.fin.related': { en: 'Related support', vi: 'Hỗ trợ liên quan' },
-    'ln.fin.hotlines': { en: 'Where to call', vi: 'Số điện thoại cần biết' },
-    'ln.fin.tip': { en: 'The ones you missed are the ones you will remember. Have another look at the key points.', vi: 'Câu sai là câu bạn nhớ lâu nhất. Xem lại các điều cần nhớ nhé.' },
-    'ln.fin.relatedSub': { en: 'Tap the star on the right to add one to your to-do list.', vi: 'Chạm ngôi sao bên phải để thêm vào Việc cần làm.' },
-    'ln.fin.more': { en: '{n} more', vi: 'Thêm {n}' },
-    'ln.fin.nextK': { en: 'Next lesson', vi: 'Bài tiếp theo' },
-    'ln.fin.again': { en: 'Start over', vi: 'Học lại từ đầu' },
-    'ln.fin.allDone': { en: 'That was the last lesson.', vi: 'Đó là bài cuối cùng.' },
-    'ln.src': { en: 'Sources', vi: 'Nguồn' },
-    'ln.srcChecked': { en: 'Checked against official pages on {date}.', vi: 'Đã kiểm tra với trang chính thức ngày {date}.' },
-    'ln.estimate': { en: 'Estimate', vi: 'Ước tính' },
+    'ln.fin.k': { en: 'Lesson complete', ms: 'Pelajaran selesai' },
+    'ln.fin.stamp': { en: 'DONE', ms: 'SELESAI' },
+    'ln.fin.h': { en: 'Nice work.', ms: 'Syabas.' },
+    'ln.fin.score': { en: 'Quiz: {c} of {n} correct', ms: 'Kuiz: {c} daripada {n} betul' },
+    'ln.fin.scoreAll': { en: 'Quiz: {c} of {n} correct. Full marks.', ms: 'Kuiz: {c} daripada {n} betul. Markah penuh.' },
+    'ln.fin.recap': { en: 'Key points', ms: 'Perkara penting' },
+    'ln.fin.related': { en: 'Related support', ms: 'Bantuan berkaitan' },
+    'ln.fin.hotlines': { en: 'Where to call', ms: 'Tempat untuk dihubungi' },
+    'ln.fin.tip': { en: 'The ones you missed are the ones you will remember. Have another look at the key points.', ms: 'Yang kamu salah itulah yang kamu akan ingat. Baca semula perkara penting.' },
+    'ln.fin.relatedSub': { en: 'Tap the star on the right to add one to your to-do list.', ms: 'Tekan bintang di kanan untuk tambah ke senarai tugasan.' },
+    'ln.fin.more': { en: '{n} more', ms: '{n} lagi' },
+    'ln.fin.nextK': { en: 'Next lesson', ms: 'Pelajaran seterusnya' },
+    'ln.fin.again': { en: 'Start over', ms: 'Mula semula' },
+    'ln.fin.allDone': { en: 'That was the last lesson.', ms: 'Itu pelajaran terakhir.' },
+    'ln.src': { en: 'Sources', ms: 'Sumber' },
+    'ln.srcChecked': { en: 'Checked against official pages on {date}.', ms: 'Disemak dengan laman rasmi pada {date}.' },
+    'ln.estimate': { en: 'Estimate', ms: 'Anggaran' },
 
     /* calculators */
-    'ln.c.modeAria': { en: 'How to calculate', vi: 'Cách tính' },
-    'ln.c.modeM': { en: 'By monthly payment', vi: 'Theo số trả mỗi tháng' },
-    'ln.c.modeY': { en: 'By repayment period', vi: 'Theo thời gian trả' },
-    'ln.c.principal': { en: 'Amount borrowed', vi: 'Số tiền vay' },
-    'ln.c.rate': { en: 'Interest rate (per year)', vi: 'Lãi suất (mỗi năm)' },
-    'ln.c.rateHint': { en: 'The Civil Code caps agreed interest at {j}% a year. Lending at 5 times that ({u}%) or more can be a crime.', vi: 'Bộ luật Dân sự giới hạn lãi suất thỏa thuận ở {j}%/năm. Cho vay từ gấp 5 lần ({u}%/năm) trở lên có thể là tội phạm.' },
-    'ln.c.rateChips': { en: 'Common rates', vi: 'Mức lãi thường gặp' },
-    'ln.c.monthly': { en: 'Monthly payment', vi: 'Trả mỗi tháng' },
-    'ln.c.years': { en: 'Repayment period', vi: 'Thời gian trả' },
-    'ln.c.yearsU': { en: 'yr', vi: 'năm' },
-    'ln.c.total': { en: 'Total you repay', vi: 'Tổng số phải trả' },
-    'ln.c.borrowed': { en: 'Borrowed', vi: 'Tiền vay' },
-    'ln.c.interest': { en: 'Interest', vi: 'Tiền lãi' },
-    'ln.c.times': { en: '{x}× what you borrowed', vi: 'Gấp {x} lần tiền vay' },
-    'ln.c.months': { en: 'Paid off after', vi: 'Trả xong sau' },
-    'ln.c.monthsV': { en: '{n} payments', vi: '{n} lần trả' },
-    'ln.c.monthsYM': { en: 'about {y} yr {m} mo', vi: 'khoảng {y} năm {m} tháng' },
-    'ln.c.monthsY': { en: 'about {y} yr', vi: 'khoảng {y} năm' },
-    'ln.c.monthsM': { en: '{m} mo', vi: '{m} tháng' },
-    'ln.c.perMonth': { en: 'Each month', vi: 'Mỗi tháng' },
-    'ln.c.never': { en: 'At this amount the payment is less than the monthly interest ({i}), so the debt never shrinks.', vi: 'Với số này, tiền trả mỗi tháng ít hơn tiền lãi ({i}), nên nợ không bao giờ giảm.' },
-    'ln.c.neverShort': { en: 'Never paid off', vi: 'Không bao giờ trả xong' },
-    'ln.c.gross': { en: 'Gross monthly pay', vi: 'Lương tháng (chưa trừ)' },
-    'ln.c.social': { en: 'Insurance paid through the employer', vi: 'Đóng bảo hiểm qua công ty' },
-    'ln.c.socialSub': { en: 'Social, health and unemployment insurance (10.5% of pay). With a labour contract of 1 month or more, this is compulsory.', vi: 'Bảo hiểm xã hội, y tế, thất nghiệp (10,5% lương). Có hợp đồng lao động từ 1 tháng trở lên thì bắt buộc.' },
-    'ln.c.net': { en: 'Take-home (paid into your account)', vi: 'Thực nhận (vào tài khoản)' },
-    'ln.c.netPct': { en: 'about {p}% of gross', vi: 'khoảng {p}% lương' },
-    'ln.c.pension': { en: 'Social insurance (8%)', vi: 'Bảo hiểm xã hội (8%)' },
-    'ln.c.health': { en: 'Health insurance (1.5%)', vi: 'Bảo hiểm y tế (1,5%)' },
-    'ln.c.unemp': { en: 'Unemployment insurance (1%)', vi: 'Bảo hiểm thất nghiệp (1%)' },
-    'ln.c.incomeTax': { en: 'Personal income tax', vi: 'Thuế thu nhập cá nhân' },
-    'ln.c.socialSum': { en: 'Insurance', vi: 'Bảo hiểm' },
-    'ln.c.taxSum': { en: 'Tax', vi: 'Thuế' },
-    'ln.c.estNote': { en: 'An estimate for 2026 rules: one person, no dependants, insurance on the whole pay. Your payslip has the real numbers.', vi: 'Ước tính theo quy định năm 2026: một người, không có người phụ thuộc, đóng bảo hiểm trên toàn bộ lương. Số thật nằm trên phiếu lương của bạn.' },
-    'ln.c.income': { en: 'Take-home pay (month)', vi: 'Thu nhập thực nhận (tháng)' },
-    'ln.c.rent': { en: 'Rent', vi: 'Tiền phòng' },
-    'ln.c.place': { en: 'Minimum-wage region', vi: 'Vùng lương tối thiểu' },
-    'ln.c.otherCosts': { en: 'Other living costs', vi: 'Chi phí khác' },
-    'ln.c.spend': { en: 'Money going out', vi: 'Tiền chi ra' },
-    'ln.c.left': { en: 'Left each month', vi: 'Còn lại mỗi tháng' },
-    'ln.c.short': { en: 'Short each month', vi: 'Thiếu mỗi tháng' },
-    'ln.c.toSim': { en: 'Work it out with all your own numbers', vi: 'Tính với tất cả số của bạn' },
-    'ln.c.liveInterest': { en: 'Total you repay {v}', vi: 'Tổng số phải trả {v}' },
-    'ln.c.liveNet': { en: 'Take-home {v}', vi: 'Thực nhận {v}' },
-    'ln.c.liveLeft': { en: 'Left each month {v}', vi: 'Còn lại mỗi tháng {v}' },
-    'ln.c.liveShort': { en: 'Short each month {v}', vi: 'Thiếu mỗi tháng {v}' },
-    'ln.c.unitYen': { en: 'VND', vi: '₫' },
-    'ln.c.detail': { en: 'Breakdown', vi: 'Chi tiết' },
-    'ln.c.netShort': { en: 'Take-home', vi: 'Thực nhận' },
-    'ln.c.leftShort': { en: 'Left over', vi: 'Còn lại' },
-    'ln.c.shortShort': { en: 'Short', vi: 'Thiếu' }
+    'ln.c.modeAria': { en: 'How to calculate', ms: 'Cara mengira' },
+    'ln.c.modeM': { en: 'By monthly payment', ms: 'Ikut bayaran bulanan' },
+    'ln.c.modeY': { en: 'By repayment period', ms: 'Ikut tempoh bayar balik' },
+    'ln.c.principal': { en: 'Amount borrowed', ms: 'Jumlah pinjaman' },
+    'ln.c.rate': { en: 'Interest rate (per year)', ms: 'Kadar faedah (setahun)' },
+    'ln.c.rateHint': { en: 'Compare with the rate in your agreement. A very high rate is a warning sign.', ms: 'Bandingkan dengan kadar dalam perjanjian kamu. Kadar yang sangat tinggi ialah tanda bahaya.' },
+    'ln.c.rateChips': { en: 'Common rates', ms: 'Kadar biasa' },
+    'ln.c.monthly': { en: 'Monthly payment', ms: 'Bayaran bulanan' },
+    'ln.c.years': { en: 'Repayment period', ms: 'Tempoh bayar balik' },
+    'ln.c.yearsU': { en: 'yr', ms: 'thn' },
+    'ln.c.total': { en: 'Total you repay', ms: 'Jumlah perlu dibayar' },
+    'ln.c.borrowed': { en: 'Borrowed', ms: 'Dipinjam' },
+    'ln.c.interest': { en: 'Interest', ms: 'Faedah' },
+    'ln.c.times': { en: '{x}× what you borrowed', ms: '{x}× jumlah yang dipinjam' },
+    'ln.c.months': { en: 'Paid off after', ms: 'Habis bayar selepas' },
+    'ln.c.monthsV': { en: '{n} payments', ms: '{n} bayaran' },
+    'ln.c.monthsYM': { en: 'about {y} yr {m} mo', ms: 'kira-kira {y} thn {m} bln' },
+    'ln.c.monthsY': { en: 'about {y} yr', ms: 'kira-kira {y} thn' },
+    'ln.c.monthsM': { en: '{m} mo', ms: '{m} bln' },
+    'ln.c.perMonth': { en: 'Each month', ms: 'Setiap bulan' },
+    'ln.c.never': { en: 'At this amount the payment is less than the monthly interest ({i}), so the debt never shrinks.', ms: 'Dengan jumlah ini, bayaran kamu kurang daripada faedah sebulan ({i}), jadi hutang tak pernah berkurang.' },
+    'ln.c.neverShort': { en: 'Never paid off', ms: 'Tak akan habis dibayar' },
+    'ln.c.gross': { en: 'Gross monthly pay', ms: 'Gaji kasar sebulan' },
+    'ln.c.social': { en: 'Contributions through the employer', ms: 'Caruman melalui majikan' },
+    'ln.c.socialSub': { en: 'Your share of EPF (KWSP), SOCSO (PERKESO) and EIS (SIP) is taken from your pay. Your payslip shows the real amounts.', ms: 'Caruman pekerja ke KWSP, PERKESO dan SIP ditolak daripada gaji. Slip gaji kamu tunjuk jumlah sebenar.' },
+    'ln.c.net': { en: 'Take-home (paid into your account)', ms: 'Gaji bersih (masuk ke akaun kamu)' },
+    'ln.c.netPct': { en: 'about {p}% of gross', ms: 'kira-kira {p}% gaji kasar' },
+    'ln.c.pension': { en: 'EPF (KWSP)', ms: 'KWSP (EPF)' },
+    'ln.c.health': { en: 'SOCSO (PERKESO)', ms: 'PERKESO (SOCSO)' },
+    'ln.c.unemp': { en: 'EIS (SIP)', ms: 'SIP (EIS)' },
+    'ln.c.incomeTax': { en: 'Tax deduction (PCB)', ms: 'Potongan cukai (PCB)' },
+    'ln.c.socialSum': { en: 'Contributions', ms: 'Caruman' },
+    'ln.c.taxSum': { en: 'Tax', ms: 'Cukai' },
+    'ln.c.estNote': { en: 'An estimate only: one person, no dependants. Your payslip has the real numbers.', ms: 'Anggaran sahaja: seorang, tiada tanggungan. Slip gaji kamu ada nombor sebenar.' },
+    'ln.c.income': { en: 'Take-home pay (month)', ms: 'Gaji bersih (sebulan)' },
+    'ln.c.rent': { en: 'Rent', ms: 'Sewa' },
+    'ln.c.place': { en: 'Start from', ms: 'Mula dengan' },
+    'ln.c.otherCosts': { en: 'Other living costs', ms: 'Kos sara hidup lain' },
+    'ln.c.spend': { en: 'Money going out', ms: 'Duit keluar' },
+    'ln.c.left': { en: 'Left each month', ms: 'Baki setiap bulan' },
+    'ln.c.short': { en: 'Short each month', ms: 'Tak cukup setiap bulan' },
+    'ln.c.toSim': { en: 'Work it out with all your own numbers', ms: 'Kira dengan semua nombor kamu sendiri' },
+    'ln.c.liveInterest': { en: 'Total you repay {v}', ms: 'Jumlah perlu dibayar {v}' },
+    'ln.c.liveNet': { en: 'Take-home {v}', ms: 'Gaji bersih {v}' },
+    'ln.c.liveLeft': { en: 'Left each month {v}', ms: 'Baki setiap bulan {v}' },
+    'ln.c.liveShort': { en: 'Short each month {v}', ms: 'Tak cukup setiap bulan {v}' },
+    'ln.c.unitYen': { en: 'RM', ms: 'RM' },
+    'ln.c.detail': { en: 'Breakdown', ms: 'Pecahan' },
+    'ln.c.netShort': { en: 'Take-home', ms: 'Gaji bersih' },
+    'ln.c.leftShort': { en: 'Left over', ms: 'Baki' },
+    'ln.c.shortShort': { en: 'Short', ms: 'Tak cukup' }
   });
 
   /* ------------------------------------------------------------------ data access */
@@ -656,7 +657,7 @@
       (extra ? moreHtml('<div class="ln-cmp-more">' + extra + '</div>') : '');
   }
 
-  function cleanWhy(s) { return String(s || '').replace(/^\s*(Đúng rồi|Đúng vậy|Đúng|Right|Correct|Yes)[.!,]?\s*/, ''); }
+  function cleanWhy(s) { return String(s || '').replace(/^\s*(Betul|Ya|Tepat|Right|Correct|Yes)[.!,]?\s*/, ''); }
   function optKey(i) {
     var keys = t('ln.optKeys');
     return keys.charAt(i) || String(i + 1);
@@ -665,7 +666,7 @@
      reads as the pen moving) */
   var CHECK_SVG = '<svg class="icon ln-key-ck" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" ' +
     'stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="m4.5 12.5 5 5 10-11"/></svg>';
-  /* (Japanese edition only: a hand-drawn maru. Vietnamese and English mark a right answer with ✓, so maruHtml()
+  /* (Japanese edition only: a hand-drawn maru. Malay and English mark a right answer with ✓, so maruHtml()
      returns '' and drawMaru() does nothing; the path is kept for the shared CSS.) */
   var MARU_SVG = '<svg class="ln-key-maru" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path pathLength="1" d="' +
     'M17.3 9.3C16.3 9.9 12.9 11.6 11.3 13.2C9.6 14.9 8.2 17 7.4 19.1C6.6 21.3 6.2 23.7 6.4 26C6.5 28.2 7.2 30.6 8.4 32.6' +
@@ -757,33 +758,34 @@
     if (S.calc[idx]) return S.calc[idx];
     var i = s.init || {}, st;
     if (s.kind === 'interest') {
-      st = { mode: 'm', principal: num(i.principal, 5000000), rate: num(i.rate, 20), monthly: num(i.monthly, 500000), years: num(i.years, 2) };
+      st = { mode: 'm', principal: num(i.principal, 3000), rate: num(i.rate, 18), monthly: num(i.monthly, 150), years: num(i.years, 2) };
     } else if (s.kind === 'takehome') {
-      st = { gross: num(i.gross, 6000000), social: i.social !== false };
+      st = { gross: num(i.gross, 1700), social: i.social !== false };
     } else {
       var sim = SM.data.sim || {}, presets = sim.presets || {};
       var key = presets[i.preset] ? i.preset : (sim.defaultPreset || Object.keys(presets)[0] || '');
-      st = { income: num(i.income, num((presets[key] || {}).income, 4752000)), preset: key, rent: num(i.rent, num((presets[key] || {}).rent, 0)) };
+      st = { income: num(i.income, num((presets[key] || {}).income, 1500)), preset: key, rent: num(i.rent, num((presets[key] || {}).rent, 0)) };
     }
     S.calc[idx] = st;
     return st;
   }
-  // VND
+  // RM
   var RANGES = {
-    principal: { min: 1000000, max: 100000000, step: 500000 },
+    principal: { min: 100, max: 50000, step: 100 },
     rate: { min: 0, max: 120, step: 0.5 },
-    monthly: { min: 50000, max: 10000000, step: 50000 },
+    monthly: { min: 10, max: 3000, step: 10 },
     years: { min: 1, max: 10, step: 1 },
-    gross: { min: 1000000, max: 60000000, step: 100000 },
-    income: { min: 1000000, max: 40000000, step: 100000 },
-    rent: { min: 0, max: 15000000, step: 100000 }
+    gross: { min: 500, max: 15000, step: 50 },
+    income: { min: 0, max: 10000, step: 50 },
+    rent: { min: 0, max: 3000, step: 10 }
   };
   function field(idx, k, label, val, unit, hint) {
     var r = RANGES[k], id = 'ln-f' + idx + '-' + k;
     var isYen = k !== 'rate' && k !== 'years';
     var shown = k === 'rate' ? rateText(val) : fmt(val);
-    var pre = '';
-    var post = '<span class="ln-u">' + esc(isYen ? unitTxt() : unit) + '</span>';
+    // RM goes before the number; % and yr after it
+    var pre = isYen ? '<span class="ln-u ln-u-pre">' + esc(unitTxt()) + '</span>' : '';
+    var post = isYen ? '' : '<span class="ln-u">' + esc(unit) + '</span>';
     var p = clamp((val - r.min) / (r.max - r.min), 0, 1);
     return '<div class="ln-field ln-field-' + k + '">' +
       '<div class="ln-field-top"><label class="ln-field-l" for="' + id + '">' + esc(label) + '</label>' +
@@ -869,7 +871,7 @@
   function interestCalcHtml(s, idx) {
     var st = calcState(s, idx), r = interestCalc(st);
     var facts = SM.data.learnFacts || {};
-    var jcap = facts.loanCap ? facts.loanCap.rate : 20, ucap = facts.usury ? facts.usury.rate : 100;
+    var jcap = facts.loanCap ? facts.loanCap.rate : 18, ucap = facts.usury ? facts.usury.rate : 100;
     var chips = [0, 10, jcap, 50, ucap].filter(function (v, i, a) { return a.indexOf(v) === i; }).map(function (v) {
       return '<button type="button" class="chip ln-rchip" data-act="ln-rate" data-v="' + v + '" data-idx="' + idx + '" aria-pressed="' + (Number(st.rate) === v ? 'true' : 'false') + '">' + esc(v + '%') + '</button>';
     }).join('');
@@ -885,7 +887,7 @@
         '<p class="ln-warn" data-o="never"' + (r.never ? '' : ' hidden') + '>' + esc(t('ln.c.never', { i: yenText(r.first) })) + '</p>') +
       '<div class="ln-fields">' +
         field(idx, 'principal', t('ln.c.principal'), st.principal) +
-        field(idx, 'rate', t('ln.c.rate'), st.rate, '%', t('ln.c.rateHint', { j: jcap, u: ucap })) +
+        field(idx, 'rate', t('ln.c.rate'), st.rate, '%', facts.loanCap && facts.loanCap.note ? L(facts.loanCap.note) : t('ln.c.rateHint', { j: jcap, u: ucap })) +
         '<div class="chips ln-rchips" role="group" aria-label="' + esc(t('ln.c.rateChips')) + '">' + chips + '</div>' +
         (st.mode === 'y' ? field(idx, 'years', t('ln.c.years'), st.years, t('ln.c.yearsU')) : field(idx, 'monthly', t('ln.c.monthly'), st.monthly)) +
       '</div>' +
@@ -954,7 +956,7 @@
     var st = calcState(s, idx), r = budgetCalc(st);
     var sim = SM.data.sim || {}, presets = sim.presets || {};
     var pk = Object.keys(presets);
-    // more than 4 presets would not fit as joined segments → a native select (the Vietnam data has 4 regions)
+    // more than 4 presets would not fit as joined segments → a native select (Malaysia's data may have one preset: then none is shown)
     var segHtml = pk.length > 4 ? '<div class="ln-field ln-field-seg"><label class="ln-field-l" for="ln-pl' + idx + '">' + esc(t('ln.c.place')) + '</label>' +
       '<select class="select" id="ln-pl' + idx + '" data-act="ln-preset" data-idx="' + idx + '">' + pk.map(function (k) {
         return '<option value="' + esc(k) + '"' + (st.preset === k ? ' selected' : '') + '>' + esc(L(presets[k].label)) + '</option>';
@@ -1107,7 +1109,7 @@
   function parseNum(s, k) {
     s = String(s || '');
     if (k === 'rate') s = s.replace(',', '.').replace(/[^\d.]/g, '');
-    else s = s.replace(/[^\d]/g, '');
+    else s = s.replace(/,/g, '').replace(/[^\d.]/g, '');   // RM: commas group, a dot starts the sen
     var n = parseFloat(s);
     return isFinite(n) ? n : null;
   }
@@ -1927,7 +1929,7 @@
     get tab() { return deskMq && deskMq.matches ? null : 'home'; },
     title: function (args) {
       var l = args && args[0] ? lessonById(args[0]) : null;
-      return l ? l.title : { vi: 'Học', en: 'Learn' };
+      return l ? l.title : { ms: 'Belajar', en: 'Learn' };
     },
     back: function (args) { return args && args[0] ? '#/learn' : '#/'; },
     render: function (args) {

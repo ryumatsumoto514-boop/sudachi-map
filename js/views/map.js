@@ -1,18 +1,19 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — js/views/map.js (MAP)
-   SM.views.map: a vector map of Vietnam (MapLibre GL JS, vendored; data baked into data/map/*.js — nothing is
-   fetched from another site at runtime) + a province picker + filters + a list of places.
+/* Peta Keluar Sarang (Malaysia edition) — js/views/map.js (MAP)
+   SM.views.map: a vector map of Malaysia (MapLibre GL JS, vendored; data baked into data/map/*.js — nothing is
+   fetched from another site at runtime) + a state picker + filters + a list of places.
    Routes: #/map · #/map/CODE · #/map/CODE/KEY · #/map/all/KEY
-     CODE = a 2-digit province code (data/areas.js), KEY = a program id, or "programId~index" for one location
-     (program.js links "Xem trên bản đồ" this way). #/map?simple=1 forces the simple map. No geolocation, ever.
+     CODE = a 2-digit state code (data/areas.js, ISO 3166-2:MY), KEY = a program id, or "programId~index" for one
+     location (program.js links "Lihat di peta" this way). #/map?simple=1 forces the simple map. No geolocation, ever.
    Engines: 'gl' = MapLibre (one instance per session; its element moves into each new frame, so coming back is
    instant). 'svg' = the flat SVG map from data/geo.js, used when WebGL is missing or MapLibre fails to load; the
-   same SVG (provinces only) is the paper placeholder while MapLibre loads.
-   Layout: phone / tablet (< 1100px): title, controls, then a Map | List switch over one pane. Desktop (≥ 1100px):
+   same SVG (states only) is the paper placeholder while MapLibre loads.
+   Default view: Peninsular Malaysia and Borneo (Sabah, Sarawak, Labuan) together in their real places, with the
+   South China Sea between them (no inset).
+   Layout: phone / tablet (< 1100px): title, controls, then a Map | List switch over one pane. Desktop (>= 1100px):
    the map fills the left of the screen (sticky, full height) and the title, controls and list take the right column.
    Pins: HTML buttons (keyboard + screen reader reachable), the category's letter (SM.CATS[k].letter) in a flag of
    its colour; nearby pins merge into a numbered square that splits as you zoom in.
-   Sovereignty: data/map/style.js and data/geo.js draw Hoàng Sa and Trường Sa as Vietnamese, with their names; no
-   claim line of any other country is drawn. */
+   No disputed claim line is drawn anywhere (data/map/style.js, data/geo.js). */
 (function () {
   'use strict';
   var SM = window.SM = window.SM || {};
@@ -20,95 +21,98 @@
 
   /* ------------------------------------------------------------------ strings */
   var STR = {
-    'map.title': { en: 'Map', vi: 'Bản đồ' },
-    'map.h1': { en: 'Where to get help', vi: 'Nơi bạn có thể đến nhờ giúp đỡ' },
-    'map.lead': { en: 'Pick your province to see offices and centres near you, with their phone numbers.', vi: 'Chọn tỉnh, thành phố nơi bạn sống để xem các văn phòng, trung tâm gần bạn và số điện thoại.' },
-    'map.area': { en: 'Showing', vi: 'Đang xem' },
-    'map.yours': { en: 'Your province', vi: 'Tỉnh, thành của bạn' },
-    'map.yoursShort': { en: 'You', vi: 'Của bạn' },
-    'map.change': { en: 'Change', vi: 'Đổi' },
-    'map.all': { en: 'All of Vietnam', vi: 'Cả nước' },
-    'map.allSub': { en: 'See the whole country', vi: 'Xem cả nước trên bản đồ' },
-    'map.backYours': { en: 'Back to {name}', vi: 'Quay lại {name}' },
-    'map.pick': { en: 'Choose a province or city', vi: 'Chọn tỉnh, thành phố' },
-    'map.search': { en: 'Name, with or without accents (e.g. ha noi, binh duong)', vi: 'Tên tỉnh, thành (gõ không dấu cũng được, vd: ha noi)' },
-    'map.searchLabel': { en: 'Search provinces and cities', vi: 'Tìm tỉnh, thành phố' },
-    'map.noHit': { en: 'No match. Try another spelling.', vi: 'Không tìm thấy. Bạn thử viết cách khác nhé.' },
-    'map.wasNamed': { en: 'includes {old}', vi: 'gồm cả {old} cũ' },
-    'map.selected': { en: 'Selected', vi: 'Đang chọn' },
-    'map.city': { en: 'City', vi: 'Thành phố' },
-    'map.province': { en: 'Province', vi: 'Tỉnh' },
-    'map.mergedNote': { en: 'Since 1 July 2025 Vietnam has 34 provinces and cities. Old names (e.g. Bình Dương) still find the new one.', vi: 'Từ 1/7/2025 cả nước có 34 tỉnh, thành phố. Gõ tên tỉnh cũ (vd: Bình Dương) vẫn tìm được tỉnh, thành mới.' },
-    'map.catAll': { en: 'All', vi: 'Tất cả' },
-    'map.filter': { en: 'Filter by type', vi: 'Lọc theo loại' },
-    'map.audLabel': { en: 'Who is it for', vi: 'Dành cho ai' },
-    'map.aud.jr': { en: 'Grades 6–9', vi: 'Lớp 6–9' },
-    'map.aud.hs': { en: 'Grades 10–12', vi: 'Lớp 10–12' },
-    'map.aud.all': { en: 'Everyone', vi: 'Mọi người' },
-    'map.jrNote': { en: 'Showing only places a lower-secondary student (grades 6–9) can use.', vi: 'Chỉ hiện những nơi học sinh THCS (lớp 6–9) có thể đến.' },
-    'map.hsNote': { en: 'Showing only places an upper-secondary student (grades 10–12) can use.', vi: 'Chỉ hiện những nơi học sinh THPT (lớp 10–12) có thể đến.' },
-    'map.pane': { en: 'Show as', vi: 'Xem dạng' },
-    'map.paneMap': { en: 'Map', vi: 'Bản đồ' },
-    'map.paneList': { en: 'List', vi: 'Danh sách' },
-    'map.mapLabel': { en: 'Map of Vietnam. {name}', vi: 'Bản đồ Việt Nam. {name}' },
-    'map.zoomIn': { en: 'Zoom in', vi: 'Phóng to' },
-    'map.zoomOut': { en: 'Zoom out', vi: 'Thu nhỏ' },
-    'map.fit': { en: 'Show all of Vietnam', vi: 'Xem cả nước' },
-    'map.fitShort': { en: 'All', vi: 'Cả nước' },
-    'map.fitArea': { en: 'Show {name}', vi: 'Xem {name}' },
-    'map.north': { en: 'N', vi: 'B' },
-    'map.unit': { en: 'places', vi: 'nơi' },
-    'map.inArea': { en: 'In {name}', vi: 'Ở {name}' },
-    'map.near': { en: 'Other places you can use', vi: 'Nơi khác bạn cũng dùng được' },
-    'map.nearSub': { en: 'Closest first', vi: 'Gần nhất ở trên' },
-    'map.allList': { en: 'Places in Vietnam', vi: 'Các nơi trên cả nước' },
-    'map.noneInArea': { en: 'No office in {name} is listed yet. Look at the places below, or talk by phone.', vi: 'Chưa có địa chỉ nào ở {name}. Bạn xem các nơi bên dưới, hoặc gọi điện để được tư vấn.' },
-    'map.toConsult': { en: 'Help you can get by phone', vi: 'Hỗ trợ qua điện thoại' },
-    'map.none': { en: 'Nothing listed here yet', vi: 'Chưa có nơi nào ở đây' },
-    'map.noneBody': { en: 'Try another type, or another province.', vi: 'Bạn thử chọn loại khác, hoặc tỉnh, thành khác.' },
-    'map.resetCat': { en: 'Show everything', vi: 'Hiện tất cả' },
-    'map.more': { en: 'Show {n} more', vi: 'Xem thêm {n} nơi' },
-    'map.dist': { en: '~{d} km', vi: 'khoảng {d} km' },
-    'map.gmaps': { en: 'Open in Google Maps', vi: 'Mở bằng Google Maps' },
-    'map.progPage': { en: 'About this support', vi: 'Về hỗ trợ này' },
-    'map.details': { en: 'Details', vi: 'Chi tiết' },
-    'map.hoursK': { en: 'Hours', vi: 'Giờ làm việc' },
-    'map.addrK': { en: 'Address', vi: 'Địa chỉ' },
-    'map.noteK': { en: 'Note', vi: 'Ghi chú' },
-    'map.call': { en: 'Call', vi: 'Gọi' },
-    'map.free': { en: 'Free', vi: 'Miễn phí' },
-    'map.notPinned': { en: 'Not on the map yet', vi: 'Chưa có trên bản đồ' },
-    'map.notPinnedLong': { en: 'We could not confirm where this office is on the map. Use the address and call first.', vi: 'Chưa xác định được vị trí trên bản đồ. Bạn xem địa chỉ và gọi trước khi đến nhé.' },
-    'map.aud.u18': { en: 'Under {n}', vi: 'Dưới {n} tuổi' },
-    'map.aud.upto': { en: 'Up to {n}', vi: 'Đến {n} tuổi' },
-    'map.aud.o': { en: '{n}+', vi: 'Từ {n} tuổi' },
-    'map.onMap': { en: 'Show on map', vi: 'Xem trên bản đồ' },
-    'map.onMapShort': { en: 'Map', vi: 'Bản đồ' },
-    'map.toList': { en: 'See in list', vi: 'Xem trong danh sách' },
-    'map.close': { en: 'Close', vi: 'Đóng' },
-    'map.clusterBtn': { en: '{n} places (zoom in)', vi: '{n} nơi (phóng to)' },
-    'map.clusterHere': { en: '{n} places here', vi: '{n} nơi ở đây' },
-    'map.peekLabel': { en: 'Selected place', vi: 'Nơi đang chọn' },
-    'map.loading': { en: 'Preparing the map', vi: 'Đang chuẩn bị bản đồ' },
-    'map.simple': { en: 'Showing a simple map', vi: 'Đang hiện bản đồ đơn giản' },
-    'map.skip': { en: 'Skip the map, go to the list', vi: 'Bỏ qua bản đồ, xem danh sách' },
-    'map.callShort': { en: 'Call before you go.', vi: 'Hãy gọi điện trước khi đến.' },
-    'map.call1': { en: 'Call before you go: some places need an appointment, and hours change.', vi: 'Hãy gọi trước khi đến: có nơi cần hẹn trước, và giờ làm việc có thể thay đổi.' },
-    'map.privacy': { en: 'We never use your location. The province you pick stays on this phone only.', vi: 'Ứng dụng không dùng vị trí của bạn. Tỉnh, thành bạn chọn chỉ lưu trên điện thoại này.' },
-    'map.islandsNote': { en: 'The Hoàng Sa (Paracel) and Trường Sa (Spratly) archipelagos are part of Viet Nam and are shown as such.', vi: 'Quần đảo Hoàng Sa và Trường Sa là của Việt Nam và được thể hiện trên bản đồ.' },
-    'map.about': { en: 'About this map', vi: 'Về bản đồ này' },
-    'map.attr': { en: 'Boundaries: OCHA COD-AB (CC BY-IGO) · |© OpenMapTiles © OpenStreetMap contributors · |Natural Earth', vi: 'Ranh giới: OCHA COD-AB (CC BY-IGO) · |© OpenMapTiles © Những người đóng góp OpenStreetMap · |Natural Earth' },
-    'map.attrSimple': { en: 'Boundaries: OCHA COD-AB (CC BY-IGO) · |Natural Earth', vi: 'Ranh giới: OCHA COD-AB (CC BY-IGO) · |Natural Earth' },
-    'map.source': { en: 'Map: province boundaries from OCHA / HDX "Viet Nam – Subnational Administrative Boundaries" (COD-AB, 34 units, from the Department of Surveying, Mapping and Geographic Information of Viet Nam; CC BY-IGO). Roads, rivers and place names © OpenStreetMap contributors (ODbL), via OpenFreeMap vector tiles (© OpenMapTiles). Neighbouring countries: Natural Earth (public domain). Drawn with MapLibre GL JS (BSD-3-Clause).', vi: 'Bản đồ: ranh giới tỉnh, thành từ OCHA / HDX “Viet Nam – Subnational Administrative Boundaries” (COD-AB, 34 đơn vị, nguồn Cục Đo đạc, Bản đồ và Thông tin địa lý Việt Nam; giấy phép CC BY-IGO). Đường, sông và địa danh © những người đóng góp OpenStreetMap (ODbL), qua bản đồ vector OpenFreeMap (© OpenMapTiles). Các nước láng giềng: Natural Earth (phạm vi công cộng). Vẽ bằng MapLibre GL JS (BSD-3-Clause).' },
-    'map.addrCheck': { en: 'Addresses and hours checked on official pages ({date}).', vi: 'Địa chỉ và giờ làm việc được kiểm tra trên trang chính thức ({date}).' },
-    'map.badArea': { en: 'That province was not found. Showing all of Vietnam.', vi: 'Không tìm thấy tỉnh, thành đó. Đang hiện cả nước.' },
-    'map.badPlace': { en: 'That place was not found. Pick one from the list.', vi: 'Không tìm thấy nơi đó. Bạn chọn trong danh sách nhé.' },
-    'map.r.north': { en: 'North', vi: 'Miền Bắc' },
-    'map.r.central': { en: 'Central', vi: 'Miền Trung' },
-    'map.r.south': { en: 'South', vi: 'Miền Nam' },
-    'map.sea': { en: 'East Sea', vi: 'Biển Đông' },
-    'map.hs': { en: 'Hoang Sa (Paracel) Islands, Viet Nam', vi: 'Quần đảo Hoàng Sa (Việt Nam)' },
-    'map.ts': { en: 'Truong Sa (Spratly) Islands, Viet Nam', vi: 'Quần đảo Trường Sa (Việt Nam)' }
+    'map.title': { en: 'Map', ms: 'Peta' },
+    'map.h1': { en: 'Where to get help', ms: 'Tempat kamu boleh dapatkan bantuan' },
+    'map.lead': { en: 'Pick your state to see offices and centres near you, with their phone numbers.', ms: 'Pilih negeri kamu untuk melihat pejabat dan pusat yang berdekatan, berserta nombor telefonnya.' },
+    'map.area': { en: 'Showing', ms: 'Paparan' },
+    'map.yours': { en: 'Your state', ms: 'Negeri kamu' },
+    'map.yoursShort': { en: 'You', ms: 'Kamu' },
+    'map.change': { en: 'Change', ms: 'Tukar' },
+    'map.all': { en: 'All of Malaysia', ms: 'Seluruh Malaysia' },
+    'map.allSub': { en: 'See the whole country', ms: 'Lihat seluruh negara di peta' },
+    'map.backYours': { en: 'Back to {name}', ms: 'Kembali ke {name}' },
+    'map.pick': { en: 'Choose a state or federal territory', ms: 'Pilih negeri atau wilayah persekutuan' },
+    'map.search': { en: 'Name or short form (e.g. penang, kl, johor)', ms: 'Nama atau singkatan (cth: penang, kl, johor)' },
+    'map.searchLabel': { en: 'Search states and federal territories', ms: 'Cari negeri dan wilayah persekutuan' },
+    'map.noHit': { en: 'No match. Try another spelling.', ms: 'Tiada padanan. Cuba ejaan lain.' },
+    'map.wasNamed': { en: 'matches “{old}”', ms: 'padan dengan “{old}”' },
+    'map.selected': { en: 'Selected', ms: 'Dipilih' },
+    'map.state': { en: 'State', ms: 'Negeri' },
+    'map.ft': { en: 'Federal territory', ms: 'Wilayah persekutuan' },
+    'map.mergedNote': { en: 'Malaysia has 13 states and 3 federal territories (Kuala Lumpur, Putrajaya and Labuan). Short names such as KL, Penang or Malacca also work in the search.', ms: 'Malaysia ada 13 negeri dan 3 wilayah persekutuan (Kuala Lumpur, Putrajaya dan Labuan). Nama pendek seperti KL, Penang atau Malacca juga boleh dicari.' },
+    'map.catAll': { en: 'All', ms: 'Semua' },
+    'map.filter': { en: 'Filter by type', ms: 'Tapis mengikut jenis' },
+    'map.audLabel': { en: 'Who is it for', ms: 'Untuk siapa' },
+    'map.aud.jr': { en: 'Form 1–3', ms: 'Ting. 1–3' },
+    'map.aud.hs': { en: 'Form 4–5', ms: 'Ting. 4–5' },
+    'map.aud.all': { en: 'Everyone', ms: 'Semua orang' },
+    'map.jrNote': { en: 'Showing only places a lower secondary student (Form 1–3) can use.', ms: 'Hanya tempat yang boleh digunakan oleh pelajar menengah rendah (Tingkatan 1–3).' },
+    'map.hsNote': { en: 'Showing only places an upper secondary student (Form 4–5) can use.', ms: 'Hanya tempat yang boleh digunakan oleh pelajar menengah atas (Tingkatan 4–5).' },
+    'map.pane': { en: 'Show as', ms: 'Papar sebagai' },
+    'map.paneMap': { en: 'Map', ms: 'Peta' },
+    'map.paneList': { en: 'List', ms: 'Senarai' },
+    'map.mapLabel': { en: 'Map of Malaysia. {name}', ms: 'Peta Malaysia. {name}' },
+    'map.zoomIn': { en: 'Zoom in', ms: 'Zum masuk' },
+    'map.zoomOut': { en: 'Zoom out', ms: 'Zum keluar' },
+    'map.fit': { en: 'Show all of Malaysia', ms: 'Lihat seluruh Malaysia' },
+    'map.fitShort': { en: 'All', ms: 'Semua' },
+    'map.fitArea': { en: 'Show {name}', ms: 'Lihat {name}' },
+    'map.north': { en: 'N', ms: 'U' },
+    'map.unit': { en: 'places', ms: 'tempat' },
+    'map.inArea': { en: 'In {name}', ms: 'Di {name}' },
+    'map.near': { en: 'Other places you can use', ms: 'Tempat lain yang kamu boleh pergi' },
+    'map.nearSub': { en: 'Closest first', ms: 'Yang paling dekat di atas' },
+    'map.allList': { en: 'Places in Malaysia', ms: 'Tempat di seluruh Malaysia' },
+    'map.noneInArea': { en: 'No office in {name} is listed yet. Look at the places below, or talk by phone.', ms: 'Belum ada pejabat di {name} dalam senarai. Lihat tempat di bawah, atau dapatkan bantuan melalui telefon.' },
+    'map.toConsult': { en: 'Help you can get by phone', ms: 'Bantuan melalui telefon' },
+    'map.none': { en: 'Nothing listed here yet', ms: 'Belum ada tempat di sini' },
+    'map.noneBody': { en: 'Try another type, or another state.', ms: 'Cuba jenis lain, atau negeri lain.' },
+    'map.resetCat': { en: 'Show everything', ms: 'Tunjuk semua' },
+    'map.more': { en: 'Show {n} more', ms: 'Lihat {n} lagi' },
+    'map.dist': { en: '~{d} km', ms: 'kira-kira {d} km' },
+    'map.gmaps': { en: 'Open in Google Maps', ms: 'Buka dalam Google Maps' },
+    'map.progPage': { en: 'About this support', ms: 'Tentang bantuan ini' },
+    'map.details': { en: 'Details', ms: 'Butiran' },
+    'map.hoursK': { en: 'Hours', ms: 'Waktu operasi' },
+    'map.addrK': { en: 'Address', ms: 'Alamat' },
+    'map.noteK': { en: 'Note', ms: 'Nota' },
+    'map.call': { en: 'Call', ms: 'Telefon' },
+    'map.free': { en: 'Free', ms: 'Percuma' },
+    'map.notPinned': { en: 'Not on the map yet', ms: 'Belum ada di peta' },
+    'map.notPinnedLong': { en: 'We could not confirm where this office is on the map. Use the address and call first.', ms: 'Kami belum dapat memastikan lokasi pejabat ini di peta. Guna alamatnya dan telefon dahulu.' },
+    'map.aud.u18': { en: 'Under {n}', ms: 'Bawah {n} tahun' },
+    'map.aud.upto': { en: 'Up to {n}', ms: 'Sehingga {n} tahun' },
+    'map.aud.o': { en: '{n}+', ms: '{n} tahun ke atas' },
+    'map.onMap': { en: 'Show on map', ms: 'Lihat di peta' },
+    'map.onMapShort': { en: 'Map', ms: 'Peta' },
+    'map.toList': { en: 'See in list', ms: 'Lihat dalam senarai' },
+    'map.close': { en: 'Close', ms: 'Tutup' },
+    'map.clusterBtn': { en: '{n} places (zoom in)', ms: '{n} tempat (zum masuk)' },
+    'map.clusterHere': { en: '{n} places here', ms: '{n} tempat di sini' },
+    'map.peekLabel': { en: 'Selected place', ms: 'Tempat yang dipilih' },
+    'map.loading': { en: 'Preparing the map', ms: 'Menyediakan peta' },
+    'map.simple': { en: 'Showing a simple map', ms: 'Memaparkan peta ringkas' },
+    'map.skip': { en: 'Skip the map, go to the list', ms: 'Langkau peta, terus ke senarai' },
+    'map.callShort': { en: 'Call before you go.', ms: 'Telefon dahulu sebelum pergi.' },
+    'map.call1': { en: 'Call before you go: some places need an appointment, and hours change.', ms: 'Telefon dahulu sebelum pergi: ada tempat yang perlukan temu janji, dan waktu operasi boleh berubah.' },
+    'map.privacy': { en: 'We never use your location. The state you pick stays on this phone only.', ms: 'Kami tidak pernah guna lokasi kamu. Negeri yang kamu pilih hanya disimpan dalam telefon ini.' },
+    'map.layoutNote': { en: 'Peninsular Malaysia (left) and Sabah, Sarawak and Labuan on Borneo (right) are shown in their real places, with the South China Sea between them.', ms: 'Semenanjung Malaysia (kiri) serta Sabah, Sarawak dan Labuan di Borneo (kanan) ditunjukkan di tempat sebenar, dengan Laut China Selatan di antaranya.' },
+    'map.about': { en: 'About this map', ms: 'Tentang peta ini' },
+    'map.attr': { en: 'Boundaries: OCHA COD-AB (CC BY-IGO) · |© OpenMapTiles © OpenStreetMap contributors · |Natural Earth', ms: 'Sempadan: OCHA COD-AB (CC BY-IGO) · |© OpenMapTiles © penyumbang OpenStreetMap · |Natural Earth' },
+    'map.attrSimple': { en: 'Boundaries: OCHA COD-AB (CC BY-IGO) · |Natural Earth', ms: 'Sempadan: OCHA COD-AB (CC BY-IGO) · |Natural Earth' },
+    'map.source': { en: 'Map: state boundaries from OCHA / HDX "Malaysia – Subnational Administrative Boundaries" (COD-AB, 13 states and 3 federal territories), licence CC BY-IGO. Roads, rivers and place names © OpenStreetMap contributors (ODbL), via OpenFreeMap / © OpenMapTiles. Neighbouring countries: Natural Earth (public domain). Map engine: MapLibre GL JS (BSD-3-Clause). The whole map is stored in this app; nothing is loaded from other sites.', ms: 'Peta: sempadan negeri daripada OCHA / HDX "Malaysia – Subnational Administrative Boundaries" (COD-AB, 13 negeri dan 3 wilayah persekutuan), lesen CC BY-IGO. Jalan, sungai dan nama tempat © penyumbang OpenStreetMap (ODbL), melalui OpenFreeMap / © OpenMapTiles. Negara jiran: Natural Earth (domain awam). Enjin peta: MapLibre GL JS (BSD-3-Clause). Seluruh peta disimpan dalam aplikasi ini; tiada apa-apa dimuatkan dari laman lain.' },
+    'map.addrCheck': { en: 'Addresses and hours checked on official pages ({date}).', ms: 'Alamat dan waktu operasi disemak di laman rasmi ({date}).' },
+    'map.badArea': { en: 'That state was not found. Showing all of Malaysia.', ms: 'Negeri itu tidak dijumpai. Memaparkan seluruh Malaysia.' },
+    'map.badPlace': { en: 'That place was not found. Pick one from the list.', ms: 'Tempat itu tidak dijumpai. Pilih satu daripada senarai.' },
+    'map.r.north': { en: 'North', ms: 'Utara' },
+    'map.r.central': { en: 'Central', ms: 'Tengah' },
+    'map.r.south': { en: 'South', ms: 'Selatan' },
+    'map.r.east': { en: 'East Coast', ms: 'Pantai Timur' },
+    'map.r.borneo': { en: 'Sabah, Sarawak & Labuan', ms: 'Sabah, Sarawak dan Labuan' },
+    'map.sea.melaka': { en: 'Strait of Malacca', ms: 'Selat Melaka' },
+    'map.sea.scs': { en: 'South China Sea', ms: 'Laut China Selatan' },
+    'map.sea.sulu': { en: 'Sulu Sea', ms: 'Laut Sulu' },
+    'map.sea.sulawesi': { en: 'Celebes Sea', ms: 'Laut Sulawesi' }
   };
   if (SM.strings) SM.strings(STR);
 
@@ -119,8 +123,8 @@
     var e = STR[k]; s = e ? (e[lang()] || e.en) : k;
     return String(s).replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : ''; });
   }
-  function lang() { try { return SM.lang ? SM.lang() : 'vi'; } catch (e) { return 'vi'; } }
-  function tx(en, vi) { return lang() === 'en' ? en : vi; }
+  function lang() { try { return SM.lang ? SM.lang() : 'ms'; } catch (e) { return 'ms'; } }
+  function tx(en, ms) { return lang() === 'en' ? en : ms; }
   function esc(s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function L(o) { if (o == null) return ''; if (SM.L) return SM.L(o); return typeof o === 'string' ? o : (o[lang()] || o.en || ''); }
   function icon(n, c) { return SM.icon ? SM.icon(n, c) : ''; }
@@ -131,12 +135,12 @@
   function prefBy(code) { var l = prefList(); for (var i = 0; i < l.length; i++) if (l[i] && l[i].code === code) return l[i]; return null; }
   function isCode(c) { return typeof c === 'string' && /^\d\d$/.test(c) && !!prefBy(c); }
   function provName(code) { var p = prefBy(code); return p ? (lang() === 'en' ? (p.en || p.short) : p.short) : ''; }
-  function provFull(code) { var p = prefBy(code); return p ? (lang() === 'en' ? (p.en || p.short) + (p.type === 'city' && !/City$/.test(p.en) ? ' City' : p.type === 'city' ? '' : ' Province') : p.name) : ''; }
-  function regions() { return (SM.data && SM.data.regions) || [{ key: 'north' }, { key: 'central' }, { key: 'south' }]; }
+  function regions() { return (SM.data && SM.data.regions) || [{ key: 'north' }, { key: 'central' }, { key: 'south' }, { key: 'east' }, { key: 'borneo' }]; }
+  function regionName(rg) { return rg && rg[lang()] ? rg[lang()] : t('map.r.' + rg.key); }
   function fold(s) {
     var U = SM.matchUtil;
     if (U && U.norm) return U.norm(s);
-    s = String(s == null ? '' : s).toLowerCase().replace(/đ/g, 'd');
+    s = String(s == null ? '' : s).toLowerCase();
     try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) { }
     return s.replace(/[^a-z0-9]+/g, '');
   }
@@ -152,12 +156,15 @@
   function cssEsc(s) { return (window.CSS && CSS.escape) ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&'); }
   function digits(n) { return String(n == null ? '' : n).replace(/[^\d+#*]/g, ''); }
   function telHref(n) { return 'tel:' + digits(n).replace(/#/g, '%23'); }
-  function isFree(n) { return /^(1800|111$|113$|114$|115$)/.test(digits(n)); }
+  function isFree(n) { return /^(1800|999$|112$)/.test(digits(n)); }
   function fmtTel(n) {
-    var d = digits(n);
-    if (/^0\d{9}$/.test(d)) return d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6);           // 091 234 5678 (mobile)
-    if (/^0\d{10}$/.test(d)) return d.slice(0, 4) + ' ' + d.slice(4, 7) + ' ' + d.slice(7);
-    if (/^(1800|1900)\d{4,6}$/.test(d)) return d.slice(0, 4) + ' ' + d.slice(4);
+    var d = digits(n).replace(/^\+?60(?=[1-9])/, '0');
+    if (/^011\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 7) + ' ' + d.slice(7);          // 011-2345 6789 (mobile)
+    if (/^01\d{8}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 6) + ' ' + d.slice(6);           // 012-345 6789 (mobile)
+    if (/^03\d{8}$/.test(d)) return d.slice(0, 2) + '-' + d.slice(2, 6) + ' ' + d.slice(6);           // 03-1234 5678 (Klang Valley)
+    if (/^08\d{7}$/.test(d)) return d.slice(0, 3) + '-' + d.slice(3, 6) + ' ' + d.slice(6);           // 088-123 456 (Sabah, Sarawak)
+    if (/^0[4-9]\d{7}$/.test(d)) return d.slice(0, 2) + '-' + d.slice(2, 5) + ' ' + d.slice(5);       // 04-123 4567
+    if (/^1[38]00\d{6}$/.test(d)) return d.slice(0, 1) + '-' + d.slice(1, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);   // 1-800-88-1234
     return String(n);
   }
   function store(k, v) { if (!SM.store) return null; try { if (arguments.length > 1) { SM.store.set(k, v); return v; } return SM.store.get(k, null); } catch (e) { return null; } }
@@ -178,7 +185,7 @@
   function isJunior() { try { return SM.isJunior ? !!SM.isJunior() : false; } catch (e) { return false; } }
   function meta() { return (SM.data && SM.data.mapMeta) || {}; }
 
-  /* who can use a record: lower secondary (grades 6–9), upper secondary (10–12) — same rule as match.js */
+  /* who can use a record: lower secondary (Form 1–3), upper secondary (Form 4–5) — same rule as match.js */
   function jrOk(p) {
     var U = SM.matchUtil; if (U && U.jrOk) { try { return !!U.jrOk(p); } catch (e) { } }
     var f = (p && p.for) || {}, st = f.stages || [], ag = f.age || null, aMin = ag && ag.min != null ? ag.min : null;
@@ -224,8 +231,8 @@
     if (p.basis === 'pref' && p.pref && p.pref !== code) return false;
     return !ar.length || ar.indexOf(code) !== -1;
   }
-  // inside the map's world (Vietnam + the sea around it)
-  function onMap(lat, lng) { return lng >= 100 && lng <= 120 && lat >= 4 && lat <= 25; }
+  // inside the map's world (Malaysia + the sea around it)
+  function onMap(lat, lng) { return lng >= 99 && lng <= 120 && lat >= 0.5 && lat <= 8; }
   var LOCS = null, LOCS_N = -1;
   function allLocations() {
     var progs = (SM.data && SM.data.programs) || [];
@@ -337,7 +344,7 @@
       { label: t('map.aud.hs'), value: 'hs', pressed: au === 'hs' },
       { label: t('map.aud.all'), value: 'all', pressed: au === 'all' }
     ], { act: 'map-aud', label: t('map.audLabel') }) + '</div>' : '';
-    // the counts are the places INSIDE the chosen province (or the whole country)
+    // the counts are the places INSIDE the chosen state (or the whole country)
     var scope = inScope(S.code).filter(passAud).filter(function (r) { return !S.code || r.pref === S.code; });
     var counts = {}; scope.forEach(function (r) { counts[r.cat] = (counts[r.cat] || 0) + 1; });
     var chips = [];
@@ -374,7 +381,7 @@
         '<div class="m-zoom">' +
           '<button type="button" class="m-zbtn" data-act="map-zoom" data-dir="in" aria-label="' + esc(t('map.zoomIn')) + '" title="' + esc(t('map.zoomIn')) + '">' + icon('plus') + '</button>' +
           '<button type="button" class="m-zbtn" data-act="map-zoom" data-dir="out" aria-label="' + esc(t('map.zoomOut')) + '" title="' + esc(t('map.zoomOut')) + '">' + icon('minus') + '</button>' +
-          '<button type="button" class="m-zbtn m-zfit" data-act="map-fit" aria-label="' + esc(t('map.fit')) + '" title="' + esc(t('map.fit')) + '"><span aria-hidden="true">VN</span></button>' +
+          '<button type="button" class="m-zbtn m-zfit" data-act="map-fit" aria-label="' + esc(t('map.fit')) + '" title="' + esc(t('map.fit')) + '"><span aria-hidden="true">MY</span></button>' +
           areaBtn +
         '</div>' +
         '<div class="m-furn" aria-hidden="true"><span class="m-north"><i></i><b>' + esc(t('map.north')) + '</b></span>' +
@@ -429,7 +436,7 @@
   }
   function byCat(x, y) {
     var o = catKeys();
-    return (o.indexOf(x.cat) - o.indexOf(y.cat)) || ((y.hasLL ? 1 : 0) - (x.hasLL ? 1 : 0)) || String(locTitle(x).text).localeCompare(String(locTitle(y).text), 'vi');
+    return (o.indexOf(x.cat) - o.indexOf(y.cat)) || ((y.hasLL ? 1 : 0) - (x.hasLL ? 1 : 0)) || String(locTitle(x).text).localeCompare(String(locTitle(y).text), 'ms');
   }
   function listHtml() {
     var U = ui();
@@ -461,7 +468,7 @@
       }
       return html;
     }
-    // all of Vietnam: by region, then by province (each province head picks it)
+    // all of Malaysia: by region, then by state (each state head picks it)
     html += '<section class="m-group" aria-labelledby="m-g1">' + head(t('map.allList'), list.length, 'm-g1') + note;
     var none = list.filter(function (r) { return !r.pref; });
     regions().forEach(function (rg) {
@@ -474,7 +481,7 @@
           '<span>' + esc(provName(pc)) + '</span><span class="m-subhead-n num">' + rows.length + '</span>' + arrow('r') + '</button></h4>' +
           '<div class="m-locs">' + rows.map(function (r) { return rowHtml(r, null); }).join('') + '</div></div>';
       });
-      if (out) html += '<h3 class="m-region">' + esc(t('map.r.' + rg.key)) + '</h3>' + out;
+      if (out) html += '<h3 class="m-region">' + esc(regionName(rg)) + '</h3>' + out;
     });
     if (none.length) html += '<div class="m-locs">' + none.sort(byCat).map(function (r) { return rowHtml(r, null); }).join('') + '</div>';
     return html + '</section>';
@@ -483,7 +490,7 @@
     var date = SM.updated ? (SM.fmtDate ? SM.fmtDate(SM.updated) : SM.updated) : '';
     return '<footer class="m-foot"><p class="m-foot-call">' + esc(t('map.callShort')) + '</p>' +
       '<details class="m-more m-about"><summary><span>' + esc(t('map.about')) + '</span></summary><div class="m-more-body">' +
-      '<ul class="bullets m-foot-list"><li>' + esc(t('map.call1')) + '</li><li>' + esc(t('map.privacy')) + '</li><li>' + esc(t('map.mergedNote')) + '</li><li>' + esc(t('map.islandsNote')) + '</li></ul>' +
+      '<ul class="bullets m-foot-list"><li>' + esc(t('map.call1')) + '</li><li>' + esc(t('map.privacy')) + '</li><li>' + esc(t('map.mergedNote')) + '</li><li>' + esc(t('map.layoutNote')) + '</li></ul>' +
       '<p class="m-foot-src">' + esc(t('map.source')) + (date ? '<br>' + esc(t('map.addrCheck', { date: date })) : '') + '</p>' +
       '</div></details></footer>';
   }
@@ -586,31 +593,33 @@
   }
   function fontsReady() {
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    var all = Promise.all([document.fonts.load('500 16px "Be Vietnam Pro"', 'Hà Nội'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Hà Nội'), document.fonts.load('400 16px "Noto Sans"', 'Hà Nội')]).catch(function () { });
+    var all = Promise.all([document.fonts.load('500 16px "Be Vietnam Pro"', 'Kuala Lumpur'), document.fonts.load('700 16px "Be Vietnam Pro"', 'Kuala Lumpur'), document.fonts.load('400 16px "Noto Sans"', 'Kuala Lumpur')]).catch(function () { });
     return Promise.race([all, new Promise(function (r) { setTimeout(r, 1500); })]);
   }
   function styleKey() { return lang() + '|' + theme() + '|' + (bigText() ? 1 : 0); }
   function styleOpts() { return { lang: lang(), theme: theme(), big: bigText(), selected: S.code }; }
-  function allBounds() { var m = meta(); return m.bounds || [102.1, 6.4, 116.9, 23.4]; }
+  function allBounds() { var m = meta(); return m.bounds || [99.64, 0.86, 119.27, 7.38]; }
   function targetBounds() { return (S.code && SM.mapStyle && SM.mapStyle.areaBounds(S.code)) || allBounds(); }
   function pads() {
     var el = GL.el || (S.frame && S.frame.querySelector('.m-gl-slot')), w = el ? el.clientWidth : 400, h = el ? el.clientHeight : 400;
     var p = { top: Math.min(48, h * 0.08), bottom: Math.min(44, h * 0.08), left: Math.min(28, w * 0.06), right: Math.min(72, w * 0.16) };
+    // the whole country is wide (peninsula + Borneo): even side margins, room for the city names on the west coast
+    if (!S.code && !S.focus) { p.left = p.right = Math.min(64, w * 0.11); }
     if (peekOpen()) { var pc = peekEl().firstElementChild; p.bottom += Math.min(pc ? pc.offsetHeight + 12 : 200, h * 0.55); }
     return p;
   }
   function minZoomFor(w, h) {
-    var mb = meta().maxBounds || [96, 2, 124, 27.5];
+    var mb = meta().maxBounds || [82, -24, 138, 30];
     function my(lat) { var s = Math.sin(lat * Math.PI / 180); return Math.log((1 + s) / (1 - s)) / 2; }
     var zx = Math.log(360 * w / (512 * (mb[2] - mb[0]))) / Math.LN2;
     var zy = Math.log(2 * Math.PI * h / (512 * (my(mb[3]) - my(mb[1])))) / Math.LN2;
-    return clamp(Math.max(zx, zy, 3.5), 3.5, 6);
+    return clamp(Math.max(zx, zy, 3), 3, 6);
   }
   function glMinZoom() {
     var m = GL.map; if (!m) return;
     var c = m.getContainer(), z = minZoomFor(c.clientWidth || 300, c.clientHeight || 300);
-    // never below what shows the whole country with its islands
-    try { var cam = m.cameraForBounds(allBounds(), { padding: 8 }); if (cam && cam.zoom < z) z = Math.max(3.5, cam.zoom); } catch (e) { }
+    // never below what shows the whole country (peninsula + Borneo)
+    try { var cam = m.cameraForBounds(allBounds(), { padding: pads() }); if (cam && cam.zoom < z) z = Math.max(2.6, cam.zoom - 0.05); } catch (e) { }
     m.setMinZoom(z);
   }
   function glCamera(o) {
@@ -646,7 +655,7 @@
       var o = { container: el, style: SM.mapStyle.build(styleOpts()), localIdeographFontFamily: SM.mapStyle.fontFamily, maxBounds: meta().maxBounds,
         bounds: targetBounds(), fitBoundsOptions: { padding: pads(), maxZoom: S.code ? 10.5 : 8 } };
       var mo = SM.mapStyle.mapOptions || {}; for (var k in mo) o[k] = mo[k];
-      o.minZoom = 3.5;
+      o.minZoom = 2.6;
       var map = new ml.Map(o);
       GL.map = map; GL.key = styleKey();
       SM.mapStyle.attach(map, { busy: function () { return false; } });
@@ -748,19 +757,15 @@
     var paths = Object.keys(g.paths).map(function (c) {
       return '<path class="m-prov' + (c === S.code ? ' is-sel' : '') + '" data-code="' + c + '" d="' + g.paths[c] + '"/>';
     }).join('');
-    var dots = ['HS', 'TS'].map(function (k) {
-      var I = g.islands && g.islands[k]; if (!I) return '';
-      return I.dots.map(function (d) { return '<circle class="m-isl" cx="' + d[0] + '" cy="' + d[1] + '" r="2.6"/>'; }).join('');
-    }).join('');
     var sel = S.code && g.paths[S.code] ? '<path class="m-sel" d="' + g.paths[S.code] + '"/>' : '';
     return '<div class="m-svgwrap' + (ph ? ' is-ph' : '') + '"><svg class="m-svg" viewBox="' + esc(svgTarget().join(' ')) + '" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
-      '<path class="m-other" d="' + g.others + '"/><g class="m-provs">' + paths + '</g>' + sel + '<g class="m-isls">' + dots + '</g></svg></div>';
+      '<path class="m-other" d="' + g.others + '"/><g class="m-provs">' + paths + '</g>' + sel + '<g class="m-isls"></g></svg></div>';
   }
   function svgBoxFor(code) {
     var g = geo(); if (!g) return [0, 0, 100, 100];
     var b = code ? g.boxes[code] : g.vb;
     if (!b) return g.vb;
-    var pad = code ? Math.max(b[2], b[3]) * 0.18 + 12 : 0;
+    var pad = code ? Math.max(b[2], b[3]) * 0.18 + 12 : b[2] * 0.05;   // whole country: a margin for the west-coast labels
     return [b[0] - pad, b[1] - pad, b[2] + pad * 2, b[3] + pad * 2];
   }
   function svgTarget() {
@@ -797,20 +802,16 @@
   function svgLabels() {
     var f = S.frame, g = geo(); if (!f || !g || !V.vb) return;
     var el = f.querySelector('.m-labels'); if (!el) return;
-    var zoomed = V.vb[2] < 700, html = '';
+    var zoomed = V.vb[2] < g.vb[2] * 0.42, html = '', big = g.big || [];
     function lab(x, y, text, cls) {
       var p = svgToPx(x, y);
       return '<span class="m-label' + (cls ? ' ' + cls : '') + '" style="transform:translate(' + Math.round(p[0]) + 'px,' + Math.round(p[1]) + 'px)"><span>' + esc(text) + '</span></span>';
     }
     Object.keys(g.labels).forEach(function (c) {
-      if (!(zoomed || c === S.code || ['01', '79', '48'].indexOf(c) !== -1)) return;
+      if (!(zoomed || c === S.code || big.indexOf(c) !== -1)) return;
       html += lab(g.labels[c][0], g.labels[c][1], provName(c), c === S.code ? 'is-sel' : '');
     });
-    if (g.islands) {
-      if (g.islands.HS && g.islands.HS.label) html += lab(g.islands.HS.label[0], g.islands.HS.label[1], t('map.hs'), 'is-isl');
-      if (g.islands.TS && g.islands.TS.label) html += lab(g.islands.TS.label[0], g.islands.TS.label[1], t('map.ts'), 'is-isl');
-    }
-    if (g.sea) html += lab(g.sea[0], g.sea[1], t('map.sea'), 'is-sea');
+    (g.seas || []).forEach(function (s) { html += lab(s[0], s[1], t('map.sea.' + s[2]), 'is-sea'); });
     el.innerHTML = html;
   }
   function svgMount() {
@@ -830,7 +831,7 @@
     svgApply(V.vb);
     pinsLayout(true);
     if (S.focus) { var r = byKey(S.focus); if (r) peekShow([r], {}); }
-    // tap a province; drag to pan; wheel to zoom
+    // tap a state; drag to pan; wheel to zoom
     var svg = V.svg;
     svg.addEventListener('click', function (e) {
       if (V.moved) return;
@@ -997,7 +998,7 @@
     }
   }
 
-  /* picker: "All of Vietnam" + your province, then the 34 by region; the search folds diacritics and finds old names */
+  /* picker: "Seluruh Malaysia" + your state, then the 16 by region; the search also finds short and other names (KL, Penang, Malacca) */
   function pickerHtml() {
     var mine = mineCode();
     function opt(code, title, sub, on) {
@@ -1013,10 +1014,10 @@
         var mq = (p.merged || []).map(function (m) { return fold(m) + '=' + m; }).join('|');
         return '<button type="button" class="m-pk-cell" data-act="map-area" data-code="' + p.code + '" aria-pressed="' + (p.code === S.code) + '" data-q="' + esc(q) + '" data-m="' + esc(mq) + '">' +
           '<span class="m-pk-n">' + esc(provName(p.code)) + '</span>' +
-          '<small class="m-pk-s">' + esc(p.code === mine ? t('map.yoursShort') : (p.type === 'city' ? t('map.city') : t('map.province'))) + '</small>' +
+          '<small class="m-pk-s">' + esc(p.code === mine ? t('map.yoursShort') : (p.type === 'ft' ? t('map.ft') : t('map.state'))) + '</small>' +
           '<small class="m-pk-was" hidden></small></button>';
       }).join('');
-      return '<section class="m-pk-group" data-region="' + rg.key + '"><h3 class="m-pk-gtitle">' + esc(t('map.r.' + rg.key)) + '</h3><div class="m-pk-grid">' + cells + '</div></section>';
+      return '<section class="m-pk-group" data-region="' + rg.key + '"><h3 class="m-pk-gtitle">' + esc(regionName(rg)) + '</h3><div class="m-pk-grid">' + cells + '</div></section>';
     }).join('');
     var field = ui().searchField ? ui().searchField({ id: 'm-pk-q', placeholder: t('map.search'), label: t('map.searchLabel') }) :
       '<label class="search"><span class="sr-only">' + esc(t('map.searchLabel')) + '</span><input class="input" id="m-pk-q" type="search" placeholder="' + esc(t('map.search')) + '"></label>';
@@ -1031,7 +1032,7 @@
         var q = dlg.querySelector('#m-pk-q'), pk = dlg.querySelector('.m-pk');
         if (!q || !pk) return;
         q.addEventListener('input', function () {
-          var v = fold(q.value).replace(/^(tinh|thanhpho|tp)/, ''), any = false;
+          var v = fold(q.value).replace(/^(negeri|wilayahpersekutuan)(?=.)/, ''), any = false;
           pk.classList.toggle('is-search', !!v);
           Array.prototype.forEach.call(pk.querySelectorAll('.m-pk-cell'), function (b) {
             var ok = !v || b.getAttribute('data-q').replace(/ /g, '|').split('|').some(function (w) { return w.indexOf(v) !== -1; });
@@ -1160,7 +1161,7 @@
     after(function () {
       if (gen !== S.gen || !root.isConnected) return;
       if (S.engine === 'svg') { svgMount(); return; }
-      // the placeholder (provinces only) holds the frame until MapLibre is in
+      // the placeholder (states only) holds the frame until MapLibre is in
       var ph = S.frame.querySelector('.m-svgwrap.is-ph');
       if (ph) { V.box = ph; V.svg = ph.querySelector('svg'); V.vb = svgTarget(); }
       if (GL.state === 'failed') { toSvg(); return; }
@@ -1175,7 +1176,7 @@
     });
   }
 
-  SM.views.map = { tab: 'map', title: { en: 'Map', vi: 'Bản đồ' }, render: render, mount: mount };
+  SM.views.map = { tab: 'map', title: { en: 'Map', ms: 'Peta' }, render: render, mount: mount };
   /* for tests and the integrator */
   SM.mapView = {
     map: function () { return GL.map; },

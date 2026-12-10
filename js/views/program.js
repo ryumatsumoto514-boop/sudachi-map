@@ -1,4 +1,4 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — program page  #/p/ID  (FIND). Text {en, vi}; docs / ask are arrays of {en, vi}.
+/* Peta Keluar Sarang (Malaysia edition) — program page  #/p/ID  (UI-B). Text {en, ms}; docs / ask are arrays of {en, ms}.
  * Older notes (v5, Japan) below still describe the layout and motion.
  * SPEC-v5 Part B 制度ページ: read at a glance, details one tap away.
  *   masthead: 56px kanji mark (shared-morph destination) + who runs it / category + h1 (title morph destination)
@@ -30,121 +30,121 @@
   function rv(kind, delay) { return ' data-reveal="' + (kind || '') + '"' + (delay ? ' data-reveal-delay="' + delay + '"' : ''); }
 
   SM.strings({
-    'pg.title': { en: 'Program details', vi: 'Chi tiết hỗ trợ' },
-    'pg.nf.title': { en: 'We could not find this page', vi: 'Không tìm thấy trang này' },
-    'pg.nf.body': { en: 'The link may be old.', vi: 'Có thể đường link đã cũ.' },
-    'pg.nf.btn': { en: 'Find support', vi: 'Tìm hỗ trợ' },
+    'pg.title': { en: 'Program details', ms: 'Butiran bantuan' },
+    'pg.nf.title': { en: 'We could not find this page', ms: 'Halaman ini tidak dijumpai' },
+    'pg.nf.body': { en: 'The link may be old.', ms: 'Mungkin pautan ini sudah lama.' },
+    'pg.nf.btn': { en: 'Find support', ms: 'Cari bantuan' },
     /* key facts (short labels) */
-    'pg.facts': { en: 'Key facts', vi: 'Điểm chính' },
-    'pg.k.grant': { en: 'You get', vi: 'Bạn được nhận' },
-    'pg.k.loan': { en: 'You can borrow', vi: 'Bạn được vay' },
-    'pg.k.amount': { en: 'Amount', vi: 'Số tiền' },
-    'pg.k.what': { en: 'What', vi: 'Nội dung' },
-    'pg.k.cost': { en: 'Cost', vi: 'Chi phí' },
-    'pg.k.hours': { en: 'Hours', vi: 'Giờ làm việc' },
-    'pg.f.repay': { en: 'Pay back?', vi: 'Có phải trả?' },
-    'pg.f.kind': { en: 'Type', vi: 'Loại' },
-    'pg.f.deadline': { en: 'Deadline', vi: 'Hạn nộp' },
-    'pg.f.effort': { en: 'Effort', vi: 'Độ khó' },
-    'pg.f.basis': { en: 'Run by', vi: 'Do ai làm' },
-    'pg.effort.s1': { en: 'Easy', vi: 'Dễ' },
-    'pg.effort.s2': { en: 'Some', vi: 'Vừa' },
-    'pg.effort.s3': { en: 'A lot', vi: 'Nhiều' },
-    'pg.right': { en: 'Your right', vi: 'Quyền của bạn' },
-    'pg.careOnly': { en: 'For young people who grew up in care', vi: 'Dành cho bạn lớn lên ở nơi chăm sóc' },
+    'pg.facts': { en: 'Key facts', ms: 'Perkara utama' },
+    'pg.k.grant': { en: 'You get', ms: 'Kamu dapat' },
+    'pg.k.loan': { en: 'You can borrow', ms: 'Kamu boleh pinjam' },
+    'pg.k.amount': { en: 'Amount', ms: 'Jumlah' },
+    'pg.k.what': { en: 'What', ms: 'Apa' },
+    'pg.k.cost': { en: 'Cost', ms: 'Kos' },
+    'pg.k.hours': { en: 'Hours', ms: 'Waktu' },
+    'pg.f.repay': { en: 'Pay back?', ms: 'Perlu bayar balik?' },
+    'pg.f.kind': { en: 'Type', ms: 'Jenis' },
+    'pg.f.deadline': { en: 'Deadline', ms: 'Tarikh tutup' },
+    'pg.f.effort': { en: 'Effort', ms: 'Usaha' },
+    'pg.f.basis': { en: 'Run by', ms: 'Dikendalikan oleh' },
+    'pg.effort.s1': { en: 'Easy', ms: 'Mudah' },
+    'pg.effort.s2': { en: 'Some', ms: 'Sederhana' },
+    'pg.effort.s3': { en: 'A lot', ms: 'Banyak' },
+    'pg.right': { en: 'Your right', ms: 'Hak kamu' },
+    'pg.careOnly': { en: 'For young people who grew up in care', ms: 'Untuk anak muda yang membesar dalam jagaan' },
     /* sections (collapsed rows) */
-    'pg.a.who': { en: 'Who it is for', vi: 'Dành cho ai' },
-    'pg.a.get': { en: 'What you get', vi: 'Bạn nhận được gì' },
-    'pg.a.what': { en: 'What it is', vi: 'Đây là gì' },
-    'pg.a.how': { en: 'How to apply', vi: 'Cách đăng ký' },
-    'pg.a.docs': { en: '{n} items', vi: '{n} giấy tờ' },
-    'pg.a.asks': { en: '{n} questions', vi: '{n} câu' },
-    'pg.a.docs1': { en: '1 item', vi: '1 giấy tờ' },
-    'pg.a.asks1': { en: '1 question', vi: '1 câu' },
-    'pg.a.open': { en: 'Open', vi: 'Mở' },
-    'pg.s.how': { en: 'Apply', vi: 'Đăng ký' },
-    'pg.s.where': { en: 'Where', vi: 'Nộp ở đâu' },
-    'pg.s.docs': { en: 'What to bring', vi: 'Giấy tờ cần mang' },
-    'pg.s.docsCount': { en: 'Ready', vi: 'Đã có' },
-    'pg.s.docsAll': { en: 'All set', vi: 'Đủ rồi' },
-    'pg.s.docsNote': { en: 'Can differ by office. Call ahead.', vi: 'Mỗi nơi có thể khác. Gọi hỏi trước khi đi.' },
-    'pg.s.when': { en: 'When', vi: 'Khi nào' },
-    'pg.ask': { en: 'What to ask', vi: 'Nên hỏi gì' },
-    'pg.ask.n': { en: 'Q{n}', vi: 'Câu {n}' },
-    'pg.ask.copy': { en: 'Copy', vi: 'Sao chép' },
-    'pg.ask.copied': { en: 'Questions copied', vi: 'Đã sao chép câu hỏi' },
-    'pg.ask.script': { en: 'Make a script', vi: 'Soạn sẵn lời nói' },
-    'pg.ask.copyHead': { en: '{name}: questions', vi: '{name}: những điều muốn hỏi' },
-    'pg.show': { en: 'Show staff', vi: 'Đưa cho cán bộ xem' },
-    'pg.show.k': { en: 'For the staff', vi: 'Gửi anh/chị cán bộ' },
-    'pg.show.close': { en: 'Close', vi: 'Đóng' },
-    'pg.show.hint': { en: 'Turn the screen to the staff. The text is in Vietnamese for them.', vi: 'Quay màn hình về phía cán bộ.' },
-    'pg.contact': { en: 'Contact', vi: 'Liên hệ' },
-    'pg.loc.addr': { en: 'Address', vi: 'Địa chỉ' },
-    'pg.loc.hours': { en: 'Hours', vi: 'Giờ' },
-    'pg.loc.tel': { en: 'Phone', vi: 'Điện thoại' },
-    'pg.loc.note': { en: 'Note', vi: 'Ghi chú' },
-    'pg.loc.map': { en: 'See on map', vi: 'Xem trên bản đồ' },
-    'pg.loc.gmap': { en: 'Google Maps', vi: 'Xem trên Google Maps' },
-    'pg.local.call': { en: 'Call your local office', vi: 'Gọi văn phòng gần bạn' },
-    'pg.local.callLong': { en: 'Call {name}: {num}', vi: 'Gọi {name}: {num}' },
-    'pg.loc.more': { en: '{n} more places', vi: 'Thêm {n} nơi khác' },
-    'pg.places': { en: 'Places', vi: 'Địa điểm' },
-    'pg.caution': { en: 'Good to know', vi: 'Cần lưu ý' },
-    'pg.learn.k': { en: 'Learn', vi: 'Học' },
-    'pg.learn.h': { en: 'Read first', vi: 'Nên đọc trước' },
-    'pg.learn.min': { en: '{n} min', vi: '{n} phút' },
-    'pg.learn.done': { en: 'Read', vi: 'Đã đọc' },
-    'pg.sup': { en: 'Notes for staff and carers', vi: 'Ghi chú cho cán bộ, người chăm sóc' },
-    'pg.sup.hint': { en: 'There are notes for staff and carers', vi: 'Có ghi chú cho cán bộ, người chăm sóc' },
-    'pg.sup.show': { en: 'Show', vi: 'Xem' },
-    'pg.src': { en: 'Source', vi: 'Nguồn chính thức' },
-    'pg.src.checked': { en: 'Checked {d}', vi: 'Kiểm tra ngày {d}' },
-    'pg.src.by': { en: 'Checked by {by}', vi: 'Người kiểm tra: {by}' },
-    'pg.src.warn': { en: 'Amounts and rules can change. Check the official page.', vi: 'Số tiền và điều kiện có thể thay đổi. Hãy xem trang chính thức.' },
-    'pg.report': { en: 'Report a mistake', vi: 'Báo thông tin sai' },
-    'pg.report.msg': { en: 'Report text copied. Please send it to the team (see About).', vi: 'Đã sao chép nội dung báo lỗi. Hãy gửi cho nhóm làm ứng dụng (xem mục Giới thiệu).' },
-    'pg.report.note': { en: 'Copies a report template. How to send:', vi: 'Sao chép mẫu báo lỗi. Cách gửi:' },
-    'pg.report.about': { en: 'About this site', vi: 'Giới thiệu' },
-    'pg.report.head': { en: '[Leaving the Nest Map — correction report]', vi: '[Bản đồ Rời Tổ — báo thông tin sai]' },
-    'pg.report.prog': { en: 'Program: ', vi: 'Chương trình: ' },
-    'pg.report.date': { en: 'Checked date: ', vi: 'Ngày kiểm tra: ' },
-    'pg.report.wrong': { en: 'What is wrong:', vi: 'Thông tin sai:' },
-    'pg.report.right': { en: 'Correct information / source (if you know):', vi: 'Thông tin đúng / nguồn (nếu bạn biết):' },
-    'pg.area.k': { en: 'Where you live', vi: 'Nơi bạn sống' },
-    'pg.area.where': { en: 'Province', vi: 'Tỉnh, thành' },
-    'pg.area.origin': { en: 'Where you left care', vi: 'Nơi bạn rời tổ' },
-    'pg.area.originNote': { en: 'Goes by where you left care, not where you live now', vi: 'Tính theo nơi bạn rời tổ, không theo nơi bạn sống bây giờ' },
-    'pg.area.more': { en: '{list} and more ({n} provinces)', vi: '{list} và nơi khác ({n} tỉnh, thành)' },
-    'pg.related': { en: 'More for {cat}', vi: 'Hỗ trợ khác về {cat}' },
-    'pg.related.all': { en: 'See all', vi: 'Xem tất cả' },
-    'pg.bar': { en: 'Actions', vi: 'Thao tác' },
-    'pg.bar.webFull': { en: 'Official page', vi: 'Trang chính thức' },
-    'pg.bar.webLong': { en: 'Open the official page (new tab)', vi: 'Mở trang chính thức (thẻ mới)' },
-    'pg.bar.save': { en: 'Save', vi: 'Lưu' },
-    'pg.bar.saved': { en: 'Saved', vi: 'Đã lưu' },
-    'pg.hanko': { en: 'Saved', vi: 'Đã lưu' },
-    'pg.newtab': { en: '(opens in a new tab)', vi: '(mở trong thẻ mới)' },
-    'pg.call': { en: 'Call', vi: 'Gọi' },
-    'pg.callLong': { en: 'Call {name} {num}', vi: 'Gọi {name} {num}' },
-    'pg.web.go': { en: 'Official page', vi: 'Trang chính thức' },
-    'pg.free': { en: 'Free', vi: 'Miễn phí' },
-    'pg.hoursK': { en: 'Hours', vi: 'Giờ làm việc' },
-    'pg.today': { en: 'Today {h}', vi: 'Hôm nay {h}' },
-    'pg.closedToday': { en: 'Closed today', vi: 'Hôm nay nghỉ' },
-    'pg.closedNow': { en: 'Closed now', vi: 'Đang ngoài giờ' },
-    'pg.openNow': { en: 'Open now', vi: 'Đang mở' },
-    'pg.h24': { en: '24 hours', vi: '24/7' },
-    'pg.zalo': { en: 'Message on Zalo', vi: 'Nhắn qua Zalo' },
-    'pg.fb': { en: 'Facebook page', vi: 'Trang Facebook' },
-    'pg.chat': { en: 'Online chat', vi: 'Chat trực tuyến' },
-    'pg.web': { en: 'Official page', vi: 'Trang chính thức' },
-    'pg.viOnly': { en: 'In Vietnamese only — you can show this part to the staff.', vi: '' }
+    'pg.a.who': { en: 'Who it is for', ms: 'Untuk siapa' },
+    'pg.a.get': { en: 'What you get', ms: 'Apa kamu dapat' },
+    'pg.a.what': { en: 'What it is', ms: 'Apa ini' },
+    'pg.a.how': { en: 'How to apply', ms: 'Cara memohon' },
+    'pg.a.docs': { en: '{n} items', ms: '{n} dokumen' },
+    'pg.a.asks': { en: '{n} questions', ms: '{n} soalan' },
+    'pg.a.docs1': { en: '1 item', ms: '1 dokumen' },
+    'pg.a.asks1': { en: '1 question', ms: '1 soalan' },
+    'pg.a.open': { en: 'Open', ms: 'Buka' },
+    'pg.s.how': { en: 'Apply', ms: 'Mohon' },
+    'pg.s.where': { en: 'Where', ms: 'Di mana' },
+    'pg.s.docs': { en: 'What to bring', ms: 'Dokumen untuk dibawa' },
+    'pg.s.docsCount': { en: 'Ready', ms: 'Sudah ada' },
+    'pg.s.docsAll': { en: 'All set', ms: 'Semua lengkap' },
+    'pg.s.docsNote': { en: 'Can differ by office. Call ahead.', ms: 'Mungkin berbeza ikut pejabat. Telefon dulu.' },
+    'pg.s.when': { en: 'When', ms: 'Bila' },
+    'pg.ask': { en: 'What to ask', ms: 'Apa nak ditanya' },
+    'pg.ask.n': { en: 'Q{n}', ms: 'S{n}' },
+    'pg.ask.copy': { en: 'Copy', ms: 'Salin' },
+    'pg.ask.copied': { en: 'Questions copied', ms: 'Soalan disalin' },
+    'pg.ask.script': { en: 'Make a script', ms: 'Sediakan ayat' },
+    'pg.ask.copyHead': { en: '{name}: questions', ms: '{name}: soalan' },
+    'pg.show': { en: 'Show staff', ms: 'Tunjuk kepada kakitangan' },
+    'pg.show.k': { en: 'For the staff', ms: 'Untuk kakitangan' },
+    'pg.show.close': { en: 'Close', ms: 'Tutup' },
+    'pg.show.hint': { en: 'Turn the screen to the staff. The text is in Malay for them.', ms: 'Pusingkan skrin ke arah kakitangan.' },
+    'pg.contact': { en: 'Contact', ms: 'Hubungi' },
+    'pg.loc.addr': { en: 'Address', ms: 'Alamat' },
+    'pg.loc.hours': { en: 'Hours', ms: 'Waktu' },
+    'pg.loc.tel': { en: 'Phone', ms: 'Telefon' },
+    'pg.loc.note': { en: 'Note', ms: 'Nota' },
+    'pg.loc.map': { en: 'See on map', ms: 'Lihat di peta' },
+    'pg.loc.gmap': { en: 'Google Maps', ms: 'Lihat di Google Maps' },
+    'pg.local.call': { en: 'Call your local office', ms: 'Telefon pejabat berhampiran' },
+    'pg.local.callLong': { en: 'Call {name}: {num}', ms: 'Telefon {name}: {num}' },
+    'pg.loc.more': { en: '{n} more places', ms: '{n} tempat lagi' },
+    'pg.places': { en: 'Places', ms: 'Tempat' },
+    'pg.caution': { en: 'Good to know', ms: 'Perlu tahu' },
+    'pg.learn.k': { en: 'Learn', ms: 'Belajar' },
+    'pg.learn.h': { en: 'Read first', ms: 'Baca dulu' },
+    'pg.learn.min': { en: '{n} min', ms: '{n} minit' },
+    'pg.learn.done': { en: 'Read', ms: 'Baca' },
+    'pg.sup': { en: 'Notes for staff and carers', ms: 'Nota untuk kakitangan dan penjaga' },
+    'pg.sup.hint': { en: 'There are notes for staff and carers', ms: 'Ada nota untuk kakitangan dan penjaga' },
+    'pg.sup.show': { en: 'Show', ms: 'Tunjuk' },
+    'pg.src': { en: 'Source', ms: 'Sumber' },
+    'pg.src.checked': { en: 'Checked {d}', ms: 'Disemak {d}' },
+    'pg.src.by': { en: 'Checked by {by}', ms: 'Disemak oleh {by}' },
+    'pg.src.warn': { en: 'Amounts and rules can change. Check the official page.', ms: 'Jumlah dan peraturan boleh berubah. Semak laman rasmi.' },
+    'pg.report': { en: 'Report a mistake', ms: 'Laporkan kesilapan' },
+    'pg.report.msg': { en: 'Report text copied. Please send it to the team (see About).', ms: 'Teks laporan disalin. Sila hantar kepada pasukan kami (lihat Tentang).' },
+    'pg.report.note': { en: 'Copies a report template. How to send:', ms: 'Menyalin templat laporan. Cara menghantar:' },
+    'pg.report.about': { en: 'About this site', ms: 'Tentang laman ini' },
+    'pg.report.head': { en: '[Leaving the Nest Map — correction report]', ms: '[Peta Keluar Sarang — laporan pembetulan]' },
+    'pg.report.prog': { en: 'Program: ', ms: 'Bantuan: ' },
+    'pg.report.date': { en: 'Checked date: ', ms: 'Tarikh disemak: ' },
+    'pg.report.wrong': { en: 'What is wrong:', ms: 'Apa yang salah:' },
+    'pg.report.right': { en: 'Correct information / source (if you know):', ms: 'Maklumat betul / sumber (jika tahu):' },
+    'pg.area.k': { en: 'Where you live', ms: 'Tempat kamu tinggal' },
+    'pg.area.where': { en: 'Province', ms: 'Negeri' },
+    'pg.area.origin': { en: 'Where you left care', ms: 'Tempat kamu keluar dari jagaan' },
+    'pg.area.originNote': { en: 'Goes by where you left care, not where you live now', ms: 'Ikut tempat kamu keluar dari jagaan, bukan tempat tinggal sekarang' },
+    'pg.area.more': { en: '{list} and more ({n} states)', ms: '{list} dan lain-lain ({n} negeri)' },
+    'pg.related': { en: 'More for {cat}', ms: 'Lagi untuk {cat}' },
+    'pg.related.all': { en: 'See all', ms: 'Lihat semua' },
+    'pg.bar': { en: 'Actions', ms: 'Tindakan' },
+    'pg.bar.webFull': { en: 'Official page', ms: 'Laman rasmi' },
+    'pg.bar.webLong': { en: 'Open the official page (new tab)', ms: 'Buka laman rasmi (tab baru)' },
+    'pg.bar.save': { en: 'Save', ms: 'Simpan' },
+    'pg.bar.saved': { en: 'Saved', ms: 'Disimpan' },
+    'pg.hanko': { en: 'Saved', ms: 'Disimpan' },
+    'pg.newtab': { en: '(opens in a new tab)', ms: '(dibuka dalam tab baru)' },
+    'pg.call': { en: 'Call', ms: 'Telefon' },
+    'pg.callLong': { en: 'Call {name} {num}', ms: 'Telefon {name} {num}' },
+    'pg.web.go': { en: 'Official page', ms: 'Laman rasmi' },
+    'pg.free': { en: 'Free', ms: 'Percuma' },
+    'pg.hoursK': { en: 'Hours', ms: 'Waktu' },
+    'pg.today': { en: 'Today {h}', ms: 'Hari ini {h}' },
+    'pg.closedToday': { en: 'Closed today', ms: 'Tutup hari ini' },
+    'pg.closedNow': { en: 'Closed now', ms: 'Tutup sekarang' },
+    'pg.openNow': { en: 'Open now', ms: 'Buka sekarang' },
+    'pg.h24': { en: '24 hours', ms: '24 jam' },
+    'pg.zalo': { en: 'Message on WhatsApp', ms: 'Mesej di WhatsApp' },
+    'pg.fb': { en: 'Facebook page', ms: 'Halaman Facebook' },
+    'pg.chat': { en: 'Online chat', ms: 'Chat dalam talian' },
+    'pg.web': { en: 'Official page', ms: 'Laman rasmi' },
+    'pg.msOnly': { en: 'In Malay only — you can show this part to the staff.', ms: '' }
   });
 
   /* ---------------------------------------------------------------- opening hours (best effort)
    * Reads the English text of contact.hours, e.g. "24/7", "Mon–Fri 7:30–11:30, 13:30–17:00", "Monday to Saturday,
-   * 8am–5pm (closed on public holidays)"; Vietnamese forms like "7h30–17h" are read too. Returns null when it can't
+   * 8am–5pm (closed on public holidays)"; Malay forms like "Isnin–Jumaat 8.00 pagi–5.00 petang" are read too. Returns null when it can't
    * tell. Holidays are not known, so the full text is always shown as well. Exported as SM.hoursToday. */
   var DOW = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
   var DAY_RE = /\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/g;
@@ -165,17 +165,17 @@
     return h * 60 + m;
   }
   function hoursToday(h, now) {
-    var txt = h && typeof h === 'object' ? (h.en || h.vi || '') : String(h || '');
+    var txt = h && typeof h === 'object' ? (h.en || h.ms || '') : String(h || '');
     if (!txt) return null;
     now = now || new Date();
     var dow = now.getDay(), cur = now.getHours() * 60 + now.getMinutes();
     var low = txt.toLowerCase();
     var main = low.replace(/\([^)]*\)/g, ' ');
-    if (/24\s*\/\s*7|24 ?h(ours)?\b|24 giờ|round the clock/.test(main) && !/\d{1,2}[:h.]\d{2}\s*(–|-|to)/.test(main)) return { open: true, label: t('pg.h24'), h24: true };
+    if (/24\s*\/\s*7|24 ?h(ours)?\b|24 jam|round the clock/.test(main) && !/\d{1,2}[:h.]\d{2}\s*(–|-|to)/.test(main)) return { open: true, label: t('pg.h24'), h24: true };
     var closed = {};
     (low.match(/closed[^.;)]*/g) || []).forEach(function (c) { c.replace(DAY_RE, function (x, k) { closed[DOW[k]] = 1; return x; }); });
     if (closed[dow]) return { open: false, closedDay: true, label: t('pg.closedToday') };
-    var segs = main.split(/[;\n]|\.\s/).filter(function (x) { return /\d/.test(x) && !/^\s*(zalo|chat|email|facebook)/.test(x); });
+    var segs = main.split(/[;\n]|\.\s/).filter(function (x) { return /\d/.test(x) && !/^\s*(whatsapp|chat|email|facebook)/.test(x); });
     var hit = null, anyDays = false;
     segs.forEach(function (sg) {
       if (hit) return;
@@ -207,9 +207,9 @@
     return h.label + (h.closedDay || h.open ? '' : ' · ' + t('pg.closedNow'));
   }
   // A phone labelled as the night / holiday or 24-hour line is not bound by the office hours.
-  var ALWAYS_LINE = /24\s*\/\s*7|24 ?h|24 giờ|night|holiday|ban đêm|ngày nghỉ/i;
+  var ALWAYS_LINE = /24\s*\/\s*7|24 ?h|24 jam|night|holiday|malam|cuti/i;
   function statusOf(c) {
-    var lab = c && c.phoneLabel ? (typeof c.phoneLabel === 'object' ? (c.phoneLabel.en || '') + ' ' + (c.phoneLabel.vi || '') : c.phoneLabel) : '';
+    var lab = c && c.phoneLabel ? (typeof c.phoneLabel === 'object' ? (c.phoneLabel.en || '') + ' ' + (c.phoneLabel.ms || '') : c.phoneLabel) : '';
     var hs = c && c.phone && !ALWAYS_LINE.test(lab || '') ? hoursToday(c.hours) : null;
     if (!hs) return null;
     return { open: !!hs.open, h24: !!hs.h24, range: hs.range || '', text: hs.h24 ? t('pg.h24') : hs.closedDay ? t('pg.closedToday') : hs.open ? t('pg.openNow') : t('pg.closedNow') };
@@ -227,23 +227,23 @@
     return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23');
   }
   SM.telHref = SM.telHref || telHref;
-  // free to call: 1800 numbers (toll-free in Vietnam) and the emergency / child lines
-  function freeNum(n) { var d = String(n || '').replace(/\D/g, ''); return /^1800/.test(d) || /^(111|113|114|115)$/.test(d); }
+  // free to call: 1-800 numbers (toll-free in Malaysia) and the emergency / Talian Kasih / HEAL lines
+  function freeNum(n) { var d = String(n || '').replace(/\D/g, ''); return /^1800/.test(d) || /^(999|112|15999|15555)$/.test(d); }
 
-  // English on screen and a field with Vietnamese only: say so (and mark it for screen readers)
-  function viOnly(o) { return en() && !!o && typeof o === 'object' && !Array.isArray(o) && !o.en && !!o.vi; }
-  function viNote() { return '<p class="pg-ja-note">' + esc(t('pg.viOnly')) + '</p>'; }
-  function langAttr(o) { return viOnly(o) ? ' lang="vi"' : ''; }
+  // English on screen and a field with Malay only: say so (and mark it for screen readers)
+  function viOnly(o) { return en() && !!o && typeof o === 'object' && !Array.isArray(o) && !o.en && !!o.ms; }
+  function viNote() { return '<p class="pg-ja-note">' + esc(t('pg.msOnly')) + '</p>'; }
+  function langAttr(o) { return viOnly(o) ? ' lang="ms"' : ''; }
   function list(a) { return Array.isArray(a) ? a.filter(function (x) { return x != null && String(L(x)).trim() !== ''; }) : []; }
   function newTab() { return '<span class="sr-only">' + esc(t('pg.newtab')) + '</span>'; }
   function webOf(p) { var c = p.contact || {}; return c.web || (p.source && p.source.url) || ''; }
   function MU() { return SM.matchUtil || {}; }
-  // answers.area when it is one of the 34 provinces (a 2-digit code), else null
+  // answers.area when it is one of the 16 states / FTs (a 2-digit code), else null
   function myArea() {
     var a = SM.state && SM.state.answers ? SM.state.answers.area : null;
     return typeof a === 'string' && /^\d{2}$/.test(a) ? a : null;
   }
-  // (v6–v8: the person's own 区市町村 office for national schemes; Vietnam has no such per-city record: inert)
+  // (v6–v8: the person's own 区市町村 office for national schemes; Malaysia has no such per-city record: inert)
   function localInfo() { return null; }
   function localHtml() { return ''; }
   SM.localOffice = SM.localOffice || function () { return null; };
@@ -258,13 +258,13 @@
 
   function areaName(code) { return code ? placeName(String(code)) : ''; }
 
-  /* amount text set like a price in print: only MONEY numbers (followed by triệu / nghìn / tỷ / đồng / ₫ / VND /
-     million / %, or a multiplier like "1,5 lần") are big; other numbers (grade 12, 2026) stay body size. Text in ( )
-     is a small note. The first plain money number (5 triệu) gets data-count, so it rolls in like a station board. */
-  var UNIT = '(?:triệu|nghìn|ngàn|tỷ|đồng|đ(?!\\w)|₫|vnd|million|billion|thousand|%|lần|times)';
+  /* amount text set like a price in print: only MONEY numbers (after RM, or followed by juta / ribu / million / %, or a
+     multiplier like "2 kali") are big; other numbers (Form 5, 2026) stay body size. Text in ( ) is a small note. The
+     first plain money number (RM300) gets data-count, so it rolls in like a station board. */
+  var UNIT = '(?:juta|ribu|ringgit|million|billion|thousand|%|kali|times)(?![a-z])';
   var MONEY_AFTER = new RegExp('^\\s*' + UNIT, 'i');
-  var MONEY_BEFORE = /(vnd|₫)\s*$/i;
-  var HAS_AMT = new RegExp('\\d[\\d.,]*\\s*' + UNIT + '|(vnd|₫)\\s*\\d', 'i');
+  var MONEY_BEFORE = /rm\s*$/i;
+  var HAS_AMT = new RegExp('\\d[\\d.,]*\\s*' + UNIT + '|rm\\s*\\d', 'i');
   function numHtml(s, o) {
     var out = '', last = 0, re = /\d[\d.,]*/g, m;
     while ((m = re.exec(s))) {
@@ -276,7 +276,7 @@
         var v = parseInt(num, 10);
         if (isFinite(v) && v >= 3 && v < 10000) { o.counted = true; attr = ' data-count="' + v + '"'; }
       }
-      // VND amounts are long (810.000, 20.850.000): a size step down so the number never breaks inside
+      // long amounts (RM12,000.50): a size step down so the number never breaks inside
       var len = num.length >= 10 ? ' is-xlong' : num.length >= 7 ? ' is-long' : '';
       out += money ? '<b class="amt-n' + len + '"' + attr + '>' + esc(num) + '</b>' : '<span class="amt-o">' + esc(num) + '</span>';
       last = m.index + num.length;
@@ -300,7 +300,7 @@
     if (buf) out += depth > 0 ? '<span class="pg-amt-note">' + numHtml(buf, {}) + '</span>' : numHtml(buf, o);
     return out;
   }
-  /* "A: 2 triệu; B: 1 triệu" → one line each (parts split at ' / ' and '; ', outside brackets) */
+  /* "A: RM200; B: RM100" → one line each (parts split at ' / ' and '; ', outside brackets) */
   function amountParts(str) {
     var out = [], buf = '', depth = 0;
     str = String(str);
@@ -341,7 +341,7 @@
     '</header>';
   }
 
-  function tokyoNote() { return ''; }   // (v7: a prefecture's own version of a national scheme; none in Vietnam)
+  function tokyoNote() { return ''; }   // (v7: a prefecture's own version of a national scheme; none in Malaysia)
 
   /* ---------------------------------------------------------------- key facts: 3 label / value cells */
   function deadlineHead(p) {
@@ -362,11 +362,11 @@
     if (amount) {
       var parts = amountParts(amount);
       var txt = parts[0] || amount, more = parts.length > 1;
-      // ONE amount: stop at the first ', ' / ' + ' that closes an amount ("2 triệu/tháng, plus …" → "2 triệu/tháng" + more)
+      // ONE amount: stop at the first ', ' / ' + ' that closes an amount ("RM200 a month, plus …" → "RM200 a month" + more)
       var top = txt.replace(/\([^)]*\)/g, function (m) { return new Array(m.length + 1).join('\u0000'); });
       var reCut = /\s\+\s|,\s|;\s/g, mm;
       while ((mm = reCut.exec(top))) { var lft = txt.slice(0, mm.index); if (HAS_AMT.test(lft)) { txt = txt.slice(0, mm.index).trim(); more = true; break; } }
-      var free = /^(free|miễn phí)/i.test(txt) && !HAS_AMT.test(txt);
+      var free = /^(free|percuma)/i.test(txt) && !HAS_AMT.test(txt);
       var loan = /^loan/.test(p.kind || '') || p.repay === 'yes' || p.repay === 'conditional';
       var grant = p.kind === 'grant' || p.repay === 'none';
       var label = free ? t('pg.k.cost') : loan ? t('pg.k.loan') : grant ? t('pg.k.grant') : HAS_AMT.test(txt) ? t('pg.k.amount') : t('pg.k.what');
@@ -384,7 +384,7 @@
     if (st) {
       hrsCell = { k: t('pg.k.hours'), cls: 'is-hours' + (st.open ? ' is-open' : ''),
         html: '<span class="pg-dot" aria-hidden="true"></span>' + esc(st.text) + (st.range && !st.h24 ? '<small data-noruby>' + esc(st.range) + '</small>' : '') };
-    } else if (/24\s*\/\s*7|24 ?h|24 giờ/i.test(L(c.hours) || '')) {
+    } else if (/24\s*\/\s*7|24 ?h|24 jam/i.test(L(c.hours) || '')) {
       hrsCell = { k: t('pg.k.hours'), cls: 'is-hours is-open', html: '<span class="pg-dot" aria-hidden="true"></span>' + esc(t('pg.h24')) };
     }
     var dl = deadlineHead(p);
@@ -566,10 +566,10 @@
   }
   function contactHtml(p) {
     var c = p.contact;
-    if (!c || !(c.phone || c.line || c.zalo || c.facebook || c.chat || c.web || L(c.hours))) return '';
+    if (!c || !(c.phone || c.line || c.whatsapp || c.facebook || c.chat || c.web || L(c.hours))) return '';
     var html = '<div class="pg-contact"><h3 class="pg-sub-h">' + esc(t('pg.contact')) + '</h3>';
     if (c.phone) {
-      var free = freeNum(c.phone) && !/free|miễn phí/i.test(L(c.phoneLabel) || '');
+      var free = freeNum(c.phone) && !/free|percuma/i.test(L(c.phoneLabel) || '');
       var line = hoursLine(c);
       var st = statusOf(c);
       html += '<div class="pg-tel">' +
@@ -582,7 +582,7 @@
     var hrs = L(c.hours);
     if (hrs) html += '<dl class="pg-hours"><dt>' + esc(t('pg.hoursK')) + '</dt><dd' + langAttr(c.hours) + '>' + esc(hrs) + '</dd></dl>';
     var links = [];
-    if (c.zalo || c.line) links.push([c.zalo || c.line, t('pg.zalo')]);
+    if (c.whatsapp || c.line) links.push([c.whatsapp || c.line, t('pg.zalo')]);
     if (c.facebook) links.push([c.facebook, t('pg.fb')]);
     if (c.chat) links.push([c.chat, t('pg.chat')]);
     if (c.web) links.push([c.web, t('pg.web')]);
@@ -985,10 +985,10 @@
     var rm = function () { if (el.parentNode) el.parentNode.removeChild(el); };
     if (a && a.finished) a.finished.then(rm, rm); else rm();
   }
-  // the card is for the staff at the counter: always in Vietnamese, whatever the language on screen
+  // the card is for the staff at the counter: always in Malay, whatever the language on screen
   var SHOW_VI = {
-    lead: 'Em chào anh/chị. Em muốn hỏi về chương trình hỗ trợ này.',
-    foot: 'Em sẽ ghi chép lại, mong anh/chị giải thích chậm giúp em. Em cảm ơn.'
+    lead: 'Selamat sejahtera, encik / puan. Saya mahu bertanya tentang bantuan ini.',
+    foot: 'Saya akan catat jawapan. Boleh terangkan perlahan-lahan? Terima kasih.'
   };
   function openShow(btn) {
     var art = btn && btn.closest ? btn.closest('.pg[data-id]') : null;
@@ -997,7 +997,7 @@
     closeShow(true);
     SHOW.opener = btn;
     var a = list(p.ask);
-    var nm = p.name && p.name.vi ? p.name.vi : L(p.name);
+    var nm = p.name && p.name.ms ? p.name.ms : L(p.name);
     var el = document.createElement('div');
     el.className = 'v-program pg-show';
     el.setAttribute('role', 'dialog');
@@ -1008,11 +1008,11 @@
         // quick exit stays one tap away: this page covers the app bar
         '<span class="pg-show-acts"><button type="button" class="pill pill-exit" data-act="exit" data-noruby title="' + esc(SM.t('core.exitHint')) + '">' + esc(SM.t('core.exit')) + '</button>' +
         '<button type="button" class="pg-show-x" data-act="pg-show-close">' + ic('close') + '<span>' + esc(t('pg.show.close')) + '</span></button></span></div>' +
-      '<div class="pg-show-scroll"><div class="pg-show-body" lang="vi">' +
+      '<div class="pg-show-scroll"><div class="pg-show-body" lang="ms">' +
         '<p class="pg-show-lead">' + esc(SHOW_VI.lead) + '</p>' +
         '<h2 class="pg-show-name" id="pg-show-name">' + esc(nm) + '</h2>' +
         (a.length ? '<ol class="pg-show-asks">' + a.map(function (q, i) {
-          return '<li><span class="pg-show-n">' + (i + 1) + '</span><p>' + esc(q && q.vi ? q.vi : L(q)) + '</p></li>';
+          return '<li><span class="pg-show-n">' + (i + 1) + '</span><p>' + esc(q && q.ms ? q.ms : L(q)) + '</p></li>';
         }).join('') + '</ol>' : '') +
         '<p class="pg-show-foot">' + esc(SHOW_VI.foot) + '</p>' +
       '</div>' + (en() ? '<p class="pg-show-hint">' + esc(t('pg.show.hint')) + '</p>' : '') + '</div>';

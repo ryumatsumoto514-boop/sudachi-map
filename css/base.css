@@ -1,5 +1,5 @@
 /* =====================================================================
-   Bản đồ Rời Tổ (Vietnam edition of 巣立ちマップ v10) — base.css  (owner: ENGINE)
+   Peta Keluar Sarang (Malaysia edition of 巣立ちマップ v10; from the Vietnam edition) — base.css  (owner: UI-A)
    "教科書と駅サイン" — textbook × station signage, v4 craft pass (VISUAL-SPEC.md).
    Paper + 墨 ink + ONE action colour. Flat, ruled, typographic.
    Type (self-hosted, assets/fonts, OFL): Be Vietnam Pro 500/700 (display, signs, buttons, numbers) + Noto Sans
@@ -123,7 +123,7 @@
   --t-badge: 10px;        /* tab badge (phone) */
   --t-badge-rail: 11px;   /* tab badge (rail) */
   /* line heights */
-  --lh-display: 1.28; --lh-heading: 1.34;   /* Vietnamese: room for stacked marks (Ể ỗ) over the line above */
+  --lh-display: 1.28; --lh-heading: 1.34;   /* room for stacked marks over the line above (kept from the Vietnam edition) */
   --lh-display-x: 1.2; --lh-title: 1.45; --lh-ui: 1.4; --lh: 1.75; --lh-meta: 1.6; --lh-num: 1;
   --lh-tight: var(--lh-heading);
   /* tracking — the only four */
@@ -560,17 +560,24 @@ body.lang-en :is(.eyebrow, .ts-label, .pcard-eyebrow, .section-num, .opt-group-l
    lockup's CSS height (= the box), one lockup unit = --lk / 20; the run starts under the word (23.333u) and the step
    ends where the lockup's line ends (--lw: W from js/icons.js, per language). The step is a fixed 10×6px mask so it
    never stretches. KEEP IN STEP with the inline copy in index.html <head>. */
-/* logo heights (the lockup's box, px). The header also holds Thoát nhanh · Khẩn cấp · VI|EN · settings, so on
+/* logo heights (the lockup's box, px). The header also holds Keluar cepat · Kecemasan · BM|EN · settings, so on
    phones the box is smaller than v10's and the word goes below 360px (the nest box alone stays, with its line). */
-.appbar .brand { --lk: 22px; --lw: 97.544; }
+.appbar .brand { --lk: 22px; --lw: 128.364; }
 .appbar .brand:has(> .logo-lockup.is-en) { --lw: 146.18; }
 @media (max-width: 389px) { .appbar .brand { --lk: 20px; } }
 @media (min-width: 420px) { .appbar .brand { --lk: 24px; } }
 @media (min-width: 900px) { .appbar .brand { --lk: 30px; } }
-@media (max-width: 419px) { .appbar .brand:has(> .logo-lockup.is-en) { --lk: 17px; } }
+@media (max-width: 419px) { .appbar .brand { --lk: 18px; } .appbar .brand:has(> .logo-lockup.is-en) { --lk: 17px; } }
+/* Malay: "Keluar cepat" and "Kecemasan" are long, so below 520px the Malay bar shows the nest box alone (with its
+   line); the name stays in the link's label. KEEP IN STEP with the inline copy in index.html <head>. */
+@media (max-width: 519px) {
+  .appbar .brand:has(> .logo-lockup.is-ms) { --ww: 116.493; --lw: 33; --lk: 20px; }
+  .appbar .brand:has(> .logo-lockup.is-ms) .logo-lockup .lg-word { visibility: hidden; }
+  .appbar .brand:has(> .logo-lockup.is-ms) .logo-lockup { margin-right: calc(var(--lk) * (20 - var(--ww)) / 20); }
+}
 @media (max-width: 359px) {
   /* the nest box alone: the word is hidden and the svg gives back its width (--ww = the word's end, per language) */
-  .appbar .brand { --ww: 85.673; --lw: 33; }
+  .appbar .brand { --ww: 116.493; --lw: 33; --lk: 20px; }
   .appbar .brand:has(> .logo-lockup.is-en) { --ww: 134.309; --lw: 33; --lk: 20px; }
   .appbar .brand .logo-lockup .lg-word { visibility: hidden; }
   .appbar .brand .logo-lockup { margin-right: calc(var(--lk) * (20 - var(--ww)) / 20); }
@@ -643,10 +650,10 @@ body.lang-en :is(.eyebrow, .ts-label, .pcard-eyebrow, .section-num, .opt-group-l
   .pill { font-size: 12px; }
   .pill .icon { width: 14px; height: 14px; }
 }
-/* Latin labels (Thoát nhanh · Khẩn cấp / Quick exit · SOS): no added tracking */
+/* Latin labels (Keluar cepat · Kecemasan / Quick exit · SOS): no added tracking */
 body.lang-en .pill { letter-spacing: 0; }
 @media (max-width: 419px) { body.lang-en .pill { padding: 0 7px; } body.lang-en .pill-sos { padding: 0 7px 0 6px; } }
-/* phones: the phone mark in Khẩn cấp goes (the red panel and the word carry it) so the bar fits at 360px */
+/* phones: the phone mark in Kecemasan goes (the red panel and the word carry it) so the bar fits at 360px */
 @media (max-width: 419px) { .appbar .pill-sos .icon { display: none; } .appbar .pill-sos { padding: 0 7px; } }
 @media (min-width: 900px) {
   .appbar { padding-left: max(24px, var(--safe-l)); padding-right: max(16px, var(--safe-r)); }
@@ -654,7 +661,7 @@ body.lang-en .pill { letter-spacing: 0; }
   .pill { height: 40px; padding: 0 16px; font-size: 15px; }
 }
 
-/* VI | EN — always in the header: two small letter panels on one paper-2 track; the current one is ink. Each half
+/* BM | EN — always in the header: two small letter panels on one paper-2 track; the current one is ink. Each half
    is ≥ 44px tall to tap (::before), 24–30px wide to see. */
 .lang-toggle { display: inline-flex; flex: none; height: 40px; align-items: stretch; border-radius: var(--r-ctl); background: var(--paper-2); }
 .lang-toggle > button {
@@ -756,7 +763,7 @@ body.lang-en .pill { letter-spacing: 0; }
    behind the icon (the icon's own box-shadows: 56×32, radius 4 — no extra element, so the slide stays one bar) */
 .tab .icon { width: 24px; height: 24px; stroke-width: 2; border-radius: var(--r-ctl); transition: background-color var(--dur-quick) var(--ease-standard), box-shadow var(--dur-quick) var(--ease-standard); }
 .tab-label, .tab > span:not(.tab-badge) { white-space: nowrap; }
-/* Vietnam: "Việc cần làm" is the longest tab word; on the narrowest phones it may take two lines (between words,
+/* the longest tab word may on the narrowest phones it may take two lines (between words,
    never inside one) instead of running under the next tab */
 @media (max-width: 379px) {
   .tabbar .tab .tab-label { white-space: normal; text-align: center; font-size: 0.6875rem; line-height: 1.1; padding: 0 2px; }
@@ -1122,10 +1129,10 @@ body.is-big .tab { font-size: 0.6667rem; }   /* 12px: five labels fit at 320 */
 
 /* ---------- 15. Category signs — the category's WORD on its line colour. Sizes 24 · 32 (default) · 56 · 80 ----------
    <span class="cat-icon cat-money [is-xs|is-sm|is-lg|is-xl] [has-label]">
-     <span class="cat-stack"><span class="cat-mark" [data-vt="cat"|data-vt-hero="cat"] data-letter="T">Tiền</span></span>
-     <span class="cat-name">Tiền</span>
+     <span class="cat-stack"><span class="cat-mark" [data-vt="cat"|data-vt-hero="cat"] data-letter="W">Wang</span></span>
+     <span class="cat-name">Wang</span>
    </span>   The sign is the shared-morph tile (it travels between list rows and headers). It is --mark tall and
-   1.5 × --mark wide (one width for all six, so titles beside it line up); a two-syllable word (Học tập, Trò chuyện)
+   1.5 × --mark wide (one width for all six, so titles beside it line up); a two-syllable word (Pendidikan, Berbual)
    wraps onto two lines inside it. 24px (chips, tight rows) is too small for a word: the first letter shows. */
 .cat-icon {
   --mark: 32px;
@@ -1139,7 +1146,10 @@ body.is-big .tab { font-size: 0.6667rem; }   /* 12px: five labels fit at 320 */
   width: calc(var(--mark) * 1.5); height: var(--mark);
   padding: 0 calc(var(--mark) * 0.08);
   background: var(--cat-c); color: var(--on-cat);
-  font-family: var(--font-display); font-weight: 700; font-size: calc(var(--mark) * 0.3); line-height: 1.12;
+  font-family: var(--font-display); font-weight: 700; line-height: 1.12;
+  /* one word per sign: a long Malay word (Pendidikan, Dokumen) gets a smaller size so it stays inside the box
+     (--len = the word's letters, set by SM.ui.catIcon; ≈ 0.6em per letter in Be Vietnam Pro Bold) */
+  font-size: min(calc(var(--mark) * 0.3), calc(var(--mark) * 1.34 / (var(--len, 4) * 0.6)));
   letter-spacing: -0.01em; text-align: center; text-wrap: balance; overflow-wrap: normal; word-break: keep-all; hyphens: none;
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }

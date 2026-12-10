@@ -1,65 +1,65 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — match.js (FIND)
-   Tag-based scoring of the program records against the six answers (SPEC-vn §5–6). Nothing here touches the network
+/* Peta Keluar Sarang (Malaysia edition) — match.js (UI-B)
+   Tag-based scoring of the program records against the six answers (SPEC-my §5–6; forked from the Vietnam edition). Nothing here touches the network
    or storage.
 
-   Areas (SPEC-vn §5): answers.area is a 2-digit province code ('79'), 'other' (outside Vietnam) or null. There is no
+   Areas (SPEC-vn §5): answers.area is a 2-digit state / FT code ('10'), 'other' (outside Malaysia) or null. There is no
    city / district level any more, so isCity() is always false and every area is a province.
    Records: basis 'national' · 'pref' (a province's own office or program, field pref: '79') · 'npo';
-   for.areas [] = all of Vietnam, ['79'] = that province only (an NGO with offices in several provinces lists them).
+   for.areas [] = all of Malaysia, ['79'] = that province only (an NGO with offices in several provinces lists them).
      area = province X → records with no area limit, records naming X; another province's own records are out
      'other'          → national + NGO records with no area limit only
      null             → everything; a record limited to some provinces stays, a step lower
    Junior logic (stage jhs12/jhs3 or age a12): a record is hidden when for.age.min > 15, or when its stages do not
-   include jhs12/jhs3 — unless stages is [] and the record is open to under-15s. Path 'hs' (study after grade 9) is
+   include jhs12/jhs3 — unless stages is [] and the record is open to under-15s. Path 'hs' (Form 4 / vocational after Form 3) is
    the junior form of 'study'; the two map onto each other when the stage answer changes.
 
-   SM.match(answers)        -> [{ p, score, why:[{en,vi,kind?}], group, local, careNote }] sorted by fit
+   SM.match(answers)        -> [{ p, score, why:[{en,ms,kind?}], group, local, careNote }] sorted by fit
    SM.matchSummary(answers) -> [{ key, q, label, set }] for the answers bar (all 6 questions, in order)
    SM.matchUtil             -> helpers shared with the views (names kept from v8; city / ward helpers are inert)
-   why lines are {en, vi} plus an optional kind: 'for' (who the service is for) or 'note' (a tip); plain lines are
+   why lines are {en, ms} plus an optional kind: 'for' (who the service is for) or 'note' (a tip); plain lines are
    reasons. */
 (function () {
   'use strict';
   var SM = window.SM = window.SM || {};
   SM.data = SM.data || {};
 
-  function L(o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en || o)) || ''; }
-  function lang() { try { return SM.lang ? SM.lang() : 'vi'; } catch (e) { return 'vi'; } }
+  function L(o) { return SM.L ? SM.L(o) : (o && (o.ms || o.en || o)) || ''; }
+  function lang() { try { return SM.lang ? SM.lang() : 'ms'; } catch (e) { return 'ms'; } }
 
   /* ---------------- answer labels (shared with find.js) ---------------- */
   var LABELS = {
     stage: {
-      jhs12: { en: 'Grade 6–8', vi: 'Lớp 6–8' },
-      jhs3: { en: 'Grade 9', vi: 'Lớp 9' },
-      hs12: { en: 'Grade 10–11', vi: 'Lớp 10–11' },
-      hs3: { en: 'Grade 12', vi: 'Lớp 12' },
-      left0: { en: 'Left care < 1 year ago', vi: 'Rời tổ chưa tới 1 năm' },
-      left1: { en: 'Left care 1+ years ago', vi: 'Rời tổ hơn 1 năm' },
-      nohs: { en: 'Not in school', vi: 'Không đi học' }
+      jhs12: { en: 'Form 1–2', ms: 'Tingkatan 1–2' },
+      jhs3: { en: 'Form 3', ms: 'Tingkatan 3' },
+      hs12: { en: 'Form 4', ms: 'Tingkatan 4' },
+      hs3: { en: 'Form 5 (SPM year)', ms: 'Tingkatan 5 (tahun SPM)' },
+      left0: { en: 'Left care < 1 year ago', ms: 'Keluar dari jagaan kurang 1 tahun' },
+      left1: { en: 'Left care 1+ years ago', ms: 'Keluar dari jagaan 1 tahun lebih' },
+      nohs: { en: 'Not in school', ms: 'Tidak bersekolah' }
     },
     stageShort: {
-      jhs12: { en: 'Grade 6–8', vi: 'Lớp 6–8' }, jhs3: { en: 'Grade 9', vi: 'Lớp 9' },
-      hs12: { en: 'Grade 10–11', vi: 'Lớp 10–11' }, hs3: { en: 'Grade 12', vi: 'Lớp 12' },
-      left0: { en: 'Left < 1 yr', vi: 'Rời tổ < 1 năm' }, left1: { en: 'Left 1+ yrs', vi: 'Rời tổ > 1 năm' },
-      nohs: { en: 'Not in school', vi: 'Không đi học' }
+      jhs12: { en: 'Form 1–2', ms: 'Tingkatan 1–2' }, jhs3: { en: 'Form 3', ms: 'Tingkatan 3' },
+      hs12: { en: 'Form 4', ms: 'Tingkatan 4' }, hs3: { en: 'Form 5', ms: 'Tingkatan 5' },
+      left0: { en: 'Left < 1 yr', ms: 'Keluar < 1 thn' }, left1: { en: 'Left 1+ yrs', ms: 'Keluar 1+ thn' },
+      nohs: { en: 'Not in school', ms: 'Tidak bersekolah' }
     },
     path: {
-      hs: { en: 'Keep studying after grade 9', vi: 'Học tiếp sau lớp 9' },
-      study: { en: 'Keep studying', vi: 'Học tiếp' },
-      work: { en: 'Work', vi: 'Đi làm' },
-      unsure: { en: 'Not decided yet', vi: 'Chưa biết' }
+      hs: { en: 'Form 4 or vocational after Form 3', ms: 'Tingkatan 4 atau vokasional selepas Tingkatan 3' },
+      study: { en: 'Keep studying', ms: 'Sambung belajar' },
+      work: { en: 'Work', ms: 'Bekerja' },
+      unsure: { en: 'Not decided yet', ms: 'Belum pasti' }
     },
     age: {
-      a12: { en: '12–14', vi: '12–14 tuổi' },
-      a15: { en: '15–17', vi: '15–17 tuổi' }, a18: { en: '18–19', vi: '18–19 tuổi' },
-      a20: { en: '20–22', vi: '20–22 tuổi' }, a23: { en: '23+', vi: 'Từ 23 tuổi' }
+      a12: { en: '12–14', ms: '12–14 tahun' },
+      a15: { en: '15–17', ms: '15–17 tahun' }, a18: { en: '18–19', ms: '18–19 tahun' },
+      a20: { en: '20–22', ms: '20–22 tahun' }, a23: { en: '23+', ms: '23 tahun ke atas' }
     },
     care: {
-      facility: { en: 'Social protection centre', vi: 'Trung tâm bảo trợ xã hội' },
-      foster: { en: 'Foster family / relatives', vi: 'Gia đình nhận nuôi / họ hàng' },
-      jhome: { en: 'SOS Village / NGO or religious home', vi: 'Làng SOS / mái ấm / chùa' },
-      other: { en: 'Somewhere else', vi: 'Nơi khác' },
-      skip: { en: 'Prefer not to say', vi: 'Không muốn trả lời' }
+      facility: { en: 'JKM children\'s home', ms: 'Rumah kanak-kanak JKM' },
+      foster: { en: 'Foster family / relatives', ms: 'Keluarga angkat / saudara' },
+      jhome: { en: 'NGO or religious care centre', ms: 'Pusat jagaan NGO / agama' },
+      other: { en: 'Somewhere else', ms: 'Tempat lain' },
+      skip: { en: 'Prefer not to say', ms: 'Tidak mahu jawab' }
     }
   };
   var BANDS = { a12: [12, 14], a15: [15, 17], a18: [18, 19], a20: [20, 22], a23: [23, 30] };
@@ -70,7 +70,7 @@
     if (SM.isJunior) { try { return !!SM.isJunior(a); } catch (e) { } }
     return !!JR_STAGES[a.stage] || a.age === 'a12';
   }
-  // 'hs' (study after grade 9) is the junior form of 'study': map so an answer given under one stage still means
+  // 'hs' (Form 4 / vocational after Form 3) is the junior form of 'study': map so an answer given under one stage still means
   // the same thing after the stage changes.
   function effPath(a) {
     var p = (a || {}).path || null;
@@ -82,22 +82,22 @@
   var CAT_ORDER = ['housing', 'money', 'education', 'work', 'procedures', 'consult'];
   function catOrder() { return SM.CAT_ORDER || CAT_ORDER; }
   var CAT_FALLBACK = {
-    housing: { en: 'Home', vi: 'Nhà ở' }, money: { en: 'Money', vi: 'Tiền' }, education: { en: 'Study', vi: 'Học tập' },
-    work: { en: 'Work', vi: 'Việc làm' }, procedures: { en: 'Papers', vi: 'Giấy tờ' }, consult: { en: 'Talk', vi: 'Trò chuyện' }
+    housing: { en: 'Home', ms: 'Rumah' }, money: { en: 'Money', ms: 'Wang' }, education: { en: 'Study', ms: 'Pendidikan' },
+    work: { en: 'Work', ms: 'Kerja' }, procedures: { en: 'Papers', ms: 'Dokumen' }, consult: { en: 'Talk', ms: 'Berbual' }
   };
   function catLabel(k) {
-    var c = SM.CATS && SM.CATS[k], f = CAT_FALLBACK[k] || { en: k, vi: k };
+    var c = SM.CATS && SM.CATS[k], f = CAT_FALLBACK[k] || { en: k, ms: k };
     if (!c) return f;
-    return { en: c.en || f.en, vi: c.vi || f.vi };
+    return { en: c.en || f.en, ms: c.ms || f.ms };
   }
 
   /* ---------------- text normalisation (search) ---------------- */
-  // NFKC, lower case, Vietnamese diacritics folded (đ → d, NFD marks dropped), spaces and punctuation dropped,
-  // so 'ha noi', 'hà nội' and 'Hanoi' all become 'hanoi'.
+  // NFKC, lower case, diacritics folded (NFD marks dropped), spaces and punctuation dropped,
+  // so 'Pulau Pinang' and 'pulau  pinang' both become 'pulaupinang'.
   function fold(s) {
     s = String(s == null ? '' : s);
     try { s = s.normalize('NFKC'); } catch (e) { }
-    s = s.toLowerCase().replace(/đ/g, 'd');
+    s = s.toLowerCase();
     try { s = s.normalize('NFD').replace(/[̀-ͯ]/g, ''); } catch (e) { }
     return s;
   }
@@ -122,7 +122,7 @@
     for (var i = 0; i < list.length; i++) if (list[i] && String(list[i].code) === String(code)) return list[i];
     return null;
   }
-  // 'Hà Nội' / 'Hanoi' (the everyday name; the official one is p.name)
+  // 'Pulau Pinang' / 'Penang' (the everyday name; the official one is p.name)
   function prefName(code, en) {
     var p = pref(code);
     if (!p) return '';
@@ -157,7 +157,7 @@
     if (!areas.length) return rp ? 'pref' : 'any';
     return areas.indexOf(my) !== -1 ? 'pref' : false;
   }
-  // v7 kept one row per scheme run by each prefecture; in Vietnam the province records are separate programs
+  // v7 kept one row per scheme run by each prefecture; here the state records are separate programs
   var VERSIONED = {};
   var PREF_SLUG = {};
   function prefVersion() { return null; }
@@ -204,46 +204,47 @@
 
   /* ---------------- why lines ---------------- */
   var STAGE_WHY = {
-    jhs12: { en: "You're in grade 6–8", vi: 'Bạn đang học lớp 6–8' },
-    jhs3: { en: "You're in grade 9, the year of the grade-10 entrance exam", vi: 'Bạn học lớp 9, năm thi vào lớp 10' },
-    hs12: { en: "You're in upper secondary school", vi: 'Bạn đang học cấp 3' },
-    hs3: { en: "You're in grade 12", vi: 'Bạn đang học lớp 12' },
-    left0: { en: 'You left care less than a year ago', vi: 'Bạn rời nơi chăm sóc chưa tới 1 năm' },
-    left1: { en: 'You can use it after leaving care', vi: 'Bạn vẫn dùng được sau khi rời nơi chăm sóc' },
-    nohs: { en: 'You can use it without being in school', vi: 'Không đi học vẫn dùng được' }
+    jhs12: { en: "You're in Form 1–2", ms: 'Kamu di Tingkatan 1–2' },
+    jhs3: { en: "You're in Form 3, the year you choose Form 4 or vocational school", ms: 'Kamu di Tingkatan 3, tahun kamu pilih Tingkatan 4 atau sekolah vokasional' },
+    hs12: { en: "You're in Form 4", ms: 'Kamu di Tingkatan 4' },
+    hs3: { en: "You're in Form 5, the SPM year", ms: 'Kamu di Tingkatan 5, tahun SPM' },
+    left0: { en: 'You left care less than a year ago', ms: 'Kamu keluar dari jagaan kurang setahun lalu' },
+    left1: { en: 'You can use it after leaving care', ms: 'Kamu masih boleh guna selepas keluar dari jagaan' },
+    nohs: { en: 'You can use it without being in school', ms: 'Boleh guna walaupun tidak bersekolah' }
   };
   var STAGE_PRE = {
-    jhs12: { en: "You're in grade 6–8 and ", vi: 'Bạn học lớp 6–8 và ' },
-    jhs3: { en: "You're in grade 9 and ", vi: 'Bạn học lớp 9 và ' },
-    hs12: { en: "You're in grade 10–11 and ", vi: 'Bạn học lớp 10–11 và ' },
-    hs3: { en: "You're in grade 12 and ", vi: 'Bạn học lớp 12 và ' },
-    left0: { en: 'You just left care and ', vi: 'Bạn vừa rời nơi chăm sóc và ' },
-    left1: { en: 'You have left care and ', vi: 'Bạn đã rời nơi chăm sóc và ' }
+    jhs12: { en: "You're in Form 1–2 and ", ms: 'Kamu di Tingkatan 1–2 dan ' },
+    jhs3: { en: "You're in Form 3 and ", ms: 'Kamu di Tingkatan 3 dan ' },
+    hs12: { en: "You're in Form 4 and ", ms: 'Kamu di Tingkatan 4 dan ' },
+    hs3: { en: "You're in Form 5 and ", ms: 'Kamu di Tingkatan 5 dan ' },
+    left0: { en: 'You just left care and ', ms: 'Kamu baru keluar dari jagaan dan ' },
+    left1: { en: 'You have left care and ', ms: 'Kamu sudah keluar dari jagaan dan ' }
   };
   var PATH_WHY = {
-    hs: { en: 'want to keep studying after grade 9', vi: 'muốn học tiếp sau lớp 9' },
-    study: { en: 'want to keep studying', vi: 'muốn học tiếp' },
-    work: { en: 'want to work, or already work', vi: 'muốn đi làm hoặc đang đi làm' }
+    hs: { en: 'want to go on to Form 4 or vocational school', ms: 'mahu sambung ke Tingkatan 4 atau sekolah vokasional' },
+    study: { en: 'want to keep studying', ms: 'mahu sambung belajar' },
+    work: { en: 'want to work, or already work', ms: 'mahu bekerja, atau sudah bekerja' }
   };
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
-  function both(pre, path) { return { en: pre.en + path.en, vi: pre.vi + path.vi }; }
+  function both(pre, path) { return { en: pre.en + path.en, ms: pre.ms + path.ms }; }
 
   /* ---------------- audience-specific records ---------------- */
   // Records made for one group of people rank lower (we never ask about these things) and carry a visible
   // "for whom" line so nobody wonders why a women's service is in their list. Set by the data: p.audience.
   var AUDIENCE_WHY = {
-    women: { en: 'A service for women and girls', vi: 'Dành cho phụ nữ và trẻ em gái' },
-    girls: { en: 'A service for girls', vi: 'Dành cho trẻ em gái' },
-    disability: { en: 'For people with a disability', vi: 'Dành cho người khuyết tật' },
-    foreign: { en: 'For people from other countries', vi: 'Dành cho người nước ngoài' },
-    ethnic: { en: 'For ethnic-minority young people', vi: 'Dành cho bạn trẻ dân tộc thiểu số' }
+    women: { en: 'A service for women and girls', ms: 'Untuk wanita dan remaja perempuan' },
+    boys: { en: 'A service for boys and young men', ms: 'Untuk remaja lelaki' },
+    girls: { en: 'A service for girls', ms: 'Untuk remaja perempuan' },
+    disability: { en: 'For people with a disability', ms: 'Untuk orang kurang upaya (OKU)' },
+    foreign: { en: 'For people from other countries', ms: 'Untuk orang dari negara lain' },
+    ethnic: { en: 'For Orang Asli and indigenous young people', ms: 'Untuk anak muda Orang Asli dan pribumi' }
   };
   function audienceOf(p) { return (p && p.audience) || null; }
   function hasJrStage(p) {
     var st = (p && p.for && p.for.stages) || [];
     return st.indexOf('jhs12') !== -1 || st.indexOf('jhs3') !== -1;
   }
-  /** may this record be shown to a junior (grade 6–9, or 12–14) at all? (answers-independent; also used by the
+  /** may this record be shown to a junior (Form 1–3, or 12–14) at all? (answers-independent; also used by the
    *  related lists on program / lesson pages so nothing adult-only reaches a 12-year-old) */
   function jrOk(p) {
     if (!p) return false;
@@ -261,9 +262,9 @@
   /* "Nowhere to stay now" (Q4): records that come first. A record may mark itself with `urgent: true` (adults) or
      `urgentJr: true` (children); these lists hold the ids the data agents gave (only ids that exist are used). When
      none is there, a rule picks them: housing / talk services and hotlines that the person can use. */
-  var URGENT_IDS = ['vn-ngo-bluedragon-street', 'vn-ngo-peacehouse', 'vn-bao-ve-khan-cap', 'vn-ngo-sos-youth-house', 'vn-ngo-maisonchance-home'];
-  var CHILD_ONLY = { 'vn-bao-ve-khan-cap': 1, 'vn-tong-dai-111': 1 };
-  var URGENT_JR = ['vn-tong-dai-111', 'vn-bao-ve-khan-cap', 'vn-ngo-bluedragon-street'];
+  var URGENT_IDS = ['my-ngo-yayasan-chow-kit', 'my-jkm-jagaan-perlindungan', 'my-ngo-wao'];
+  var CHILD_ONLY = { 'my-jkm-jagaan-perlindungan': 1 };
+  var URGENT_JR = ['my-jkm-jagaan-perlindungan', 'my-ngo-yayasan-chow-kit'];
   function urgentFallback(a, jr) {
     var out = [];
     (SM.data.programs || []).forEach(function (p) {
@@ -298,8 +299,8 @@
   }
 
   /* ---------------- core scoring ---------------- */
-  SM.tokyoVersion = {};   // (v7 Tokyo versions of national schemes: none in Vietnam)
-  /* o.everywhere: every record in Vietnam, whatever the area (Find with "usable where you live" turned off) */
+  SM.tokyoVersion = {};   // (v7 Tokyo versions of national schemes: none in Malaysia)
+  /* o.everywhere: every record in Malaysia, whatever the area (Find with "usable where you live" turned off) */
   function evaluate(p, a, o) {
     o = o || {};
     var f = p.for || {};
@@ -322,10 +323,10 @@
     if (!area && !o.everywhere && (regional(p) || areas.length)) score -= 3;
     if (use === 'pref' && prefOf(area)) {
       score += 4;
-      var nm = prefName(area, true), nmVi = prefName(area, false);
+      var nm = prefName(area, true), nmMs = prefName(area, false);
       if (nm) why.push({ prio: 0.5, w: a.stage === 'hs3' || a.stage === 'hs12' ?
-        { en: 'For people in ' + nm, vi: 'Dành cho người ở ' + nmVi } :
-        { en: 'You live in ' + nm, vi: 'Bạn sống ở ' + nmVi } });
+        { en: 'For people in ' + nm, ms: 'Untuk penduduk ' + nmMs } :
+        { en: 'You live in ' + nm, ms: 'Kamu tinggal di ' + nmMs } });
     }
 
     // --- stage gate (a record that names stages must name this one)
@@ -342,13 +343,13 @@
     if (a.stage && stages.length) {
       stageHit = stages.length <= 3 || (junior && jrStage) || pathHit; score += stageHit ? 3 : 1;
     }
-    // grade 12 and wants to study: university / college money first; grade-10 entry records step back
+    // Form 5 and wants to study: university / college money first; Form 4 entry records step back
     if (a.stage === 'hs3' && path === 'study') {
       if (stages.indexOf('jhs3') !== -1 && paths.indexOf('study') === -1) score -= 4;
     }
     // --- age band overlap
     var band = BANDS[a.age];
-    if (band && a.stage === 'jhs3' && band[1] < 15) band = [band[0], 15];  // grade 9: 15 by the end of the year
+    if (band && a.stage === 'jhs3' && band[1] < 15) band = [band[0], 15];  // Form 3: 15 during the year
     if (band && f.age && (f.age.min != null || f.age.max != null)) {
       var mn = f.age.min == null ? 0 : f.age.min, mx = f.age.max == null ? 999 : f.age.max;
       if (mx < band[0] || mn > band[1]) return null;
@@ -361,18 +362,18 @@
       if (answeredCare) {
         if (cares.length && cares.indexOf(care) === -1) return null;
         score += 5;
-        why.push({ prio: 1, w: { en: 'Made for young people who grew up in care', vi: 'Dành cho bạn lớn lên ở nơi chăm sóc' } });
+        why.push({ prio: 1, w: { en: 'Made for young people who grew up in care', ms: 'Dibuat untuk anak muda yang membesar dalam jagaan' } });
       } else {
         careNote = true; score += 1;
-        why.push({ prio: 1, w: { en: 'For young people who grew up in care', vi: 'Dành cho bạn lớn lên ở nơi chăm sóc' } });
+        why.push({ prio: 1, w: { en: 'For young people who grew up in care', ms: 'Untuk anak muda yang membesar dalam jagaan' } });
       }
     } else if (cares.length && answeredCare && cares.indexOf(care) !== -1) {
       score += 3;
       why.push({ prio: 2, w: care === 'facility' ?
-        { en: 'Open to young people from social protection centres', vi: 'Nhận cả bạn từ trung tâm bảo trợ xã hội' } :
-        care === 'jhome' ? { en: 'Open to young people from SOS Villages and homes', vi: 'Nhận cả bạn từ Làng SOS và mái ấm' } :
-        care === 'foster' ? { en: 'Open to young people in foster or kinship care', vi: 'Nhận cả bạn sống với gia đình nhận nuôi, họ hàng' } :
-        { en: 'Welcomes young people who grew up in care', vi: 'Chào đón bạn lớn lên ở nơi chăm sóc' } });
+        { en: 'Open to young people from JKM children\'s homes', ms: 'Terbuka untuk anak muda dari rumah kanak-kanak JKM' } :
+        care === 'jhome' ? { en: 'Open to young people from NGO and religious care centres', ms: 'Terbuka untuk anak muda dari pusat jagaan NGO dan agama' } :
+        care === 'foster' ? { en: 'Open to young people in foster or kinship care', ms: 'Terbuka untuk anak muda dalam keluarga angkat atau tinggal dengan saudara' } :
+        { en: 'Welcomes young people who grew up in care', ms: 'Mengalu-alukan anak muda yang membesar dalam jagaan' } });
     }
 
     // stage/path why (combined when both are specific). Juniors get their own, plainer reasons.
@@ -382,14 +383,14 @@
         (cs0.indexOf('money') !== -1 || /^(grant|loan|loan_forgivable|procedure|right)$/.test(p.kind || ''));
       score += 2 + (pathHit ? 3 : 0);
       if (pathHit && STAGE_PRE[a.stage] && PATH_WHY[path]) why.push({ prio: 0, w: both(STAGE_PRE[a.stage], PATH_WHY[path]) });
-      else if (cs0[0] === 'consult') why.push({ prio: 0.8, w: { en: 'Children your age can call too', vi: 'Bạn ở tuổi này cũng gọi được' } });
-      else if (toHs) why.push({ prio: 0.8, w: { en: 'Good to know before grade 10', vi: 'Nên biết trước khi vào lớp 10' } });
+      else if (cs0[0] === 'consult') why.push({ prio: 0.8, w: { en: 'Children your age can call too', ms: 'Kanak-kanak seusia kamu pun boleh telefon' } });
+      else if (toHs) why.push({ prio: 0.8, w: { en: 'Good to know before Form 4', ms: 'Elok tahu sebelum masuk Tingkatan 4' } });
       else if (stages.every(function (s) { return JR_STAGES[s]; })) why.push({ prio: 0, w: STAGE_WHY[a.stage] || STAGE_WHY.jhs12 });
-      else why.push({ prio: 0.8, w: { en: 'Open to grade 6–9 students', vi: 'Học sinh lớp 6–9 cũng dùng được' } });
+      else why.push({ prio: 0.8, w: { en: 'Open to Form 1–3 students', ms: 'Murid Tingkatan 1–3 juga boleh guna' } });
     } else if (stageHit && pathHit && STAGE_PRE[a.stage] && PATH_WHY[path]) {
       why.push({ prio: 0, w: both(STAGE_PRE[a.stage], PATH_WHY[path]) });
     } else if (pathHit && PATH_WHY[path]) {
-      why.push({ prio: 0, w: { en: cap('you ' + PATH_WHY[path].en), vi: 'Bạn ' + PATH_WHY[path].vi } });
+      why.push({ prio: 0, w: { en: cap('you ' + PATH_WHY[path].en), ms: 'Kamu ' + PATH_WHY[path].ms } });
     } else if (stageHit && STAGE_WHY[a.stage]) {
       why.push({ prio: 0, w: STAGE_WHY[a.stage] });
     }
@@ -411,7 +412,7 @@
       if (junior && !jrStage) bonus = cats[0] === group ? 2 : 1;
       score += bonus;
       var cl = catLabel(group);
-      why.push({ prio: 2, w: { en: 'You chose “' + cl.en + '”', vi: 'Bạn chọn “' + cl.vi + '”' } });
+      why.push({ prio: 2, w: { en: 'You chose “' + cl.en + '”', ms: 'Kamu pilih “' + cl.ms + '”' } });
     } else {
       if (concerns.length) score -= 2;
       group = cats[0] || 'procedures';
@@ -424,13 +425,13 @@
     if (aud) {
       score -= 6;
       var aw = AUDIENCE_WHY[aud];
-      if (aw) why.push({ prio: -1, w: { kind: 'for', en: aw.en, vi: aw.vi } });
+      if (aw) why.push({ prio: -1, w: { kind: 'for', en: aw.en, ms: aw.ms } });
     }
     // no home + no money after leaving care: the safety-net rights go to the top
     if (p.right && cats.indexOf('money') !== -1 && concerns.indexOf('housing') !== -1 && concerns.indexOf('money') !== -1 &&
         (a.stage === 'left0' || a.stage === 'left1' || a.stage === 'nohs')) {
       score += 5;
-      why.push({ prio: 0.2, w: { en: 'You chose both a home and money', vi: 'Bạn chọn cả nhà ở và tiền' } });
+      why.push({ prio: 0.2, w: { en: 'You chose both a home and money', ms: 'Kamu pilih rumah dan wang' } });
     }
     if (a.urgent && urgentIds(a).indexOf(p.id) !== -1) score += 8;
 
@@ -478,11 +479,11 @@
     var ep = effPath(a);
     rows.push({ key: 'path', q: 2, label: pick(LABELS.path, ep), set: !!ep });
     var al = null;
-    if (a.area === 'other') al = L({ en: 'Outside Vietnam', vi: 'Ngoài Việt Nam' });
+    if (a.area === 'other') al = L({ en: 'Outside Malaysia', ms: 'Luar Malaysia' });
     else if (isPrefCode(a.area)) al = prefName(a.area) || null;
     rows.push({ key: 'area', q: 3, label: al, set: !!al });
     var cs = (a.concerns || []).map(function (k) { return L(catLabel(k)); });
-    if (a.urgent) cs.unshift(L({ en: 'Nowhere to stay now', vi: 'Không có chỗ ở' }));
+    if (a.urgent) cs.unshift(L({ en: 'Nowhere to stay now', ms: 'Tiada tempat tinggal sekarang' }));
     rows.push({ key: 'concerns', q: 4, label: cs.length ? cs.join(', ') : null, set: cs.length > 0 });
     rows.push({ key: 'age', q: 5, label: pick(LABELS.age, a.age), set: !!a.age });
     var care = a.care && a.care !== 'skip' ? pick(LABELS.care, a.care) : null;
@@ -497,7 +498,7 @@
     return v && prefOf(v) ? String(v) : null;
   }
   /* every support the Find list holds before its own filters: usable where the person lives (o.here !== false; with
-     it off, every record in Vietnam), juniors only what is open to them (o.jr !== false) */
+     it off, every record in Malaysia), juniors only what is open to them (o.jr !== false) */
   function browseBase(answers, o) {
     o = o || {};
     var a = answers || (SM.state && SM.state.answers) || {};

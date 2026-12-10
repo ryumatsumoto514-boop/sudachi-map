@@ -30,7 +30,7 @@
 
   function t(k, v) { return SM.t ? SM.t(k, v) : k; }
   function esc(s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function L(o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en)) || o || ''; }
+  function L(o) { return SM.L ? SM.L(o) : (o && (o.ms || o.en)) || o || ''; }
   function ic(n, c) { return SM.icon ? SM.icon(n, c) : ''; }
   function en() { try { return SM.lang() === 'en'; } catch (e) { return false; } }
   function junior() {
@@ -53,121 +53,121 @@
   }
 
   SM.strings && SM.strings({
-    'home.title': { en: 'Home', vi: 'Trang chủ' },
-    'home.unit': { en: '', vi: '' },
+    'home.title': { en: 'Home', ms: 'Utama' },
+    'home.unit': { en: '', ms: '' },
 
     /* hero */
-    'home.kicker': { en: 'For young people living in, or leaving, children’s homes and foster families', vi: 'Cho bạn đang sống ở trung tâm, mái ấm, gia đình nhận nuôi — và bạn đã rời đi' },
-    'home.h1a': { en: 'Find the help that’s yours,', vi: 'Tìm những hỗ trợ dành cho bạn,' },
-    'home.h1b': { en: 'then take it one step at a time.', vi: 'rồi làm từng việc một.' },
-    'home.sub': { en: 'No name, no login. Nothing you type is sent anywhere.', vi: 'Không cần tên, không cần đăng nhập. Những gì bạn nhập không được gửi đi đâu cả.' },
-    'home.pathLabel': { en: 'Your path', vi: 'Con đường của bạn' },
-    'home.crisis': { en: 'Nowhere to stay tonight?', vi: 'Tối nay không có chỗ ở?' },
+    'home.kicker': { en: 'For young people living in, or leaving, children’s homes and foster families', ms: 'Untuk kamu yang tinggal di rumah kanak-kanak, pusat jagaan atau keluarga angkat — dan yang sudah keluar' },
+    'home.h1a': { en: 'Find the help that’s yours,', ms: 'Cari bantuan yang memang untuk kamu,' },
+    'home.h1b': { en: 'then take it one step at a time.', ms: 'kemudian buat satu demi satu.' },
+    'home.sub': { en: 'No name, no login. Nothing you type is sent anywhere.', ms: 'Tiada nama, tiada log masuk. Apa yang kamu taip tidak dihantar ke mana-mana.' },
+    'home.pathLabel': { en: 'Your path', ms: 'Laluan kamu' },
+    'home.crisis': { en: 'Nowhere to stay tonight?', ms: 'Tiada tempat tidur malam ini?' },
 
     /* the three stations */
-    'home.st1': { en: 'Answer', vi: 'Trả lời' },
-    'home.st2': { en: 'Find', vi: 'Tìm thấy' },
-    'home.st3': { en: 'To-do', vi: 'Việc cần làm' },
-    'home.here': { en: 'You are here', vi: 'Bạn đang ở đây' },
-    'home.doneSr': { en: 'done', vi: 'đã xong' },
-    'home.aheadSr': { en: 'ahead', vi: 'bước sau' },
-    'home.st1.todo': { en: '6 questions · 3 minutes', vi: '6 câu hỏi · 3 phút' },
-    'home.st1.change': { en: 'Change', vi: 'Sửa' },
-    'home.st1.changeSr': { en: 'Change your answers', vi: 'Sửa câu trả lời' },
-    'home.st2.todo': { en: 'See what fits you', vi: 'Xem những gì hợp với bạn' },
-    'home.st2.fit': { en: '{n} may fit you', vi: '{n} hỗ trợ có thể hợp với bạn' },
-    'home.st2.fitNone': { en: 'Your results are ready', vi: 'Kết quả đã sẵn sàng' },
-    'home.st2.saved': { en: '{n} saved', vi: 'Đã lưu {n}' },
-    'home.st2.go': { en: 'Results', vi: 'Kết quả' },
-    'home.st3.todo': { en: 'Save what you need, do it in order', vi: 'Lưu điều bạn cần, làm lần lượt' },
-    'home.st3.done': { en: '{d} of {t} done', vi: 'Đã xong {d}/{t}' },
-    'home.st3.saved': { en: '{n} saved', vi: 'Đã lưu {n}' },
-    'home.st3.next': { en: 'Next', vi: 'Tiếp theo' },
-    'home.st3.allDone': { en: 'All done', vi: 'Đã xong hết' },
-    'home.st3.noDate': { en: 'Set your leaving day in your to-do list', vi: 'Chọn Ngày rời tổ trong Việc cần làm' },
-    'home.cta': { en: 'Answer 6 questions', vi: 'Trả lời 6 câu hỏi' },
-    'home.seeResults': { en: 'See results', vi: 'Xem kết quả' },
-    'home.planGo': { en: 'Open my to-do list', vi: 'Mở Việc cần làm' },
-    'home.daysTo': { en: 'Until leaving day', vi: 'Đến Ngày rời tổ' },
-    'home.daysToJr': { en: 'Until grade 10 starts', vi: 'Đến ngày vào lớp 10' },
-    'home.daysPre': { en: '', vi: 'còn' },
-    'home.daysUnit': { en: 'days', vi: 'ngày' },
-    'home.daysAssumed': { en: 'est.', vi: 'tạm tính' },
-    'home.daysToday': { en: 'Today is your leaving day.', vi: 'Hôm nay là Ngày rời tổ của bạn.' },
-    'home.daysSince': { en: '{n} days since you left', vi: 'Bạn đã rời tổ được {n} ngày' },
+    'home.st1': { en: 'Answer', ms: 'Jawab' },
+    'home.st2': { en: 'Find', ms: 'Cari' },
+    'home.st3': { en: 'To-do', ms: 'Tugasan' },
+    'home.here': { en: 'You are here', ms: 'Kamu di sini' },
+    'home.doneSr': { en: 'done', ms: 'selesai' },
+    'home.aheadSr': { en: 'ahead', ms: 'seterusnya' },
+    'home.st1.todo': { en: '6 questions · 3 minutes', ms: '6 soalan · 3 minit' },
+    'home.st1.change': { en: 'Change', ms: 'Ubah' },
+    'home.st1.changeSr': { en: 'Change your answers', ms: 'Ubah jawapan kamu' },
+    'home.st2.todo': { en: 'See what fits you', ms: 'Lihat apa yang sesuai' },
+    'home.st2.fit': { en: '{n} may fit you', ms: '{n} mungkin sesuai untuk kamu' },
+    'home.st2.fitNone': { en: 'Your results are ready', ms: 'Keputusan kamu sudah sedia' },
+    'home.st2.saved': { en: '{n} saved', ms: '{n} disimpan' },
+    'home.st2.go': { en: 'Results', ms: 'Keputusan' },
+    'home.st3.todo': { en: 'Save what you need, do it in order', ms: 'Simpan apa yang kamu perlu, buat ikut urutan' },
+    'home.st3.done': { en: '{d} of {t} done', ms: '{d} daripada {t} selesai' },
+    'home.st3.saved': { en: '{n} saved', ms: '{n} disimpan' },
+    'home.st3.next': { en: 'Next', ms: 'Seterusnya' },
+    'home.st3.allDone': { en: 'All done', ms: 'Semua selesai' },
+    'home.st3.noDate': { en: 'Set your leaving day in your to-do list', ms: 'Tetapkan Hari keluar dalam Tugasan' },
+    'home.cta': { en: 'Answer 6 questions', ms: 'Jawab 6 soalan' },
+    'home.seeResults': { en: 'See results', ms: 'Lihat keputusan' },
+    'home.planGo': { en: 'Open my to-do list', ms: 'Buka Tugasan saya' },
+    'home.daysTo': { en: 'Until leaving day', ms: 'Hingga Hari keluar' },
+    'home.daysToJr': { en: 'Until Form 4 starts', ms: 'Hingga Tingkatan 4 bermula' },
+    'home.daysPre': { en: '', ms: 'lagi' },
+    'home.daysUnit': { en: 'days', ms: 'hari' },
+    'home.daysAssumed': { en: 'est.', ms: 'anggaran' },
+    'home.daysToday': { en: 'Today is your leaving day.', ms: 'Hari ini Hari keluar kamu.' },
+    'home.daysSince': { en: '{n} days since you left', ms: 'Sudah {n} hari sejak kamu keluar' },
 
     /* Ask */
-    'home.askK': { en: 'Ask in your own words', vi: 'Hỏi bằng lời của bạn' },
-    'home.askPh': { en: 'e.g. can’t pay rent', vi: 'Ví dụ: không đủ tiền thuê trọ' },
-    'home.askGo': { en: 'Ask', vi: 'Hỏi' },
-    'home.askLabel': { en: 'Type what is worrying you', vi: 'Gõ điều bạn đang lo' },
+    'home.askK': { en: 'Ask in your own words', ms: 'Tanya dengan ayat kamu sendiri' },
+    'home.askPh': { en: 'e.g. can’t pay rent', ms: 'cth. tak cukup duit sewa' },
+    'home.askGo': { en: 'Ask', ms: 'Tanya' },
+    'home.askLabel': { en: 'Type what is worrying you', ms: 'Taip apa yang kamu risaukan' },
 
     /* needs (the route) */
-    'home.catsTitle': { en: 'Browse by need', vi: 'Xem theo điều bạn cần' },
-    'home.catsAll': { en: 'See all', vi: 'Xem tất cả' },
-    'home.catsFor': { en: 'Counts for {area}', vi: 'Số hỗ trợ dùng được ở {area}' },
-    'home.catCount': { en: '{name}: {n}', vi: '{name}: {n}' },
+    'home.catsTitle': { en: 'Browse by need', ms: 'Lihat ikut keperluan' },
+    'home.catsAll': { en: 'See all', ms: 'Lihat semua' },
+    'home.catsFor': { en: 'Counts for {area}', ms: 'Bilangan untuk {area}' },
+    'home.catCount': { en: '{name}: {n}', ms: '{name}: {n}' },
 
     /* talk now (from data/sos.js) */
-    'home.talkTitle': { en: 'Want to talk now?', vi: 'Muốn nói chuyện ngay?' },
-    'home.talkBody': { en: 'You don’t have to give your name', vi: 'Bạn không cần nói tên' },
-    'home.talkMore': { en: 'More places to talk', vi: 'Thêm nơi để trò chuyện' },
-    'home.talkSos': { en: 'If your life or body is in danger', vi: 'Khi tính mạng, thân thể gặp nguy hiểm' },
-    'home.talkSosBtn': { en: 'Emergency numbers', vi: 'Số khẩn cấp' },
-    'home.callShort': { en: 'Call', vi: 'Gọi' },
-    'home.chatShort': { en: 'Chat', vi: 'Nhắn tin' },
-    'home.zaloShort': { en: 'Zalo', vi: 'Zalo' },
-    'home.free': { en: 'Free', vi: 'Miễn phí' },
+    'home.talkTitle': { en: 'Want to talk now?', ms: 'Nak bercakap sekarang?' },
+    'home.talkBody': { en: 'You don’t have to give your name', ms: 'Kamu tidak perlu beri nama' },
+    'home.talkMore': { en: 'More places to talk', ms: 'Lebih banyak tempat untuk berbual' },
+    'home.talkSos': { en: 'If your life or body is in danger', ms: 'Jika nyawa atau badan kamu dalam bahaya' },
+    'home.talkSosBtn': { en: 'Emergency numbers', ms: 'Nombor kecemasan' },
+    'home.callShort': { en: 'Call', ms: 'Telefon' },
+    'home.chatShort': { en: 'Chat', ms: 'Sembang' },
+    'home.waShort': { en: 'WhatsApp', ms: 'WhatsApp' },
+    'home.free': { en: 'Free', ms: 'Percuma' },
 
     /* Learn */
-    'home.learnTitle': { en: 'Learn', vi: 'Học' },
-    'home.learnAll': { en: 'All lessons', vi: 'Tất cả bài học' },
-    'home.learnDoneOf': { en: '{done} of {total} done', vi: 'Đã xong {done}/{total} bài' },
-    'home.learnProgK': { en: 'done', vi: 'đã xong' },
-    'home.learnNext': { en: 'Next', vi: 'Tiếp theo' },
-    'home.learnFirst': { en: 'Start here', vi: 'Bắt đầu từ đây' },
-    'home.learnResumeK': { en: 'In progress', vi: 'Đang học dở' },
-    'home.learnResume': { en: 'Continue', vi: 'Học tiếp' },
-    'home.learnStart': { en: 'Start', vi: 'Bắt đầu' },
-    'home.learnAgain': { en: 'Read again', vi: 'Đọc lại' },
-    'home.learnAt': { en: '{n}/{total}', vi: '{n}/{total}' },
-    'home.learnMin': { en: '{n} min', vi: '{n} phút' },
-    'home.learnAllDone': { en: 'All done', vi: 'Đã học hết' },
-    'home.learnDone': { en: 'done', vi: 'đã xong' },
-    'home.learnFor': { en: 'Grades 6–9', vi: 'Cho học sinh lớp 6–9' },
-    'home.learnUp': { en: 'Up next', vi: 'Bài tiếp theo' },
-    'home.learnIntro': { en: '{n} lessons · {min} min each', vi: '{n} bài · mỗi bài {min} phút' },
-    'home.learnIntroN': { en: '{n} lessons', vi: '{n} bài' },
+    'home.learnTitle': { en: 'Learn', ms: 'Belajar' },
+    'home.learnAll': { en: 'All lessons', ms: 'Semua pelajaran' },
+    'home.learnDoneOf': { en: '{done} of {total} done', ms: '{done} daripada {total} selesai' },
+    'home.learnProgK': { en: 'done', ms: 'selesai' },
+    'home.learnNext': { en: 'Next', ms: 'Seterusnya' },
+    'home.learnFirst': { en: 'Start here', ms: 'Mula di sini' },
+    'home.learnResumeK': { en: 'In progress', ms: 'Sedang dibaca' },
+    'home.learnResume': { en: 'Continue', ms: 'Sambung' },
+    'home.learnStart': { en: 'Start', ms: 'Mula' },
+    'home.learnAgain': { en: 'Read again', ms: 'Baca semula' },
+    'home.learnAt': { en: '{n}/{total}', ms: '{n}/{total}' },
+    'home.learnMin': { en: '{n} min', ms: '{n} minit' },
+    'home.learnAllDone': { en: 'All done', ms: 'Semua selesai' },
+    'home.learnDone': { en: 'done', ms: 'selesai' },
+    'home.learnFor': { en: 'Forms 1–3', ms: 'Tingkatan 1–3' },
+    'home.learnUp': { en: 'Up next', ms: 'Seterusnya' },
+    'home.learnIntro': { en: '{n} lessons · {min} min each', ms: '{n} pelajaran · {min} minit setiap satu' },
+    'home.learnIntroN': { en: '{n} lessons', ms: '{n} pelajaran' },
 
     /* tools */
-    'home.toolsTitle': { en: 'Tools', vi: 'Công cụ' },
-    'home.tool.script': { en: 'What to say on the phone or at the counter', vi: 'Cần nói gì khi gọi điện, khi đến quầy' },
-    'home.tool.check': { en: 'Contract check', vi: 'Kiểm tra hợp đồng' },
-    'home.tool.money': { en: 'Living-cost calculator', vi: 'Tính tiền sinh hoạt' },
+    'home.toolsTitle': { en: 'Tools', ms: 'Alat' },
+    'home.tool.script': { en: 'What to say on the phone or at the counter', ms: 'Apa nak cakap di telefon atau di kaunter' },
+    'home.tool.check': { en: 'Contract check', ms: 'Semak kontrak' },
+    'home.tool.money': { en: 'Living-cost calculator', ms: 'Kira kos sara hidup' },
 
     /* supporters */
-    'home.staffTitle': { en: 'For care staff, teachers, carers and social workers', vi: 'Dành cho cô chú ở trung tâm, thầy cô, người chăm sóc, cán bộ xã hội' },
-    'home.staffBody': { en: 'Turn on “Show supporter notes” in Settings to see the legal details (decree numbers) behind each program.', vi: 'Bật “Hiện ghi chú cho người hỗ trợ” trong Cài đặt để xem chi tiết pháp lý (số nghị định) của từng hỗ trợ.' },
-    'home.staffBtn': { en: 'Open settings', vi: 'Mở Cài đặt' },
+    'home.staffTitle': { en: 'For care staff, teachers, carers and social workers', ms: 'Untuk penjaga, kakitangan, guru dan pegawai kebajikan' },
+    'home.staffBody': { en: 'Turn on “Show supporter notes” in Settings to see the legal details (acts and sections) behind each program.', ms: 'Hidupkan “Tunjuk nota untuk pembantu” dalam Tetapan untuk melihat butiran undang-undang (nama akta dan seksyen) bagi setiap bantuan.' },
+    'home.staffBtn': { en: 'Open settings', ms: 'Buka Tetapan' },
 
     /* offline */
-    'home.offline': { en: 'You are offline.', vi: 'Bạn đang ngoại tuyến.' },
-    'home.offlineBody': { en: 'The list, the map and your to-do list still work.', vi: 'Danh sách, bản đồ và việc cần làm vẫn dùng được.' },
+    'home.offline': { en: 'You are offline.', ms: 'Kamu di luar talian.' },
+    'home.offlineBody': { en: 'The list, the map and your to-do list still work.', ms: 'Senarai, peta dan Tugasan kamu masih berfungsi.' },
 
     /* colophon */
-    'home.colo.title': { en: 'Leaving the Nest Map', vi: 'Bản đồ Rời Tổ' },
-    'home.colo.ed': { en: 'Vietnam edition', vi: 'Phiên bản Việt Nam' },
-    'home.colo.by': { en: 'Run by', vi: 'Đơn vị thực hiện' },
-    'home.colo.byVal': { en: 'Economix JP, a financial-education group run by high-school students in Tokyo, Japan', vi: 'Economix JP — nhóm giáo dục tài chính do học sinh trung học phổ thông ở Tokyo (Nhật Bản) thực hiện' },
-    'home.colo.checked': { en: 'Information last checked', vi: 'Thông tin kiểm tra lần cuối' },
-    'home.colo.listed': { en: 'Programs listed', vi: 'Số hỗ trợ đang có' },
-    'home.colo.listedVal': { en: '{n}', vi: '{n}' },
-    'home.colo.ads': { en: 'Advertising', vi: 'Quảng cáo' },
-    'home.colo.adsVal': { en: 'None', vi: 'Không có' },
-    'home.colo.data': { en: 'What you type', vi: 'Những gì bạn nhập' },
-    'home.colo.dataVal': { en: 'Nothing you type is sent anywhere. It stays on your device.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mọi thứ chỉ nằm trên máy của bạn.' },
-    'home.colo.note': { en: 'Before you apply, check the latest details on the official page. This is an independent guide — not a government service and not a counselling service.', vi: 'Trước khi nộp hồ sơ, hãy xem lại thông tin mới nhất trên trang chính thức. Đây là trang hướng dẫn độc lập — không phải dịch vụ của nhà nước, cũng không phải nơi tư vấn.' },
-    'home.colo.about': { en: 'About us and how we choose information', vi: 'Về chúng tôi và cách chọn thông tin' }
+    'home.colo.title': { en: 'Leaving the Nest Map', ms: 'Peta Keluar Sarang' },
+    'home.colo.ed': { en: 'Malaysia edition', ms: 'Edisi Malaysia' },
+    'home.colo.by': { en: 'Run by', ms: 'Dikendalikan oleh' },
+    'home.colo.byVal': { en: 'Economix JP, a financial-education group run by high-school students in Tokyo, Japan', ms: 'Economix JP, kumpulan pendidikan kewangan yang dijalankan oleh pelajar sekolah menengah atas di Tokyo, Jepun' },
+    'home.colo.checked': { en: 'Information last checked', ms: 'Maklumat terakhir disemak' },
+    'home.colo.listed': { en: 'Programs listed', ms: 'Bantuan yang disenaraikan' },
+    'home.colo.listedVal': { en: '{n} programs · {h} helplines', ms: '{n} bantuan · {h} talian' },
+    'home.colo.ads': { en: 'Advertising', ms: 'Iklan' },
+    'home.colo.adsVal': { en: 'None', ms: 'Tiada' },
+    'home.colo.data': { en: 'What you type', ms: 'Apa yang kamu taip' },
+    'home.colo.dataVal': { en: 'Nothing you type is sent anywhere. It stays on your device.', ms: 'Apa yang kamu taip tidak dihantar ke mana-mana. Ia kekal dalam peranti kamu.' },
+    'home.colo.note': { en: 'Before you apply, check the latest details on the official page. This is an independent guide — not a government service and not a counselling service.', ms: 'Sebelum memohon, semak maklumat terkini di laman rasmi. Ini panduan bebas — bukan perkhidmatan kerajaan dan bukan perkhidmatan kaunseling.' },
+    'home.colo.about': { en: 'About us and how we choose information', ms: 'Tentang kami dan cara kami memilih maklumat' }
   });
 
   /* ------------------------------------------------------------ helpers */
@@ -199,7 +199,7 @@
     if (d) h = h.replace('data-reveal="rule" data-reveal-delay="80"', 'data-reveal="rule" data-reveal-delay="' + (d + 40) + '"');
     return h;
   }
-  function updated() { return SM.updated || '2026-12-08'; }
+  function updated() { return SM.updated || '2026-12-10'; }
   function fmtDate(d) { try { return SM.fmtDate ? SM.fmtDate(d) : d; } catch (e) { return d; } }
   function todayISO() {
     var d = new Date();
@@ -218,6 +218,7 @@
     var b = Date.UTC(+n[0], +n[1] - 1, +n[2]);
     return Math.round((a - b) / 86400000);
   }
+  function hotlines() { try { var d = SM.sosData ? SM.sosData() : null; return d ? d.lines.length : 0; } catch (e) { return 0; } }
   function listed() { return SM.ui && SM.ui.listedCount ? SM.ui.listedCount() : programs().length; }
   function checkSvg() {
     return '<svg class="h-st-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5 9.5-10"/></svg>';
@@ -532,7 +533,7 @@
 
   /* ------------------------------------------------------------ talk now: a timetable
      The lines come from data/sos.js (SM.data.sos, read through boot.js SM.sosData): the 'talk' group first, then
-     abuse / nowhere-to-stay / money lines (children: the abuse group — 111 — first). The urgent 'danger' pair stays in
+     abuse / nowhere-to-stay / money lines (children: the abuse group — Talian Kasih — first). The urgent 'danger' pair stays in
      the SOS sheet and the red button below. At most five rows; the sheet has them all. */
   function talkLines(jr) {
     var d = null;
@@ -549,10 +550,10 @@
     var ext = ic('external', 'h-tt-ext') + '<span class="sr-only">' + esc(t('core.newtab')) + '</span>';
     var hours = L(l.hours) || '';
     var tags = [l.free === true ? t('home.free') : '', hours].filter(Boolean);
-    var also = l.also || {}, zalo = safeUrl(also.zalo), chat = safeUrl(also.chat);
+    var also = l.also || {}, wa = safeUrl(also.whatsapp), chat = safeUrl(also.chat);
     var main = '<a class="h-tt-num" href="' + esc(telHref(l.tel || num)) + '" aria-label="' + esc(t('home.callShort') + ' ' + name + ' ' + num + (hours ? '. ' + hours : '')) + '">' +
       '<span class="h-tt-ic">' + ic('phone') + '</span><span class="num">' + esc(num) + '</span></a>';
-    var alt = zalo || chat ? '<a class="h-tt-alt" href="' + esc(zalo || chat) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(t(zalo ? 'home.zaloShort' : 'home.chatShort')) + '</span>' + ext + '</a>' : '';
+    var alt = wa || chat ? '<a class="h-tt-alt" href="' + esc(wa || chat) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(t(wa ? 'home.waShort' : 'home.chatShort')) + '</span>' + ext + '</a>' : '';
     return '<li class="h-tt" data-id="' + esc(l.id || num) + '" style="--i:' + i + '">' +
       '<div class="h-tt-who"><h3 class="h-tt-name">' + esc(name) + '</h3>' +
         (tags.length ? '<p class="h-tt-tags">' + tags.map(function (s, k) { return '<span' + (k === 0 && l.free === true ? ' class="is-free"' : '') + '>' + esc(s) + '</span>'; }).join('') + '</p>' : '') + '</div>' +
@@ -689,7 +690,7 @@
     var rows = [
       [t('home.colo.by'), esc(t('home.colo.byVal'))],
       [t('home.colo.checked'), esc(fmtDate(updated()))],
-      [t('home.colo.listed'), esc(t('home.colo.listedVal', { n: listed() }))],
+      [t('home.colo.listed'), esc(t('home.colo.listedVal', { n: listed(), h: hotlines() }))],
       [t('home.colo.ads'), esc(t('home.colo.adsVal'))],
       [t('home.colo.data'), esc(t('home.colo.dataVal'))]
     ];
@@ -933,7 +934,7 @@
 
   SM.views.home = {
     tab: 'home',
-    title: { en: 'Home', vi: 'Trang chủ' },
+    title: { en: 'Home', ms: 'Utama' },
     render: function () {
       try { if (SM.syncJunior) SM.syncJunior(); } catch (e) { /* ignore */ }
       var jr = junior();

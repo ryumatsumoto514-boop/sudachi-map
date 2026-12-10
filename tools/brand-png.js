@@ -1,11 +1,14 @@
 #!/usr/bin/env node
-/* Bản đồ Rời Tổ — renders assets/brand/png/* from the SVGs written by tools/brand-assets.js, with headless Chrome
+/* Peta Keluar Sarang — renders assets/brand/png/* from the SVGs written by tools/brand-assets.js, with headless Chrome
    through Playwright (needs the playwright package and a Chrome: PLAYWRIGHT_MODULE / CHROME env vars override).
    node tools/brand-png.js */
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+// Playwright if it is there; otherwise puppeteer-core (PUPPETEER_MODULE, e.g. /home/user/mapbuild/node_modules/puppeteer-core)
+let chromium = null, puppeteer = null;
+try { chromium = require(process.env.PLAYWRIGHT_MODULE || 'playwright').chromium; }
+catch (e) { puppeteer = require(process.env.PUPPETEER_MODULE || 'puppeteer-core'); }
 const ROOT = path.resolve(__dirname, '..');
 const DIR = path.join(ROOT, 'assets', 'brand');
 // [svg, png, width] (height follows the viewBox)
@@ -18,8 +21,10 @@ const JOBS = [
   ['lockup-stacked.svg', 'lockup-stacked-1600.png', 1600]
 ];
 (async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROME || undefined });
+  const b = chromium ? await chromium.launch({ executablePath: process.env.CHROME || undefined })
+    : await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', headless: 'new' });
   const p = await b.newPage();
+  if (!chromium) p.setViewportSize = sz => p.setViewport(sz);
   for (const [src, out, w] of JOBS) {
     const s = fs.readFileSync(path.join(DIR, src), 'utf8');
     const vb = s.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);

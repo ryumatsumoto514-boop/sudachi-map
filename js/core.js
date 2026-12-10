@@ -8,7 +8,7 @@
 
   var SM = window.SM = window.SM || {};
   SM.version = window.__smV || '8.0.0';
-  SM.updated = '2026-12-08';   // Vietnam edition: every record and hotline checked on this date
+  SM.updated = '2026-12-10';   // Malaysia edition: every record and hotline checked on this date
   SM.data = SM.data || {};
   var D = SM.data;
   if (!Array.isArray(D.programs)) D.programs = [];
@@ -49,30 +49,34 @@
     return isNaN(x) ? null : x;
   }
   var MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var MONTHS_MS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  SM.MONTHS = { en: MONTHS_EN, ms: MONTHS_MS };
+  // Malaysia edition: 8 Dec 2026 (en) / 8 Dis 2026 (ms)
   SM.fmtDate = function (d) {
     var x = toDate(d);
     if (!x) return '';
-    if (SM.lang() === 'en') return x.getDate() + ' ' + MONTHS_EN[x.getMonth()] + ' ' + x.getFullYear();
-    // Vietnamese: 8/12/2026 (day/month/year, as on Vietnamese forms)
-    return x.getDate() + '/' + (x.getMonth() + 1) + '/' + x.getFullYear();
+    var M = SM.lang() === 'en' ? MONTHS_EN : MONTHS_MS;
+    return x.getDate() + ' ' + M[x.getMonth()] + ' ' + x.getFullYear();
   };
-  /* SM.fmtVND(n[, {short:true}]) — Vietnamese dong. vi: 5.000.000 ₫ · en: 5,000,000 VND.
-     short: vi 5 triệu ₫ / 1,5 tỷ ₫ / 500 nghìn ₫ · en 5M VND / 1.5B VND / 500K VND. '' for a non-number. */
+  /* SM.fmtRM(n[, {short:true}]) — Malaysian ringgit, same in both languages: RM1,700 · RM1,700.50 (cents only when
+     there are any) · short: RM1.7k / RM2.5m. '' for a non-number. */
   function groupDigits(n, sep) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, sep); }
-  SM.fmtVND = function (n, o) {
+  SM.fmtRM = function (n, o) {
     n = typeof n === 'string' ? Number(n.replace(/[^\d.-]/g, '')) : Number(n);
     if (n === null || !isFinite(n)) return '';
-    var vi = SM.lang() !== 'en', neg = n < 0, a = Math.abs(Math.round(n)), s;
+    var neg = n < 0, a = Math.abs(n), s;
     if (o && o.short && a >= 1000) {
-      var units = vi ? [[1e9, ' tỷ'], [1e6, ' triệu'], [1e3, ' nghìn']] : [[1e9, 'B'], [1e6, 'M'], [1e3, 'K']], u = null;
-      for (var i = 0; i < units.length; i++) if (a >= units[i][0]) { u = units[i]; break; }
+      var u = a >= 1e6 ? [1e6, 'm'] : [1e3, 'k'];
       var v = Math.round(a / u[0] * 10) / 10;
-      var txt = (v % 1 ? v.toFixed(1) : String(v));
-      if (vi) txt = txt.replace('.', ',');
-      s = txt + u[1];
-    } else s = groupDigits(a, vi ? '.' : ',');
-    return (neg ? '−' : '') + s + (vi ? ' ₫' : ' VND');
+      s = (v % 1 ? v.toFixed(1) : String(v)) + u[1];
+    } else {
+      var c = Math.round(a * 100), whole = Math.floor(c / 100), cents = c % 100;
+      s = groupDigits(whole, ',') + (cents ? '.' + (cents < 10 ? '0' : '') + cents : '');
+    }
+    return (neg ? '−' : '') + 'RM' + s;
   };
+  // old name, kept only until every caller uses SM.fmtRM (UI-B: tools.js, learn.js)
+  SM.fmtVND = SM.fmtRM;
 
   function icon(name, cls) {
     try { return typeof SM.icon === 'function' ? SM.icon(name, cls) : ''; } catch (e) { return ''; }
@@ -195,7 +199,7 @@
     var st = s.settings;
     ['big', 'ruby', 'supporter', 'dark'].forEach(function (k) { st[k] = st[k] === true; });
     if (st.lang !== 'ms' && st.lang !== 'en') st.lang = 'ms';
-    st.ruby = false; // Vietnam edition: no furigana
+    st.ruby = false; // Malaysia edition: no furigana
     if (['auto', 'reduce', 'full'].indexOf(st.motion) === -1) st.motion = 'auto';
     s.hints.jrRuby = s.hints.jrRuby === true;
     return s;
@@ -314,12 +318,12 @@
 
   /* ------------------------------------------------------------------ i18n */
   var STR = {};
-  /* Vietnam edition: 'vi' (default) or 'en'. Both are Latin script, so SM.latin() is always true; code that used
+  /* Malaysia edition: 'ms' (default) or 'en'. Both are Latin script, so SM.latin() is always true; code that used
      lang() === 'en' to pick a Latin layout asks SM.latin(), and code that picks TEXT uses SM.t / SM.L / SM.tx. */
   SM.lang = function () { return SM.state.settings.lang === 'en' ? 'en' : 'ms'; }; // Malaysia edition: 'ms' (Bahasa Melayu, default) or 'en'
   SM.latin = function () { return true; };
-  // inline two-language text: SM.tx('English', 'Tiếng Việt')
-  SM.tx = function (en, vi) { return SM.lang() === 'en' ? en : (vi == null ? en : vi); };
+  // inline two-language text: SM.tx('English', 'Bahasa Melayu')
+  SM.tx = function (en, ms) { return SM.lang() === 'en' ? en : (ms == null ? en : ms); };
   /* v7 (SYSTEM): one shared table; a later SM.strings call REPLACES a key another file already set (in development
      the console names it; tools/strings-check.js finds duplicates inside a file and collisions between files).
      SM.t never shows a raw {placeholder}: one with no value (no vars, or vars[n] undefined / null) is dropped with
@@ -344,7 +348,7 @@
   };
   // 中学生 copy: {ja, jr, en} — jr wins (in Japanese) while body.is-junior
   function useJr() {
-    return false; // Vietnam edition: one wording for all ages
+    return false; // one wording for all ages
     var b = document.body;
     return b ? b.classList.contains('is-junior') : SM.isJunior();
   }
@@ -379,27 +383,27 @@
   };
 
   SM.strings({
-    'core.saved': { en: 'Saved (added to your to-do list)', vi: 'Đã lưu (đã thêm vào Việc cần làm)' },
-    'core.unsaved': { en: 'Removed from saved', vi: 'Đã bỏ lưu' },
-    'core.savedTemp': { en: 'Saved for now, but it goes when you close this page', vi: 'Đã lưu tạm, nhưng sẽ mất khi bạn đóng trang này' },
-    'core.copied': { en: 'Copied', vi: 'Đã sao chép' },
-    'core.copyFail': { en: 'Couldn’t copy. Press and hold to select.', vi: 'Không sao chép được. Hãy nhấn giữ để chọn.' },
-    'core.close': { en: 'Close', vi: 'Đóng' },
-    'core.back': { en: 'Back', vi: 'Quay lại' },
-    'core.errTitle': { en: 'This page could not be shown', vi: 'Không mở được trang này' },
-    'core.errBody': { en: 'Sorry — something went wrong on our side, not yours.', vi: 'Xin lỗi, lỗi này là do ứng dụng, không phải do bạn.' },
-    'core.retry': { en: 'Try again', vi: 'Thử lại' },
-    'core.home': { en: 'Go home', vi: 'Về trang chủ' },
-    'core.escAgain': { en: 'Press Esc again to leave quickly', vi: 'Nhấn Esc thêm lần nữa để thoát nhanh' },
-    'core.exit': { en: 'Quick exit', vi: 'Thoát nhanh' },
-    'core.exitHint': { en: 'Switch to a weather search at once', vi: 'Chuyển ngay sang trang tìm kiếm thời tiết' },
-    'core.newtab': { en: '(opens in a new tab)', vi: '(mở trong tab mới)' },
-    'core.undo': { en: 'Undo', vi: 'Hoàn tác' },
-    'core.undone': { en: 'Undone', vi: 'Đã hoàn tác' },
-    'core.noStore': { en: 'This browser can’t save here. Your answers go when you close it.', vi: 'Trình duyệt này không lưu được. Câu trả lời của bạn sẽ mất khi đóng trang.' },
-    'core.noStoreAct': { en: 'Settings', vi: 'Cài đặt' },
-    'core.notFound': { en: 'That page wasn’t found, so Home is open.', vi: 'Không tìm thấy trang đó, nên đã mở Trang chủ.' },
-    'core.offline': { en: 'Offline: official pages won’t open (the list, map and to-do still work).', vi: 'Đang ngoại tuyến: không mở được trang chính thức (danh sách, bản đồ và việc cần làm vẫn dùng được).' }
+    'core.saved': { en: 'Saved (added to your to-do list)', ms: 'Disimpan (ditambah ke Tugasan)' },
+    'core.unsaved': { en: 'Removed from saved', ms: 'Dibuang daripada simpanan' },
+    'core.savedTemp': { en: 'Saved for now, but it goes when you close this page', ms: 'Disimpan buat sementara, tetapi akan hilang bila kamu tutup halaman ini' },
+    'core.copied': { en: 'Copied', ms: 'Disalin' },
+    'core.copyFail': { en: 'Couldn’t copy. Press and hold to select.', ms: 'Tidak dapat disalin. Tekan lama untuk pilih.' },
+    'core.close': { en: 'Close', ms: 'Tutup' },
+    'core.back': { en: 'Back', ms: 'Kembali' },
+    'core.errTitle': { en: 'This page could not be shown', ms: 'Halaman ini tidak dapat dibuka' },
+    'core.errBody': { en: 'Sorry — something went wrong on our side, not yours.', ms: 'Maaf, ada masalah di pihak kami, bukan salah kamu.' },
+    'core.retry': { en: 'Try again', ms: 'Cuba lagi' },
+    'core.home': { en: 'Go home', ms: 'Ke Utama' },
+    'core.escAgain': { en: 'Press Esc again to leave quickly', ms: 'Tekan Esc sekali lagi untuk keluar cepat' },
+    'core.exit': { en: 'Quick exit', ms: 'Keluar cepat' },
+    'core.exitHint': { en: 'Switch to a weather search at once', ms: 'Tukar terus ke carian cuaca' },
+    'core.newtab': { en: '(opens in a new tab)', ms: '(dibuka dalam tab baharu)' },
+    'core.undo': { en: 'Undo', ms: 'Buat asal' },
+    'core.undone': { en: 'Undone', ms: 'Sudah dibuat asal' },
+    'core.noStore': { en: 'This browser can’t save here. Your answers go when you close it.', ms: 'Pelayar ini tidak dapat menyimpan. Jawapan kamu akan hilang bila halaman ditutup.' },
+    'core.noStoreAct': { en: 'Settings', ms: 'Tetapan' },
+    'core.notFound': { en: 'That page wasn’t found, so Home is open.', ms: 'Halaman itu tiada, jadi Utama dibuka.' },
+    'core.offline': { en: 'Offline: official pages won’t open (the list, map and to-do still work).', ms: 'Luar talian: laman rasmi tidak dapat dibuka (senarai, peta dan tugasan masih boleh digunakan).' }
   });
 
   /* ------------------------------------------------------------------ toast
@@ -642,7 +646,7 @@
   };
 
   /* ------------------------------------------------------------------ furigana (removed)
-     The Vietnam edition has no furigana. The hooks stay as no-ops so every view can keep calling them. */
+     This edition has no furigana. The hooks stay as no-ops so every view can keep calling them. */
   SM.applyRuby = function () { };
   SM.fitRuby = function () { };
   function fitRubyLater() { }
@@ -660,7 +664,7 @@
     de.setAttribute('lang', s.lang === 'en' ? 'en' : 'ms');
     // the head gate's language classes (the opening's word, the static bar) follow the setting
     de.classList.toggle('lx-en', s.lang === 'en');
-    de.classList.toggle('lx-vi', s.lang !== 'en');
+    de.classList.toggle('lx-ms', s.lang !== 'en');
     de.setAttribute('data-theme', s.dark ? 'dark' : 'light');
     // reduced motion is one switch (MOTION-SPEC §7): OS setting OR 設定 › 動きを少なく → html.m-reduce
     if (SM.motion && SM.motion.syncReduce) SM.motion.syncReduce();

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Bản đồ Rời Tổ — string-table check (Vietnam edition).
+/* Peta Keluar Sarang — string-table check (Malaysia edition; SPEC-my §3).
    node tools/strings-check.js [--json]
    Loads every js/*.js and js/views/*.js the way the app does (one shared SM.strings table; a later file's key
    REPLACES an earlier one — core.js SM.strings is a plain Object.assign), then reports:
@@ -8,9 +8,13 @@
      missing       t('key') / SM.t('key') with a literal key that no table defines (the raw key would show)
      vars          a {placeholder} that one language has and another lacks, or a literal t('key', {…}) call that
                    does not pass a placeholder the string needs (it would be dropped)
-     japanese      an en / vi string containing Japanese characters (left over from the Japanese edition) — error
-     vi-english    a vi string with English words and no Vietnamese letter at all (English leaking into Vietnamese)
-     no-vi / no-en a table entry without its Vietnamese / English text
+     foreign       an en / ms string containing Vietnamese or Japanese characters (left over from earlier editions) — error
+     ms-english    a ms string that reads as English (English leaking into Malay), or a ms string identical to its en
+                   one (names, numbers and acronyms excepted)
+     no-ms / no-en a table entry without its Malay / English text
+     vi-left       a table entry that still has a `vi` member (delete it)
+     source        Vietnamese or Japanese characters in any string literal of js/**, data/*.js or index.html text
+                   (comments are skipped; data/map and js/vendor are not scanned) — error
    Exit code 1 when anything but the informational sections is found. Nothing here touches the network. */
 'use strict';
 const fs = require('fs');
@@ -54,7 +58,7 @@ let current = null;
 function makeCtx() {
   const SM = {
     data: { programs: [], areas: [], lessons: [], timeline: [] }, views: {}, acts: {}, ui: {},
-    t: k => k, L: o => (o && (o.vi || o.en)) || '', lang: () => 'vi', tx: (en, vi) => vi, latin: () => true, esc: s => String(s), on() { }, icon: () => '',
+    t: k => k, L: o => (o && (o.ms || o.en)) || '', lang: () => 'ms', tx: (en, ms) => ms, latin: () => true, esc: s => String(s), on() { }, icon: () => '',
     state: { answers: {}, settings: {}, saved: [], learned: [] }, isJunior: () => false, useJr: () => false
   };
   // core.js defines its own SM.strings: keep ours (a recorder), whatever a file assigns
@@ -73,9 +77,13 @@ function makeCtx() {
   return vm.createContext(ctx);
 }
 
-// deliberate exceptions, each checked by hand: product and proper names are written the same in Vietnamese
-// (iPhone, Android, Zalo, Economix JP…); the junior line leaves the interest amount out on purpose
-const ALLOW = { 'vi-english': ['plan.ics.dev.ios', 'plan.ics.dev.and'], vars: ['ln.c.never'] };
+// deliberate exceptions, each checked by hand; the junior line leaves the interest amount out on purpose
+const ALLOW = { 'ms-english': [], vars: ['ln.c.never'] };
+// words that are the same in Malay and English (names, products, acronyms, loanwords): a ms string identical to its
+// en string is fine when every word in it is one of these, a number, an acronym or a placeholder
+const SAME_OK = new Set(('whatsapp iphone android facebook messenger google maps calendar import settings files add all ics pdf png ' +
+  'economix jp mykad mykid jpn jkm kwsp epf perkeso socso ptptn spm stpm str sara tvet kv upu sms ok bank kaunseling ' +
+  'talian kasih status logo email e-mel web wifi app versi version').split(' '));
 
 const files = order();
 const ctx = makeCtx();
@@ -88,7 +96,7 @@ for (const f of files) {
   catch (e) { loadErr.push(f + ': ' + String(e && e.message).slice(0, 120)); }
 }
 
-const out = { dupInFile: [], collision: [], missing: [], vars: [], japanese: [], viEnglish: [], noVi: [], noEn: [], dynamic: [], loadErr };
+const out = { dupInFile: [], collision: [], missing: [], vars: [], foreign: [], msEnglish: [], noMs: [], noEn: [], viLeft: [], source: [], dynamic: [], loadErr };
 
 // 1. the same key twice in one file's source (JS keeps only the last; the first is lost without a trace)
 const KEY_RE = /(?:^|[{,(])\s*'([a-z][A-Za-z0-9_]*(?:\.[A-Za-z0-9_\-]+)+)'\s*:/gm;
@@ -113,27 +121,39 @@ for (const k of Object.keys(defs)) {
 const PH = /\{(\w+)\}/g;
 function phs(s) { return typeof s === 'string' ? [...s.matchAll(PH)].map(m => m[1]).sort() : []; }
 function hasJa(s) { return /[\u3040-\u30ff\u3400-\u9fff\uff00-\uffef]/.test(s); }
-// a Vietnamese-only letter: đ, or a vowel with a tone mark / hook / breve / circumflex
-function hasVi(s) { return /[đĐăâêôơưĂÂÊÔƠƯàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i.test(s); }
+// a Vietnamese-only letter (SPEC-my §9 test set + đ and the hooked / horned vowels)
+function hasVi(s) { return /[đĐăâêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(s); }
+function foreign(s) { return hasVi(s) || hasJa(s); }
+// in source literals only letters count (fullwidth （ ） in the old Japanese code paths are never shown)
+function foreignText(s) { return hasVi(s) || /[\u3040-\u30ff\u3400-\u9fff]/.test(s); }
+// English that leaks into Malay: common English function words that Malay never uses
+const EN_WORDS = /\b(the|and|you|your|with|for|this|that|from|is|are|of|to|it)\b/i;
+function sameOk(s) {
+  const raw = String(s).replace(/\{\w+\}/g, ' ').match(/[A-Za-z][A-Za-z'-]*/g) || [];
+  return raw.every(w => SAME_OK.has(w.toLowerCase()) || w.length <= 2 || w === w.toUpperCase());
+}
 const final = {};
 for (const k of Object.keys(defs)) final[k] = defs[k][defs[k].length - 1];
 for (const k of Object.keys(final)) {
   const { file, value: e } = final[k];
   if (typeof e === 'string') continue;
   if (!e || typeof e !== 'object') continue;
-  const langs = ['en', 'vi'].filter(l => typeof e[l] === 'string');
-  if (typeof e.vi !== 'string') out.noVi.push(k + '  ' + file);
+  const langs = ['en', 'ms'].filter(l => typeof e[l] === 'string');
+  if (typeof e.ms !== 'string') out.noMs.push(k + '  ' + file);
   if (typeof e.en !== 'string') out.noEn.push(k + '  ' + file);
+  if ('vi' in e) out.viLeft.push(k + '  ' + file);
   const sets = langs.map(l => [l, phs(e[l]).join(',')]);
   // an empty string is a deliberate "say nothing here" and carries no placeholders
   const filled = sets.filter(([l]) => e[l] !== '');
   if (new Set(filled.map(s => s[1])).size > 1 && !ALLOW.vars.includes(k)) out.vars.push(k + '  ' + filled.map(s => s[0] + ':{' + s[1] + '}').join(' ') + '  ' + file);
-  for (const l of ['en', 'vi']) {
-    if (typeof e[l] === 'string' && hasJa(e[l])) out.japanese.push(k + '.' + l + '  ' + JSON.stringify(e[l]).slice(0, 80) + '  ' + file);
+  for (const l of ['en', 'ms', 'vi', 'ja']) {
+    if (typeof e[l] === 'string' && foreign(e[l])) out.foreign.push(k + '.' + l + '  ' + JSON.stringify(e[l]).slice(0, 80) + '  ' + file);
   }
-  const v = e.vi;
-  if (typeof v === 'string' && v.trim() && !hasVi(v) && !ALLOW['vi-english'].includes(k) && /\b(the|and|you|your|with|for|this|that|from)\b/i.test(v.replace(/\{\w+\}/g, '').replace(/<[^>]+>/g, '')) && v !== e.en) out.viEnglish.push(k + '.vi  ' + JSON.stringify(v) + '  ' + file);
-  if (typeof v === 'string' && typeof e.en === 'string' && v === e.en && /[a-z]{4,}\s+[a-z]{3,}/i.test(v) && !hasVi(v)) out.viEnglish.push(k + '.vi same as en  ' + JSON.stringify(v).slice(0, 60) + '  ' + file);
+  const v = e.ms;
+  if (typeof v === 'string' && v.trim() && !ALLOW['ms-english'].includes(k)) {
+    if (v === e.en) { if (!sameOk(v)) out.msEnglish.push(k + '.ms same as en  ' + JSON.stringify(v).slice(0, 60) + '  ' + file); }
+    else if (EN_WORDS.test(v.replace(/\{\w+\}/g, '').replace(/<[^>]+>/g, ''))) out.msEnglish.push(k + '.ms  ' + JSON.stringify(v).slice(0, 80) + '  ' + file);
+  }
 }
 
 // 4. literal keys used but never defined; literal calls missing a placeholder
@@ -147,7 +167,7 @@ for (const f of files) {
     const line = src[f].slice(0, m.index).split('\n').length;
     if (!final[k]) { out.missing.push(f + ':' + line + '  ' + k); continue; }
     const e = final[k].value;
-    const need = new Set([].concat(...['en', 'vi'].map(l => phs(typeof e === 'string' ? e : e && e[l]))));
+    const need = new Set([].concat(...['en', 'ms'].map(l => phs(typeof e === 'string' ? e : e && e[l]))));
     if (!need.size) continue;
     if (m[2] === ')') { out.vars.push(f + ':' + line + '  t(\'' + k + '\') without vars, needs {' + [...need].join(',') + '}'); continue; }
     // the object literal right after the comma (best effort: one level of braces)
@@ -167,13 +187,52 @@ for (const f of files) {
   }
 }
 
+// 5. Vietnamese / Japanese characters in any string literal (a small lexer: comments and regex literals skipped)
+function literals(code) {
+  const outL = []; let i = 0, line = 1, prev = '';
+  while (i < code.length) {
+    const c = code[i], n = code[i + 1];
+    if (c === '\n') { line++; i++; continue; }
+    if (c === '/' && n === '/') { while (i < code.length && code[i] !== '\n') i++; continue; }
+    if (c === '/' && n === '*') { const e = code.indexOf('*/', i + 2); const end = e < 0 ? code.length : e + 2; line += (code.slice(i, end).match(/\n/g) || []).length; i = end; continue; }
+    if (c === '/' && /[(,=:[!&|?{};+\-*%<>~^]$|^$|\breturn$|\btypeof$/.test(prev)) {   // a regex literal
+      i++; let cls = false;
+      while (i < code.length && code[i] !== '\n') { const d = code[i]; if (d === '\\') { i += 2; continue; } if (d === '[') cls = true; else if (d === ']') cls = false; else if (d === '/' && !cls) break; i++; }
+      i++; prev = 'x'; continue;
+    }
+    if (c === "'" || c === '"' || c === '`') {
+      const start = i, l0 = line; i++;
+      while (i < code.length && code[i] !== c) { if (code[i] === '\\') i++; else if (code[i] === '\n') line++; i++; }
+      outL.push([l0, code.slice(start + 1, i)]); i++; prev = 'x'; continue;
+    }
+    if (!/\s/.test(c)) prev = /[\w$]/.test(c) ? (/[\w$]/.test(prev.slice(-1)) ? prev + c : c) : c;
+    i++;
+  }
+  return outL;
+}
+const scan = [];
+for (const dir of ['js', 'js/views', 'data']) for (const f of fs.readdirSync(path.join(ROOT, dir)).sort()) if (f.endsWith('.js')) scan.push(dir + '/' + f);
+for (const f of scan) {
+  const code = fs.readFileSync(path.join(ROOT, f), 'utf8');
+  for (const [ln, str] of literals(code)) if (foreignText(str)) out.source.push(f + ':' + ln + '  ' + JSON.stringify(str).slice(0, 70));
+}
+{ // index.html: the text the page shows before / without the app (tags, scripts and comments stripped)
+  const keepLines = m => m.replace(/[^\n]/g, ' ');
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8')
+    .replace(/<!--[^]*?-->/g, keepLines).replace(/\/\*[^]*?\*\//g, keepLines).replace(/(^|\s)\/\/[^\n]*/g, keepLines);
+  html.split('\n').forEach((txt, i) => {
+    if (foreignText(txt)) out.source.push('index.html:' + (i + 1) + '  ' + JSON.stringify(txt.trim()).slice(0, 70));
+  });
+}
+
 if (JSON_OUT) { console.log(JSON.stringify(out, null, 1)); process.exit(0); }
 const titles = {
   loadErr: 'files that threw while loading (their later tables may be missing from this check)',
   dupInFile: 'same key twice in one file (first copy lost)', collision: 'same key in two files (last loaded wins)',
   missing: 't(\'…\') keys that no table defines (the raw key would show)', vars: 'placeholder mismatches',
-  japanese: 'en / vi strings with Japanese characters', viEnglish: 'vi strings that look English',
-  noVi: 'entries without vi', noEn: 'entries without en',
+  foreign: 'en / ms strings with Vietnamese or Japanese characters', msEnglish: 'ms strings that look English (or = en)',
+  noMs: 'entries without ms', noEn: 'entries without en', viLeft: 'entries that still have a vi member',
+  source: 'Vietnamese / Japanese characters in string literals (js, data, index.html)',
   dynamic: 'dynamic keys (informational: check the prefix has every key the code builds)'
 };
 let bad = 0;

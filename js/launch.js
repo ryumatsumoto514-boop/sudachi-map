@@ -1,9 +1,9 @@
-/* Bản đồ Rời Tổ (Vietnam edition of 巣立ちマップ v10) — launch.js (LAUNCH). Classic script, loaded last (after boot.js).
+/* Peta Keluar Sarang (Malaysia edition of 巣立ちマップ v10) — launch.js (LAUNCH). Classic script, loaded last (after boot.js).
    SPEC-v10 Opening, SPEC-vn §4, MOTION-SPEC §2. Reads window.__lx from the head gate in index.html.
 
    1. html.lx-full — the hand-off. The opening already runs on the inline CSS in index.html from frame 1 ("the route
       turns into the logo": the nest box stamps, the line draws, six category-word stations rise, a train runs along
-      the line and each station sinks as the letters of Rời Tổ (en: the words of Leaving the Nest) rise in their place,
+      the line and each station sinks as the letters of Keluar Sarang (en: the words of Leaving the Nest) rise in their place,
       the step pops and the train rides off; ≈1.9s, or ×0.6 for the express version, html.lx-x, L.k). This script:
         - holds the view's entrance (SM.motion.hold) while the splash is up,
         - waits for H = max(intro end 1900ms × k, first render, the web fonts if they are in by then); on a slow network
@@ -307,9 +307,9 @@
     var tabbar = d.querySelector('.tabbar');
     // the splash shows the language the head gate saw (html.lx-en); the bar may have been repainted since
     var en = de.classList.contains('lx-en');
-    var lg = en ? '.lx-en' : '.lx-vi';
+    var lg = en ? '.lx-en' : '.lx-ms';
     var line = lock && lock.querySelector('.lx-ll' + lg), head = lock && lock.querySelector('.lx-l0'), word = lock && lock.querySelector('.lx-clip' + lg);
-    var capIn = cap && cap.querySelector(en ? '.lx-cap-en' : '.lx-cap-vi');
+    var capIn = cap && cap.querySelector(en ? '.lx-cap-en' : '.lx-cap-ms');
     var kick = d.querySelector('#view .h-kicker .h-ln-i');
     var rs;
     try { rs = getComputedStyle(root); } catch (e) { rs = null; }
@@ -373,15 +373,15 @@
     var s = tb.height / side, dx = tb.left - la.left, dy = tb.top - la.top;
     L.geom = { from: [la.left, la.top, side], to: [tb.left, tb.top, tb.height], line: [lineY, ab.bottom], wide: wide, k: K, cap: flip };
     /* the flight is split by axis: it shrinks toward its top-left (and moves across) a little ahead of its rise, so
-       its far end clears Thoát nhanh on the way up */
+       its far end clears Keluar cepat on the way up */
     run(lock, [{ translate: '0 0' }, { translate: '0 ' + dy + 'px' }], { duration: dur, easing: EASE_Y, fill: 'forwards' });
     run(lock, [{ transform: 'none' }, { transform: 'translateX(' + dx + 'px) scale(' + s + ')' }],
       { duration: dur, easing: EASE_X, fill: 'forwards' });
     /* the logo's own green line (under the word, ending in the step) flies with the lockup (HTML layers, composited)
        and lands on the bar's brand line (base.css .brand::after), which takes over in the landing frame. The run under
        the box lets go. A bar without the line (or a bar painted in the other language): it all lets go. */
-    var barLang = brand && brand.querySelector('.logo-lockup.is-en') ? 'en' : 'vi';
-    var same = barLang === (en ? 'en' : 'vi');
+    var barLang = brand && brand.querySelector('.logo-lockup.is-en') ? 'en' : 'ms';
+    var same = barLang === (en ? 'en' : 'ms');
     if (line && hasBarLine && same) {
       var uEnd = tb.height / 20;                        // px per lockup unit once docked
       // the bar's brand line: 2px tall, 2px under the box → its centre at 20u + 3px; the lockup's centre is at 22u

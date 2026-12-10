@@ -1,4 +1,4 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — tools (owner: LEARN)   VISUAL-SPEC §7.7 · MOTION-SPEC §4.2 Tools
+/* Peta Keluar Sarang (Malaysia edition) — tools (owner: UI-B)   VISUAL-SPEC §7.7 · MOTION-SPEC §4.2 Tools
  *   #/tools               hub: three ruled rows with 72px spot thumbs, 01–03, title, sub, arrow
  *   #/tools/script/ID?    phone / counter script (pre-filled for program ID) + reading mode
  *   #/tools/check         contract check: a 12-segment gauge that fills one segment after another
@@ -52,10 +52,12 @@
     return s || n;
   }
   function telHref(n) { return 'tel:' + String(n).replace(/[^\d+#*]/g, '').replace(/#/g, '%23'); }
-  // VND: 5.000.000 (vi) / 5,000,000 (en); yen(n) adds the unit (SM.fmtVND in core, a local fallback otherwise)
-  function fmt(n) { return String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, en() ? ',' : '.'); }
-  function unit() { return en() ? 'VND' : '₫'; }
-  function yen(n) { return SM.fmtVND ? SM.fmtVND(Math.abs(n || 0)) : fmt(n) + ' ' + unit(); }
+  // RM: RM1,700 in both languages; yen(n) adds the unit (SM.fmtRM in core, a local fallback otherwise)
+  function fmt(n) { return String(Math.round(Math.abs(n || 0))).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  // an hourly wage keeps its sen: 8.72
+  function fmtW(n) { n = Math.abs(+n || 0); return n % 1 ? n.toFixed(2) : fmt(n); }
+  function unit() { return 'RM'; }
+  function yen(n) { return SM.fmtRM ? SM.fmtRM(Math.abs(n || 0)) : 'RM' + (Math.abs(n || 0) % 1 ? fmtW(n) : fmt(n)); }
   function answers() { return (SM.state && SM.state.answers) || {}; }
   /* the person's province (2-digit code) from answers.area; null / 'other' → null */
   function myPref() {
@@ -65,13 +67,32 @@
     return /^\d{5}$/.test(a) ? a.slice(0, 2) : /^\d{2}$/.test(a) ? a : null;
   }
   function junior() { try { return !!(SM.isJunior && SM.isJunior()); } catch (e) { return false; } }
-  // under 18: grades 6–9, age 15–17, or grades 10–11
+  // under 18: Form 1–3, age 15–17, or Form 4
   function minor() { var a = answers(); return junior() || a.age === 'a15' || a.stage === 'hs12'; }
   // a hotline's short name from data/sos.js (used when the id is a hotline, not a program)
   function sosName(id) {
     var d = D().sos, ls = (d && d.lines) || [];
     for (var i = 0; i < ls.length; i++) if (ls[i] && ls[i].id === id) return L(ls[i].name);
     return '';
+  }
+  // an SOS line by its number (data/sos.js), for its name
+  function sosByNum(num) {
+    var d = D().sos, ls = (d && d.lines) || [];
+    for (var i = 0; i < ls.length; i++) if (ls[i] && String(ls[i].tel || ls[i].num || '').replace(/\D/g, '') === num) return ls[i];
+    return null;
+  }
+  /* program ids used by the check and money tools (data/programs-my-*.js; an id that does not exist is skipped) */
+  var IDS = { legal: ['my-jbg-bantuan-guaman'], labour: ['my-gaji-minimum'], welfare: ['my-str-bujang', 'my-bantuan-am'], loan: ['my-ptptn'],
+    health: ['my-klinik-kesihatan', 'my-skim-perubatan-madani'] };
+  // until ids are curated: the first records whose English name says what they are (at most 2)
+  var IDS_RE = { legal: /legal aid|bantuan guaman/i, labour: /labour|employment|tenaga kerja/i, welfare: /welfare aid|children's aid|bantuan kanak|financial aid|bantuan kebajikan/i,
+    loan: /ptptn|study loan|education loan/i, health: /clinic|health|peka|mysalam/i };
+  function idsFor(k) {
+    var have = IDS[k].filter(function (id) { return !!prog(id); });
+    if (have.length) return have;
+    var re = IDS_RE[k], out = [];
+    (D().programs || []).forEach(function (p) { if (out.length < 2 && p && p.name && re.test((p.name.en || '') + ' ' + (p.name.ms || ''))) out.push(p.id); });
+    return out;
   }
 
   function stamp(el, o) { if (el && M() && M().stamp) { try { M().stamp(el, o); } catch (e) { } } }
@@ -115,153 +136,153 @@
   }
 
   SM.strings({
-    'tl.kicker': { en: 'Tools', vi: 'Công cụ' },
-    'tl.hub': { en: 'Tools', vi: 'Công cụ' },
-    'tl.hub.lead': { en: 'Before you call, sign or spend', vi: 'Trước khi gọi điện, ký giấy hay tiêu tiền' },
-    'tl.script': { en: 'Phone & visit script', vi: 'Mẫu câu khi gọi điện, đi hỏi' },
-    'tl.script.sub': { en: 'Make a script you can read out loud', vi: 'Soạn sẵn câu nói, chỉ cần đọc theo' },
-    'tl.check': { en: 'Contract check', vi: 'Kiểm tra trước khi ký' },
-    'tl.check.sub': { en: 'Check for warning signs before you sign', vi: 'Xem có dấu hiệu nguy hiểm nào trước khi ký hay chuyển tiền' },
-    'tl.money': { en: 'Money calculator', vi: 'Tính tiền hằng tháng' },
-    'tl.money.sub': { en: 'See what is left each month — for living alone, or pocket money and part-time pay', vi: 'Mỗi tháng còn dư bao nhiêu: khi sống một mình, hoặc với tiền tiêu vặt và tiền làm thêm' },
-    'tl.private': { en: 'Nothing you type is sent anywhere. It is all worked out on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mọi phép tính đều làm ngay trên điện thoại này.' },
-    'tl.privateScript': { en: 'Nothing you type is sent anywhere. The script is made on this phone.', vi: 'Những gì bạn nhập không được gửi đi đâu cả. Mẫu câu được soạn ngay trên điện thoại này.' },
-    'tl.learnK': { en: 'Learn', vi: 'Học' },
-    'tl.learnMin': { en: '{n} min', vi: '{n} phút' },
-    'tl.learnDone': { en: 'Read', vi: 'Đã đọc' },
-    'tl.more': { en: 'Open page', vi: 'Mở trang' },
-    'sc.peekK': { en: 'It starts with', vi: 'Câu mở đầu' },
-    'sc.peekGo': { en: 'See script', vi: 'Xem mẫu câu' },
-    'mn.exTag': { en: 'Example', vi: 'Ví dụ' },
-    'mn.exTitle': { en: 'These are example numbers', vi: 'Đây là số ví dụ' },
-    'mn.exBody': { en: 'Rent, utilities, phone and the rest start at 0: type your own. What you enter stays on this phone only.', vi: 'Tiền phòng, điện nước, điện thoại… đang để 0: hãy nhập số của bạn. Số bạn nhập chỉ nằm trên điện thoại này.' },
-    'tl.toResult': { en: 'Result', vi: 'Kết quả' },
+    'tl.kicker': { en: 'Tools', ms: 'Alat' },
+    'tl.hub': { en: 'Tools', ms: 'Alat' },
+    'tl.hub.lead': { en: 'Before you call, sign or spend', ms: 'Sebelum kamu telefon, tandatangan atau berbelanja' },
+    'tl.script': { en: 'Phone & visit script', ms: 'Ayat untuk telefon & pergi pejabat' },
+    'tl.script.sub': { en: 'Make a script you can read out loud', ms: 'Sediakan ayat yang boleh kamu baca kuat-kuat' },
+    'tl.check': { en: 'Check before you sign', ms: 'Semak sebelum tandatangan' },
+    'tl.check.sub': { en: 'Check for warning signs before you sign', ms: 'Semak tanda bahaya sebelum kamu tandatangan' },
+    'tl.money': { en: 'Money calculator', ms: 'Kalkulator duit' },
+    'tl.money.sub': { en: 'See what is left each month — for living alone, or pocket money and part-time pay', ms: 'Lihat baki setiap bulan — untuk tinggal sendiri, atau duit poket dan gaji kerja sambilan' },
+    'tl.private': { en: 'Nothing you type is sent anywhere. It is all worked out on this phone.', ms: 'Apa yang kamu taip tidak dihantar ke mana-mana. Semuanya dikira dalam telefon ini.' },
+    'tl.privateScript': { en: 'Nothing you type is sent anywhere. The script is made on this phone.', ms: 'Apa yang kamu taip tidak dihantar ke mana-mana. Ayat ini disediakan dalam telefon ini.' },
+    'tl.learnK': { en: 'Learn', ms: 'Belajar' },
+    'tl.learnMin': { en: '{n} min', ms: '{n} minit' },
+    'tl.learnDone': { en: 'Read', ms: 'Baca' },
+    'tl.more': { en: 'Open page', ms: 'Buka halaman' },
+    'sc.peekK': { en: 'It starts with', ms: 'Ayat pembuka' },
+    'sc.peekGo': { en: 'See script', ms: 'Lihat ayat' },
+    'mn.exTag': { en: 'Example', ms: 'Contoh' },
+    'mn.exTitle': { en: 'These are example numbers', ms: 'Ini nombor contoh' },
+    'mn.exBody': { en: 'Rent, utilities, phone and the rest start at 0: type your own. What you enter stays on this phone only.', ms: 'Sewa, bil air dan elektrik, telefon dan lain-lain bermula dengan 0: masukkan nombor kamu sendiri. Apa yang kamu masukkan kekal dalam telefon ini sahaja.' },
+    'tl.toResult': { en: 'Result', ms: 'Keputusan' },
 
     /* script */
-    'sc.lead': { en: 'Pick a topic, fill in the blanks', vi: 'Chọn việc cần hỏi, rồi điền vào chỗ trống' },
-    'sc.for': { en: 'Script for this support', vi: 'Mẫu câu cho hỗ trợ này' },
-    'sc.forOther': { en: 'Remove this support', vi: 'Bỏ hỗ trợ này' },
-    'sc.step1': { en: 'Pick a topic', vi: 'Chọn việc cần hỏi' },
-    'sc.mode': { en: 'How will you ask?', vi: 'Bạn hỏi bằng cách nào?' },
-    'sc.phone': { en: 'By phone', vi: 'Gọi điện' },
-    'sc.visit': { en: 'In person', vi: 'Đến tận nơi' },
-    'sc.step2': { en: 'Fill in the blanks', vi: 'Điền chỗ trống' },
-    'sc.step2sub': { en: 'Examples are filled in. Change them to fit you.', vi: 'Đã có sẵn ví dụ. Hãy sửa cho đúng với bạn.' },
-    'sc.step3': { en: 'Your script', vi: 'Mẫu câu của bạn' },
-    'sc.step3sub': { en: 'Underlined words are the ones you filled in.', vi: 'Chữ gạch dưới là phần bạn đã điền.' },
-    'sc.read': { en: 'Read it out', vi: 'Đọc to' },
-    'sc.readSub': { en: 'Shows one line at a time, large. Use it while you call.', vi: 'Hiện từng dòng, chữ to. Dùng được trong lúc gọi điện.' },
-    'sc.copy': { en: 'Copy', vi: 'Sao chép' },
-    'sc.copied': { en: 'Script copied', vi: 'Đã sao chép mẫu câu' },
-    'sc.reset': { en: 'Reset examples', vi: 'Về lại ví dụ' },
-    'sc.asks': { en: 'Em cũng muốn hỏi thêm:', vi: 'Em cũng muốn hỏi thêm:' },
-    'sc.tips': { en: 'Tips for calling', vi: 'Mẹo khi gọi điện' },
-    'sc.legendQ': { en: 'Question', vi: 'Câu hỏi' },
-    'sc.legendH': { en: 'If you get stuck', vi: 'Khi bị lúng túng' },
-    'sc.call': { en: 'Call', vi: 'Gọi' },
-    'sc.viNote': { en: 'Say this in Vietnamese — the script stays in Vietnamese so you can read it out or show it to the staff.', vi: '' },
-    'sc.empty': { en: 'Coming soon', vi: 'Đang chuẩn bị' },
-    'sc.updated': { en: 'Script updated', vi: 'Đã cập nhật mẫu câu' },
+    'sc.lead': { en: 'Pick a topic, fill in the blanks', ms: 'Pilih topik, isi tempat kosong' },
+    'sc.for': { en: 'Script for this support', ms: 'Ayat untuk bantuan ini' },
+    'sc.forOther': { en: 'Remove this support', ms: 'Buang bantuan ini' },
+    'sc.step1': { en: 'Pick a topic', ms: 'Pilih topik' },
+    'sc.mode': { en: 'How will you ask?', ms: 'Kamu nak tanya macam mana?' },
+    'sc.phone': { en: 'By phone', ms: 'Telefon' },
+    'sc.visit': { en: 'In person', ms: 'Pergi sendiri' },
+    'sc.step2': { en: 'Fill in the blanks', ms: 'Isi tempat kosong' },
+    'sc.step2sub': { en: 'Examples are filled in. Change them to fit you.', ms: 'Contoh sudah diisi. Tukar ikut keadaan kamu.' },
+    'sc.step3': { en: 'Your script', ms: 'Ayat kamu' },
+    'sc.step3sub': { en: 'Underlined words are the ones you filled in.', ms: 'Perkataan bergaris ialah yang kamu isi.' },
+    'sc.read': { en: 'Read it out', ms: 'Baca kuat-kuat' },
+    'sc.readSub': { en: 'Shows one line at a time, large. Use it while you call.', ms: 'Tunjuk satu baris pada satu masa, dengan huruf besar. Guna semasa kamu telefon.' },
+    'sc.copy': { en: 'Copy', ms: 'Salin' },
+    'sc.copied': { en: 'Script copied', ms: 'Ayat disalin' },
+    'sc.reset': { en: 'Reset examples', ms: 'Kembalikan contoh' },
+    'sc.asks': { en: 'I would also like to ask:', ms: 'Saya juga mahu bertanya:' },
+    'sc.tips': { en: 'Tips for calling', ms: 'Tip semasa telefon' },
+    'sc.legendQ': { en: 'Question', ms: 'Soalan' },
+    'sc.legendH': { en: 'If you get stuck', ms: 'Kalau kamu tersekat' },
+    'sc.call': { en: 'Call', ms: 'Telefon' },
+    'sc.viNote': { en: 'Say this in Malay — the script stays in Malay so you can read it out or show it to the staff.', ms: '' },
+    'sc.empty': { en: 'Coming soon', ms: 'Akan datang' },
+    'sc.updated': { en: 'Script updated', ms: 'Ayat dikemas kini' },
 
     /* reading mode */
-    'rd.title': { en: 'Reading mode', vi: 'Chế độ đọc to' },
-    'rd.of': { en: 'of {total}', vi: '/ {total}' },
-    'rd.next': { en: 'Next', vi: 'Tiếp' },
-    'rd.prev': { en: 'Back', vi: 'Quay lại' },
-    'rd.finish': { en: 'Done', vi: 'Đọc xong' },
-    'rd.doneToast': { en: 'Well done. Look over your notes.', vi: 'Bạn làm tốt lắm. Xem lại ghi chép nhé.' },
-    'rd.help': { en: 'If you get stuck, read one of these', vi: 'Khi lúng túng, đọc một câu dưới đây' },
-    'rd.flashBack': { en: 'Back to script', vi: 'Về mẫu câu' },
-    'rd.smaller': { en: 'Smaller text', vi: 'Chữ nhỏ hơn' },
-    'rd.bigger': { en: 'Larger text', vi: 'Chữ to hơn' },
-    'rd.close': { en: 'Close reading mode', vi: 'Đóng chế độ đọc to' },
-    'rd.awake': { en: 'The screen stays on while this is open. Tap a line to jump to it.', vi: 'Màn hình sẽ không tắt khi đang mở. Chạm vào một dòng để nhảy tới đó.' },
+    'rd.title': { en: 'Reading mode', ms: 'Mod membaca' },
+    'rd.of': { en: 'of {total}', ms: 'daripada {total}' },
+    'rd.next': { en: 'Next', ms: 'Seterusnya' },
+    'rd.prev': { en: 'Back', ms: 'Kembali' },
+    'rd.finish': { en: 'Done', ms: 'Selesai' },
+    'rd.doneToast': { en: 'Well done. Look over your notes.', ms: 'Syabas. Baca semula nota kamu.' },
+    'rd.help': { en: 'If you get stuck, read one of these', ms: 'Kalau tersekat, baca salah satu ayat ini' },
+    'rd.flashBack': { en: 'Back to script', ms: 'Kembali ke ayat' },
+    'rd.smaller': { en: 'Smaller text', ms: 'Huruf lebih kecil' },
+    'rd.bigger': { en: 'Larger text', ms: 'Huruf lebih besar' },
+    'rd.close': { en: 'Close reading mode', ms: 'Tutup mod membaca' },
+    'rd.awake': { en: 'The screen stays on while this is open. Tap a line to jump to it.', ms: 'Skrin tidak akan padam semasa ini dibuka. Tekan satu baris untuk lompat ke situ.' },
 
     /* check */
-    'ck.lead': { en: 'Before you sign, tick what applies', vi: 'Trước khi ký hay chuyển tiền, đánh dấu những điều đúng với bạn' },
-    'ck.adult': { en: 'From 18 you sign alone, and you carry the result yourself.', vi: 'Từ 18 tuổi, bạn tự ký và tự chịu trách nhiệm về những gì đã ký.' },
-    'ck.minor': { en: 'Under 18, some deals need your guardian’s consent. Worried? Tell an adult now.', vi: 'Dưới 18 tuổi, có những giao dịch cần người đại diện đồng ý. Thấy lo, hãy nói ngay với người lớn.' },
-    'ck.result': { en: 'Result', vi: 'Kết quả' },
-    'ck.count': { en: '{n} ticked', vi: 'Đã đánh dấu {n}' },
-    'ck.lv.safe': { en: 'No big warning signs', vi: 'Chưa thấy dấu hiệu lớn' },
-    'ck.lv.caution': { en: 'Be careful', vi: 'Cẩn thận' },
-    'ck.lv.danger': { en: 'Danger', vi: 'Nguy hiểm' },
-    'ck.zone.safe': { en: 'OK', vi: 'Ổn' },
-    'ck.zone.caution': { en: 'Careful', vi: 'Cẩn thận' },
-    'ck.zone.danger': { en: 'Danger', vi: 'Nguy hiểm' },
-    'ck.msg.safe': { en: 'Get a copy, and show someone before you sign.', vi: 'Giữ một bản giấy tờ, và cho một người bạn tin xem trước khi ký.' },
-    'ck.msg.caution': { en: 'Do not decide today. Say "I will answer after I talk to someone" and leave. Free legal aid: 1800 1233.', vi: 'Đừng quyết hôm nay. Cứ nói "Em hỏi ý kiến người lớn rồi trả lời sau" rồi về. Trợ giúp pháp lý miễn phí: 1800 1233.' },
-    'ck.msg.danger': { en: 'Do not go ahead. Even if you paid or signed, ask for help today — the sooner, the more can be done.', vi: 'Đừng làm tiếp. Dù đã trả tiền hay đã ký, hãy nhờ giúp đỡ ngay hôm nay: càng sớm càng dễ xử lý.' },
-    'ck.crime.t': { en: 'You could be pulled into a crime', vi: 'Bạn có thể bị kéo vào một vụ phạm tội' },
-    'ck.crime': { en: 'Lending or selling an account, SIM or e-wallet, or "just pass it on" jobs can make you treated as part of a crime. Even if you already did it, the sooner you ask for help the better. If you are threatened or in danger now, call 113.', vi: 'Cho mượn, bán tài khoản, SIM, ví điện tử, hay nhận việc "chỉ chuyển hộ" có thể khiến bạn bị coi là tham gia phạm tội. Dù đã lỡ làm, càng nhờ giúp sớm càng được bảo vệ. Bị đe dọa hay đang gặp nguy hiểm, gọi 113.' },
-    'ck.where': { en: 'Where to get help', vi: 'Nơi nhờ giúp đỡ' },
-    'ck.reset': { en: 'Clear all', vi: 'Bỏ hết đánh dấu' },
-    'ck.short': { en: '{n} ticked', vi: 'Đã chọn {n}' },
-    'ck.info': { en: 'Good to know', vi: 'Nên biết để tự bảo vệ' },
-    'ck.src': { en: 'Source: {org}', vi: 'Nguồn: {org}' },
-    'ck.110': { en: 'Police (emergency)', vi: 'Công an (khẩn cấp)' },
-    'ck.learnH': { en: 'Worth reading before you sign', vi: 'Nên đọc trước khi ký' },
+    'ck.lead': { en: 'Before you sign, tick what applies', ms: 'Sebelum tandatangan atau pindah duit, tandakan yang berkaitan dengan kamu' },
+    'ck.adult': { en: 'From 18 you sign alone, and you carry the result yourself.', ms: 'Dari umur 18, kamu tandatangan sendiri dan kamu tanggung sendiri akibatnya.' },
+    'ck.minor': { en: 'Under 18, some deals need your guardian’s consent. Worried? Tell an adult now.', ms: 'Bawah 18, sesetengah urusan perlukan persetujuan penjaga. Risau? Beritahu orang dewasa sekarang.' },
+    'ck.result': { en: 'Result', ms: 'Keputusan' },
+    'ck.count': { en: '{n} ticked', ms: '{n} ditanda' },
+    'ck.lv.safe': { en: 'No big warning signs', ms: 'Tiada tanda bahaya besar' },
+    'ck.lv.caution': { en: 'Be careful', ms: 'Hati-hati' },
+    'ck.lv.danger': { en: 'Danger', ms: 'Bahaya' },
+    'ck.zone.safe': { en: 'OK', ms: 'OK' },
+    'ck.zone.caution': { en: 'Careful', ms: 'Hati-hati' },
+    'ck.zone.danger': { en: 'Danger', ms: 'Bahaya' },
+    'ck.msg.safe': { en: 'Get a copy, and show someone before you sign.', ms: 'Simpan satu salinan, dan tunjuk kepada orang yang kamu percaya sebelum tandatangan.' },
+    'ck.msg.caution': { en: 'Do not decide today. Say "I will answer after I talk to someone" and leave. Ask an adult you trust, or the Legal Aid Department.', ms: 'Jangan buat keputusan hari ini. Cakap "Saya jawab selepas bincang dengan orang lain" dan balik. Tanya orang dewasa yang kamu percaya, atau Jabatan Bantuan Guaman.' },
+    'ck.msg.danger': { en: 'Do not go ahead. Even if you paid or signed, ask for help today — the sooner, the more can be done.', ms: 'Jangan teruskan. Walaupun kamu sudah bayar atau tandatangan, minta tolong hari ini — lagi cepat, lagi banyak boleh dibuat.' },
+    'ck.crime.t': { en: 'You could be pulled into a crime', ms: 'Kamu boleh terjebak dalam jenayah' },
+    'ck.crime': { en: 'Lending or selling an account, SIM or e-wallet, or "just pass it on" jobs can make you treated as part of a crime. Even if you already did it, the sooner you ask for help the better. If you are threatened or in danger now, call 999.', ms: 'Meminjamkan atau menjual akaun bank, SIM atau e-wallet, atau kerja "tolong pindahkan duit sahaja" boleh buat kamu dianggap terlibat dalam jenayah. Walaupun kamu sudah terbuat, lagi cepat minta tolong lagi baik. Kalau kamu diugut atau dalam bahaya sekarang, telefon 999.' },
+    'ck.where': { en: 'Where to get help', ms: 'Tempat untuk minta tolong' },
+    'ck.reset': { en: 'Clear all', ms: 'Padam semua' },
+    'ck.short': { en: '{n} ticked', ms: '{n} dipilih' },
+    'ck.info': { en: 'Good to know', ms: 'Perlu tahu' },
+    'ck.src': { en: 'Source: {org}', ms: 'Sumber: {org}' },
+    'ck.110': { en: 'Police (emergency)', ms: 'Polis (kecemasan)' },
+    'ck.learnH': { en: 'Worth reading before you sign', ms: 'Patut dibaca sebelum tandatangan' },
 
     /* money */
-    'mn.lead': { en: 'Money in minus money out, each month', vi: 'Tiền vào trừ tiền ra, mỗi tháng' },
-    'mn.leadJr': { en: 'Money in minus spending, each month', vi: 'Tiền có trừ tiền tiêu, mỗi tháng' },
-    'mn.mode': { en: 'What to work out', vi: 'Bạn muốn tính gì' },
-    'mn.mode.alone': { en: 'Living alone', vi: 'Sống một mình' },
-    'mn.mode.jr': { en: 'Pocket money', vi: 'Tiền tiêu vặt' },
-    'mn.preset': { en: 'Minimum-wage region of your workplace', vi: 'Vùng lương tối thiểu nơi bạn làm' },
-    'mn.presetJr': { en: 'Example for your year', vi: 'Ví dụ theo lớp' },
-    'mn.in': { en: 'Money in (per month)', vi: 'Tiền vào (mỗi tháng)' },
-    'mn.out': { en: 'Money out (per month)', vi: 'Tiền ra (mỗi tháng)' },
-    'mn.outJr': { en: 'Spending (per month)', vi: 'Tiền tiêu (mỗi tháng)' },
-    'mn.bal': { en: 'Monthly balance', vi: 'Còn lại mỗi tháng' },
-    'mn.balJr': { en: 'Left each month', vi: 'Còn lại mỗi tháng' },
-    'mn.vs.in': { en: 'In', vi: 'Vào' },
-    'mn.vs.out': { en: 'Out', vi: 'Ra' },
-    'mn.bd': { en: 'Where it goes', vi: 'Tiền đi đâu' },
-    'mn.year': { en: '{n} VND saved in a year', vi: 'Một năm để dành được {n} ₫' },
-    'mn.yearShort': { en: '{n} VND short over a year', vi: 'Một năm thiếu {n} ₫' },
-    'mn.sr': { en: '{label}: {v} (in {a} − out {b})', vi: '{label}: {v} (vào {a} − ra {b})' },
-    'mn.short': { en: 'Short by {n} a month', vi: 'Mỗi tháng thiếu {n}' },
-    'mn.shortBody': { en: 'Check the support below first. Being short is not your fault.', vi: 'Xem các hỗ trợ bên dưới trước đã. Thiếu tiền không phải lỗi của bạn.' },
-    'mn.thin': { en: 'In the black, but only {n} spare', vi: 'Vẫn dư, nhưng chỉ còn {n}' },
-    'mn.thinBody': { en: 'One illness could put you in the red. Start a small fund.', vi: 'Một lần ốm là có thể thiếu. Hãy để dành dần một khoản phòng thân.' },
-    'mn.ok': { en: '{n} spare each month', vi: 'Mỗi tháng dư {n}' },
-    'mn.okBody': { en: 'First goal: savings of 2 months\' rent.', vi: 'Mục tiêu đầu tiên: để dành bằng 2 tháng tiền phòng.' },
-    'mn.jr.short': { en: 'Short by {n} a month', vi: 'Mỗi tháng thiếu {n}' },
-    'mn.jr.shortBody': { en: 'Ask "need or want?". If you are short, talk to an adult.', vi: 'Tự hỏi "cần hay chỉ muốn?". Nếu thiếu, hãy nói với người lớn.' },
-    'mn.jr.thin': { en: 'Only {n} left', vi: 'Chỉ còn {n}' },
-    'mn.jr.thinBody': { en: 'Nearly all spent. Ask "need or want?"', vi: 'Gần như tiêu hết. Trước khi mua, hỏi "cần hay chỉ muốn?"' },
-    'mn.jr.ok': { en: '{n} left each month', vi: 'Mỗi tháng còn {n}' },
-    'mn.jr.okBody': { en: 'A year: {y}. Pick a goal.', vi: 'Một năm: {y}. Hãy đặt một mục tiêu.' },
-    'mn.reset': { en: 'Reset', vi: 'Về số ban đầu' },
-    'mn.amount': { en: '{label} amount', vi: 'Số tiền {label}' },
-    'mn.tips': { en: 'Support worth checking', vi: 'Hỗ trợ nên xem' },
-    'mn.learnH': { en: 'Money basics', vi: 'Kiến thức tiền bạc cơ bản' },
-    'mn.lessonLink': { en: 'Read “{title}”', vi: 'Đọc “{title}”' },
-    'mn.t.trocap': { en: 'Monthly social allowance', vi: 'Trợ cấp xã hội hằng tháng' },
-    'mn.t.vay': { en: 'Student loans for living costs', vi: 'Vay vốn đi học, cả tiền sinh hoạt' },
-    'mn.t.luong': { en: 'Paid below the minimum wage?', vi: 'Lương thấp hơn mức tối thiểu?' },
-    'mn.t.phaply': { en: 'Free legal help with debts or a landlord', vi: 'Giúp miễn phí khi vướng nợ, chủ nhà' },
-    'mn.t.bhyt': { en: 'Health insurance: who pays for you', vi: 'Bảo hiểm y tế: ai đóng cho bạn' },
-    'mn.t.hocphi': { en: 'Tuition exemption and study support', vi: 'Miễn học phí, hỗ trợ chi phí học tập' },
-    'mn.wage': { en: 'Work out pay from an hourly wage', vi: 'Tính tiền làm thêm theo giờ' },
-    'mn.wage.yen': { en: 'Hourly wage', vi: 'Lương 1 giờ' },
-    'mn.wage.hours': { en: 'Hours a day', vi: 'Số giờ mỗi ngày' },
-    'mn.wage.days': { en: 'Days a month', vi: 'Số ngày mỗi tháng' },
-    'mn.wage.unitH': { en: 'h', vi: 'giờ' },
-    'mn.wage.unitD': { en: 'days', vi: 'ngày' },
-    'mn.wage.apply': { en: 'Use this', vi: 'Dùng số này' },
-    'mn.wage.applied': { en: 'Added as part-time pay', vi: 'Đã đưa vào tiền làm thêm' },
-    'mn.wage.pref': { en: 'Region of the workplace', vi: 'Vùng nơi làm việc' },
-    'mn.wage.region': { en: 'Region {r}', vi: 'Vùng {r}' },
-    'mn.wage.note': { en: 'Region {p} minimum wage: {n} an hour (from {d}). Less is illegal.', vi: 'Lương tối thiểu vùng {p}: {n} một giờ (từ {d}). Trả thấp hơn là trái luật.' },
-    'mn.wage.other': { en: 'The region depends on the commune or ward where the employer works, not where you live.', vi: 'Vùng được tính theo xã/phường nơi chủ sử dụng lao động hoạt động, không theo nơi bạn ở.' },
-    'mn.wage.mine': { en: 'Your province has regions {list}.', vi: 'Tỉnh/thành của bạn có vùng {list}.' },
-    'mn.preset.stat': { en: 'Region {r} minimum wage: {n} a month (Decree 293/2025, from {d}). The example pay is this minus 10.5% insurance.', vi: 'Lương tối thiểu vùng {r}: {n} một tháng (Nghị định 293/2025, từ {d}). Thu nhập ví dụ là số này trừ 10,5% bảo hiểm.' },
-    'mn.src': { en: 'Sources', vi: 'Nguồn' },
-    'mn.src.income': { en: 'Pay: {org}, {name}: {basis}.', vi: 'Thu nhập: {org}, {name}: {basis}.' },
-    'mn.src.living': { en: 'Food: {org}, {name} {y}: {basis}.', vi: 'Ăn uống: {org}, {name} năm {y}: {basis}.' },
-    'mn.src.wage': { en: 'Hourly wage: {org}, {name}; region {p} from {d}.', vi: 'Lương theo giờ: {org}, {name}; vùng {p} từ {d}.' }
+    'mn.lead': { en: 'Money in minus money out, each month', ms: 'Duit masuk tolak duit keluar, setiap bulan' },
+    'mn.leadJr': { en: 'Money in minus spending, each month', ms: 'Duit masuk tolak belanja, setiap bulan' },
+    'mn.mode': { en: 'What to work out', ms: 'Apa yang nak dikira' },
+    'mn.mode.alone': { en: 'Living alone', ms: 'Tinggal sendiri' },
+    'mn.mode.jr': { en: 'Pocket money', ms: 'Duit poket' },
+    'mn.preset': { en: 'Start from', ms: 'Mula dengan' },
+    'mn.presetJr': { en: 'Example for your form', ms: 'Contoh ikut tingkatan' },
+    'mn.in': { en: 'Money in (per month)', ms: 'Duit masuk (sebulan)' },
+    'mn.out': { en: 'Money out (per month)', ms: 'Duit keluar (sebulan)' },
+    'mn.outJr': { en: 'Spending (per month)', ms: 'Belanja (sebulan)' },
+    'mn.bal': { en: 'Monthly balance', ms: 'Baki sebulan' },
+    'mn.balJr': { en: 'Left each month', ms: 'Baki setiap bulan' },
+    'mn.vs.in': { en: 'In', ms: 'Masuk' },
+    'mn.vs.out': { en: 'Out', ms: 'Keluar' },
+    'mn.bd': { en: 'Where it goes', ms: 'Ke mana duit pergi' },
+    'mn.year': { en: '{n} saved in a year', ms: '{n} disimpan dalam setahun' },
+    'mn.yearShort': { en: '{n} short over a year', ms: 'Tak cukup {n} dalam setahun' },
+    'mn.sr': { en: '{label}: {v} (in {a} − out {b})', ms: '{label}: {v} (masuk {a} − keluar {b})' },
+    'mn.short': { en: 'Short by {n} a month', ms: 'Tak cukup {n} sebulan' },
+    'mn.shortBody': { en: 'Check the support below first. Being short is not your fault.', ms: 'Semak bantuan di bawah dulu. Tak cukup duit bukan salah kamu.' },
+    'mn.thin': { en: 'In the black, but only {n} spare', ms: 'Ada lebihan, tapi cuma {n}' },
+    'mn.thinBody': { en: 'One illness could put you in the red. Start a small fund.', ms: 'Sekali jatuh sakit pun boleh jadi tak cukup. Mula simpan sedikit demi sedikit.' },
+    'mn.ok': { en: '{n} spare each month', ms: 'Lebihan {n} setiap bulan' },
+    'mn.okBody': { en: 'First goal: savings of 2 months\' rent.', ms: 'Matlamat pertama: simpanan sama dengan sewa 2 bulan.' },
+    'mn.jr.short': { en: 'Short by {n} a month', ms: 'Tak cukup {n} sebulan' },
+    'mn.jr.shortBody': { en: 'Ask "need or want?". If you are short, talk to an adult.', ms: 'Tanya diri: "perlu atau mahu?". Kalau tak cukup, bincang dengan orang dewasa.' },
+    'mn.jr.thin': { en: 'Only {n} left', ms: 'Tinggal {n} sahaja' },
+    'mn.jr.thinBody': { en: 'Nearly all spent. Ask "need or want?"', ms: 'Hampir habis. Tanya diri: "perlu atau mahu?"' },
+    'mn.jr.ok': { en: '{n} left each month', ms: 'Baki {n} setiap bulan' },
+    'mn.jr.okBody': { en: 'A year: {y}. Pick a goal.', ms: 'Setahun: {y}. Pilih satu matlamat.' },
+    'mn.reset': { en: 'Reset', ms: 'Set semula' },
+    'mn.amount': { en: '{label} amount', ms: 'Jumlah {label}' },
+    'mn.tips': { en: 'Support worth checking', ms: 'Bantuan yang patut disemak' },
+    'mn.learnH': { en: 'Money basics', ms: 'Asas pengurusan duit' },
+    'mn.lessonLink': { en: 'Read “{title}”', ms: 'Baca “{title}”' },
+    'mn.t.trocap': { en: 'Monthly welfare aid', ms: 'Bantuan kebajikan bulanan' },
+    'mn.t.vay': { en: 'Study loans (PTPTN)', ms: 'Pinjaman pelajaran (PTPTN)' },
+    'mn.t.luong': { en: 'Paid below the minimum wage?', ms: 'Gaji bawah gaji minimum?' },
+    'mn.t.phaply': { en: 'Free legal help with debts or a landlord', ms: 'Bantuan guaman percuma untuk hutang atau tuan rumah' },
+    'mn.t.bhyt': { en: 'Clinic and hospital costs', ms: 'Kos klinik dan rawatan' },
+    'mn.t.hocphi': { en: 'School aid and scholarships', ms: 'Bantuan sekolah dan biasiswa' },
+    'mn.wage': { en: 'Work out pay from an hourly wage', ms: 'Kira gaji daripada kadar sejam' },
+    'mn.wage.yen': { en: 'Hourly wage', ms: 'Gaji sejam' },
+    'mn.wage.hours': { en: 'Hours a day', ms: 'Jam sehari' },
+    'mn.wage.days': { en: 'Days a month', ms: 'Hari sebulan' },
+    'mn.wage.unitH': { en: 'h', ms: 'jam' },
+    'mn.wage.unitD': { en: 'days', ms: 'hari' },
+    'mn.wage.apply': { en: 'Use this', ms: 'Guna ini' },
+    'mn.wage.applied': { en: 'Added as part-time pay', ms: 'Ditambah sebagai gaji kerja sambilan' },
+    'mn.wage.pref': { en: 'Wage rate', ms: 'Kadar gaji' },
+    'mn.wage.region': { en: '{r}', ms: '{r}' },
+    'mn.wage.note': { en: 'Minimum wage: {n} an hour (from {d}). Less is against the law.', ms: 'Gaji minimum: {n} sejam (mulai {d}). Kurang daripada itu menyalahi undang-undang.' },
+    'mn.wage.other': { en: '', ms: '' },
+    'mn.wage.mine': { en: '', ms: '' },
+    'mn.preset.stat': { en: 'Minimum wage: {n} a month (from {d}).', ms: 'Gaji minimum: {n} sebulan (mulai {d}).' },
+    'mn.src': { en: 'Sources', ms: 'Sumber' },
+    'mn.src.income': { en: 'Pay: {org}, {name}: {basis}.', ms: 'Gaji: {org}, {name}: {basis}.' },
+    'mn.src.living': { en: 'Food: {org}, {name} {y}: {basis}.', ms: 'Makanan: {org}, {name} {y}: {basis}.' },
+    'mn.src.wage': { en: 'Hourly wage: {org}, {name}; from {d}.', ms: 'Gaji sejam: {org}, {name}; mulai {d}.' }
   });
 
   /* ================================================================= shared pieces */
@@ -451,7 +472,7 @@
     var v = {};
     (s.fields || []).forEach(function (f) {
       var d = f.def;
-      if (p && f.k === 'ten') d = (p.name && p.name.vi ? p.name.vi : L(p.name)).replace(/\([^)]*\)/g, '').trim() || shortName(p); // the script is spoken in Vietnamese
+      if (p && f.k === 'ten') d = (p.name && p.name.ms ? p.name.ms : L(p.name)).replace(/\([^)]*\)/g, '').trim() || shortName(p); // the script is spoken in Malay
       v[f.k] = Object.prototype.hasOwnProperty.call(saved, f.k) ? saved[f.k] : d;
     });
     return v;
@@ -462,14 +483,14 @@
     var txt = '';
     try { txt = s.tpl(fieldVals(key, p), { mode: mode, program: p }); } catch (e) { txt = ''; }
     var asks = p && Array.isArray(p.ask) ? p.ask.filter(Boolean).filter(function (q) {
-      var h = String(q && q.vi ? q.vi : L(q)).split(/\?/)[0].trim();
+      var h = String(q && q.ms ? q.ms : L(q)).split(/\?/)[0].trim();
       return h && txt.indexOf(h) === -1;
     }) : [];
     if (asks.length && key !== 'tamtru') {
       // insert the program's own questions before the closing help phrases
       var parts = txt.split('\n\n');
       var tail = parts.length > 1 && /^\(/.test(parts[parts.length - 1]) ? parts.pop() : null;
-      parts.push(SM.t('sc.asks') + '\n' + asks.map(function (q) { return q && q.vi ? q.vi : L(q); }).join('\n'));
+      parts.push(SM.t('sc.asks') + '\n' + asks.map(function (q) { return q && q.ms ? q.ms : L(q); }).join('\n'));
       if (tail) parts.push(tail);
       txt = parts.join('\n\n');
     }
@@ -537,7 +558,7 @@
     return (s.fields || []).map(function (f) {
       var id = 'scr-f-' + f.k;
       return '<div class="field"><label for="' + id + '">' + esc(L(f.label)) + '</label>' +
-        '<input class="input" type="text" id="' + id + '" data-act="scr-field" data-k="' + esc(f.k) + '" value="' + esc(vals[f.k]) + '" autocomplete="off" enterkeyhint="done" lang="vi">' +
+        '<input class="input" type="text" id="' + id + '" data-act="scr-field" data-k="' + esc(f.k) + '" value="' + esc(vals[f.k]) + '" autocomplete="off" enterkeyhint="done" lang="ms">' +
         (f.hint ? '<p class="help">' + esc(L(f.hint)) + '</p>' : '') + '</div>';
     }).join('');
   }
@@ -579,7 +600,7 @@
       '</section>';
     var right = '<section class="tl-sec scr-out-wrap" aria-labelledby="scr-h3">' + secHead(3, 'scr-h3', t('sc.step3'), { seq: true }) +
         '<div class="tl-sec-body">' + (en() ? '<p class="tl-sub scr-ja-note">' + esc(t('sc.viNote')) + '</p>' : '') +
-        '<div class="scr-paper"><div class="scr-out" id="scr-out" lang="vi">' + scriptHtml(text, fillWords(key, p)) + '</div></div>' +
+        '<div class="scr-paper"><div class="scr-out" id="scr-out" lang="ms">' + scriptHtml(text, fillWords(key, p)) + '</div></div>' +
         '<p class="sr-only" role="status" id="scr-status"></p>' +
         '<div class="scr-actions">' +
           '<button type="button" class="btn btn-ink btn-lg btn-block scr-read-btn" data-act="scr-read" data-press aria-describedby="scr-read-d"><span class="btn-label"><span>' + esc(t('sc.read')) + '</span></span>' + arrow('r') + '</button>' +
@@ -605,7 +626,7 @@
   }
   function peekHtml(text) {
     return '<div class="scr-peek" id="scr-peek"><p class="scr-peek-k">' + esc(t('sc.peekK')) + '</p>' +
-      '<p class="scr-peek-t" id="scr-peek-t" lang="vi">' + esc(firstLine(text)) + '</p>' +
+      '<p class="scr-peek-t" id="scr-peek-t" lang="ms">' + esc(firstLine(text)) + '</p>' +
       '<button type="button" class="scr-peek-go" data-act="tl-scroll" data-target="scr-h3"><span>' + esc(t('sc.peekGo')) + '</span>' + arrow('d') + '</button></div>';
   }
   function currentProgram() { return prog(SCR.pid); }
@@ -824,21 +845,21 @@
           '<button type="button" class="rd-btn rd-close" data-act="rd-close" aria-label="' + esc(t('rd.close')) + '">' + ic('close') + '</button>' +
         '</span>' +
       '</div>' +
-      '<div class="rd-scroll"><ol class="rd-lines" lang="vi"><li class="rd-ind-li" aria-hidden="true"><i class="rd-ind"></i></li>' + lines.map(function (l, i) {
+      '<div class="rd-scroll"><ol class="rd-lines" lang="ms"><li class="rd-ind-li" aria-hidden="true"><i class="rd-ind"></i></li>' + lines.map(function (l, i) {
         var np = l.p !== prevP; prevP = l.p;
         return '<li class="rd-li' + (l.q ? ' is-q' : '') + (np ? ' is-para' : '') + '" data-i="' + i + '">' +
           '<button type="button" class="rd-line" data-act="rd-go" data-i="' + i + '">' +
           (l.q ? '<span class="rd-q" aria-hidden="true">?</span>' : '') + '<span class="rd-t">' + esc(l.s) + '</span></button></li>';
       }).join('') + '</ol>' +
       '<p class="rd-note">' + esc(t('rd.awake')) + '</p></div>' +
-      (RD.helps.length ? '<div class="rd-help"><p class="rd-help-k">' + esc(t('rd.help')) + '</p><div class="rd-help-list" lang="vi">' +
+      (RD.helps.length ? '<div class="rd-help"><p class="rd-help-k">' + esc(t('rd.help')) + '</p><div class="rd-help-list" lang="ms">' +
         RD.helps.map(function (h, i) { return '<button type="button" class="rd-help-b" data-act="rd-flash" data-i="' + i + '">' + esc(h) + '</button>'; }).join('') +
       '</div></div>' : '') +
       '<div class="rd-nav">' +
         '<button type="button" class="rd-prev" data-act="rd-step" data-d="-1" data-press>' + arrow('l') + '<span>' + esc(t('rd.prev')) + '</span></button>' +
         '<button type="button" class="rd-next" data-act="rd-step" data-d="1" data-press><span class="rd-next-t">' + esc(t('rd.next')) + '</span>' + arrow('r') + '</button>' +
       '</div>' +
-      '<div class="rd-flash" id="rd-flash" hidden><p class="rd-flash-t" id="rd-flash-t" lang="vi"></p>' +
+      '<div class="rd-flash" id="rd-flash" hidden><p class="rd-flash-t" id="rd-flash-t" lang="ms"></p>' +
         '<button type="button" class="rd-flash-x" data-act="rd-flash-close">' + arrow('l') + '<span>' + esc(t('rd.flashBack')) + '</span></button></div>';
     document.body.appendChild(el);
     RD.el = el;
@@ -940,10 +961,10 @@
     var crime = ev.crime ? SM.ui.callout(esc(t('ck.crime')), 'danger', { title: t('ck.crime.t') }) : '';
     var jr = junior();
     var rows = [];
-    if (ev.crime) rows.push(helpRow('vn-113', '113', t('ck.110'), true));
-    if ((jr || minor()) && (ev.crime || ev.lvl === 'danger')) rows.push(helpRow('vn-111', '111', sosName('vn-111')));
-    rows.push(helpRow('vn-tgpl-1800', '1800 1233', sosName('vn-tgpl-1800')));
-    if (ev.work) rows.push(helpRow('vn-labour-hotline', null, ''));
+    if (ev.crime) rows.push(helpRow('my-999', '999', t('ck.110'), true));
+    if ((jr || minor()) && (ev.crime || ev.lvl === 'danger')) { var kasih = sosByNum('15999'); rows.push(helpRow(null, '15999', kasih ? L(kasih.name) : 'Talian Kasih')); }
+    idsFor('legal').forEach(function (id) { rows.push(helpRow(id, null, '')); });
+    if (ev.work) idsFor('labour').forEach(function (id) { rows.push(helpRow(id, null, '')); });
     var help = rows.filter(Boolean).join('');
     return '<div class="ck-msgs">' + msg + crime + '</div>' +
       (help ? '<h3 class="ck-where">' + esc(t('ck.where')) + '</h3><ul class="ck-helps" id="ck-helps">' + help + '</ul>' : '');
@@ -1121,13 +1142,23 @@
   }
   function simCfg(mode) { return (mode === 'jr' ? D().simJr : D().sim) || {}; }
   function simKey(mode) { return mode === 'jr' ? 'simJr' : 'sim'; }
-  /* minimum wage by region I–IV (SM.data.sim.minWage, Decree 293/2025); the regions found in the person's province
-     come from SM.data.sim.regionsByPref (the region itself is set by the employer's commune / ward) */
-  var REGIONS = ['I', 'II', 'III', 'IV'];
+  /* minimum wage rates from SM.data.sim.minWage ({ key: { month, hour, from, label? } }; Malaysia has one national
+     rate, so usually one key and no picker). Optional SM.data.sim.regionsByPref (state code → keys) picks the start. */
+  function minWageMap() {
+    var mw = (D().sim && D().sim.minWage) || null;
+    if (mw && (mw.month || mw.hour)) mw = { national: mw };   // a single { month, hour, from } object
+    if (!mw || !Object.keys(mw).length) {
+      var lf = D().learnFacts && D().learnFacts.minWage;
+      if (lf && lf.regions) { mw = {}; Object.keys(lf.regions).forEach(function (k) { mw[k] = { month: lf.regions[k].month, hour: lf.regions[k].hour, from: lf.from }; }); }
+      else if (lf && (lf.month || lf.hour)) mw = { national: { month: lf.month, hour: lf.hour, from: lf.from } };
+    }
+    return mw || {};
+  }
+  function REGIONS_() { return Object.keys(minWageMap()); }
+  var REGIONS = { map: function (fn) { return REGIONS_().map(fn); }, indexOf: function (x) { return REGIONS_().indexOf(x); } };
   function minWageOf(r) {
-    var mw = (D().sim && D().sim.minWage) || {};
-    if (!mw[r]) { var lf = D().learnFacts && D().learnFacts.minWage; if (lf && lf.regions && lf.regions[r]) return { month: lf.regions[r].month, hour: lf.regions[r].hour, from: lf.from }; }
-    return mw[r] || mw.I || null;
+    var mw = minWageMap();
+    return mw[r] || mw[REGIONS_()[0]] || null;
   }
   function myRegions() {
     var pc = myPref(), m = (D().sim && D().sim.regionsByPref) || {};
@@ -1136,7 +1167,7 @@
   function wageCfg(r) {
     var c = simCfg('jr').wage || {};
     var mine = myRegions();
-    r = REGIONS.indexOf(r) >= 0 ? r : (mine && mine[0]) || c.region || 'I';
+    r = REGIONS.indexOf(r) >= 0 ? r : (mine && mine[0]) || (REGIONS.indexOf(c.region) >= 0 ? c.region : REGIONS_()[0] || '');
     var w = minWageOf(r);
     return { pref: r, yen: (w && w.hour) || 0, from: (w && w.from) || '', hours: c.hours || 4, days: c.days || 8 };
   }
@@ -1187,15 +1218,15 @@
       (c.programs || []).forEach(function (id) { add(id, 'mn.t.hocphi'); });
       return tips;
     }
-    // ids from data/programs-vn-*.js (missing ids are skipped)
+    // ids from data/programs-my-*.js (missing ids are skipped)
     if (r.bal < 0) {
-      add('vn-tro-giup-xa-hoi', 'mn.t.trocap');
-      add('vn-tgpl-1800', 'mn.t.phaply');
+      idsFor('welfare').forEach(function (id) { add(id, 'mn.t.trocap'); });
+      idsFor('legal').forEach(function (id) { add(id, 'mn.t.phaply'); });
     }
-    if (answers().path === 'study' || r.bal < 0) add('vn-vbsp-hssv', 'mn.t.vay');
+    if (answers().path === 'study' || r.bal < 0) idsFor('loan').forEach(function (id) { add(id, 'mn.t.vay'); });
     var pr = (c.presets || {})[v.preset] || {};
-    if (pr.income && (+v.income || 0) > 0 && (+v.income || 0) < pr.income) add('vn-labour-hotline', 'mn.t.luong');
-    if (!(+v.ins)) add('vn-bhyt', 'mn.t.bhyt');
+    if (pr.income && (+v.income || 0) > 0 && (+v.income || 0) < pr.income) idsFor('labour').forEach(function (id) { add(id, 'mn.t.luong'); });
+    if (!(+v.ins)) idsFor('health').forEach(function (id) { add(id, 'mn.t.bhyt'); });
     return tips;
   }
   function msgHtml(v, r, mode) {
@@ -1236,11 +1267,11 @@
         '<span class="mn-bd-track"><i class="mn-bar mn-bd-bar" style="transform:scaleX(' + pct(n / top) + ')"></i></span>' +
         '<span class="mn-bd-v">' + esc(fmt(n)) + '</span><span class="mn-bd-p">' + Math.round(share * 100) + '%</span></li>';
     }).join('');
-    var unitB = '<span class="mn-unit-big">' + unit() + '</span>';
+    var unitB = '<span class="mn-unit-big is-pre">' + unit() + '</span>';
     return '<div class="mn-big st-' + st + '" id="mn-big">' +
         '<p class="mn-big-k">' + (st === 'ex' ? '<span class="mn-ex-tag" id="mn-ex-tag">' + esc(t('mn.exTag')) + '</span>' : '') + esc(t(mode === 'jr' ? 'mn.balJr' : 'mn.bal')) + '</p>' +
         '<p class="mn-big-v"><span class="mn-sign' + (r.bal < 0 ? ' is-minus' : '') + '" id="mn-sign">' + signOf(r.bal) + '</span>' +
-          '<b class="mn-n" id="mn-n" data-count="' + Math.abs(r.bal) + '">' + fmt(r.bal) + '</b>' + unitB +
+          unitB + '<b class="mn-n" id="mn-n" data-count="' + Math.abs(r.bal) + '">' + fmt(r.bal) + '</b>' +
           '<span class="mn-mark" id="mn-mark" aria-hidden="true">' + markOf(st) + '</span></p>' +
         (mode === 'jr' ? '<p class="mn-year" id="mn-year" data-neg="' + (r.bal < 0) + '">' + yearHtml(r) + '</p>' : '') +
         '<p class="sr-only" id="mn-sr" aria-live="polite">' + esc(srText(r, mode)) + '</p>' +
@@ -1265,7 +1296,7 @@
     var r = simCalc(v, mode);
     var st = isEx(mode) ? 'ex' : statusOf(r, mode);
     return '<span class="tl-float-dot st-' + st + '" aria-hidden="true"></span><span class="tl-float-main">' + esc(t(mode === 'jr' ? 'mn.balJr' : 'mn.bal')) + '</span>' +
-      '<span class="tl-float-num"><span id="mn-float-s"' + (r.bal < 0 ? ' class="is-minus"' : '') + '>' + signOf(r.bal) + '</span>' + '<b class="tl-float-n" id="mn-float-n">' + fmt(r.bal) + '</b> ' + unit() + '</span>' +
+      '<span class="tl-float-num"><span id="mn-float-s"' + (r.bal < 0 ? ' class="is-minus"' : '') + '>' + signOf(r.bal) + '</span>' + unit() + '<b class="tl-float-n" id="mn-float-n">' + fmt(r.bal) + '</b></span>' +
       '<span class="tl-float-go"><span>' + esc(t('tl.toResult')) + '</span>' + arrow('d') + '</span>';
   }
   function moneyRow(e, v, kind) {
@@ -1276,8 +1307,8 @@
     return '<div class="mn-row is-' + kind + '">' +
       '<div class="mn-row-top"><label class="mn-label" for="' + id + '"><span>' + esc(L(e.label)) + '</span>' + (e.hint ? '<span class="mn-hint">' + esc(L(e.hint)) + '</span>' : '') + '</label>' +
         '<span class="mn-input">' +
-        '<input class="input mn-num" type="text" inputmode="numeric" id="' + id + '" data-act="mn-num" data-k="' + esc(e.k) + '" value="' + fmt(val) + '" autocomplete="off">' +
-        '<span class="mn-unit">' + unit() + '</span></span></div>' +
+        '<span class="mn-unit">' + unit() + '</span>' +
+        '<input class="input mn-num" type="text" inputmode="numeric" id="' + id + '" data-act="mn-num" data-k="' + esc(e.k) + '" value="' + fmt(val) + '" autocomplete="off"></span></div>' +
       '<div class="mn-slider"><span class="mn-track" aria-hidden="true"><i class="mn-fill" id="' + id + '-f" style="transform:scaleX(' + pct(val / max) + ')"></i></span>' +
         '<input class="mn-range" type="range" min="0" max="' + max + '" step="' + (e.step || 1000) + '" value="' + val + '" id="' + id + '-r" data-act="mn-range" data-k="' + esc(e.k) + '" aria-label="' + esc(t('mn.amount', { label: L(e.label) })) + '"></div>' +
       (e.wageCalc || (kind === 'in' && e.k === 'baito') ? wageHtml(v) : '') +
@@ -1287,29 +1318,30 @@
   function wageTotal(v) { return Math.round((+v.wage || 0) * (+v.hours || 0) * (+v.days || 0)); }
   /* the four minimum-wage regions as <option>s */
   function prefOpts(sel) {
-    return REGIONS.map(function (r) { return '<option value="' + r + '"' + (r === sel ? ' selected' : '') + '>' + esc(t('mn.wage.region', { r: r })) + '</option>'; }).join('');
+    return REGIONS.map(function (r) { return '<option value="' + esc(r) + '"' + (r === sel ? ' selected' : '') + '>' + esc(prefLabel(r)) + '</option>'; }).join('');
   }
-  function prefLabel(r) { return r; }
+  function prefLabel(r) { var w = minWageMap()[r]; return w && w.label ? L(w.label) : t('mn.wage.region', { r: r }); }
   function wageNote(w) {
     var mine = myRegions();
-    return t('mn.wage.note', { p: prefLabel(w.pref), n: yen(w.yen), d: w.from ? SM.fmtDate(w.from) : '' }) + ' ' + t('mn.wage.other') +
-      (mine ? ' ' + t('mn.wage.mine', { list: mine.join(', ') }) : '');
+    if (!w.yen) return '';
+    return [t('mn.wage.note', { p: prefLabel(w.pref), n: yen(w.yen), d: w.from ? SM.fmtDate(w.from) : '' }), t('mn.wage.other'),
+      mine && REGIONS_().length > 1 ? t('mn.wage.mine', { list: mine.join(', ') }) : ''].filter(Boolean).join(' ');
   }
   function wageHtml(v) {
     var w = wageCfg(v.wagePref);
     var f = function (k, label, unit, pre) {
       return '<label class="mn-w-f" for="mn-w-' + k + '"><span class="mn-w-l">' + esc(label) + '</span><span class="mn-w-in">' + (pre ? '<span class="mn-unit">' + pre + '</span>' : '') +
-        '<input class="input mn-num" type="text" inputmode="numeric" id="mn-w-' + k + '" data-act="mn-wage" data-k="' + k + '" value="' + fmt(+v[k] || 0) + '" autocomplete="off">' +
+        '<input class="input mn-num" type="text" inputmode="' + (k === 'wage' ? 'decimal' : 'numeric') + '" id="mn-w-' + k + '" data-act="mn-wage" data-k="' + k + '" value="' + (k === 'wage' ? fmtW(+v[k] || 0) : fmt(+v[k] || 0)) + '" autocomplete="off">' +
         (unit ? '<span class="mn-unit">' + esc(unit) + '</span>' : '') + '</span></label>';
     };
     return '<details class="disclose mn-wage"' + (v.preset === 'thpt' ? ' open' : '') + '><summary><span>' + esc(t('mn.wage')) + '</span></summary>' +
-      '<label class="mn-w-pref" for="mn-w-pref"><span class="mn-w-l">' + esc(t('mn.wage.pref')) + '</span><select class="select" id="mn-w-pref" data-act="mn-wage-pref">' + prefOpts(w.pref) + '</select></label>' +
+      (REGIONS_().length > 1 ? '<label class="mn-w-pref" for="mn-w-pref"><span class="mn-w-l">' + esc(t('mn.wage.pref')) + '</span><select class="select" id="mn-w-pref" data-act="mn-wage-pref">' + prefOpts(w.pref) + '</select></label>' : '') +
       '<div class="mn-w-grid">' +
-        f('wage', t('mn.wage.yen'), unit(), '') + '<span class="mn-w-x" aria-hidden="true">×</span>' +
+        f('wage', t('mn.wage.yen'), '', unit()) + '<span class="mn-w-x" aria-hidden="true">×</span>' +
         f('hours', t('mn.wage.hours'), t('mn.wage.unitH')) + '<span class="mn-w-x" aria-hidden="true">×</span>' +
         f('days', t('mn.wage.days'), t('mn.wage.unitD')) +
       '</div>' +
-      '<div class="mn-w-out"><p class="mn-w-sum"><span aria-hidden="true">=</span>' + '<b class="mn-w-total" id="mn-w-total">' + fmt(wageTotal(v)) + '</b>' + '<span class="mn-unit">' + unit() + '</span></p>' +
+      '<div class="mn-w-out"><p class="mn-w-sum"><span aria-hidden="true">=</span>' + '<span class="mn-unit">' + unit() + '</span>' + '<b class="mn-w-total" id="mn-w-total">' + fmt(wageTotal(v)) + '</b></p>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-act="mn-wage-apply" data-press>' + esc(t('mn.wage.apply')) + '</button></div>' +
       '<p class="help" id="mn-w-note">' + esc(wageNote(w)) + '</p>' +
     '</details>';
@@ -1317,7 +1349,9 @@
   /* up to 4 presets = joined segments; more = a native select, which fits a phone and reads as one word */
   function presetCtl(mode, v) {
     var presets = simCfg(mode).presets || {}, keys = Object.keys(presets);
-    if (keys.length > 4) {
+    // long Malay labels ("Sepenuh masa, gaji minimum") do not fit as joined segments on a phone: a select instead
+    var chars = keys.reduce(function (n, k) { return n + String(L(presets[k].label) || '').length; }, 0);
+    if (keys.length > 4 || chars > 30) {
       return '<select class="select mn-preset-sel" id="mn-preset-sel" data-act="mn-preset">' + keys.map(function (k) {
         return '<option value="' + esc(k) + '"' + (v.preset === k ? ' selected' : '') + '>' + esc(L(presets[k].label)) + '</option>';
       }).join('') + '</select>';
@@ -1330,7 +1364,7 @@
     var c = simCfg(mode), pr = (c.presets || {})[v.preset] || {};
     if (!pr.stat || !pr.stat.minWage) return '';
     var w = minWageOf(pr.region) || {};
-    return t('mn.preset.stat', { r: pr.region, n: yen(pr.stat.minWage), d: w.from ? SM.fmtDate(w.from) : '' });
+    return t('mn.preset.stat', { r: pr.region ? prefLabel(pr.region) : '', n: yen(pr.stat.minWage), d: w.from ? SM.fmtDate(w.from) : '' });
   }
   // sources under the calculator: the statistic behind each line (data/tools.js sim.sources), then the data's own note
   function srcHtml(mode) {
@@ -1367,7 +1401,7 @@
     var rest = learnBlock(c.lessons || [], t('mn.learnH')) +
       '<div class="mn-foot">' + '<button type="button" class="tl-reset" data-act="mn-reset">' + esc(t('mn.reset')) + '</button>' + '</div>' +
       srcHtml(mode);
-    var manyPresets = Object.keys(c.presets || {}).length > 4;
+    var manyPresets = Object.keys(c.presets || {}).length > 4 || Object.keys(c.presets || {}).reduce(function (n, k) { return n + String(L(c.presets[k].label) || '').length; }, 0) > 30;
     var presetLabel = manyPresets ? '<label class="tl-label" for="mn-preset-sel">' + esc(t('mn.preset')) + '</label>' : '<p class="tl-label">' + esc(t(mode === 'jr' ? 'mn.presetJr' : 'mn.preset')) + '</p>';
     return '<div class="mn-preset">' + presetLabel + '<div id="mn-preset-seg">' + presetCtl(mode, v) + '</div>' +
       (mode !== 'jr' ? '<p class="help mn-preset-note" id="mn-preset-stat">' + esc(presetStat(mode, v)) + '</p>' : '') + '</div>' +
@@ -1491,7 +1525,8 @@
     if (f) f.style.transform = 'scaleX(' + pct(val / max) + ')';
   }
   function toInt(s) {
-    var raw = String(s || '').replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); }).replace(/[^\d]/g, '');
+    // RM: commas group, a dot starts the sen (dropped: whole ringgit here)
+    var raw = String(s || '').replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); }).replace(/,/g, '').replace(/\..*$/, '').replace(/[^\d]/g, '');
     return Math.min(raw ? parseInt(raw, 10) : 0, 999999999);
   }
   function curMode() { var el = document.querySelector('#view .tl-moneypage[data-mode]'); return el ? el.getAttribute('data-mode') : simMode(); }
@@ -1528,7 +1563,7 @@
   window.addEventListener('pointerup', endDrag, true);
   window.addEventListener('pointercancel', endDrag, true);
   SM.on('mn-wage', function (el) {
-    var mode = 'jr', k = el.getAttribute('data-k'), n = toInt(el.value);
+    var mode = 'jr', k = el.getAttribute('data-k'), n = k === 'wage' ? (Math.round(parseFloat(String(el.value || '').replace(/[^\d.]/g, '')) * 100) / 100 || 0) : toInt(el.value);
     var v = simVals(mode);
     v[k] = n;
     saveVals(mode, v);
@@ -1542,7 +1577,7 @@
     v.wage = w.yen;
     saveVals(mode, v);
     var inp = document.getElementById('mn-w-wage');
-    if (inp) { inp.value = fmt(w.yen); stamp(inp.parentNode, { ring: false }); }
+    if (inp) { inp.value = fmtW(w.yen); stamp(inp.parentNode, { ring: false }); }
     var note = document.getElementById('mn-w-note');
     if (note) { note.textContent = wageNote(w); ruby(note); }
     roll(document.getElementById('mn-w-total'), wageTotal(v));
@@ -1563,7 +1598,8 @@
   document.addEventListener('focusout', function (ev) {
     var el = ev.target;
     var a = el && el.getAttribute ? el.getAttribute('data-act') : null;
-    if (a === 'mn-num' || a === 'mn-wage') el.value = fmt(toInt(el.value));
+    if (a === 'mn-wage' && el.getAttribute('data-k') === 'wage') el.value = fmtW(parseFloat(String(el.value || '').replace(/[^\d.]/g, '')) || 0);
+    else if (a === 'mn-num' || a === 'mn-wage') el.value = fmt(toInt(el.value));
   });
   SM.on('mn-toggle', function (el) {
     var mode = curMode();
@@ -1643,7 +1679,7 @@
     if (mode === 'jr') {
       var wp = document.getElementById('mn-w-pref'), w = wageCfg(d.wagePref);
       if (wp) wp.value = w.pref;
-      var wi = document.getElementById('mn-w-wage'); if (wi) wi.value = fmt(d.wage);
+      var wi = document.getElementById('mn-w-wage'); if (wi) wi.value = fmtW(d.wage);
       ['hours', 'days'].forEach(function (k) { var i = document.getElementById('mn-w-' + k); if (i) i.value = fmt(d[k]); });
       var note = document.getElementById('mn-w-note'); if (note) { note.textContent = wageNote(w); ruby(note); }
       roll(document.getElementById('mn-w-total'), wageTotal(d));
@@ -1657,10 +1693,10 @@
     tab: 'home',
     title: function (args) {
       var s = args && args[0];
-      if (s === 'script') return { vi: 'Mẫu câu khi gọi điện, đi hỏi', en: 'Phone & visit script' };
-      if (s === 'check') return { vi: 'Kiểm tra trước khi ký', en: 'Contract check' };
-      if (s === 'money') return { vi: 'Tính tiền hằng tháng', en: 'Money calculator' };
-      return { vi: 'Công cụ', en: 'Tools' };
+      if (s === 'script') return { ms: 'Ayat untuk telefon & pergi pejabat', en: 'Phone & visit script' };
+      if (s === 'check') return { ms: 'Semak sebelum tandatangan', en: 'Check before you sign' };
+      if (s === 'money') return { ms: 'Kalkulator duit', en: 'Money calculator' };
+      return { ms: 'Alat', en: 'Tools' };
     },
     back: function (args) {
       var s = args && args[0];

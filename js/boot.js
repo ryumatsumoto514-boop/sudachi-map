@@ -15,7 +15,7 @@
     if (!Array.isArray(ps)) return;
     var seen = {}, out = [], bad = [];
     ps.forEach(function (p) {
-      var ok = p && typeof p.id === 'string' && p.id && !seen[p.id] && p.name && (typeof p.name === 'string' || p.name.vi || p.name.en);
+      var ok = p && typeof p.id === 'string' && p.id && !seen[p.id] && p.name && (typeof p.name === 'string' || p.name.ms || p.name.en);
       if (!ok) { bad.push(p && p.id); return; }
       seen[p.id] = 1;
       if (!p.for || typeof p.for !== 'object') p.for = {};
@@ -31,76 +31,75 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'shell.brand': { en: 'Leaving the Nest Map', vi: 'Bản đồ Rời Tổ' },
-    'shell.short': { en: 'Leaving the Nest', vi: 'Rời Tổ' },
-    'shell.docTitle': { en: 'Leaving the Nest Map | Support for young people leaving care in Vietnam', vi: 'Bản đồ Rời Tổ | Hỗ trợ cho bạn trẻ rời trung tâm, mái ấm, gia đình nhận nuôi' },
-    'shell.skip': { en: 'Skip to content', vi: 'Đến nội dung chính' },
-    'shell.exit': { en: 'Quick exit', vi: 'Thoát nhanh' },
-    'shell.exitHint': { en: 'Switch to a weather search at once (or press Esc twice)', vi: 'Chuyển ngay sang trang tìm thời tiết (hoặc nhấn Esc hai lần)' },
-    'shell.sos': { en: 'SOS', vi: 'Khẩn cấp' },
-    'shell.sosLabel': { en: 'SOS — emergency numbers', vi: 'Khẩn cấp — số điện thoại cần gọi ngay' },
-    'shell.settings': { en: 'Settings', vi: 'Cài đặt' },
-    'shell.lang': { en: 'Language', vi: 'Ngôn ngữ' },
-    'shell.nav': { en: 'Main', vi: 'Điều hướng chính' },
-    'tab.home': { en: 'Home', vi: 'Trang chủ' },
-    'tab.find': { en: 'Find', vi: 'Tìm' },
-    'tab.ask': { en: 'Ask', vi: 'Hỏi' },
-    'tab.map': { en: 'Map', vi: 'Bản đồ' },
-    'tab.plan': { en: 'To-do', vi: 'Việc cần làm' },
-    'tab.planCount': { en: 'To-do ({n} saved)', vi: 'Việc cần làm (đã lưu {n})' },
-    'tab.learn': { en: 'Learn', vi: 'Học' },
-    'tab.learnSub': { en: 'Money basics', vi: 'Tiền bạc cơ bản' },
+    'shell.brand': { en: 'Leaving the Nest Map', ms: 'Peta Keluar Sarang' },
+    'shell.short': { en: 'Leaving the Nest', ms: 'Keluar Sarang' },
+    'shell.docTitle': { en: 'Leaving the Nest Map | Support for young people leaving care in Malaysia', ms: 'Peta Keluar Sarang | Bantuan untuk orang muda dari rumah kanak-kanak, pusat jagaan dan keluarga angkat' },
+    'shell.skip': { en: 'Skip to content', ms: 'Terus ke kandungan' },
+    'shell.exit': { en: 'Quick exit', ms: 'Keluar cepat' },
+    'shell.exitHint': { en: 'Switch to a weather search at once (or press Esc twice)', ms: 'Tukar terus ke carian cuaca (atau tekan Esc dua kali)' },
+    'shell.sos': { en: 'SOS', ms: 'Kecemasan' },
+    'shell.sosLabel': { en: 'SOS — emergency numbers', ms: 'Kecemasan — nombor untuk dihubungi segera' },
+    'shell.settings': { en: 'Settings', ms: 'Tetapan' },
+    'shell.lang': { en: 'Language', ms: 'Bahasa' },
+    'shell.nav': { en: 'Main', ms: 'Navigasi utama' },
+    'tab.home': { en: 'Home', ms: 'Utama' },
+    'tab.find': { en: 'Find', ms: 'Cari' },
+    'tab.ask': { en: 'Ask', ms: 'Tanya' },
+    'tab.map': { en: 'Map', ms: 'Peta' },
+    'tab.plan': { en: 'To-do', ms: 'Tugasan' },
+    'tab.planCount': { en: 'To-do ({n} saved)', ms: 'Tugasan ({n} disimpan)' },
+    'tab.learn': { en: 'Learn', ms: 'Belajar' },
+    'tab.learnSub': { en: 'Money basics', ms: 'Asas wang' },
 
-    'sos.title': { en: 'Someone to talk to, now', vi: 'Cần người giúp ngay' },
-    'sos.lead': { en: 'Tap a number to call. You don’t have to give your name.', vi: 'Chạm vào số để gọi. Bạn không cần nói tên.' },
-    'sos.free': { en: 'Free', vi: 'Miễn phí' },
-    'sos.paid': { en: 'Normal call charge', vi: 'Có tính cước' },
-    'sos.copy': { en: 'Copy number for {name}', vi: 'Sao chép số của {name}' },
-    'sos.copied': { en: 'Number copied', vi: 'Đã sao chép số' },
-    'sos.zalo': { en: 'Zalo', vi: 'Zalo' },
-    'sos.web': { en: 'Website', vi: 'Trang web' },
-    'sos.chat': { en: 'Chat', vi: 'Nhắn tin' },
-    'sos.chatTitle': { en: 'If calling feels too hard', vi: 'Nếu gọi điện khó quá' },
-    'sos.chatBody': { en: 'Some places let you write instead — by Zalo, Facebook or chat.', vi: 'Một số nơi cho bạn nhắn tin thay vì gọi — qua Zalo, Facebook hoặc chat.' },
-    'sos.chatBtn': { en: 'Places you can message', vi: 'Những nơi bạn có thể nhắn tin' },
-    'sos.homeBtn': { en: 'Nowhere to stay tonight? Housing help', vi: 'Tối nay không có chỗ ở? Xem hỗ trợ nhà ở' },
-    'sos.checked': { en: 'Numbers checked on official pages, {date}', vi: 'Các số được kiểm tra trên trang chính thức ngày {date}' },
-    'sos.none': { en: 'The list of numbers could not be loaded. In danger, call 113 (police) or 115 (ambulance). For children: 111.', vi: 'Không tải được danh sách số. Khi gặp nguy hiểm, gọi 113 (công an) hoặc 115 (cấp cứu). Trẻ em cần giúp đỡ: gọi 111.' },
+    'sos.title': { en: 'Someone to talk to, now', ms: 'Perlukan seseorang sekarang' },
+    'sos.lead': { en: 'Tap a number to call. You don’t have to give your name.', ms: 'Tekan nombor untuk menelefon. Kamu tidak perlu beri nama.' },
+    'sos.free': { en: 'Free', ms: 'Percuma' },
+    'sos.paid': { en: 'Normal call charge', ms: 'Caj panggilan biasa' },
+    'sos.copy': { en: 'Copy number for {name}', ms: 'Salin nombor {name}' },
+    'sos.copied': { en: 'Number copied', ms: 'Nombor disalin' },
+    'sos.whatsapp': { en: 'WhatsApp', ms: 'WhatsApp' },
+    'sos.web': { en: 'Website', ms: 'Laman web' },
+    'sos.chat': { en: 'Chat', ms: 'Sembang' },
+    'sos.chatTitle': { en: 'If calling feels too hard', ms: 'Kalau rasa susah nak telefon' },
+    'sos.chatBody': { en: 'Some places let you write instead — by WhatsApp, Facebook or online chat.', ms: 'Ada tempat yang membenarkan kamu menulis mesej — melalui WhatsApp, Facebook atau sembang dalam talian.' },
+    'sos.chatBtn': { en: 'Places you can message', ms: 'Tempat yang boleh kamu hantar mesej' },
+    'sos.homeBtn': { en: 'Nowhere to stay tonight? Housing help', ms: 'Tiada tempat tidur malam ini? Bantuan tempat tinggal' },
+    'sos.checked': { en: 'Numbers checked on official pages, {date}', ms: 'Nombor disemak di laman rasmi, {date}' },
+    'sos.none': { en: 'The list of numbers could not be loaded. In danger, call 999 (from a mobile, 112 works too). Children and families: Talian Kasih 15999.', ms: 'Senarai nombor tidak dapat dimuatkan. Jika dalam bahaya, telefon 999 (dari telefon bimbit juga boleh 112). Kanak-kanak dan keluarga: Talian Kasih 15999.' },
     // short names of the universal numbers (other views may use them; the full list is SM.data.sos)
-    'sos.111': { en: 'Child protection hotline', vi: 'Tổng đài bảo vệ trẻ em' },
-    'sos.113': { en: 'Police', vi: 'Công an' },
-    'sos.114': { en: 'Fire and rescue', vi: 'Cứu hỏa, cứu nạn' },
-    'sos.115': { en: 'Ambulance', vi: 'Cấp cứu' },
+    'sos.999': { en: 'Emergency: police, ambulance, fire', ms: 'Kecemasan: polis, ambulans, bomba' },
+    'sos.112': { en: 'Emergency from a mobile phone', ms: 'Kecemasan dari telefon bimbit' },
+    'sos.15999': { en: 'Talian Kasih (help for children and families)', ms: 'Talian Kasih (bantuan untuk kanak-kanak dan keluarga)' },
 
-    'set.title': { en: 'Settings', vi: 'Cài đặt' },
-    'set.gView': { en: 'Display', vi: 'Hiển thị' },
-    'set.lang': { en: 'Language', vi: 'Ngôn ngữ' },
-    'set.langd': { en: 'Tiếng Việt or English', vi: 'Tiếng Việt hoặc tiếng Anh' },
-    'set.big': { en: 'Larger text', vi: 'Chữ to hơn' },
-    'set.bigd': { en: 'Bigger text everywhere', vi: 'Phóng to chữ trên mọi trang' },
-    'set.dark': { en: 'Dark screen', vi: 'Màn hình tối' },
-    'set.darkd': { en: 'Dark background (light by default)', vi: 'Nền tối (bình thường là nền sáng)' },
-    'set.motion': { en: 'Reduce motion', vi: 'Giảm chuyển động' },
-    'set.motiond': { en: 'No movement; screens simply fade', vi: 'Không có hiệu ứng chuyển động, chỉ mờ dần' },
-    'set.gSup': { en: 'For supporters', vi: 'Dành cho người hỗ trợ' },
-    'set.sup': { en: 'Show supporter notes', vi: 'Hiện ghi chú cho người hỗ trợ' },
-    'set.supd': { en: 'Legal details for staff, carers, teachers and social workers', vi: 'Chi tiết pháp lý cho cô chú ở trung tâm, người chăm sóc, thầy cô, cán bộ xã hội' },
-    'set.gPriv': { en: 'Data on this device', vi: 'Dữ liệu trên máy này' },
-    'set.priv': { en: 'No name, no login. Your answers and saved items stay on this device only. Nothing you type is sent anywhere.', vi: 'Không cần tên, không cần đăng nhập. Câu trả lời và mục đã lưu chỉ nằm trên máy này. Những gì bạn nhập không được gửi đi đâu cả.' },
-    'set.noStore': { en: 'This browser can’t keep data. It’s gone when you close the page.', vi: 'Trình duyệt này không giữ được dữ liệu. Đóng trang là mất.' },
-    'set.erase': { en: 'Erase everything on this device', vi: 'Xóa hết dữ liệu trên máy này' },
-    'set.eraseNote': { en: 'On a shared phone or computer, erase when you’re done.', vi: 'Nếu dùng chung điện thoại hay máy tính, hãy xóa khi dùng xong.' },
-    'set.about': { en: 'About, sources & privacy', vi: 'Giới thiệu, nguồn thông tin và quyền riêng tư' },
-    'set.learn': { en: 'Learn — money basics', vi: 'Học — tiền bạc cơ bản' },
-    'set.gMore': { en: 'More', vi: 'Thêm' },
-    'set.version': { en: 'Version {v} · Info checked {d}', vi: 'Phiên bản {v} · Thông tin kiểm tra ngày {d}' },
-    'set.confirmTitle': { en: 'Erase everything?', vi: 'Xóa hết thật không?' },
-    'set.confirmBody': { en: 'Your answers, saved items, checks, dates and lesson progress will be removed. This can’t be undone.', vi: 'Câu trả lời, mục đã lưu, dấu đã làm, ngày tháng và bài học đã xong sẽ bị xóa. Không thể khôi phục.' },
-    'set.confirmYes': { en: 'Erase all', vi: 'Xóa hết' },
-    'set.confirmNo': { en: 'Cancel', vi: 'Thôi' },
-    'set.erased': { en: 'Everything was erased', vi: 'Đã xóa hết dữ liệu' },
-    'set.on': { en: 'On', vi: 'Bật' },
-    'set.off': { en: 'Off', vi: 'Tắt' }
+    'set.title': { en: 'Settings', ms: 'Tetapan' },
+    'set.gView': { en: 'Display', ms: 'Paparan' },
+    'set.lang': { en: 'Language', ms: 'Bahasa' },
+    'set.langd': { en: 'Bahasa Melayu or English', ms: 'Bahasa Melayu atau bahasa Inggeris' },
+    'set.big': { en: 'Larger text', ms: 'Tulisan lebih besar' },
+    'set.bigd': { en: 'Bigger text everywhere', ms: 'Besarkan tulisan di semua halaman' },
+    'set.dark': { en: 'Dark screen', ms: 'Skrin gelap' },
+    'set.darkd': { en: 'Dark background (light by default)', ms: 'Latar gelap (asalnya cerah)' },
+    'set.motion': { en: 'Reduce motion', ms: 'Kurangkan pergerakan' },
+    'set.motiond': { en: 'No movement; screens simply fade', ms: 'Tiada animasi; skrin hanya pudar' },
+    'set.gSup': { en: 'For supporters', ms: 'Untuk pembantu' },
+    'set.sup': { en: 'Show supporter notes', ms: 'Tunjuk nota untuk pembantu' },
+    'set.supd': { en: 'Legal details for staff, carers, teachers and social workers', ms: 'Butiran undang-undang untuk penjaga, kakitangan, guru dan pegawai kebajikan' },
+    'set.gPriv': { en: 'Data on this device', ms: 'Data dalam peranti ini' },
+    'set.priv': { en: 'No name, no login. Your answers and saved items stay on this device only. Nothing you type is sent anywhere.', ms: 'Tiada nama, tiada log masuk. Jawapan dan simpanan kamu hanya ada dalam peranti ini. Apa yang kamu taip tidak dihantar ke mana-mana.' },
+    'set.noStore': { en: 'This browser can’t keep data. It’s gone when you close the page.', ms: 'Pelayar ini tidak dapat menyimpan data. Semuanya hilang bila halaman ditutup.' },
+    'set.erase': { en: 'Erase everything on this device', ms: 'Padam semua dalam peranti ini' },
+    'set.eraseNote': { en: 'On a shared phone or computer, erase when you’re done.', ms: 'Kalau guna telefon atau komputer bersama, padam selepas selesai.' },
+    'set.about': { en: 'About, sources & privacy', ms: 'Tentang, sumber & privasi' },
+    'set.learn': { en: 'Learn — money basics', ms: 'Belajar — asas wang' },
+    'set.gMore': { en: 'More', ms: 'Lagi' },
+    'set.version': { en: 'Version {v} · Info checked {d}', ms: 'Versi {v} · Maklumat disemak {d}' },
+    'set.confirmTitle': { en: 'Erase everything?', ms: 'Padam semua?' },
+    'set.confirmBody': { en: 'Your answers, saved items, checks, dates and lesson progress will be removed. This can’t be undone.', ms: 'Jawapan, simpanan, tanda selesai, tarikh dan kemajuan pelajaran kamu akan dibuang. Tindakan ini tidak boleh dibuat asal.' },
+    'set.confirmYes': { en: 'Erase all', ms: 'Padam semua' },
+    'set.confirmNo': { en: 'Cancel', ms: 'Batal' },
+    'set.erased': { en: 'Everything was erased', ms: 'Semua sudah dipadam' },
+    'set.on': { en: 'On', ms: 'Hidup' },
+    'set.off': { en: 'Off', ms: 'Mati' }
   });
 
   /* ------------------------------------------------------------------ shell */
@@ -132,12 +131,12 @@
       (hasLearn() ? '<a class="tab tab-extra tab-learn" href="#/learn" data-tab="learn" style="--i:' + TABS.length + '">' + ic('book') +
         '<span class="tab-label">' + esc(t('tab.learn')) + '<small class="tab-sub">' + esc(t('tab.learnSub')) + '</small></span></a>' : '');
   }
-  /* VI | EN: always in the header. Each button names its language in that language (lang attribute), so a
+  /* BM | EN: always in the header. Each button names its language in that language (lang attribute), so a
      screen reader reads it right; aria-pressed marks the current one. */
   function langToggleHtml(cls) {
     var cur = SM.lang();
     return '<div class="lang-toggle' + (cls ? ' ' + cls : '') + '" role="group" aria-label="' + esc(t('shell.lang')) + ' / Language">' +
-      '<button type="button" data-act="lang" data-lang="vi" lang="vi" aria-pressed="' + (cur === 'vi') + '" aria-label="Tiếng Việt">VI</button>' +
+      '<button type="button" data-act="lang" data-lang="ms" lang="ms" aria-pressed="' + (cur === 'ms') + '" aria-label="Bahasa Melayu">BM</button>' +
       '<button type="button" data-act="lang" data-lang="en" lang="en" aria-pressed="' + (cur === 'en') + '" aria-label="English">EN</button>' +
       '</div>';
   }
@@ -195,7 +194,7 @@
     if (SM.paintJrBanner) SM.paintJrBanner();
   };
 
-  /* The Vietnam edition has no furigana: the one-time 中学生 offer is gone (kept as no-ops for older callers). */
+  /* No furigana in this edition: the one-time 中学生 offer is gone (kept as no-ops for older callers). */
   SM.paintJrBanner = function (main) {
     var old = (main || document.getElementById('view') || document).querySelector('.jr-banner');
     if (old && old.parentNode) old.parentNode.removeChild(old);
@@ -324,15 +323,15 @@
     // back off it first, so the weather page replaces the app's own entry: Back can't bring any screen back
     var L = window.__lx;
     if (L && typeof L.leave === 'function') L.leave();
-    else location.replace('https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt');
+    else location.replace('https://www.google.com/search?q=cuaca');
   }
   var exited = false;
   SM.quickExit = quickExit;
 
   /* ------------------------------------------------------------------ SOS sheet
-     Rendered from SM.data.sos (data/sos.js, SPEC-vn §8): groups in their order, lines in their order inside each group.
+     Rendered from SM.data.sos (data/sos.js, SPEC-vn §8 / SPEC-my §7): groups in their order, lines in their order inside each group.
      The 'danger' group is the urgent pair (big coral numbers). Every line carries its source; the footer shows the
-     latest check date. If the data file failed to load, the sheet still shows the four universal numbers in words. */
+     latest check date. If the data file failed to load (or is empty), the sheet still names 999, 112 and Talian Kasih 15999. */
   var URGENT = { danger: 1 };
   function sosData() {
     var d = SM.data && SM.data.sos;
@@ -355,7 +354,7 @@
   function safeUrl(u) { return /^https:\/\//i.test(String(u || '')) ? String(u) : ''; }
   function sosAlso(l) {
     var a = l.also || {}, out = [];
-    [['zalo', 'sos.zalo'], ['chat', 'sos.chat'], ['web', 'sos.web']].forEach(function (k) {
+    [['whatsapp', 'sos.whatsapp'], ['chat', 'sos.chat'], ['web', 'sos.web']].forEach(function (k) {
       var u = safeUrl(a[k[0]]);
       if (u) out.push('<a class="sos-also-link" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t(k[1])) +
         '<span class="sr-only"> ' + esc(t('core.newtab')) + '</span>' + ic('external') + '</a>');
@@ -462,7 +461,7 @@
     return '<div class="set-row set-lang" role="group" aria-labelledby="set-lang-t" aria-describedby="set-lang-d">' +
       '<span class="switch-text"><b id="set-lang-t">' + esc(t('set.lang')) + '</b><small id="set-lang-d">' + esc(t('set.langd')) + '</small></span>' +
       '<div class="seg set-lang-seg">' +
-        '<button type="button" id="set-lang" data-act="lang" data-lang="vi" lang="vi" aria-pressed="' + (cur === 'vi') + '">Tiếng Việt</button>' +
+        '<button type="button" id="set-lang" data-act="lang" data-lang="ms" lang="ms" aria-pressed="' + (cur === 'ms') + '">Bahasa Melayu</button>' +
         '<button type="button" data-act="lang" data-lang="en" lang="en" aria-pressed="' + (cur === 'en') + '">English</button>' +
       '</div></div>';
   }
@@ -532,10 +531,10 @@
     apply();
   });
 
-  /* VI | EN (header toggle and the settings row). The whole page cross-fades into the other language; focus stays
+  /* BM | EN (header toggle and the settings row). The whole page cross-fades into the other language; focus stays
      on the button for the language now chosen (header or sheet, wherever the press came from). */
   SM.on('lang', function (el) {
-    var want = el.getAttribute('data-lang') === 'en' ? 'en' : 'vi';
+    var want = el.getAttribute('data-lang') === 'en' ? 'en' : 'ms';
     var s = SM.state.settings;
     var inSheet = !!(el.closest && el.closest('.sheet'));
     if (s.lang === want) return;
@@ -679,7 +678,7 @@
       if (!e.persisted) return;
       if (exited) {
         // restored from the back/forward cache after a quick exit: never show the app again, leave at once
-        try { location.replace('https://www.google.com/search?q=th%E1%BB%9Di+ti%E1%BA%BFt'); } catch (x) { }
+        try { location.replace('https://www.google.com/search?q=cuaca'); } catch (x) { }
         return;
       }
       document.body.style.visibility = '';

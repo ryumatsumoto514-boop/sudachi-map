@@ -554,7 +554,7 @@ body.lang-en .v-home .h-lr-k { text-transform: uppercase; }
 .v-home .h-colo-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--s-3) var(--s-6); margin-bottom: var(--s-5); }
 .v-home .h-colo-mark { display: block; color: var(--ink); line-height: 0; }
 .v-home .h-colo-logo { display: block; width: auto; height: 44px; max-width: 100%; overflow: visible; }
-.v-home .h-colo-logo.is-en { height: 28px; }
+.v-home .h-colo-logo.is-en, .v-home .h-colo-logo.is-ms { height: 28px; }
 .v-home .h-colo-logo .lg-line { transform-box: view-box; }
 .v-home .h-colo-ed { font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink-3); }
 .v-home .h-colo-ed .num { color: var(--ink-2); }
@@ -866,7 +866,7 @@ html.m-reduce .v-about .ab-more-go { transition: none; }
 .v-about .ab-foot { margin-top: var(--sec-gap) !important; padding-top: var(--s-6); border-top: 2px solid var(--ink); display: grid; gap: var(--s-4); }
 .v-about .ab-foot-mark { color: var(--ink); line-height: 0; }
 .v-about .ab-logo { display: block; width: auto; height: 44px; max-width: 100%; overflow: visible; }
-.v-about .ab-logo.is-en { height: 28px; }
+.v-about .ab-logo.is-en, .v-about .ab-logo.is-ms { height: 28px; }
 .v-about .ab-logo .lg-line { transform-box: view-box; }
 .v-about .ab-foot p { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); letter-spacing: var(--ls-label); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 

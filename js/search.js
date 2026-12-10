@@ -1,27 +1,27 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — js/search.js (owner: FIND) — SM.search, the engine behind "Hỏi / Ask" (#/ask)
-   A LOCAL search engine for everyday Vietnamese and English. No LLM, no network: everything runs on this phone, over
-   the data files already loaded (programs, lessons, tools, timeline tasks, the 34 provinces) and data/lexicon.js
+/* Peta Keluar Sarang (Malaysia edition) — js/search.js (owner: UI-B) — SM.search, the engine behind "Tanya / Ask" (#/ask)
+   A LOCAL search engine for everyday Malay (incl. short forms: tak, nak, takde, duit) and English. No LLM, no network:
+   everything runs on this phone, over the data files already loaded (programs, lessons, tools, timeline tasks, the 16
+   states / federal territories) and data/lexicon.js
    (everyday words → topics, categories and record ids). Nothing is stored: no search history, no logs.
 
    How a query is read
-     1. normalise: NFKC, lower case, diacritics folded (đ → d, "tiền nhà" = "tien nha"), punctuation → space.
-        Vietnamese is written in syllables separated by spaces, so words keep their edges: ' tien nha '.
-     2. lexicon: multi-word phrases found in the query («không có chỗ ở», «hết tiền», «can't pay rent») switch on
+     1. normalise: NFKC, lower case, diacritics folded, punctuation → space. Words keep their edges: ' sewa rumah '.
+     2. lexicon: multi-word phrases found in the query («takde rumah», «tak cukup duit», «can't pay rent») switch on
         topics; a topic boosts its records (ids, in the curated order), its categories (every record of that
         category) and its lessons / tools / tasks. Crisis words switch on crisis kinds (the view shows the SOS lines
-        first, always). Crisis words written WITH diacritics are matched with them ("từ từ" is not "tự tử").
-     3. text: syllable / word tokens against each document's fields, weights name > tags > category words > summary
+        first, always). Crisis phrases may carry `not` exceptions (an everyday "nak mati dah penat" is not a crisis).
+     3. text: word tokens against each document's fields, weights name > tags > category words > summary
         > body, IDF-weighted; neighbouring query words found together (a phrase) count extra; English words are
         lightly stemmed; one typo is forgiven in longer words.
-     4. context: the person's province (records of another province go down, unless the query names that province —
-        also by its pre-2025 name, SM.data.prefs[].merged), junior / adult (records not for them go down).
+     4. context: the person's state (records of another state go down, unless the query names that state —
+        also by another everyday name, SM.data.prefs[].merged: Penang, KL, Malacca …), junior / adult (records not for them go down).
 
    API (SM.search) — the same as v6, so views/ask.js did not change shape
      build() -> ms · warm(done?) · ready() · full()
      query(q, ctx?) -> { q, n, empty, crisis: null|{kinds}, best, hits, groups{support,learn,tools,tasks,places},
                          topics[{id,label}], fuzzy, suggest[{label,q}], terms[] }
        hit = { key, type: 'program'|'lesson'|'tool'|'task'|'area', id, href, title, cat, score, rec }
-     route(ids, crisis) · starters(junior) -> [{en,vi}] · norm(s) · fold(s) (keeps the length: highlighting)
+     route(ids, crisis) · starters(junior) -> [{en,ms}] · norm(s) · fold(s) (keeps the length: highlighting)
      highlight(text, terms) -> [[start,end]…] · doc(key) · stats() · _reset()
    ===================================================================== */
 (function () {
@@ -30,23 +30,22 @@
   SM.data = SM.data || {};
 
   var now = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
-  function lang() { return SM.lang ? SM.lang() : 'vi'; }
+  function lang() { return SM.lang ? SM.lang() : 'ms'; }
   function L(o) {
     if (o == null) return '';
     if (typeof o === 'string') return o;
     if (SM.L) { try { return SM.L(o); } catch (e) { } }
-    return o[lang()] || o.vi || o.en || '';
+    return o[lang()] || o.ms || o.en || '';
   }
   function lex() { return SM.data.lexicon || { concepts: [], crisis: [], starters: {} }; }
 
   /* ------------------------------------------------------------------ normalisation */
-  // one char in, one char out: lower case, diacritics off, đ → d (highlight ranges stay valid on the original text)
+  // one char in, one char out: lower case, diacritics off (highlight ranges stay valid on the original text)
   var FC = {};
   function foldChar(c) {
     if (FC[c] != null) return FC[c];
     var k = c.charCodeAt(0), r;
     if (k < 0x80) r = c.toLowerCase();
-    else if (c === 'đ' || c === 'Đ') r = 'd';
     else if (k >= 0xff01 && k <= 0xff5e) r = String.fromCharCode(k - 0xfee0).toLowerCase();
     else if (k === 0x3000 || k === 0xa0) r = ' ';
     else if (c === '’' || c === '‘' || c === 'ʼ') r = '\'';
@@ -82,10 +81,12 @@
   }
   function hasMarks(s) { return /[À-ɏḀ-ỿ]/.test(String(s || '')); }
 
-  // words that carry no meaning on their own (Vietnamese function words, English stop words)
+  // words that carry no meaning on their own (Malay function words incl. chat forms, English stop words). Lexicon
+  // phrases are matched with these words kept ("takde rumah", "tak cukup duit"), so only the loose text search drops them.
   var STOP = {};
-  ('toi em minh tao bi co khong ko k dc duoc cua va la cho thi muon can lam sao gi nao o dau voi nhung cac mot nay ' +
-   'do roi nua a oi giup hoi ve khi neu de phai thay biet the nhu nhe ah u vay ma ai nguoi ban anh chi con hay rat qua ' +
+  ('saya aku sy ak gua kamu awak korang dia mereka kami kita ni tu ini itu yang di ke dari dan atau dengan untuk utk ' +
+   'pada kat dekat apa apakah macam mana bagaimana camne kenapa knp bila siapa boleh blh nak mahu mau ingin hendak ' +
+   'perlu tolong la lah je jer pun ke kah tak tidak x ada adakah sudah dah belum lagi juga jugak sangat sgt ' +
    'i me my a an the to of for in on at is am are be do does how what where when who can could should want need help ' +
    'with and or it this that about get have has from any some there if so im ive dont not no will would you your')
     .split(' ').forEach(function (w) { STOP[w] = 1; });
@@ -95,6 +96,7 @@
     if (w.length > 5 && /(ches|shes|sses|xes)$/.test(w)) return w.slice(0, -2);
     if (w.length > 3 && /[^su]s$/.test(w)) return w.slice(0, -1);
     if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+    if (w.length > 6 && /nya$/.test(w)) return w.slice(0, -3);     // Malay: rumahnya → rumah
     if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
     return w;
   }
@@ -136,13 +138,13 @@
   var DOCS = null, BYKEY = null, DF = null, BUILD_MS = 0, AREA_NAMES = null;
   var CONCEPTS = null, CRISIS = null, FW = {};
 
-  // every language of a text object ({en, vi} or a string or a list of them), as one string
+  // every language of a text object ({en, ms} or a string or a list of them), as one string
   function txt(o) {
     if (o == null) return '';
     if (typeof o === 'string' || typeof o === 'number') return String(o);
     if (Array.isArray(o)) return o.map(txt).join(' ');
     var s = [];
-    if (o.vi) s.push(o.vi);
+    if (o.ms) s.push(o.ms);
     if (o.en) s.push(o.en);
     return s.join(' ');
   }
@@ -182,24 +184,24 @@
     return ar.length === 1 ? prefOf(ar[0]) : null;
   }
   var CAT_WORDS = {
-    housing: 'nha o cho o phong tro thue nha home housing room rent place to live',
-    money: 'tien tro cap hoc bong vay money grant allowance loan cash',
-    education: 'hoc tap hoc hanh truong hoc study school education college university',
-    work: 'viec lam di lam nghe work job career training',
-    procedures: 'giay to thu tuc ho so papers documents id procedure',
-    consult: 'tro chuyen tu van duong day nong talk advice someone to talk to hotline'
+    housing: 'rumah tempat tinggal bilik sewa asrama home housing room rent place to live',
+    money: 'wang duit bantuan elaun pinjaman money grant allowance loan cash',
+    education: 'pendidikan belajar sekolah kolej universiti study school education college university',
+    work: 'kerja pekerjaan jawatan latihan work job career training',
+    procedures: 'dokumen urusan borang papers documents id procedure',
+    consult: 'berbual kaunseling nasihat talian talk advice someone to talk to hotline'
   };
   function catWords(cats) {
     return (cats || []).map(function (c) {
       var C = SM.CATS && SM.CATS[c], s = CAT_WORDS[c] || '';
-      if (C) s += ' ' + txt({ en: C.en, vi: C.vi });
+      if (C) s += ' ' + txt({ en: C.en, ms: C.ms });
       return s;
     }).join(' ');
   }
   function kindWords(k) {
-    return ({ grant: 'tro cap khong phai tra grant', loan: 'vay khoan vay loan', loan_forgivable: 'vay co the duoc mien tra loan',
-      service: 'dich vu ho tro service', hotline: 'duong day nong tong dai goi dien hotline phone', procedure: 'thu tuc giay to procedure',
-      housing: 'nha o cho o housing', place: 'noi dia diem place' })[k] || '';
+    return ({ grant: 'bantuan tak perlu bayar balik grant', loan: 'pinjaman loan', loan_forgivable: 'pinjaman boleh dikecualikan bayar balik loan',
+      service: 'perkhidmatan bantuan service', hotline: 'talian bantuan telefon hotline phone', procedure: 'urusan dokumen procedure',
+      housing: 'rumah tempat tinggal housing', place: 'tempat lokasi place' })[k] || '';
   }
   function areaWords(code) {
     var a = prefRec(code);
@@ -212,7 +214,7 @@
     var rp = recPref(p), codes = areas.slice();
     if (rp && codes.indexOf(rp) === -1) codes.push(rp);
     var c = p.contact || {};
-    var chat = [c.zalo || c.line ? 'zalo' : '', c.facebook ? 'facebook fb' : '', c.chat ? 'chat nhan tin' : ''].join(' ');
+    var chat = [c.whatsapp || c.line ? 'whatsapp wasap ws' : '', c.facebook ? 'facebook fb' : '', c.chat ? 'chat mesej' : ''].join(' ');
     return mkDoc('program', p.id, {
       title: p.name, href: '#/p/' + encodeURIComponent(p.id), cat: (p.cat && p.cat[0]) || 'procedures', rec: p,
       areas: areas.length ? areas : null,
@@ -232,14 +234,14 @@
   function lessonDoc(l) {
     return mkDoc('lesson', l.id, {
       title: l.title, href: '#/learn/' + encodeURIComponent(l.id), cat: l.cat || 'money', rec: l, level: l.level, prior: -3,
-      f: [txt(l.title), txt(l.tags), 'tim hieu bai doc bai hoc learn lesson ' + catWords([l.cat]), txt(l.lead)],
+      f: [txt(l.title), txt(l.tags), 'belajar pelajaran bacaan learn lesson ' + catWords([l.cat]), txt(l.lead)],
       body: function () {
         var b = [];
         (l.steps || []).forEach(function (s) {
-          b.push(txt(s.head), txt({ en: s.en, vi: s.vi }), txt(s.q));
+          b.push(txt(s.head), txt({ en: s.en, ms: s.ms }), txt(s.q));
           if (s.left) b.push(txt(s.left.title), txt(s.left.body));
           if (s.right) b.push(txt(s.right.title), txt(s.right.body));
-          (s.options || []).forEach(function (o) { b.push(txt({ en: o.en, vi: o.vi })); });
+          (s.options || []).forEach(function (o) { b.push(txt({ en: o.en, ms: o.ms })); });
         });
         (l.recap || []).forEach(function (r) { b.push(txt(r)); });
         return b.join(' ');
@@ -252,7 +254,7 @@
       var t = lx[key] || {};
       out.push(mkDoc('tool', key, {
         title: t.title || key, href: t.href || '#/tools/' + key, cat: t.cat || 'procedures', prior: -1,
-        f: [txt(t.title), txt(t.alias), 'cong cu tool ' + (t.words || ''), txt(t.sub)]
+        f: [txt(t.title), txt(t.alias), 'alat tool ' + (t.words || ''), txt(t.sub)]
       }));
     });
     return out;
@@ -263,12 +265,12 @@
       (g.tasks || []).forEach(function (t) {
         if (!t || !t.id) return;
         var gid = g.track === 'junior' ? g.id : 'm' + g.m;
-        var title = t.title && (t.title.en || t.title.vi) ? t.title : { en: t.en, vi: t.vi };
-        if (!title.en && !title.vi) return;
+        var title = t.title && (t.title.en || t.title.ms) ? t.title : { en: t.en, ms: t.ms };
+        if (!title.en && !title.ms) return;
         out.push(mkDoc('task', gid + ':' + t.id, {
           title: title, href: '#/plan', cat: null, prior: -3, track: g.track,
           rec: { task: t, group: g, ps: t.p || [] },
-          f: [txt(title), txt({ en: t.en, vi: t.vi }), 'viec can lam to do ' + txt(g.title), txt(g.sub)]
+          f: [txt(title), txt({ en: t.en, ms: t.ms }), 'tugasan perlu buat to do ' + txt(g.title), txt(g.sub)]
         }));
       });
     });
@@ -281,9 +283,9 @@
     });
     return prefList().map(function (a) {
       return mkDoc('area', a.code, {
-        title: { en: (a.en || a.short) + ' — places', vi: 'Nơi hỗ trợ ở ' + (a.short || a.name) },
+        title: { en: (a.en || a.short) + ' — places', ms: 'Tempat bantuan di ' + (a.short || a.name) },
         href: '#/map/' + a.code, cat: null, prior: -2, rec: { area: a, count: counts[a.code] || 0 }, areas: [a.code],
-        f: [[a.name, a.short, a.en].join(' '), (a.merged || []).join(' '), 'ban do dia diem noi ho tro map place office', '']
+        f: [[a.name, a.short, a.en].join(' '), (a.merged || []).join(' '), 'peta tempat lokasi pejabat map place office', '']
       });
     });
   }
@@ -314,7 +316,7 @@
     });
   }
 
-  /* Two phases, so opening "Hỏi" is instant: names, tags and summaries at once; the long text by full() — in idle
+  /* Two phases, so opening "Tanya" is instant: names, tags and summaries at once; the long text by full() — in idle
      time (warm) or, at the latest, by the first query that runs before warm has finished. */
   var JOBS = null, JOB_I = 0, PART = null, BUILD_T = 0;
   function jobs() {
@@ -341,8 +343,11 @@
     while (JOB_I < JOBS.length) runJob();
     return BUILD_MS;
   }
-  // everyday names that also mean a province (with the pre-2025 names, which people still use)
-  var AREA_ALIAS = { '01': 'hn|ha noi|hanoi|thu do', '79': 'hcm|tp hcm|tphcm|hcmc|sai gon|saigon|ho chi minh|ho chi minh city', '48': 'da nang|danang', '46': 'hue|thua thien hue', '31': 'hai phong|haiphong', '92': 'can tho|cantho' };
+  // everyday names that also mean a state / FT: short forms and the state capital or best-known city
+  var AREA_ALIAS = { '01': 'jb|johor bahru', '02': 'alor setar|alor star', '03': 'kota bharu', '04': 'malacca|melaka',
+    '05': 'ns|n sembilan|seremban', '06': 'kuantan', '07': 'penang|pulau pinang|georgetown|george town', '08': 'ipoh',
+    '09': 'kangar', '10': 'shah alam|petaling jaya|pj|klang|subang jaya', '11': 'kuala terengganu', '12': 'kota kinabalu|kk',
+    '13': 'kuching|miri|sibu', '14': 'kl|kuala lumpur|wp kuala lumpur', '15': 'labuan|wp labuan', '16': 'putrajaya|wp putrajaya' };
   function finishBuild() {
     var list = PART || [];
     PART = null;
@@ -352,7 +357,7 @@
     AREA_NAMES = prefList().map(function (a) {
       var names = [a.short, a.en].concat(a.merged || []).concat(splitPhrases(AREA_ALIAS[a.code] || ''));
       var ns = [];
-      names.forEach(function (x) { var n = tokens(x, true).join(' '); if (n && n.length >= 3 && ns.indexOf(n) === -1) ns.push(n); });
+      names.forEach(function (x) { var n = tokens(x, true).join(' '); if (n && n.length >= 2 && ns.indexOf(n) === -1) ns.push(n); });
       return { code: String(a.code), names: ns };
     });
     DOCS = list;
@@ -412,7 +417,7 @@
       if (best > 0 && c.not.length && c.not.some(function (ph) { return phraseAt(qn, qd, ph); })) best = 0;
       if (best > 0) hits.push({ c: c, s: best, words: words, fuzzy: false });
     });
-    // a phrase inside a longer phrase of another topic gives way ("chỗ ở" inside "không có chỗ ở")
+    // a phrase inside a longer phrase of another topic gives way ("rumah" inside "takde rumah")
     var all = [];
     hits.forEach(function (h) { h.words.forEach(function (w) { all.push(w); }); });
     return hits.filter(function (h) {
@@ -443,7 +448,7 @@
     var kinds = [];
     (CRISIS || []).forEach(function (c) {
       var on = c.w.some(function (ph) { return phraseAt(qn, qd, ph); });
-      // an everyday phrase («mệt muốn chết», "dying to") does not count — unless another crisis word is there too
+      // an everyday phrase («penat nak mati», "dying to") does not count — unless another crisis word is there too
       if (on && c.not.length && c.not.some(function (ph) { return phraseAt(qn, qd, ph); })) {
         var rest = qn, restD = qd;
         c.not.forEach(function (ph) { rest = rest.split(padded(ph.n)).join(' '); if (restD && ph.d) restD = restD.split(padded(ph.d)).join(' '); });
@@ -491,7 +496,7 @@
     }
     if (!den) return 0;
     var s = total / den * Math.min(2, 0.8 + toks.length * 0.3);
-    // neighbouring words found together (Vietnamese meaning lives in pairs: "tien nha", "hoc bong")
+    // neighbouring words found together (meaning often lives in pairs: "sewa rumah", "cari kerja")
     for (var i = 0; i + 1 < toks.length; i++) {
       var pair = ' ' + toks[i] + ' ' + toks[i + 1] + ' ';
       for (var f2 = 0; f2 < 4; f2++) if (d.f[f2] && d.f[f2].indexOf(pair) !== -1) { s += W[f2] * 0.5; break; }
@@ -714,7 +719,7 @@
     return merged;
   }
 
-  // starter chips: {en, vi} labels (the chip searches the label in the language on screen)
+  // starter chips: {en, ms} labels (the chip searches the label in the language on screen)
   function starters(junior) {
     var s = lex().starters || {};
     return (junior ? s.jr : s.all) || s.all || [];

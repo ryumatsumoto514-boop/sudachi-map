@@ -924,7 +924,7 @@ body.lang-en .v-plan .pi-t.is-sign { font-size: 11px; }
 .v-plan .sv-list.is-empty { border-bottom: 0; }
 .v-plan .sv-empty { padding: var(--s-3) 0 var(--s-2); font-size: var(--t-meta); line-height: var(--lh-meta); color: var(--ink-2); }
 /* the quiet group: a small label, rows in the second ink, an arrow instead of ✕ */
-.v-plan .sv-sug { display: grid; justify-items: start; }
+.v-plan .sv-sug { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; }
 .v-plan .sv-sug-k { margin: var(--s-4) 0 0; font-family: var(--font-display); font-weight: 500; font-size: var(--t-label); line-height: var(--lh-ui); letter-spacing: var(--ls-label); color: var(--ink-3); }
 .v-plan .sv-sug-list { width: 100%; margin: var(--s-1) 0 0; padding: 0; list-style: none; display: grid; border-top: 1px solid var(--rule); }
 .v-plan .sv-row.is-sug .sv-main { min-height: 52px; padding: var(--s-2) 0; }

@@ -28,7 +28,7 @@
 
   var esc = function (s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s); };
   var t = function (k, v) { return SM.t ? SM.t(k, v) : k; };
-  var L = function (o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en || o)) || ''; };
+  var L = function (o) { return SM.L ? SM.L(o) : (o && (o.ms || o.en || o)) || ''; };
   var en = function () { return SM.lang && SM.lang() === 'en'; };
   var junior = function () { try { return !!(SM.isJunior && SM.isJunior()); } catch (e) { return false; } };
   var ic = function (n, c) { return SM.icon ? SM.icon(n, c) : ''; };
@@ -38,75 +38,73 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'ask.title': { en: 'Ask', vi: 'Hỏi' },
-    'ask.h1': { en: 'What do you need?', vi: 'Bạn đang cần gì?' },
-    'ask.sub': { en: 'Type it your way. Searched on this phone only — nothing you type is sent anywhere.', vi: 'Cứ gõ theo cách của bạn. Chỉ tìm trong điện thoại này — những gì bạn nhập không được gửi đi đâu cả.' },
-    'ask.ph': { en: 'e.g. can\'t pay rent', vi: 'Ví dụ: không đủ tiền thuê nhà' },
-    'ask.phJr': { en: 'e.g. school fees', vi: 'Ví dụ: tiền học phí' },
-    'ask.label': { en: 'Type what you need', vi: 'Nhập điều bạn đang cần' },
-    'ask.clear': { en: 'Clear', vi: 'Xóa' },
-    'ask.try': { en: 'For example', vi: 'Ví dụ' },
-    'ask.ways': { en: 'Other ways to look', vi: 'Cách tìm khác' },
-    'ask.wayQ': { en: 'Answer 6 questions', vi: 'Trả lời 6 câu hỏi' },
-    'ask.wayCats': { en: 'Browse by need', vi: 'Xem theo nhu cầu' },
-    'ask.best': { en: 'Closest answer', vi: 'Gần nhất với điều bạn hỏi' },
-    'ask.near': { en: '{n} close matches', vi: 'Có {n} kết quả gần giống' },
-    'ask.read': { en: 'Understood as', vi: 'Hiểu là' },
-    'ask.jump': { en: 'Kinds of results', vi: 'Loại kết quả' },
-    'ask.g.support': { en: 'Support', vi: 'Hỗ trợ' },
-    'ask.g.learn': { en: 'Learn', vi: 'Tìm hiểu' },
-    'ask.g.tools': { en: 'Tools', vi: 'Công cụ' },
-    'ask.g.places': { en: 'Places', vi: 'Nơi hỗ trợ' },
-    'ask.g.tasks': { en: 'To-dos', vi: 'Việc cần làm' },
-    'ask.unit': { en: '', vi: '' },
-    'ask.more': { en: 'Show {n} more', vi: 'Xem thêm {n}' },
-    'ask.less': { en: 'Show less', vi: 'Thu gọn' },
-    'ask.maybe': { en: 'Did you mean', vi: 'Có phải bạn muốn tìm' },
-    'ask.none': { en: 'Nothing found', vi: 'Không tìm thấy' },
-    'ask.noneBody': { en: 'Try other words, or answer a few questions.', vi: 'Thử dùng từ khác, hoặc trả lời vài câu hỏi.' },
-    'ask.noneQ': { en: 'Answer questions', vi: 'Trả lời câu hỏi' },
-    'ask.sos': { en: 'Emergency contacts', vi: 'Số khẩn cấp' },
-    'ask.sosAll': { en: 'See all emergency contacts', vi: 'Xem tất cả số khẩn cấp' },
-    'ask.call': { en: 'Call', vi: 'Gọi' },
-    'ask.open': { en: 'See details', vi: 'Xem chi tiết' },
-    'ask.readLesson': { en: 'Read', vi: 'Đọc' },
-    'ask.openTool': { en: 'Open', vi: 'Mở' },
-    'ask.openMap': { en: 'See on the map', vi: 'Xem trên bản đồ' },
-    'ask.official': { en: 'Official page', vi: 'Trang chính thức' },
-    'ask.kind.lesson': { en: 'Lesson · {n} min', vi: 'Bài đọc · {n} phút' },
-    'ask.lessonMin': { en: '{n} min', vi: '{n} phút' },
-    'ask.kind.tool': { en: 'Tool', vi: 'Công cụ' },
-    'ask.kind.place': { en: 'Places · map', vi: 'Nơi hỗ trợ · bản đồ' },
-    'ask.places': { en: '{n} places', vi: '{n} nơi' },
-    'ask.placesK': { en: 'Listed places', vi: 'Nơi có trong danh sách' },
-    'ask.phoneK': { en: 'Phone', vi: 'Điện thoại' },
-    'ask.amountK': { en: 'What you get', vi: 'Bạn nhận được' },
-    'ask.status': { en: '“{q}”: {n} results', vi: '“{q}”: {n} kết quả' },
-    'ask.statusNone': { en: '“{q}”: nothing found', vi: '“{q}”: không tìm thấy' },
-    'ask.statusCrisis': { en: 'Places to talk to now are shown first.', vi: 'Những nơi bạn có thể gọi ngay được hiện trước.' },
-    'ask.task.when0': { en: 'Leaving month', vi: 'Tháng rời tổ' },
-    'ask.task.before': { en: '{n} mo. before', vi: '{n} tháng trước' },
-    'ask.task.after': { en: '{n} mo. after', vi: '{n} tháng sau' },
+    'ask.title': { en: 'Ask', ms: 'Tanya' },
+    'ask.h1': { en: 'What do you need?', ms: 'Kamu perlukan apa?' },
+    'ask.sub': { en: 'Type it your way. Searched on this phone only — nothing you type is sent anywhere.', ms: 'Taip ikut cara kamu. Carian dibuat dalam telefon ini sahaja — apa yang kamu taip tidak dihantar ke mana-mana.' },
+    'ask.ph': { en: 'e.g. can\'t pay rent', ms: 'Contoh: tak cukup duit sewa' },
+    'ask.phJr': { en: 'e.g. school fees', ms: 'Contoh: yuran sekolah' },
+    'ask.label': { en: 'Type what you need', ms: 'Taip apa yang kamu perlukan' },
+    'ask.clear': { en: 'Clear', ms: 'Padam' },
+    'ask.try': { en: 'For example', ms: 'Contohnya' },
+    'ask.ways': { en: 'Other ways to look', ms: 'Cara lain untuk mencari' },
+    'ask.wayQ': { en: 'Answer 6 questions', ms: 'Jawab 6 soalan' },
+    'ask.wayCats': { en: 'Browse by need', ms: 'Cari ikut keperluan' },
+    'ask.best': { en: 'Closest answer', ms: 'Jawapan paling dekat' },
+    'ask.near': { en: '{n} close matches', ms: '{n} padanan dekat' },
+    'ask.read': { en: 'Understood as', ms: 'Difahami sebagai' },
+    'ask.jump': { en: 'Kinds of results', ms: 'Jenis hasil' },
+    'ask.g.support': { en: 'Support', ms: 'Bantuan' },
+    'ask.g.learn': { en: 'Learn', ms: 'Belajar' },
+    'ask.g.tools': { en: 'Tools', ms: 'Alat' },
+    'ask.g.places': { en: 'Places', ms: 'Tempat' },
+    'ask.g.tasks': { en: 'To-dos', ms: 'Tugasan' },
+    'ask.unit': { en: '', ms: '' },
+    'ask.more': { en: 'Show {n} more', ms: 'Tunjuk {n} lagi' },
+    'ask.less': { en: 'Show less', ms: 'Tunjuk kurang' },
+    'ask.maybe': { en: 'Did you mean', ms: 'Adakah maksud kamu' },
+    'ask.none': { en: 'Nothing found', ms: 'Tiada hasil' },
+    'ask.noneBody': { en: 'Try other words, or answer a few questions.', ms: 'Cuba perkataan lain, atau jawab beberapa soalan.' },
+    'ask.noneQ': { en: 'Answer questions', ms: 'Jawab soalan' },
+    'ask.sos': { en: 'Emergency contacts', ms: 'Talian kecemasan' },
+    'ask.sosAll': { en: 'See all emergency contacts', ms: 'Lihat semua talian kecemasan' },
+    'ask.call': { en: 'Call', ms: 'Telefon' },
+    'ask.open': { en: 'See details', ms: 'Lihat butiran' },
+    'ask.readLesson': { en: 'Read', ms: 'Baca' },
+    'ask.openTool': { en: 'Open', ms: 'Buka' },
+    'ask.openMap': { en: 'See on the map', ms: 'Lihat di peta' },
+    'ask.official': { en: 'Official page', ms: 'Laman rasmi' },
+    'ask.kind.lesson': { en: 'Lesson · {n} min', ms: 'Pelajaran · {n} minit' },
+    'ask.lessonMin': { en: '{n} min', ms: '{n} minit' },
+    'ask.kind.tool': { en: 'Tool', ms: 'Alat' },
+    'ask.kind.place': { en: 'Places · map', ms: 'Tempat · peta' },
+    'ask.places': { en: '{n} places', ms: '{n} tempat' },
+    'ask.placesK': { en: 'Listed places', ms: 'Tempat tersenarai' },
+    'ask.phoneK': { en: 'Phone', ms: 'Telefon' },
+    'ask.amountK': { en: 'What you get', ms: 'Apa kamu dapat' },
+    'ask.status': { en: '“{q}”: {n} results', ms: '“{q}”: {n} hasil' },
+    'ask.statusNone': { en: '“{q}”: nothing found', ms: '“{q}”: tiada hasil' },
+    'ask.statusCrisis': { en: 'Places to talk to now are shown first.', ms: 'Tempat yang boleh dihubungi sekarang ditunjuk dulu.' },
+    'ask.task.when0': { en: 'Leaving month', ms: 'Bulan keluar' },
+    'ask.task.before': { en: '{n} mo. before', ms: '{n} bln sebelum' },
+    'ask.task.after': { en: '{n} mo. after', ms: '{n} bln selepas' },
     // crisis (a): titles by kind, most serious first
-    'ask.cr.life': { en: 'You don\'t have to carry this alone. Talk to someone now', vi: 'Bạn không phải chịu đựng một mình. Hãy nói chuyện với ai đó ngay' },
-    'ask.cr.danger': { en: 'If you are in danger, call now', vi: 'Nếu bạn đang gặp nguy hiểm, hãy gọi ngay' },
-    'ask.cr.abuse': { en: 'If someone is hurting you, people to talk to', vi: 'Nếu có người đang làm hại bạn, đây là nơi bạn có thể nói' },
-    'ask.cr.nowhere': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
-    'ask.cr.emergency': { en: 'Emergency: 113 / 115', vi: 'Khẩn cấp: 113 / 115' },
-    'ask.cr.distress': { en: 'People who will listen', vi: 'Những nơi sẵn sàng lắng nghe bạn' },
-    'ask.cr.lead': { en: 'Tap to call. You don\'t have to give your name.', vi: 'Chạm để gọi. Bạn không cần nói tên.' },
-    'ask.cr.urgentK': { en: 'If your life or body is in danger', vi: 'Khi tính mạng hoặc cơ thể bạn đang gặp nguy hiểm' },
-    'ask.cr.chat': { en: 'Message online', vi: 'Nhắn tin trực tuyến' },
-    'ask.cr.zalo': { en: 'Message on Zalo', vi: 'Nhắn qua Zalo' },
-    'ask.cr.page': { en: 'See details', vi: 'Xem chi tiết' },
-    'ask.cr.113': { en: 'Police', vi: 'Công an' },
-    'ask.cr.113d': { en: 'Violence, someone threatening you, a crime', vi: 'Bị đánh, bị đe dọa, có tội phạm' },
-    'ask.cr.115': { en: 'Ambulance', vi: 'Cấp cứu' },
-    'ask.cr.115d': { en: 'Hurt, ill, or took something dangerous', vi: 'Bị thương, bị ốm nặng, hoặc đã uống thứ nguy hiểm' },
-    'ask.cr.114': { en: 'Fire and rescue', vi: 'Cứu hỏa, cứu nạn' },
-    'ask.cr.114d': { en: 'Fire, trapped, drowning', vi: 'Cháy, bị mắc kẹt, đuối nước' },
-    'ask.cr.111': { en: 'Child protection hotline', vi: 'Tổng đài quốc gia bảo vệ trẻ em' },
-    'ask.cr.111d': { en: 'Free, 24 hours, for anyone under 16 and the adults around them', vi: 'Miễn phí, 24 giờ, cho trẻ em và người lớn xung quanh' }
+    'ask.cr.life': { en: 'You don\'t have to carry this alone. Talk to someone now', ms: 'Kamu tak perlu tanggung seorang diri. Bercakaplah dengan seseorang sekarang' },
+    'ask.cr.danger': { en: 'If you are in danger, call now', ms: 'Kalau kamu dalam bahaya, telefon sekarang' },
+    'ask.cr.abuse': { en: 'If someone is hurting you, people to talk to', ms: 'Kalau ada orang menyakiti kamu, ini tempat untuk bercakap' },
+    'ask.cr.nowhere': { en: 'Nowhere to stay tonight', ms: 'Tiada tempat tidur malam ini' },
+    'ask.cr.emergency': { en: 'Emergency: 999', ms: 'Kecemasan: 999' },
+    'ask.cr.distress': { en: 'People who will listen', ms: 'Mereka yang sudi mendengar' },
+    'ask.cr.lead': { en: 'Tap to call. You don\'t have to give your name.', ms: 'Tekan untuk telefon. Kamu tak perlu beri nama.' },
+    'ask.cr.urgentK': { en: 'If your life or body is in danger', ms: 'Kalau nyawa atau badan kamu dalam bahaya' },
+    'ask.cr.chat': { en: 'Message online', ms: 'Mesej dalam talian' },
+    'ask.cr.zalo': { en: 'Message on WhatsApp', ms: 'Mesej di WhatsApp' },
+    'ask.cr.page': { en: 'See details', ms: 'Lihat butiran' },
+    'ask.cr.999': { en: 'Emergency', ms: 'Kecemasan' },
+    'ask.cr.999d': { en: 'Police, ambulance, fire: danger, violence, injury, serious illness', ms: 'Polis, ambulans, bomba: bahaya, keganasan, cedera, sakit teruk' },
+    'ask.cr.112': { en: 'Emergency from a mobile phone', ms: 'Kecemasan dari telefon bimbit' },
+    'ask.cr.112d': { en: 'The emergency number for mobile phones', ms: 'Nombor kecemasan untuk telefon bimbit' },
+    'ask.cr.111': { en: 'Talian Kasih', ms: 'Talian Kasih' },
+    'ask.cr.111d': { en: 'For children at risk, abuse and violence at home', ms: 'Untuk kanak-kanak yang berisiko, penderaan dan keganasan di rumah' }
   });
 
   /* ------------------------------------------------------------------ state (this page only; never stored) */
@@ -162,10 +160,10 @@
   /* ------------------------------------------------------------------ (a) crisis first */
   var CR_TITLE = { suicide: 'life', selfharm: 'life', violence: 'danger', sexual: 'danger', abuse: 'abuse', emergency: 'emergency', nowhere: 'nowhere', distress: 'distress' };
   var CR_RANK = ['suicide', 'selfharm', 'violence', 'sexual', 'emergency', 'abuse', 'nowhere', 'distress'];
-  // which groups of data/sos.js (SPEC-vn §8) answer which kind of crisis words
+  // which groups of data/sos.js (SPEC-my §7) answer which kind of crisis words
   var KIND_GROUPS = { suicide: ['talk', 'danger'], selfharm: ['talk', 'danger'], distress: ['talk'], violence: ['danger', 'abuse'],
     sexual: ['abuse', 'danger'], abuse: ['abuse', 'danger'], emergency: ['danger'], nowhere: ['home', 'abuse'] };
-  var URGENT_NUMS = ['113', '115', '114'];
+  var URGENT_NUMS = ['999', '112'];
   function sosLinesOf(groups) {
     var d = (SM.data && SM.data.sos) || {}, out = [];
     (d.lines || []).forEach(function (l) { if (l && (l.num || l.tel) && groups.indexOf(l.group) !== -1) out.push(l); });
@@ -182,7 +180,7 @@
       (o.desc ? '<span class="' + (o.urgent ? 'sos-desc' : 'sos-hours') + '">' + esc(o.desc) + '</span>' : '') + '</span></a></li>';
   }
   function lineRow(l) {
-    var free = l.free === true || (l.free == null && /^1800/.test(digits(l.num))) ? t('ui.free') : '';
+    var free = l.free === true || (l.free == null && /^(1800|999$|112$|15999$|15555$)/.test(digits(l.num))) ? t('ui.free') : '';
     var desc = [L(l.hours), free].filter(Boolean).join(' · ');
     return crRow({ key: 'crisis:sos:' + (l.id || digits(l.num)), name: L(l.name), num: l.num, href: telHref(l.tel || l.num), desc: desc });
   }
@@ -191,9 +189,15 @@
     var free = c.phone && isFree(c.phone) ? t('ui.free') : '';
     var desc = [hours, free].filter(Boolean).join(' · '), k = 'crisis:' + p.id;
     if (c.phone) return crRow({ key: k, name: name, num: c.phone, href: telHref(c.phone), desc: desc });
-    var u = c.chat || c.zalo || c.line;
+    var u = c.chat || c.whatsapp || c.line;
     if (u) return crRow({ key: k, name: name, act: t(c.chat ? 'ask.cr.chat' : 'ask.cr.zalo'), href: u, ext: true, icon: 'chat', desc: desc });
     return crRow({ key: k, name: name, act: t('ask.cr.page'), href: '#/p/' + encodeURIComponent(p.id), icon: 'arrow-right' });
+  }
+  // one Befrienders line first (the first in data/sos.js), the rest in their own order
+  function befFirst(ls) {
+    var i = -1;
+    for (var j = 0; j < ls.length; j++) if (/befrienders/i.test(ls[j].id || '')) { i = j; break; }
+    return i <= 0 ? ls : [ls[i]].concat(ls.slice(0, i), ls.slice(i + 1));
   }
   function crisisHtml(cr) {
     var kinds = cr.kinds.slice().sort(function (a, b) { return CR_RANK.indexOf(a) - CR_RANK.indexOf(b); });
@@ -202,23 +206,26 @@
     var adult = /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || '');
     var rows = [], seen = {};
     function add(num, html) { var d = digits(num); if (d && seen[d]) return; if (d) seen[d] = 1; rows.push(html); }
-    // a child (or a young person who did not say their age) hears 111 first when home or someone hurts them
+    // a child (or a young person who did not say their age) hears Talian Kasih 15999 first when home or someone hurts them
     var kid = jr || !adult;
     var want111 = kid && kinds.some(function (k) { return k === 'abuse' || k === 'sexual' || k === 'violence' || k === 'nowhere'; });
     var l111 = null;
-    sosLinesOf(['abuse', 'danger', 'talk', 'home']).forEach(function (l) { if (!l111 && digits(l.num) === '111') l111 = l; });
-    if (want111) add('111', l111 ? lineRow(l111) : crRow({ key: 'crisis:111', name: t('ask.cr.111'), num: '111', href: 'tel:111', desc: t('ask.cr.111d') }));
+    sosLinesOf(['abuse', 'danger', 'talk', 'home']).forEach(function (l) { if (!l111 && digits(l.tel || l.num) === '15999') l111 = l; });
+    if (want111) add('15999', l111 ? lineRow(l111) : crRow({ key: 'crisis:15999', name: t('ask.cr.111'), num: '15999', href: 'tel:15999', desc: t('ask.cr.111d') }));
     // lines from the SOS file, by kind
     kinds.forEach(function (k) {
       (KIND_GROUPS[k] || ['talk']).forEach(function (g) {
-        sosLinesOf([g]).forEach(function (l) {
+        var ls = sosLinesOf([g]);
+        // suicide / self-harm: Befrienders first (SPEC-my: Befrienders / 999 before anything else); stable otherwise
+        if ((k === 'suicide' || k === 'selfharm') && g === 'talk') ls = befFirst(ls);
+        ls.forEach(function (l) {
           if (rows.length >= 5 || URGENT_NUMS.indexOf(digits(l.num)) !== -1) return;
           add(l.num, lineRow(l));
         });
       });
     });
     // nothing in the SOS file answers these words yet: a young person still gets the 24-hour child line
-    if (!rows.length && kid) add('111', l111 ? lineRow(l111) : crRow({ key: 'crisis:111', name: t('ask.cr.111'), num: '111', href: 'tel:111', desc: t('ask.cr.111d') }));
+    if (!rows.length && kid) add('15999', l111 ? lineRow(l111) : crRow({ key: 'crisis:15999', name: t('ask.cr.111'), num: '15999', href: 'tel:15999', desc: t('ask.cr.111d') }));
     // records the lexicon names for these words (lines usable where the person lives)
     var ids = [];
     kinds.forEach(function (k) { ((jr && CI[k + ':jr']) || CI[k] || []).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); }); });
@@ -227,12 +234,12 @@
       if (rows.length >= 6) return;
       add((p.contact || {}).phone, progRow(p));
     });
-    // a child hurt at home hears the child line (111) first; the 113 / 115 / 114 cards follow it
+    // a child hurt at home hears Talian Kasih (15999) first; the 999 / 112 cards follow it
     var urgentFirst = !want111 && kinds.some(function (k) { return k === 'violence' || k === 'sexual' || k === 'emergency' || k === 'suicide' || k === 'selfharm'; });
-    // suicide / self-harm words: ambulance first, then police; the fire line (114) only adds noise there
+    // suicide / self-harm words: 999 only (then the listening lines, Befrienders first)
     var selfOnly = kinds.some(function (k) { return k === 'suicide' || k === 'selfharm'; }) &&
       !kinds.some(function (k) { return k === 'emergency' || k === 'violence'; });
-    var nums = selfOnly ? ['115', '113'] : URGENT_NUMS;
+    var nums = selfOnly ? ['999'] : URGENT_NUMS;
     var urgent = function (big) {
       return '<ul class="sos-list ask-cr-urgent' + (big ? ' is-big' : '') + '" aria-label="' + esc(t('ask.cr.urgentK')) + '">' +
         nums.map(function (n) {

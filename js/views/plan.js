@@ -27,219 +27,219 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'plan.title': { en: 'To-do', vi: 'Việc cần làm' },
-    'plan.h1': { en: 'To-do', vi: 'Việc cần làm' },
-    'plan.lead': { en: 'What to do, and when, lined up with your leaving day.', vi: 'Việc gì, làm khi nào, xếp theo ngày rời tổ của bạn.' },
+    'plan.title': { en: 'To-do', ms: 'Tugasan' },
+    'plan.h1': { en: 'To-do', ms: 'Tugasan' },
+    'plan.lead': { en: 'What to do, and when, lined up with your leaving day.', ms: 'Apa yang perlu dibuat, dan bila, disusun ikut Hari keluar kamu.' },
 
-    'plan.track.label': { en: 'Which plan', vi: 'Chọn lộ trình' },
-    'plan.track.junior': { en: 'Into grade 10', vi: 'Vào lớp 10' },
-    'plan.track.leaving': { en: 'Leaving care', vi: 'Rời tổ' },
+    'plan.track.label': { en: 'Which plan', ms: 'Pilih pelan' },
+    'plan.track.junior': { en: 'Into Form 4', ms: 'Ke Tingkatan 4' },
+    'plan.track.leaving': { en: 'Leaving care', ms: 'Keluar dari jagaan' },
 
-    'plan.leave.label': { en: 'Leaving day', vi: 'Ngày rời tổ' },
-    'plan.leave.def': { en: 'Leaving day = the day you move out of the centre, home or foster family and start living on your own.', vi: 'Ngày rời tổ = ngày bạn rời trung tâm, mái ấm hay gia đình nhận chăm sóc để bắt đầu tự sống.' },
-    'plan.count.k': { en: 'Until you leave', vi: 'Còn đến ngày rời tổ' },
-    'plan.count.kAfter': { en: 'Since you left', vi: 'Từ khi rời tổ' },
-    'plan.count.unit': { en: 'days', vi: 'ngày' },
-    'plan.count.unit1': { en: 'day', vi: 'ngày' },
-    'plan.count.pre': { en: '', vi: '' },
-    'plan.count.todayK': { en: 'Your leaving day is', vi: 'Ngày rời tổ là' },
-    'plan.count.todayBig': { en: 'Today', vi: 'Hôm nay' },
-    'plan.count.todaySub': { en: 'This is where it starts.', vi: 'Mọi thứ bắt đầu từ đây.' },
-    'plan.assumed': { en: 'Date not set yet', vi: 'Ngày tạm tính' },
-    'plan.assumedNote': { en: 'Not decided yet, so we use {date} for now.', vi: 'Chưa có ngày, nên tạm tính là {date}.' },
-    'plan.change': { en: 'Change', vi: 'Đổi' },
-    'plan.changeLabel': { en: 'Change {what} (now {date})', vi: 'Đổi {what} (hiện là {date})' },
-    'plan.progress': { en: 'Done', vi: 'Đã xong' },
-    'plan.progressOf': { en: '{done} of {total}', vi: '{done}/{total}' },
+    'plan.leave.label': { en: 'Leaving day', ms: 'Hari keluar' },
+    'plan.leave.def': { en: 'Leaving day = the day you move out of the centre, home or foster family and start living on your own.', ms: 'Hari keluar = hari kamu pindah keluar dari rumah kanak-kanak, pusat jagaan atau keluarga angkat dan mula hidup sendiri.' },
+    'plan.count.k': { en: 'Until you leave', ms: 'Hingga kamu keluar' },
+    'plan.count.kAfter': { en: 'Since you left', ms: 'Sejak kamu keluar' },
+    'plan.count.unit': { en: 'days', ms: 'hari' },
+    'plan.count.unit1': { en: 'day', ms: 'hari' },
+    'plan.count.pre': { en: '', ms: '' },
+    'plan.count.todayK': { en: 'Your leaving day is', ms: 'Hari keluar kamu ialah' },
+    'plan.count.todayBig': { en: 'Today', ms: 'Hari ini' },
+    'plan.count.todaySub': { en: 'This is where it starts.', ms: 'Di sinilah semuanya bermula.' },
+    'plan.assumed': { en: 'Date not set yet', ms: 'Tarikh belum ditetapkan' },
+    'plan.assumedNote': { en: 'Not decided yet, so we use {date} for now.', ms: 'Belum ditetapkan, jadi kami guna {date} buat masa ini.' },
+    'plan.change': { en: 'Change', ms: 'Ubah' },
+    'plan.changeLabel': { en: 'Change {what} (now {date})', ms: 'Ubah {what} (sekarang {date})' },
+    'plan.progress': { en: 'Done', ms: 'Selesai' },
+    'plan.progressOf': { en: '{done} of {total}', ms: '{done} daripada {total}' },
 
-    'plan.jr.anchor': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
-    'plan.jr.count.k': { en: 'Until grade 10', vi: 'Còn đến lớp 10' },
-    'plan.jr.count.kAfter': { en: 'Since grade 10 started', vi: 'Từ khi vào lớp 10' },
-    'plan.jr.count.todayK': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
-    'plan.jr.count.todaySub': { en: 'Don’t forget the enrolment papers.', vi: 'Đừng quên hồ sơ nhập học.' },
-    'plan.jr.def': { en: 'Exam and paperwork to-dos, lined up with the September you start grade 10.', vi: 'Việc thi cử và giấy tờ, xếp theo tháng 9 bạn vào lớp 10.' },
-    'plan.jr.assumedNote': { en: 'Not set yet, so we use {date} (assuming you are in {g}).', vi: 'Chưa có ngày, nên tạm tính {date} (coi như bạn đang học {g}).' },
-    'plan.jr.g3': { en: 'grade 9', vi: 'lớp 9' },
-    'plan.jr.g2': { en: 'grade 8', vi: 'lớp 8' },
-    'plan.jr.g1': { en: 'grade 7', vi: 'lớp 7' },
-    'plan.jr.until': { en: 'Until {date}', vi: 'Đến {date}' },
-    'plan.jr.tl.h': { en: 'Road to grade 10', vi: 'Đường vào lớp 10' },
-    'plan.jr.nowEarly': { en: 'Plenty of time.', vi: 'Còn nhiều thời gian.' },
-    'plan.jr.nowLate': { en: 'Fees and insurance at school come round every year.', vi: 'Các khoản phí và BHYT ở trường năm nào cũng có.' },
-    'plan.jr.note': { en: 'Timing is a guide. Check dates with your school.', vi: 'Thời gian chỉ là gợi ý. Hỏi trường để biết ngày chính xác.' },
-    'plan.jr.date.title': { en: 'When grade 10 starts', vi: 'Ngày vào lớp 10' },
-    'plan.jr.date.field': { en: 'The day you start grade 10 (the opening day is fine)', vi: 'Ngày bạn vào lớp 10 (lấy ngày khai giảng cũng được)' },
-    'plan.jr.date.quick': { en: 'Pick by your grade now', vi: 'Chọn theo lớp bạn đang học' },
-    'plan.jr.date.opt': { en: 'September {y}', vi: 'Tháng 9/{y}' },
-    'plan.jr.date.optSub': { en: 'In {g} now', vi: 'Đang học {g}' },
-    'plan.jr.date.unknown': { en: 'Not sure yet', vi: 'Chưa biết' },
-    'plan.jr.date.unknownSub': { en: 'We will work it out from your grade', vi: 'Tính theo lớp bạn đã chọn' },
-    'plan.jr.date.saved': { en: 'Grade 10 start set to {date}', vi: 'Đã đặt ngày vào lớp 10 là {date}' },
+    'plan.jr.anchor': { en: 'Form 4 starts', ms: 'Tingkatan 4 bermula' },
+    'plan.jr.count.k': { en: 'Until Form 4', ms: 'Hingga Tingkatan 4' },
+    'plan.jr.count.kAfter': { en: 'Since Form 4 started', ms: 'Sejak Tingkatan 4 bermula' },
+    'plan.jr.count.todayK': { en: 'Form 4 starts', ms: 'Tingkatan 4 bermula' },
+    'plan.jr.count.todaySub': { en: 'Don’t forget the enrolment papers.', ms: 'Jangan lupa dokumen pendaftaran.' },
+    'plan.jr.def': { en: 'Exam and paperwork to-dos, lined up with the January you start Form 4.', ms: 'Tugasan peperiksaan dan dokumen, disusun ikut bulan Januari kamu masuk Tingkatan 4.' },
+    'plan.jr.assumedNote': { en: 'Not set yet, so we use {date} (assuming you are in {g}).', ms: 'Belum ditetapkan, jadi kami guna {date} (anggap kamu di {g}).' },
+    'plan.jr.g3': { en: 'Form 3', ms: 'Tingkatan 3' },
+    'plan.jr.g2': { en: 'Form 2', ms: 'Tingkatan 2' },
+    'plan.jr.g1': { en: 'Form 1', ms: 'Tingkatan 1' },
+    'plan.jr.until': { en: 'Until {date}', ms: 'Hingga {date}' },
+    'plan.jr.tl.h': { en: 'Road to Form 4', ms: 'Jalan ke Tingkatan 4' },
+    'plan.jr.nowEarly': { en: 'Plenty of time.', ms: 'Masih banyak masa.' },
+    'plan.jr.nowLate': { en: 'School fees and forms come round every year.', ms: 'Yuran dan urusan sekolah datang setiap tahun.' },
+    'plan.jr.note': { en: 'Timing is a guide. Check dates with your school.', ms: 'Masa ini hanya panduan. Semak tarikh dengan sekolah kamu.' },
+    'plan.jr.date.title': { en: 'When Form 4 starts', ms: 'Bila Tingkatan 4 bermula' },
+    'plan.jr.date.field': { en: 'The day you start Form 4 (the first school day is fine)', ms: 'Hari kamu mula Tingkatan 4 (hari buka sekolah pun boleh)' },
+    'plan.jr.date.quick': { en: 'Pick by your form now', ms: 'Pilih ikut tingkatan kamu sekarang' },
+    'plan.jr.date.opt': { en: 'January {y}', ms: 'Januari {y}' },
+    'plan.jr.date.optSub': { en: 'In {g} now', ms: 'Sekarang di {g}' },
+    'plan.jr.date.unknown': { en: 'Not sure yet', ms: 'Belum pasti' },
+    'plan.jr.date.unknownSub': { en: 'We will work it out from your form', ms: 'Kami kira ikut tingkatan kamu' },
+    'plan.jr.date.saved': { en: 'Form 4 start set to {date}', ms: 'Mula Tingkatan 4 ditetapkan pada {date}' },
 
-    'plan.date.title': { en: 'Leaving day', vi: 'Ngày rời tổ' },
-    'plan.date.field': { en: 'The day you leave (a planned date is fine)', vi: 'Ngày bạn rời đi (ngày dự kiến cũng được)' },
-    'plan.date.help': { en: 'You can change it any time. It is saved only on this phone.', vi: 'Đổi lúc nào cũng được. Ngày này chỉ lưu trên điện thoại này.' },
-    'plan.date.save': { en: 'Use this date', vi: 'Chọn ngày này' },
-    'plan.date.quick': { en: 'Common dates', vi: 'Ngày hay gặp' },
-    'plan.date.unknown': { en: 'Not decided yet', vi: 'Chưa có ngày' },
-    'plan.date.unknownSub': { en: 'We will use 31 May, the end of the school year', vi: 'Tạm tính 31/5, cuối năm học' },
-    'plan.date.invalid': { en: 'Please pick a date', vi: 'Hãy chọn một ngày' },
-    'plan.date.saved': { en: 'Leaving day set to {date}', vi: 'Đã đặt ngày rời tổ là {date}' },
-    'plan.date.cleared': { en: 'Set to “not decided yet”', vi: 'Đã chuyển về “chưa có ngày”' },
-    'plan.date.fy': { en: '31 May {y}', vi: '31/5/{y}' },
+    'plan.date.title': { en: 'Leaving day', ms: 'Hari keluar' },
+    'plan.date.field': { en: 'The day you leave (a planned date is fine)', ms: 'Hari kamu keluar (tarikh rancangan pun boleh)' },
+    'plan.date.help': { en: 'You can change it any time. It is saved only on this phone.', ms: 'Kamu boleh ubah bila-bila masa. Ia disimpan dalam telefon ini sahaja.' },
+    'plan.date.save': { en: 'Use this date', ms: 'Guna tarikh ini' },
+    'plan.date.quick': { en: 'Common dates', ms: 'Tarikh biasa' },
+    'plan.date.unknown': { en: 'Not decided yet', ms: 'Belum ditetapkan' },
+    'plan.date.unknownSub': { en: 'We will use 31 December, the end of the school year', ms: 'Kami guna 31 Disember, hujung tahun persekolahan' },
+    'plan.date.invalid': { en: 'Please pick a date', ms: 'Sila pilih tarikh' },
+    'plan.date.saved': { en: 'Leaving day set to {date}', ms: 'Hari keluar ditetapkan pada {date}' },
+    'plan.date.cleared': { en: 'Set to “not decided yet”', ms: 'Ditukar kepada “belum ditetapkan”' },
+    'plan.date.fy': { en: '31 Dec {y}', ms: '31 Dis {y}' },
 
-    'plan.now.k': { en: 'Now', vi: 'Bây giờ' },
-    'plan.now.next': { en: 'Next', vi: 'Tiếp theo' },
-    'plan.now.left': { en: '', vi: 'còn' },
-    'plan.now.unit': { en: 'left', vi: 'việc' },
-    'plan.now.of': { en: 'of {n}', vi: '(trong {n})' },
-    'plan.now.from': { en: 'from {date}', vi: 'từ {date}' },
-    'plan.now.jump': { en: 'See tasks', vi: 'Xem việc' },
-    'plan.now.jumpNext': { en: 'See next', vi: 'Xem tiếp' },
-    'plan.now.jumpAll': { en: 'See the list', vi: 'Xem danh sách' },
-    'plan.now.doneT': { en: 'This period: all done', vi: 'Giai đoạn này: xong hết' },
-    'plan.now.emptyT': { en: 'Nothing due now', vi: 'Lúc này chưa có việc' },
-    'plan.now.emptyB': { en: '', vi: '' },
-    'plan.now.lateT': { en: 'A while since you left', vi: 'Bạn đã rời tổ được một thời gian' },
-    'plan.now.lateB': { en: 'Even long after leaving, there is support you can use.', vi: 'Rời tổ lâu rồi vẫn có hỗ trợ bạn dùng được.' },
-    'plan.now.jrLateT': { en: 'Grade 10 is under way', vi: 'Bạn đã vào lớp 10' },
-    'plan.now.consult': { en: 'Get help', vi: 'Tìm người giúp' },
-    'plan.all.t': { en: 'All done', vi: 'Xong hết' },
-    'plan.all.b': { en: 'Well done.', vi: 'Bạn làm tốt lắm.' },
+    'plan.now.k': { en: 'Now', ms: 'Sekarang' },
+    'plan.now.next': { en: 'Next', ms: 'Seterusnya' },
+    'plan.now.left': { en: '', ms: '' },
+    'plan.now.unit': { en: 'left', ms: 'lagi' },
+    'plan.now.of': { en: 'of {n}', ms: 'daripada {n}' },
+    'plan.now.from': { en: 'from {date}', ms: 'dari {date}' },
+    'plan.now.jump': { en: 'See tasks', ms: 'Lihat tugasan' },
+    'plan.now.jumpNext': { en: 'See next', ms: 'Lihat seterusnya' },
+    'plan.now.jumpAll': { en: 'See the list', ms: 'Lihat senarai' },
+    'plan.now.doneT': { en: 'This period: all done', ms: 'Tempoh ini: semua selesai' },
+    'plan.now.emptyT': { en: 'Nothing due now', ms: 'Tiada tugasan sekarang' },
+    'plan.now.emptyB': { en: '', ms: '' },
+    'plan.now.lateT': { en: 'A while since you left', ms: 'Sudah lama sejak kamu keluar' },
+    'plan.now.lateB': { en: 'Even long after leaving, there is support you can use.', ms: 'Walaupun sudah lama keluar, masih ada bantuan yang boleh kamu guna.' },
+    'plan.now.jrLateT': { en: 'Form 4 is under way', ms: 'Tingkatan 4 sudah bermula' },
+    'plan.now.consult': { en: 'Get help', ms: 'Dapatkan bantuan' },
+    'plan.all.t': { en: 'All done', ms: 'Semua selesai' },
+    'plan.all.b': { en: 'Well done.', ms: 'Syabas.' },
 
-    'plan.act.ics': { en: 'Add to calendar', vi: 'Thêm vào lịch' },
-    'plan.act.icsSub': { en: 'Put your to-do dates in your phone', vi: 'Đưa ngày làm việc vào lịch điện thoại' },
-    'plan.act.sheet': { en: 'Make a talk sheet', vi: 'Tạo phiếu trao đổi' },
-    'plan.act.sheetSub': { en: 'A note to show staff or a teacher', vi: 'Tờ ghi chú để đưa cô chú hoặc thầy cô xem' },
-    'plan.assumedLine': { en: 'Counting to 31 May until it is set', vi: 'Tạm tính đến 31/5 cho đến khi có ngày' },
-    'plan.jr.assumedLine': { en: 'Counting as if you are in {g} now', vi: 'Tạm tính như bạn đang học {g}' },
-    'plan.progressK': { en: 'Done', vi: 'Đã xong' },
-    'plan.progressAll': { en: 'All done', vi: 'Xong hết' },
-    'plan.tools.h': { en: 'Share and keep', vi: 'Đưa xem và lưu lại' },
-    'plan.cur.done': { en: 'This period is done', vi: 'Giai đoạn này đã xong' },
-    'plan.cur.next': { en: 'Next: {t} ({from})', vi: 'Tiếp theo: {t} ({from})' },
-    'plan.cur.go': { en: 'Go to next', vi: 'Sang tiếp' },
-    'plan.empty.k': { en: 'Nothing saved yet', vi: 'Chưa lưu gì' },
-    'plan.empty.how': { en: 'Save a support and it appears here and on your road.', vi: 'Hỗ trợ nào bạn lưu sẽ hiện ở đây và trên lộ trình.' },
-    'plan.empty.rel': { en: 'Supports on your road', vi: 'Hỗ trợ trên lộ trình' },
-    'plan.saved.why': { en: 'Deadlines show on the road too', vi: 'Hạn chót cũng hiện trên lộ trình' },
-    'plan.tl.lead': { en: 'Ticks stay on this phone', vi: 'Dấu tích chỉ lưu trên điện thoại này' },
+    'plan.act.ics': { en: 'Add to calendar', ms: 'Tambah ke kalendar' },
+    'plan.act.icsSub': { en: 'Put your to-do dates in your phone', ms: 'Masukkan tarikh tugasan ke dalam telefon' },
+    'plan.act.sheet': { en: 'Make a talk sheet', ms: 'Buat helaian perbincangan' },
+    'plan.act.sheetSub': { en: 'A note to show staff or a teacher', ms: 'Nota untuk ditunjukkan kepada penjaga atau guru' },
+    'plan.assumedLine': { en: 'Counting to 31 December until it is set', ms: 'Dikira hingga 31 Disember sehingga tarikh ditetapkan' },
+    'plan.jr.assumedLine': { en: 'Counting as if you are in {g} now', ms: 'Dikira seolah-olah kamu di {g} sekarang' },
+    'plan.progressK': { en: 'Done', ms: 'Selesai' },
+    'plan.progressAll': { en: 'All done', ms: 'Semua selesai' },
+    'plan.tools.h': { en: 'Share and keep', ms: 'Tunjuk dan simpan' },
+    'plan.cur.done': { en: 'This period is done', ms: 'Tempoh ini sudah selesai' },
+    'plan.cur.next': { en: 'Next: {t} ({from})', ms: 'Seterusnya: {t} ({from})' },
+    'plan.cur.go': { en: 'Go to next', ms: 'Pergi ke seterusnya' },
+    'plan.empty.k': { en: 'Nothing saved yet', ms: 'Belum ada yang disimpan' },
+    'plan.empty.how': { en: 'Save a support and it appears here and on your road.', ms: 'Simpan bantuan dan ia akan muncul di sini dan pada laluan kamu.' },
+    'plan.empty.rel': { en: 'Supports on your road', ms: 'Bantuan pada laluan kamu' },
+    'plan.saved.why': { en: 'Deadlines show on the road too', ms: 'Tarikh tutup juga ditunjukkan pada laluan' },
+    'plan.tl.lead': { en: 'Ticks stay on this phone', ms: 'Tanda kekal dalam telefon ini' },
 
-    'plan.saved.h': { en: 'Saved', vi: 'Đã lưu' },
-    'plan.saved.sub': { en: '{n} saved', vi: '{n} mục' },
-    'plan.saved.more': { en: 'Find more', vi: 'Tìm thêm' },
-    'plan.saved.remove': { en: 'Remove', vi: 'Bỏ' },
-    'plan.saved.removeLabel': { en: 'Unsave: {name}', vi: 'Bỏ lưu: {name}' },
-    'plan.saved.removed': { en: 'Unsaved “{name}”', vi: 'Đã bỏ lưu “{name}”' },
-    'plan.saved.undo': { en: 'Undo', vi: 'Hoàn tác' },
-    'plan.saved.restored': { en: 'Restored', vi: 'Đã lấy lại' },
-    'plan.empty.title': { en: 'Nothing saved yet', vi: 'Chưa lưu gì' },
-    'plan.empty.body': { en: 'Tap Save on a support to keep it here.', vi: 'Bấm Lưu ở trang hỗ trợ để giữ lại ở đây.' },
-    'plan.empty.find': { en: 'Find support', vi: 'Tìm hỗ trợ' },
-    'plan.empty.results': { en: 'See results', vi: 'Xem kết quả' },
+    'plan.saved.h': { en: 'Saved', ms: 'Disimpan' },
+    'plan.saved.sub': { en: '{n} saved', ms: '{n} disimpan' },
+    'plan.saved.more': { en: 'Find more', ms: 'Cari lagi' },
+    'plan.saved.remove': { en: 'Remove', ms: 'Buang' },
+    'plan.saved.removeLabel': { en: 'Unsave: {name}', ms: 'Buang simpanan: {name}' },
+    'plan.saved.removed': { en: 'Unsaved “{name}”', ms: '“{name}” dibuang daripada simpanan' },
+    'plan.saved.undo': { en: 'Undo', ms: 'Buat asal' },
+    'plan.saved.restored': { en: 'Restored', ms: 'Dikembalikan' },
+    'plan.empty.title': { en: 'Nothing saved yet', ms: 'Belum ada yang disimpan' },
+    'plan.empty.body': { en: 'Tap Save on a support to keep it here.', ms: 'Tekan Simpan pada sesuatu bantuan untuk menyimpannya di sini.' },
+    'plan.empty.find': { en: 'Find support', ms: 'Cari bantuan' },
+    'plan.empty.results': { en: 'See results', ms: 'Lihat keputusan' },
 
-    'plan.tl.h': { en: 'Your road', vi: 'Lộ trình của bạn' },
-    'plan.tl.sub': { en: 'Ticks are saved on this phone.', vi: 'Dấu tích được lưu trên điện thoại này.' },
-    'plan.tl.before': { en: '{n} mo. before', vi: 'Trước {n} tháng' },
-    'plan.tl.yearBefore': { en: '1 year before', vi: 'Trước 1 năm' },
-    'plan.tl.after': { en: '{n} mo. after', vi: 'Sau {n} tháng' },
-    'plan.decideDate': { en: 'Set the date', vi: 'Chọn ngày' },
-    'plan.tl.anchorWord': { en: '', vi: '' },
-    'plan.tl.day': { en: 'The day', vi: 'Đúng ngày' },
-    'plan.tl.now': { en: 'Now', vi: 'Bây giờ' },
-    'plan.tl.nowEarly': { en: 'Plenty of time.', vi: 'Còn nhiều thời gian.' },
-    'plan.tl.nowLate': { en: 'Even long after leaving, there is support you can use.', vi: 'Rời tổ lâu rồi vẫn có hỗ trợ bạn dùng được.' },
-    'plan.tl.past': { en: 'Earlier ({n})', vi: 'Trước đó ({n})' },
-    'plan.tl.pastLeft': { en: '{n} left', vi: 'còn {n} việc' },
-    'plan.tl.asap': { en: 'Soon', vi: 'Sớm' },
-    'plan.nostore': { en: 'This screen cannot save. It is lost when you close it.', vi: 'Màn hình này không lưu được. Đóng lại là mất.' },
-    'plan.nostoreGo': { en: 'Settings', vi: 'Cài đặt' },
-    'plan.empty.line': { en: 'Supports you save appear here.', vi: 'Hỗ trợ bạn lưu sẽ hiện ở đây.' },
-    'plan.ics.fileAs': { en: 'In the file: “{s}”', vi: 'Trong tệp: “{s}”' },
-    'plan.tl.pastAll': { en: 'All done', vi: 'Xong hết' },
-    'plan.tl.pastNote': { en: 'Still worth doing, even now.', vi: 'Bây giờ làm vẫn có ích.' },
-    'plan.tl.count': { en: '{done}/{total}', vi: '{done}/{total}' },
-    'plan.tl.related': { en: 'Related', vi: 'Hỗ trợ liên quan' },
-    'plan.tl.relatedN': { en: 'Related ({n})', vi: 'Hỗ trợ liên quan ({n})' },
-    'plan.tl.saved': { en: 'Saved', vi: 'Đã lưu' },
-    'plan.tl.openNow': { en: 'Open now', vi: 'Đang nhận hồ sơ' },
-    'plan.tl.open': { en: 'Apply {m}', vi: 'Nộp {m}' },
-    'plan.tl.applyK': { en: 'Apply', vi: 'Nộp' },
-    'plan.tl.untilK': { en: 'Due', vi: 'Hạn' },
-    'plan.tl.byDate': { en: 'By about {date}', vi: 'Khoảng trước {date}' },
-    'plan.tl.tool': { en: 'Open', vi: 'Mở' },
-    'plan.tl.detail': { en: 'Details', vi: 'Chi tiết' },
-    'plan.tl.seal': { en: 'Done', vi: 'Xong' },
-    'plan.tl.note': { en: 'Timing is a guide. Adjust it with staff.', vi: 'Thời gian chỉ là gợi ý. Bàn thêm với cô chú.' },
-    'plan.echo.left': { en: '{n} left', vi: 'còn {n} việc' },
-    'plan.echo.left1': { en: '1 left', vi: 'còn 1 việc' },
-    'plan.echo.all': { en: 'This stop is done', vi: 'Xong trạm này' },
-    'plan.echo.undo': { en: 'Done: {t}. Tick again to undo', vi: 'Đã xong: {t}. Tích lại để bỏ' },
+    'plan.tl.h': { en: 'Your road', ms: 'Laluan kamu' },
+    'plan.tl.sub': { en: 'Ticks are saved on this phone.', ms: 'Tanda disimpan dalam telefon ini.' },
+    'plan.tl.before': { en: '{n} mo. before', ms: '{n} bln sebelum' },
+    'plan.tl.yearBefore': { en: '1 year before', ms: '1 tahun sebelum' },
+    'plan.tl.after': { en: '{n} mo. after', ms: '{n} bln selepas' },
+    'plan.decideDate': { en: 'Set the date', ms: 'Tetapkan tarikh' },
+    'plan.tl.anchorWord': { en: '', ms: '' },
+    'plan.tl.day': { en: 'The day', ms: 'Hari itu' },
+    'plan.tl.now': { en: 'Now', ms: 'Sekarang' },
+    'plan.tl.nowEarly': { en: 'Plenty of time.', ms: 'Masih banyak masa.' },
+    'plan.tl.nowLate': { en: 'Even long after leaving, there is support you can use.', ms: 'Walaupun sudah lama keluar, masih ada bantuan yang boleh kamu guna.' },
+    'plan.tl.past': { en: 'Earlier ({n})', ms: 'Sebelum ini ({n})' },
+    'plan.tl.pastLeft': { en: '{n} left', ms: '{n} lagi' },
+    'plan.tl.asap': { en: 'Soon', ms: 'Tidak lama lagi' },
+    'plan.nostore': { en: 'This screen cannot save. It is lost when you close it.', ms: 'Skrin ini tidak dapat menyimpan. Ia hilang bila ditutup.' },
+    'plan.nostoreGo': { en: 'Settings', ms: 'Tetapan' },
+    'plan.empty.line': { en: 'Supports you save appear here.', ms: 'Bantuan yang kamu simpan muncul di sini.' },
+    'plan.ics.fileAs': { en: 'In the file: “{s}”', ms: 'Dalam fail: “{s}”' },
+    'plan.tl.pastAll': { en: 'All done', ms: 'Semua selesai' },
+    'plan.tl.pastNote': { en: 'Still worth doing, even now.', ms: 'Masih berbaloi dibuat, walaupun sekarang.' },
+    'plan.tl.count': { en: '{done}/{total}', ms: '{done}/{total}' },
+    'plan.tl.related': { en: 'Related', ms: 'Berkaitan' },
+    'plan.tl.relatedN': { en: 'Related ({n})', ms: 'Berkaitan ({n})' },
+    'plan.tl.saved': { en: 'Saved', ms: 'Disimpan' },
+    'plan.tl.openNow': { en: 'Open now', ms: 'Dibuka sekarang' },
+    'plan.tl.open': { en: 'Apply {m}', ms: 'Mohon {m}' },
+    'plan.tl.applyK': { en: 'Apply', ms: 'Mohon' },
+    'plan.tl.untilK': { en: 'Due', ms: 'Tarikh tutup' },
+    'plan.tl.byDate': { en: 'By about {date}', ms: 'Sebelum kira-kira {date}' },
+    'plan.tl.tool': { en: 'Open', ms: 'Buka' },
+    'plan.tl.detail': { en: 'Details', ms: 'Butiran' },
+    'plan.tl.seal': { en: 'Done', ms: 'Selesai' },
+    'plan.tl.note': { en: 'Timing is a guide. Adjust it with staff.', ms: 'Masa ini hanya panduan. Ubah bersama penjaga kamu.' },
+    'plan.echo.left': { en: '{n} left', ms: '{n} lagi' },
+    'plan.echo.left1': { en: '1 left', ms: '1 lagi' },
+    'plan.echo.all': { en: 'This stop is done', ms: 'Hentian ini selesai' },
+    'plan.echo.undo': { en: 'Done: {t}. Tick again to undo', ms: 'Selesai: {t}. Tanda sekali lagi untuk buat asal' },
 
-    'plan.ics.title': { en: 'Add to calendar', vi: 'Thêm vào lịch' },
-    'plan.ics.lead': { en: 'We made a calendar file with your {n} upcoming dates.', vi: 'Đã tạo tệp lịch gồm {n} mốc sắp tới của bạn.' },
-    'plan.ics.none': { en: 'No upcoming dates', vi: 'Chưa có mốc sắp tới' },
-    'plan.ics.noneBody': { en: 'Everything is ticked or in the past. Changing the date moves the plan.', vi: 'Mọi việc đã tích xong hoặc đã qua. Đổi ngày thì lộ trình sẽ dời theo.' },
-    'plan.ics.more': { en: '+{n} more', vi: 'và {n} mốc nữa' },
-    'plan.ics.save': { en: 'Save the calendar file', vi: 'Lưu tệp lịch' },
-    'plan.ics.saveIOS': { en: 'Add to Calendar', vi: 'Thêm vào Lịch' },
-    'plan.ics.how': { en: 'How to add', vi: 'Cách thêm' },
-    'plan.ics.howIOS': { en: 'iPhone: tap the button → “Add All”. If it saves as a file, open it from the Files app.', vi: 'iPhone: bấm nút → “Thêm tất cả”. Nếu máy lưu thành tệp, hãy mở tệp trong ứng dụng Tệp.' },
-    'plan.ics.howAndroid': { en: 'Android: tap the saved .ics file and choose your calendar app.', vi: 'Android: chạm vào tệp .ics đã lưu và chọn ứng dụng lịch.' },
-    'plan.ics.howPC': { en: 'Computer: in Google Calendar, use Settings → Import.', vi: 'Máy tính: trong Google Calendar, vào Cài đặt → Nhập.' },
-    'plan.ics.privacy': { en: 'The file is made on this phone. Nothing is sent anywhere.', vi: 'Tệp được tạo ngay trên điện thoại này. Không gửi đi đâu cả.' },
-    'plan.ics.alarm': { en: 'You get a reminder at 9am the day before.', vi: 'Bạn được nhắc lúc 9 giờ sáng hôm trước.' },
-    'plan.ics.calName': { en: 'Leaving the Nest Map to-do', vi: 'Bản đồ Rời Tổ – việc cần làm' },
-    'plan.ics.leave': { en: 'Leaving day', vi: 'Ngày rời tổ' },
-    'plan.ics.entry': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
-    'plan.ics.group': { en: 'To do – {t}', vi: 'Việc cần làm – {t}' },
-    'plan.ics.prog': { en: 'Deadline (approx.): {name}', vi: 'Hạn (khoảng): {name}' },
-    'plan.ics.progOpen': { en: 'Applications open: {name}', vi: 'Thời gian nộp: {name}' },
-    'plan.ics.ask': { en: 'Ask at the desk', vi: 'Hỏi ở quầy' },
-    'plan.ics.foot': { en: 'Made with Leaving the Nest Map (Economix JP). Dates are a guide.', vi: 'Tạo bằng Bản đồ Rời Tổ (Economix JP). Ngày chỉ là gợi ý.' },
-    'plan.ics.made': { en: 'File created', vi: 'Đã tạo tệp' },
-    'plan.ics.plain': { en: 'Use plain, private names', vi: 'Dùng tên kín đáo' },
-    'plan.ics.plainSub': { en: 'Lock screens and shared calendars won’t show anything about care or support', vi: 'Màn hình khóa hay lịch dùng chung sẽ không lộ chuyện trung tâm hay hỗ trợ' },
-    'plan.ics.plainCal': { en: 'Plans', vi: 'Kế hoạch' },
-    'plan.ics.plainLeave': { en: 'Prep: big day', vi: 'Chuẩn bị: ngày quan trọng' },
-    'plan.ics.plainGroup': { en: 'Prep: check my list', vi: 'Chuẩn bị: xem danh sách' },
-    'plan.ics.plainProg': { en: 'Prep: paperwork check', vi: 'Chuẩn bị: kiểm tra giấy tờ' },
-    'plan.ics.plainDesc': { en: 'See your saved list for details.', vi: 'Xem chi tiết trong danh sách đã lưu.' },
-    'plan.ics.cloud': { en: 'Phone calendars may sync to Google or iCloud. Don’t add this to a calendar you share with family or staff.', vi: 'Lịch điện thoại có thể tự đồng bộ lên Google hay iCloud. Đừng thêm vào lịch bạn dùng chung với người nhà hay cô chú.' },
+    'plan.ics.title': { en: 'Add to calendar', ms: 'Tambah ke kalendar' },
+    'plan.ics.lead': { en: 'We made a calendar file with your {n} upcoming dates.', ms: 'Kami buat fail kalendar dengan {n} tarikh akan datang kamu.' },
+    'plan.ics.none': { en: 'No upcoming dates', ms: 'Tiada tarikh akan datang' },
+    'plan.ics.noneBody': { en: 'Everything is ticked or in the past. Changing the date moves the plan.', ms: 'Semua sudah ditanda atau sudah lepas. Mengubah tarikh akan menggerakkan pelan.' },
+    'plan.ics.more': { en: '+{n} more', ms: '+{n} lagi' },
+    'plan.ics.save': { en: 'Save the calendar file', ms: 'Simpan fail kalendar' },
+    'plan.ics.saveIOS': { en: 'Add to Calendar', ms: 'Tambah ke Kalendar' },
+    'plan.ics.how': { en: 'How to add', ms: 'Cara menambah' },
+    'plan.ics.howIOS': { en: 'iPhone: tap the button → “Add All”. If it saves as a file, open it from the Files app.', ms: 'iPhone: tekan butang → “Add All”. Jika ia disimpan sebagai fail, buka dari aplikasi Files.' },
+    'plan.ics.howAndroid': { en: 'Android: tap the saved .ics file and choose your calendar app.', ms: 'Android: tekan fail .ics yang disimpan dan pilih aplikasi kalendar kamu.' },
+    'plan.ics.howPC': { en: 'Computer: in Google Calendar, use Settings → Import.', ms: 'Komputer: dalam Google Calendar, guna Settings → Import.' },
+    'plan.ics.privacy': { en: 'The file is made on this phone. Nothing is sent anywhere.', ms: 'Fail ini dibuat dalam telefon ini. Tiada apa-apa dihantar.' },
+    'plan.ics.alarm': { en: 'You get a reminder at 9am the day before.', ms: 'Kamu akan diingatkan pada pukul 9 pagi sehari sebelumnya.' },
+    'plan.ics.calName': { en: 'Leaving the Nest Map to-do', ms: 'Peta Keluar Sarang – tugasan' },
+    'plan.ics.leave': { en: 'Leaving day', ms: 'Hari keluar' },
+    'plan.ics.entry': { en: 'Form 4 starts', ms: 'Tingkatan 4 bermula' },
+    'plan.ics.group': { en: 'To do – {t}', ms: 'Tugasan – {t}' },
+    'plan.ics.prog': { en: 'Deadline (approx.): {name}', ms: 'Tarikh tutup (anggaran): {name}' },
+    'plan.ics.progOpen': { en: 'Applications open: {name}', ms: 'Permohonan dibuka: {name}' },
+    'plan.ics.ask': { en: 'Ask at the desk', ms: 'Tanya di kaunter' },
+    'plan.ics.foot': { en: 'Made with Leaving the Nest Map (Economix JP). Dates are a guide.', ms: 'Dibuat dengan Peta Keluar Sarang (Economix JP). Tarikh hanya panduan.' },
+    'plan.ics.made': { en: 'File created', ms: 'Fail dibuat' },
+    'plan.ics.plain': { en: 'Use plain, private names', ms: 'Guna nama biasa yang peribadi' },
+    'plan.ics.plainSub': { en: 'Lock screens and shared calendars won’t show anything about care or support', ms: 'Skrin kunci dan kalendar kongsi tidak akan menunjukkan apa-apa tentang jagaan atau bantuan' },
+    'plan.ics.plainCal': { en: 'Plans', ms: 'Rancangan' },
+    'plan.ics.plainLeave': { en: 'Prep: big day', ms: 'Persediaan: hari penting' },
+    'plan.ics.plainGroup': { en: 'Prep: check my list', ms: 'Persediaan: semak senarai saya' },
+    'plan.ics.plainProg': { en: 'Prep: paperwork check', ms: 'Persediaan: semak dokumen' },
+    'plan.ics.plainDesc': { en: 'See your saved list for details.', ms: 'Lihat senarai simpanan kamu untuk butiran.' },
+    'plan.ics.cloud': { en: 'Phone calendars may sync to Google or iCloud. Don’t add this to a calendar you share with family or staff.', ms: 'Kalendar telefon mungkin diselaraskan ke Google atau iCloud. Jangan tambah ke kalendar yang kamu kongsi dengan keluarga atau penjaga.' },
 
-    'plan.sheet.title': { en: 'Talk sheet', vi: 'Phiếu trao đổi' },
-    'plan.sheet.lead': { en: 'A note to show staff, a teacher or a support desk. Your name is not included.', vi: 'Tờ ghi chú để đưa cô chú, thầy cô hoặc người ở quầy hỗ trợ xem. Không có tên bạn.' },
-    'plan.sheet.memo': { en: 'Your note (optional)', vi: 'Ghi chú của bạn (không bắt buộc)' },
-    'plan.sheet.memoPh': { en: 'e.g. Starting vocational school in September. Worried about rent. Phone calls are hard, can someone come with me?', vi: 'Ví dụ: Tháng 9 em vào trường nghề. Em lo tiền nhà. Em ngại gọi điện, có ai đi cùng em được không?' },
-    'plan.sheet.memoHelp': { en: 'Saved only on this phone.', vi: 'Chỉ lưu trên điện thoại này.' },
-    'plan.sheet.preview': { en: 'What the sheet says', vi: 'Nội dung phiếu' },
-    'plan.sheet.copy': { en: 'Copy', vi: 'Sao chép' },
-    'plan.sheet.copiedShort': { en: 'Copied', vi: 'Đã sao chép' },
-    'plan.sheet.copied': { en: 'Copied. You can paste it into Zalo, Messenger or email', vi: 'Đã sao chép. Bạn dán được vào Zalo, Messenger hay email' },
-    'plan.sheet.print': { en: 'Print', vi: 'In' },
-    'plan.sheet.emptyHint': { en: 'Save supports or answer the questions to fill the sheet.', vi: 'Lưu hỗ trợ hoặc trả lời câu hỏi thì phiếu sẽ có thêm nội dung.' },
-    'plan.sheet.findLink': { en: 'Answer questions', vi: 'Trả lời câu hỏi' },
+    'plan.sheet.title': { en: 'Talk sheet', ms: 'Helaian perbincangan' },
+    'plan.sheet.lead': { en: 'A note to show staff, a teacher or a support desk. Your name is not included.', ms: 'Nota untuk ditunjukkan kepada penjaga, guru atau kaunter bantuan. Nama kamu tidak dimasukkan.' },
+    'plan.sheet.memo': { en: 'Your note (optional)', ms: 'Nota kamu (tidak wajib)' },
+    'plan.sheet.memoPh': { en: 'e.g. Starting vocational college in January. Worried about rent. Phone calls are hard, can someone come with me?', ms: 'cth. Mula kolej vokasional bulan Januari. Risau pasal sewa. Susah nak telefon, boleh ada orang temankan saya?' },
+    'plan.sheet.memoHelp': { en: 'Saved only on this phone.', ms: 'Disimpan dalam telefon ini sahaja.' },
+    'plan.sheet.preview': { en: 'What the sheet says', ms: 'Isi helaian' },
+    'plan.sheet.copy': { en: 'Copy', ms: 'Salin' },
+    'plan.sheet.copiedShort': { en: 'Copied', ms: 'Disalin' },
+    'plan.sheet.copied': { en: 'Copied. You can paste it into WhatsApp, Messenger or email', ms: 'Disalin. Kamu boleh tampal ke WhatsApp, Messenger atau e-mel' },
+    'plan.sheet.print': { en: 'Print', ms: 'Cetak' },
+    'plan.sheet.emptyHint': { en: 'Save supports or answer the questions to fill the sheet.', ms: 'Simpan bantuan atau jawab soalan untuk mengisi helaian.' },
+    'plan.sheet.findLink': { en: 'Answer questions', ms: 'Jawab soalan' },
 
-    'plan.s.head': { en: '[Talk sheet] Leaving the Nest Map', vi: '[Phiếu trao đổi] Bản đồ Rời Tổ' },
-    'plan.s.made': { en: 'Made on', vi: 'Ngày tạo' },
-    'plan.s.me': { en: 'About me', vi: 'Về mình' },
-    'plan.s.leave': { en: 'Leaving day', vi: 'Ngày rời tổ' },
-    'plan.s.leaveAssumed': { en: '{date} (not decided yet)', vi: '{date} (chưa chắc chắn)' },
-    'plan.s.entry': { en: 'Starting grade 10', vi: 'Vào lớp 10 (dự kiến)' },
-    'plan.s.stage': { en: 'Now', vi: 'Hiện tại' },
-    'plan.s.path': { en: 'Next step', vi: 'Muốn làm tiếp' },
-    'plan.s.area': { en: 'Province / city', vi: 'Tỉnh, thành nơi sống' },
-    'plan.s.concerns': { en: 'Worries', vi: 'Điều lo lắng' },
-    'plan.s.age': { en: 'Age', vi: 'Tuổi' },
-    'plan.s.memo': { en: 'My note', vi: 'Ghi chú của mình' },
-    'plan.s.progs': { en: 'Supports I want to ask about', vi: 'Hỗ trợ mình muốn hỏi' },
-    'plan.s.where': { en: 'Where', vi: 'Nơi hỏi' },
-    'plan.s.deadline': { en: 'Deadline', vi: 'Hạn' },
-    'plan.s.phone': { en: 'Phone', vi: 'Điện thoại' },
-    'plan.s.noProgs': { en: '(No saved supports yet)', vi: '(Chưa lưu hỗ trợ nào)' },
-    'plan.s.next': { en: 'Coming up', vi: 'Việc sắp tới' },
-    'plan.s.staff': { en: 'Notes from the person I talked to', vi: 'Ghi chú của người mình đã trao đổi' },
-    'plan.s.foot': { en: '* Made by the young person with Leaving the Nest Map. Please confirm details with the office.', vi: '* Bạn trẻ tự làm phiếu này bằng Bản đồ Rời Tổ. Vui lòng kiểm tra lại thông tin chính sách tại nơi tiếp nhận.' }
+    'plan.s.head': { en: '[Talk sheet] Leaving the Nest Map', ms: '[Helaian perbincangan] Peta Keluar Sarang' },
+    'plan.s.made': { en: 'Made on', ms: 'Dibuat pada' },
+    'plan.s.me': { en: 'About me', ms: 'Tentang saya' },
+    'plan.s.leave': { en: 'Leaving day', ms: 'Hari keluar' },
+    'plan.s.leaveAssumed': { en: '{date} (not decided yet)', ms: '{date} (belum pasti)' },
+    'plan.s.entry': { en: 'Starting Form 4', ms: 'Mula Tingkatan 4' },
+    'plan.s.stage': { en: 'Now', ms: 'Sekarang' },
+    'plan.s.path': { en: 'Next step', ms: 'Langkah seterusnya' },
+    'plan.s.area': { en: 'State', ms: 'Negeri' },
+    'plan.s.concerns': { en: 'Worries', ms: 'Kerisauan' },
+    'plan.s.age': { en: 'Age', ms: 'Umur' },
+    'plan.s.memo': { en: 'My note', ms: 'Nota saya' },
+    'plan.s.progs': { en: 'Supports I want to ask about', ms: 'Bantuan yang saya mahu tanya' },
+    'plan.s.where': { en: 'Where', ms: 'Di mana' },
+    'plan.s.deadline': { en: 'Deadline', ms: 'Tarikh tutup' },
+    'plan.s.phone': { en: 'Phone', ms: 'Telefon' },
+    'plan.s.noProgs': { en: '(No saved supports yet)', ms: '(Belum ada bantuan disimpan)' },
+    'plan.s.next': { en: 'Coming up', ms: 'Akan datang' },
+    'plan.s.staff': { en: 'Notes from the person I talked to', ms: 'Nota daripada orang yang saya jumpa' },
+    'plan.s.foot': { en: '* Made by the young person with Leaving the Nest Map. Please confirm details with the office.', ms: '* Dibuat sendiri oleh orang muda ini dengan Peta Keluar Sarang. Sila sahkan butiran dengan pejabat berkenaan.' }
   });
 
   /* ------------------------------------------------------------------ helpers */
@@ -265,7 +265,7 @@
   function view() { var v = document.getElementById('view'); return v && v.classList.contains('v-plan') ? v : null; }
   function isPlanRoute() { return !!(SM.route && SM.route.key === 'plan'); }
   function focusQuiet(el) { if (el) try { el.focus({ preventScroll: true }); } catch (e) { } }
-  function rubyOn() { return false; }   // furigana is gone (VN edition)
+  function rubyOn() { return false; }   // furigana is gone
   function applyRuby(el) { try { if (SM.applyRuby) SM.applyRuby(el); } catch (e) { } }
   function wide() { try { return !!(window.matchMedia && window.matchMedia('(min-width: 1100px)').matches); } catch (e) { return false; } }
 
@@ -289,24 +289,25 @@
   function dayNum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   function daysBetween(a, b) { return dayNum(b) - dayNum(a); }
   var MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var WD_VI = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
+  var MON_MS = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
+  var WD_MS = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
+  function MON() { return en() ? MON_EN : MON_MS; }
   var WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  function fmtMonth(d) { return en() ? MON_EN[d.getMonth()] + ' ' + d.getFullYear() : 'tháng ' + (d.getMonth() + 1) + '/' + d.getFullYear(); }
+  function fmtMonth(d) { return MON()[d.getMonth()] + ' ' + d.getFullYear(); }
   function fmtDate(d) { return SM.fmtDate ? SM.fmtDate(d) : iso(d); }
-  function fmtDateW(d) { return fmtDate(d) + ' (' + (en() ? WD_EN : WD_VI)[d.getDay()] + ')'; }
-  function fmtShort(d) { return en() ? d.getDate() + ' ' + MON_EN[d.getMonth()] : d.getDate() + '/' + (d.getMonth() + 1); }   // 9 Dec · 9/12
+  function fmtDateW(d) { return fmtDate(d) + ' (' + (en() ? WD_EN : WD_MS)[d.getDay()] + ')'; }
+  function fmtShort(d) { return d.getDate() + ' ' + MON()[d.getMonth()]; }   // 9 Dec · 9 Dis
   /* "2026年10月〜12月" / "Oct–Dec 2026" (end = any day in the last month) */
   function fmtRange(start, end) {
     if (!end) return fmtMonth(start);
     var sy = start.getFullYear(), ey = end.getFullYear(), sm = start.getMonth(), em = end.getMonth();
     if (sy === ey && sm === em) return fmtMonth(start);
-    if (en()) return MON_EN[sm] + (sy !== ey ? ' ' + sy : '') + '–' + MON_EN[em] + ' ' + ey;
-    return sy !== ey ? 'tháng ' + (sm + 1) + '/' + sy + '–' + (em + 1) + '/' + ey : 'tháng ' + (sm + 1) + '–' + (em + 1) + '/' + ey;
+    return MON()[sm] + (sy !== ey ? ' ' + sy : '') + '–' + MON()[em] + ' ' + ey;
   }
   function fmtNum(n) {
     var m = M();
     if (m && m.format) { try { return m.format(n); } catch (e) { } }
-    try { return Number(n).toLocaleString(en() ? 'en-US' : 'vi-VN'); } catch (e) { return String(n); }
+    try { return Number(n).toLocaleString('en-MY'); } catch (e) { return String(n); }
   }
 
   /* v9 EXTRAS: 自分のやること — SM.store 'plan:own' = [{ id, group, text, done }] (this phone only) */
@@ -373,7 +374,7 @@
      (Tokyo-only dates never travel). */
   var LOCAL_TASK = {};   // VN edition: no province-specific task wording (the Tokyo overrides are gone)
   function myArea() { var a = answers().area; return typeof a === 'string' && a ? a : null; }
-  function outsideTokyo() { return false; }   // VN edition: every task reads the same in all 34 provinces
+  function outsideTokyo() { return false; }   // every task reads the same in every state
   /* can this person use the program at all (their area)? unknown area / no helper: yes */
   function usable(id) {
     var p = SM.program(id);
@@ -413,26 +414,29 @@
       title: o.title || tk.title, why: o.why || tk.why, who: o.who || tk.who, say: o.say || tk.say, due: o.due === 'keep' ? tk.due : (o.due || null) };
   }
 
-  /* The 3/31 we assume when the leaving day is not set. Stage-aware: people who already left get a past 3/31. */
+  /* The day we assume when the leaving day is not set. Stage-aware: people who already left get a past one.
+     Malaysia: 31 December, the end of the school year (since 2026 the school year runs January–December; SPM, the
+     Form 5 exam, ends in mid-December). Care under the Child Act 2001 ends at 18, so most leave around then; a reader
+     in Form 1–4 gets the 31 December of their Form 5 year (hs3 = this year, hs12 = next year, jhs = Form 3 + 2). */
   function assumedLeave(now, stage) {
     now = now || today0();
     var y = now.getFullYear();
-    // VN: the end of the school year (31 May) stands in for an unknown leaving day
-    var thisMar = new Date(y, 4, 31);
-    var next = now <= thisMar ? thisMar : new Date(y + 1, 4, 31);
-    var prev = now > thisMar ? thisMar : new Date(y - 1, 4, 31);
+    var thisEnd = new Date(y, 11, 31);
+    var prev = new Date(y - 1, 11, 31);
     if (stage === 'left0') return prev;
-    if (stage === 'left1') return new Date(prev.getFullYear() - 1, 4, 31);
-    return next;
+    if (stage === 'left1') return new Date(y - 2, 11, 31);
+    var plus = stage === 'hs12' ? 1 : stage === 'jhs3' ? 2 : stage === 'jhs12' ? 3 : 0;
+    return new Date(y + plus, 11, 31);
   }
-  /* 高校入学 we assume when not set: the next April 1 (中3), or one year later for 中1・中2 (assume 中2). */
+  /* Form 4 start we assume when not set: the next school opening (Form 3), or one year later for Form 1–2 (assume
+     Form 2). Malaysia (KPM 2026 calendar): the school year starts in the second week of January — 11 Jan (Group A:
+     Kedah, Kelantan, Terengganu) / 12 Jan (Group B, every other state); we use 12 January. */
   function assumedEntry(now, stage) {
     now = now || today0();
     var y = now.getFullYear();
-    // VN: grade 10 opens on 5 September (ngày khai giảng)
-    var nextApr = now < new Date(y, 8, 5) ? y : y + 1;
-    if (stage === 'jhs12') nextApr += 1;
-    return new Date(nextApr, 8, 5);
+    var next = now < new Date(y, 0, 12) ? y : y + 1;
+    if (stage === 'jhs12') next += 1;
+    return new Date(next, 0, 12);
   }
   function leaveInfo() {
     var d = parseISO(state().leaveDate);
@@ -472,13 +476,13 @@
     return { date: best, open: false, label: label };
   }
   function fmtMonths(keys, starts) {
-    var f = function (m) { return en() ? MON_EN[m - 1] : String(m); };
+    var f = function (m) { return MON()[m - 1]; };
     var runs = starts.map(function (s) {
       var e = s, n = 0;
       while (n < 12) { var nx = e === 12 ? 1 : e + 1; if (keys.indexOf(nx) === -1) break; e = nx; n++; }
       return s === e ? f(s) : f(s) + '–' + f(e);
     });
-    return (en() ? '' : 'tháng ') + runs.join(', ');
+    return runs.join(', ');
   }
 
   function relLabel(m) {
@@ -608,17 +612,19 @@
     list.forEach(function (g) {
       var start, end, dateLabel;
       if (g.months && g.months.length) {
-        var syStart = g.grade === 'hs1' ? Y : Y - 1;    // calendar year in which that school year starts (September)
+        // Malaysia: a school year is a calendar year (January–December). Form 4 ('hs1') = the entry year Y, Form 3 = Y-1.
+        // A run that passes December (e.g. [11, 12, 1]: the year-end holidays before Form 4) goes on into the next year.
+        var syStart = g.grade === 'hs1' ? Y : Y - 1;
         var m0 = g.months[0], m1 = g.months[g.months.length - 1];
-        start = new Date(m0 >= 9 ? syStart : syStart + 1, m0 - 1, 1);
-        end = new Date(m1 >= 9 ? syStart : syStart + 1, m1, 0);
+        start = new Date(syStart, m0 - 1, 1);
+        end = new Date(m1 < m0 ? syStart + 1 : syStart, m1, 0);
         // 高1 periods never start before the entry day itself (keeps the order right for a late or odd date)
         if (g.grade === 'hs1' && start < entry) { start = entry; if (end < start) end = start; }
         // the data's `when` already names the months ("中3の4〜6月"), so only the year is added
         dateLabel = g.when ? String(start.getFullYear()) : fmtRange(start, end);
       } else {                                          // 中1・中2: any time before 中3
-        start = new Date(Y - 4, 8, 1);                 // grade 6 starts in September, four years before grade 10
-        end = new Date(Y - 1, 7, 31);
+        start = new Date(Y - 3, 0, 1);                 // Form 1 starts in January, three years before Form 4
+        end = new Date(Y - 2, 11, 31);                 // … to the end of Form 2
         dateLabel = t('plan.jr.until', { date: fmtMonth(end) });
       }
       if (g.grade === 'hs1' && milestoneAt === -1) milestoneAt = out.length;
@@ -749,7 +755,7 @@
     var L1 = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Economix JP//Leaving the Nest Map 1.0//VI',
+      'PRODID:-//Economix JP//Leaving the Nest Map 1.0//MS',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'X-WR-CALNAME:' + icsEscape(t(opts.plain ? 'plan.ics.plainCal' : 'plan.ics.calName'))
@@ -857,7 +863,7 @@
         // the current station's items are 「いま」, not the month the period began in (which may have passed)
         var when = k === 0 && model.cur >= 0 && !model.beyond && !g.milestone ? t('plan.tl.now') :
           g.milestone ? fmtDate(g.date) : model.track === 'junior' && g.when ? g.when + (g.dateLabel ? ' · ' + g.dateLabel : '') : fmtMonth(g.start);
-        when = when ? when.charAt(0).toUpperCase() + when.slice(1) : when;   // "tháng 1/2027" opens a line here
+        when = when ? when.charAt(0).toUpperCase() + when.slice(1) : when;   // "jan 2027" style labels open a line here
         out.push({ when: when, text: x.kind === 'prog' ? x.text + ' (' + x.label + ')' : (x.title || x.text) });
       });
     });
@@ -901,7 +907,7 @@
 
   function brandHtml() {
     try { if (SM.brand && SM.brand.lockup) return SM.brand.lockup({ cls: 'pp-lockup' }); } catch (e) { }
-    return ic('logo') + '<span>' + esc(SM.tx('Leaving the Nest Map', 'Bản đồ Rời Tổ')) + '</span>';
+    return ic('logo') + '<span>' + esc(SM.tx('Leaving the Nest Map', 'Peta Keluar Sarang')) + '</span>';
   }
   function printHtml(model) {
     var rows = aboutRows(model);
@@ -939,181 +945,181 @@
 
   /* ------------------------------------------------------------------ v8 strings (roadmap) */
   SM.strings({
-    'plan.rm.h': { en: 'Your road', vi: 'Lộ trình của bạn' },
-    'plan.open': { en: 'Open', vi: 'Xem' },
-    'plan.close': { en: 'Close', vi: 'Đóng' },
-    'plan.doneWord': { en: 'done', vi: 'xong' },
-    'plan.station': { en: '{when}: {title}. Done {done} of {total}', vi: '{when}: {title}. Đã xong {done}/{total}' },
-    'plan.stationOpen': { en: 'Show this period’s tasks', vi: 'Xem việc của giai đoạn này' },
-    'plan.rm.left': { en: '{n} days until you leave', vi: 'Còn {n} ngày đến ngày rời tổ' },
-    'plan.rm.left1': { en: '1 day until you leave', vi: 'Còn 1 ngày đến ngày rời tổ' },
-    'plan.rm.since': { en: '{n} days since you left', vi: 'Đã rời tổ {n} ngày' },
-    'plan.rm.today': { en: 'Leaving day is today', vi: 'Hôm nay là ngày rời tổ' },
-    'plan.rm.jrLeft': { en: '{n} days until grade 10', vi: 'Còn {n} ngày đến lớp 10' },
-    'plan.rm.jrLeft1': { en: '1 day until grade 10', vi: 'Còn 1 ngày đến lớp 10' },
-    'plan.rm.jrSince': { en: '{n} days since grade 10 started', vi: 'Đã vào lớp 10 được {n} ngày' },
-    'plan.rm.jrToday': { en: 'Grade 10 starts today', vi: 'Hôm nay vào lớp 10' },
-    'plan.box.pre': { en: '', vi: 'còn' },
-    'plan.box.unit': { en: 'days left', vi: 'ngày' },
-    'plan.box.unit1': { en: 'day left', vi: 'ngày' },
-    'plan.box.unitAfter': { en: 'days ago', vi: 'ngày trước' },
-    'plan.box.unitAfter1': { en: 'day ago', vi: 'ngày trước' },
-    'plan.box.today': { en: 'Today', vi: 'Hôm nay' },
-    'plan.next.k': { en: 'Next stop', vi: 'Trạm tiếp theo' },
-    'plan.next.none': { en: 'This is the last stop', vi: 'Đây là trạm cuối' },
-    'plan.saved.at': { en: 'Stop: {when}', vi: 'Trạm: {when}' },
-    'plan.saved.anytime': { en: 'Any time', vi: 'Lúc nào cũng được' },
-    'plan.assumedShort': { en: 'Counting to 31 May until set', vi: 'Tạm tính đến 31/5' },
-    'plan.jr.assumedShort': { en: 'Counting as if in {g}', vi: 'Tạm tính như đang học {g}' },
-    'plan.tasksN': { en: '{n} to-dos', vi: '{n} việc' },
+    'plan.rm.h': { en: 'Your road', ms: 'Laluan kamu' },
+    'plan.open': { en: 'Open', ms: 'Buka' },
+    'plan.close': { en: 'Close', ms: 'Tutup' },
+    'plan.doneWord': { en: 'done', ms: 'selesai' },
+    'plan.station': { en: '{when}: {title}. Done {done} of {total}', ms: '{when}: {title}. Selesai {done} daripada {total}' },
+    'plan.stationOpen': { en: 'Show this period’s tasks', ms: 'Tunjuk tugasan tempoh ini' },
+    'plan.rm.left': { en: '{n} days until you leave', ms: '{n} hari lagi sebelum kamu keluar' },
+    'plan.rm.left1': { en: '1 day until you leave', ms: '1 hari lagi sebelum kamu keluar' },
+    'plan.rm.since': { en: '{n} days since you left', ms: 'Sudah {n} hari sejak kamu keluar' },
+    'plan.rm.today': { en: 'Leaving day is today', ms: 'Hari keluar ialah hari ini' },
+    'plan.rm.jrLeft': { en: '{n} days until Form 4', ms: '{n} hari lagi ke Tingkatan 4' },
+    'plan.rm.jrLeft1': { en: '1 day until Form 4', ms: '1 hari lagi ke Tingkatan 4' },
+    'plan.rm.jrSince': { en: '{n} days since Form 4 started', ms: 'Sudah {n} hari sejak Tingkatan 4 bermula' },
+    'plan.rm.jrToday': { en: 'Form 4 starts today', ms: 'Tingkatan 4 bermula hari ini' },
+    'plan.box.pre': { en: '', ms: '' },
+    'plan.box.unit': { en: 'days left', ms: 'hari lagi' },
+    'plan.box.unit1': { en: 'day left', ms: 'hari lagi' },
+    'plan.box.unitAfter': { en: 'days ago', ms: 'hari lalu' },
+    'plan.box.unitAfter1': { en: 'day ago', ms: 'hari lalu' },
+    'plan.box.today': { en: 'Today', ms: 'Hari ini' },
+    'plan.next.k': { en: 'Next stop', ms: 'Hentian seterusnya' },
+    'plan.next.none': { en: 'This is the last stop', ms: 'Ini hentian terakhir' },
+    'plan.saved.at': { en: 'Stop: {when}', ms: 'Hentian: {when}' },
+    'plan.saved.anytime': { en: 'Any time', ms: 'Bila-bila masa' },
+    'plan.assumedShort': { en: 'Counting to 31 Dec until set', ms: 'Dikira hingga 31 Dis' },
+    'plan.jr.assumedShort': { en: 'Counting as if in {g}', ms: 'Dikira seolah-olah di {g}' },
+    'plan.tasksN': { en: '{n} to-dos', ms: '{n} tugasan' },
 
-    'plan.top.label': { en: 'Where you are', vi: 'Bạn đang ở đâu' },
-    'plan.top.cur': { en: 'Current stop', vi: 'Trạm hiện tại' },
-    'plan.top.curRel': { en: 'Current stop: {when}', vi: 'Trạm hiện tại · {when}' },
-    'plan.top.next': { en: 'Next stop: {t} ({from})', vi: 'Trạm tiếp theo: {t} ({from})' },
-    'plan.top.allDone': { en: 'This stop is done', vi: 'Xong trạm này' },
-    'plan.top.show': { en: 'Show to staff', vi: 'Đưa cô chú xem' },
-    'plan.top.cal': { en: 'Calendar', vi: 'Lịch' },
-    'plan.top.all': { en: 'Earlier stops', vi: 'Các trạm trước' },
-    'plan.top.untilK': { en: 'Until leaving day', vi: 'Ngày rời tổ' },
-    'plan.top.sinceK': { en: 'Since you left', vi: 'Đã rời tổ' },
-    'plan.top.todayK': { en: 'Leaving day is', vi: 'Ngày rời tổ là' },
-    'plan.top.jrUntilK': { en: 'Until grade 10', vi: 'Vào lớp 10' },
-    'plan.top.jrSinceK': { en: 'Since grade 10 started', vi: 'Đã vào lớp 10' },
-    'plan.top.jrTodayK': { en: 'Grade 10 starts', vi: 'Vào lớp 10' },
-    'plan.top.pre': { en: '', vi: 'còn' },
-    'plan.top.unit': { en: 'days', vi: 'ngày' },
-    'plan.top.unit1': { en: 'day', vi: 'ngày' },
-    'plan.top.unitAfter': { en: 'days', vi: 'ngày' },
-    'plan.top.today': { en: 'today', vi: 'hôm nay' },
-    'plan.top.assumed': { en: 'TBD', vi: 'Tạm' },
-    'plan.top.assumedLabel': { en: 'Date not set yet', vi: 'Ngày tạm tính' },
-    'plan.track.cap': { en: 'Grades 6–9: “Into\u00a0grade\u00a010”. Grade 10 and up: “Leaving\u00a0care”.', vi: 'Lớp 6–9: “Vào\u00a0lớp\u00a010”. Từ lớp 10 trở lên: “Rời\u00a0tổ”.' },
+    'plan.top.label': { en: 'Where you are', ms: 'Di mana kamu sekarang' },
+    'plan.top.cur': { en: 'Current stop', ms: 'Hentian sekarang' },
+    'plan.top.curRel': { en: 'Current stop: {when}', ms: 'Hentian sekarang: {when}' },
+    'plan.top.next': { en: 'Next stop: {t} ({from})', ms: 'Hentian seterusnya: {t} ({from})' },
+    'plan.top.allDone': { en: 'This stop is done', ms: 'Hentian ini selesai' },
+    'plan.top.show': { en: 'Show to staff', ms: 'Tunjuk kepada penjaga' },
+    'plan.top.cal': { en: 'Calendar', ms: 'Kalendar' },
+    'plan.top.all': { en: 'Earlier stops', ms: 'Hentian sebelum ini' },
+    'plan.top.untilK': { en: 'Until leaving day', ms: 'Hingga Hari keluar' },
+    'plan.top.sinceK': { en: 'Since you left', ms: 'Sejak kamu keluar' },
+    'plan.top.todayK': { en: 'Leaving day is', ms: 'Hari keluar ialah' },
+    'plan.top.jrUntilK': { en: 'Until Form 4', ms: 'Hingga Tingkatan 4' },
+    'plan.top.jrSinceK': { en: 'Since Form 4 started', ms: 'Sejak Tingkatan 4 bermula' },
+    'plan.top.jrTodayK': { en: 'Form 4 starts', ms: 'Tingkatan 4 bermula' },
+    'plan.top.pre': { en: '', ms: '' },
+    'plan.top.unit': { en: 'days', ms: 'hari' },
+    'plan.top.unit1': { en: 'day', ms: 'hari' },
+    'plan.top.unitAfter': { en: 'days', ms: 'hari' },
+    'plan.top.today': { en: 'today', ms: 'hari ini' },
+    'plan.top.assumed': { en: 'TBD', ms: 'Belum tetap' },
+    'plan.top.assumedLabel': { en: 'Date not set yet', ms: 'Tarikh belum ditetapkan' },
+    'plan.track.cap': { en: 'Forms 1–3: “Into\u00a0Form\u00a04”. Form 4 and up: “Leaving\u00a0care”.', ms: 'Tingkatan 1–3: “Ke Tingkatan 4”. Tingkatan 4 ke atas: “Keluar dari jagaan”.' },
 
-    'plan.start.q1': { en: 'Where are you now?', vi: 'Bây giờ bạn đang ở giai đoạn nào?' },
-    'plan.start.jhs': { en: 'Lower secondary (grades 6–9)', vi: 'Học THCS (lớp 6–9)' },
-    'plan.start.hs': { en: 'Upper secondary or older', vi: 'Học THPT hoặc lớn hơn' },
-    'plan.start.left': { en: 'Already left care', vi: 'Đã rời tổ' },
-    'plan.start.hint': { en: 'Your answer stays on this phone.', vi: 'Câu trả lời chỉ lưu trên điện thoại này.' },
-    'plan.intro.line': { en: 'Your to-dos up to leaving day line up like stations, in order.', vi: 'Việc cần làm đến ngày rời tổ xếp thành từng trạm, theo thứ tự.' },
-    'plan.intro.sign': { en: 'Leaving day', vi: 'Rời tổ' },
-    'plan.start.q2': { en: 'Your leaving day?', vi: 'Ngày rời tổ của bạn?' },
-    'plan.start.jrQ2': { en: 'When does grade 10 start?', vi: 'Khi nào bạn vào lớp 10?' },
-    'plan.start.pick': { en: 'Set the date', vi: 'Chọn ngày' },
-    'plan.start.unknown': { en: 'Not decided yet', vi: 'Chưa có ngày' },
-    'plan.start.jrUnknown': { en: 'Not sure yet', vi: 'Chưa biết' },
-    'plan.start.q2hint': { en: 'Until it is set, we count to 31 May, the end of the school year.', vi: 'Khi chưa có ngày, tạm tính đến 31/5, cuối năm học.' },
-    'plan.start.jrQ2hint': { en: 'Until it is set, we count to the next 5 September.', vi: 'Khi chưa có ngày, tạm tính đến ngày 5/9 sắp tới.' },
-    'plan.start.leftQ2': { en: 'When did you leave?', vi: 'Bạn rời tổ khi nào?' },
-    'plan.start.leftPick': { en: 'Enter the date', vi: 'Nhập ngày' },
-    'plan.start.leftUnknown': { en: 'Not sure', vi: 'Không nhớ rõ' },
-    'plan.start.leftQ2hint': { en: 'If you are not sure, we count from the last 31 May.', vi: 'Nếu không nhớ rõ, tạm tính từ ngày 31/5 gần nhất đã qua.' },
-    'plan.start.gradeQ': { en: 'What grade are you in?', vi: 'Bạn đang học lớp mấy?' },
-    'plan.start.g12': { en: 'Grade 6, 7 or 8', vi: 'Lớp 6, 7 hoặc 8' },
-    'plan.start.g3': { en: 'Grade 9', vi: 'Lớp 9' },
-    'plan.start.back': { en: 'Back', vi: 'Quay lại' },
-    'plan.start.gradeHint': { en: 'We count to 5 September as the day grade 10 starts.', vi: 'Ngày vào lớp 10 được tính là 5/9.' },
-    'plan.leftDate': { en: 'Enter the date', vi: 'Nhập ngày rời tổ' },
-    'plan.leftChange': { en: 'Change the date', vi: 'Đổi ngày' },
-    'plan.date.fieldLeft': { en: 'The day you left', vi: 'Ngày bạn đã rời đi' },
-    'plan.date.unknownSubLeft': { en: 'We will use the last 31 May', vi: 'Tạm tính là 31/5 gần nhất đã qua' },
+    'plan.start.q1': { en: 'Where are you now?', ms: 'Di mana kamu sekarang?' },
+    'plan.start.jhs': { en: 'Lower secondary (Forms 1–3)', ms: 'Sekolah menengah rendah (Tingkatan 1–3)' },
+    'plan.start.hs': { en: 'Form 4 or older', ms: 'Tingkatan 4 atau lebih tua' },
+    'plan.start.left': { en: 'Already left care', ms: 'Sudah keluar dari jagaan' },
+    'plan.start.hint': { en: 'Your answer stays on this phone.', ms: 'Jawapan kamu kekal dalam telefon ini.' },
+    'plan.intro.line': { en: 'Your to-dos up to leaving day line up like stations, in order.', ms: 'Tugasan kamu hingga Hari keluar disusun seperti stesen, mengikut urutan.' },
+    'plan.intro.sign': { en: 'Leaving day', ms: 'Hari keluar' },
+    'plan.start.q2': { en: 'Your leaving day?', ms: 'Hari keluar kamu?' },
+    'plan.start.jrQ2': { en: 'When does Form 4 start?', ms: 'Bila Tingkatan 4 bermula?' },
+    'plan.start.pick': { en: 'Set the date', ms: 'Tetapkan tarikh' },
+    'plan.start.unknown': { en: 'Not decided yet', ms: 'Belum ditetapkan' },
+    'plan.start.jrUnknown': { en: 'Not sure yet', ms: 'Belum pasti' },
+    'plan.start.q2hint': { en: 'Until it is set, we count to 31 December, the end of the school year.', ms: 'Sehingga ditetapkan, kami kira hingga 31 Disember, hujung tahun persekolahan.' },
+    'plan.start.jrQ2hint': { en: 'Until it is set, we count to the next 12 January.', ms: 'Sehingga ditetapkan, kami kira hingga 12 Januari yang akan datang.' },
+    'plan.start.leftQ2': { en: 'When did you leave?', ms: 'Bila kamu keluar?' },
+    'plan.start.leftPick': { en: 'Enter the date', ms: 'Masukkan tarikh' },
+    'plan.start.leftUnknown': { en: 'Not sure', ms: 'Tak pasti' },
+    'plan.start.leftQ2hint': { en: 'If you are not sure, we count from the last 31 December.', ms: 'Jika tak pasti, kami kira dari 31 Disember yang lepas.' },
+    'plan.start.gradeQ': { en: 'What form are you in?', ms: 'Kamu di tingkatan berapa?' },
+    'plan.start.g12': { en: 'Form 1 or 2', ms: 'Tingkatan 1 atau 2' },
+    'plan.start.g3': { en: 'Form 3', ms: 'Tingkatan 3' },
+    'plan.start.back': { en: 'Back', ms: 'Kembali' },
+    'plan.start.gradeHint': { en: 'We count 12 January as the day Form 4 starts.', ms: 'Kami kira 12 Januari sebagai hari Tingkatan 4 bermula.' },
+    'plan.leftDate': { en: 'Enter the date', ms: 'Masukkan tarikh' },
+    'plan.leftChange': { en: 'Change the date', ms: 'Ubah tarikh' },
+    'plan.date.fieldLeft': { en: 'The day you left', ms: 'Hari kamu keluar' },
+    'plan.date.unknownSubLeft': { en: 'We will use the last 31 December', ms: 'Kami guna 31 Disember yang lepas' },
 
-    'plan.fold.past': { en: '{n} stops so far', vi: '{n} trạm đã qua' },
-    'plan.fold.past1': { en: '1 stop so far', vi: '1 trạm đã qua' },
-    'plan.fold.sinceLeft': { en: 'Since leaving: {n} stops', vi: 'Từ khi rời tổ: {n} trạm' },
-    'plan.fold.sinceLeft1': { en: 'Since leaving: 1 stop', vi: 'Từ khi rời tổ: 1 trạm' },
-    'plan.fold.open': { en: 'Show earlier stops', vi: 'Xem các trạm đã qua' },
-    'plan.fold.close': { en: 'Hide earlier stops', vi: 'Ẩn các trạm đã qua' },
-    'plan.label.ahead': { en: 'Coming up', vi: 'Sắp tới' },
-    'plan.label.after': { en: 'After leaving', vi: 'Sau khi rời tổ' },
-    'plan.label.jrAfter': { en: 'After you start', vi: 'Sau khi vào lớp 10' },
-    'plan.next.flag': { en: 'Next', vi: 'Tiếp' },
-    'plan.row.open': { en: 'Open {t}', vi: 'Xem {t}' },
+    'plan.fold.past': { en: '{n} stops so far', ms: '{n} hentian setakat ini' },
+    'plan.fold.past1': { en: '1 stop so far', ms: '1 hentian setakat ini' },
+    'plan.fold.sinceLeft': { en: 'Since leaving: {n} stops', ms: 'Sejak keluar: {n} hentian' },
+    'plan.fold.sinceLeft1': { en: 'Since leaving: 1 stop', ms: 'Sejak keluar: 1 hentian' },
+    'plan.fold.open': { en: 'Show earlier stops', ms: 'Tunjuk hentian sebelum ini' },
+    'plan.fold.close': { en: 'Hide earlier stops', ms: 'Sembunyi hentian sebelum ini' },
+    'plan.label.ahead': { en: 'Coming up', ms: 'Akan datang' },
+    'plan.label.after': { en: 'After leaving', ms: 'Selepas keluar' },
+    'plan.label.jrAfter': { en: 'After you start', ms: 'Selepas kamu mula' },
+    'plan.next.flag': { en: 'Next', ms: 'Seterusnya' },
+    'plan.row.open': { en: 'Open {t}', ms: 'Buka {t}' },
 
-    'plan.dr.why': { en: 'Why', vi: 'Vì sao' },
-    'plan.dr.who': { en: 'Who to ask', vi: 'Hỏi ai' },
-    'plan.dr.say': { en: 'Say this', vi: 'Nói thế này' },
-    'plan.dr.due': { en: 'By when', vi: 'Hạn' },
-    'plan.dr.srcK': { en: 'Source', vi: 'Nguồn chính thức' },
-    'plan.dr.src': { en: 'Checked {date}', vi: 'Kiểm tra ngày {date}' },
-    'plan.dr.links': { en: 'More', vi: 'Thêm' },
-    'plan.dr.open': { en: '{t}: show details', vi: '{t}: xem chi tiết' },
-    'plan.dr.check': { en: 'Mark “{t}” done', vi: 'Đánh dấu xong “{t}”' },
-    'plan.due.before': { en: '{date} ({n} days before leaving)', vi: '{date} ({n} ngày trước ngày rời tổ)' },
-    'plan.due.after': { en: '{date} ({n} days after leaving)', vi: '{date} ({n} ngày sau ngày rời tổ)' },
-    'plan.due.jrBefore': { en: '{date} ({n} days before grade 10)', vi: '{date} ({n} ngày trước khi vào lớp 10)' },
-    'plan.due.jrAfter': { en: '{date} ({n} days after grade 10 starts)', vi: '{date} ({n} ngày sau khi vào lớp 10)' },
-    'plan.due.on': { en: '{date}', vi: '{date}' },
-    'plan.who.staff': { en: 'Care staff', vi: 'Cô chú ở trung tâm' },
-    'plan.who.teacher': { en: 'Teacher', vi: 'Thầy cô' },
-    'plan.who.city': { en: 'Commune / ward office', vi: 'UBND xã, phường' },
-    'plan.who.police': { en: 'Commune / ward police', vi: 'Công an xã, phường' },
-    'plan.who.bank': { en: 'Bank', vi: 'Ngân hàng' },
-    'plan.who.school': { en: 'School', vi: 'Nhà trường' },
-    'plan.who.self': { en: 'Yourself', vi: 'Tự bạn làm' },
-    'plan.who.org': { en: 'A help desk or support group', vi: 'Quầy hỗ trợ hoặc tổ chức' },
+    'plan.dr.why': { en: 'Why', ms: 'Kenapa' },
+    'plan.dr.who': { en: 'Who to ask', ms: 'Tanya siapa' },
+    'plan.dr.say': { en: 'Say this', ms: 'Cakap begini' },
+    'plan.dr.due': { en: 'By when', ms: 'Bila' },
+    'plan.dr.srcK': { en: 'Source', ms: 'Sumber' },
+    'plan.dr.src': { en: 'Checked {date}', ms: 'Disemak {date}' },
+    'plan.dr.links': { en: 'More', ms: 'Lagi' },
+    'plan.dr.open': { en: '{t}: show details', ms: '{t}: tunjuk butiran' },
+    'plan.dr.check': { en: 'Mark “{t}” done', ms: 'Tandakan “{t}” selesai' },
+    'plan.due.before': { en: '{date} ({n} days before leaving)', ms: '{date} ({n} hari sebelum keluar)' },
+    'plan.due.after': { en: '{date} ({n} days after leaving)', ms: '{date} ({n} hari selepas keluar)' },
+    'plan.due.jrBefore': { en: '{date} ({n} days before Form 4)', ms: '{date} ({n} hari sebelum Tingkatan 4)' },
+    'plan.due.jrAfter': { en: '{date} ({n} days after Form 4 starts)', ms: '{date} ({n} hari selepas Tingkatan 4 bermula)' },
+    'plan.due.on': { en: '{date}', ms: '{date}' },
+    'plan.who.staff': { en: 'Care staff', ms: 'Penjaga / kakitangan' },
+    'plan.who.teacher': { en: 'Teacher', ms: 'Guru' },
+    'plan.who.city': { en: 'Government office (JPN, JKM)', ms: 'Pejabat kerajaan (JPN, JKM)' },
+    'plan.who.police': { en: 'Police station', ms: 'Balai polis' },
+    'plan.who.bank': { en: 'Bank', ms: 'Bank' },
+    'plan.who.school': { en: 'School', ms: 'Sekolah' },
+    'plan.who.self': { en: 'Yourself', ms: 'Kamu sendiri' },
+    'plan.who.org': { en: 'A help desk or support group', ms: 'Kaunter bantuan atau pertubuhan' },
 
-    'plan.skip.na': { en: 'Not for me', vi: 'Không liên quan' },
-    'plan.skip.later': { en: 'Later', vi: 'Để sau' },
-    'plan.skip.laterTo': { en: 'Later (move to {t})', vi: 'Để sau (sang {t})' },
-    'plan.skip.back': { en: 'Put back', vi: 'Đưa lại' },
-    'plan.skip.backLabel': { en: 'Put “{t}” back', vi: 'Đưa “{t}” trở lại' },
-    'plan.skip.naLine': { en: '{n} marked “not for me”', vi: '{n} việc không liên quan' },
-    'plan.skip.naLine1': { en: '1 marked “not for me”', vi: '1 việc không liên quan' },
-    'plan.skip.movedTag': { en: 'Later', vi: 'Để sau' },
-    'plan.skip.movedFrom': { en: 'from the {t} stop', vi: 'từ trạm {t}' },
-    'plan.skip.naToast': { en: 'Marked “not for me”. It no longer counts', vi: 'Đã đánh dấu “không liên quan”. Không tính việc này nữa' },
-    'plan.skip.laterToast': { en: 'Moved to “{t}”', vi: 'Đã chuyển sang “{t}”' },
-    'plan.skip.backToast': { en: 'Put back', vi: 'Đã đưa lại' },
+    'plan.skip.na': { en: 'Not for me', ms: 'Bukan untuk saya' },
+    'plan.skip.later': { en: 'Later', ms: 'Nanti' },
+    'plan.skip.laterTo': { en: 'Later (move to {t})', ms: 'Nanti (pindah ke {t})' },
+    'plan.skip.back': { en: 'Put back', ms: 'Kembalikan' },
+    'plan.skip.backLabel': { en: 'Put “{t}” back', ms: 'Kembalikan “{t}”' },
+    'plan.skip.naLine': { en: '{n} marked “not for me”', ms: '{n} ditanda “bukan untuk saya”' },
+    'plan.skip.naLine1': { en: '1 marked “not for me”', ms: '1 ditanda “bukan untuk saya”' },
+    'plan.skip.movedTag': { en: 'Later', ms: 'Nanti' },
+    'plan.skip.movedFrom': { en: 'from the {t} stop', ms: 'dari hentian {t}' },
+    'plan.skip.naToast': { en: 'Marked “not for me”. It no longer counts', ms: 'Ditanda “bukan untuk saya”. Ia tidak dikira lagi' },
+    'plan.skip.laterToast': { en: 'Moved to “{t}”', ms: 'Dipindah ke “{t}”' },
+    'plan.skip.backToast': { en: 'Put back', ms: 'Dikembalikan' },
 
-    'plan.own.add': { en: 'Add my own to-do', vi: 'Thêm việc của riêng bạn' },
-    'plan.own.field': { en: 'My own to-do', vi: 'Việc của riêng bạn' },
-    'plan.own.ph': { en: 'e.g. Get clothes for the interview', vi: 'Ví dụ: Chuẩn bị quần áo đi phỏng vấn' },
-    'plan.own.save': { en: 'Add', vi: 'Thêm' },
-    'plan.own.cancel': { en: 'Cancel', vi: 'Hủy' },
-    'plan.own.editSave': { en: 'Save', vi: 'Lưu' },
-    'plan.own.del': { en: 'Delete', vi: 'Xóa' },
-    'plan.own.tag': { en: 'Mine', vi: 'Của bạn' },
-    'plan.own.open': { en: 'Edit or delete “{t}”', vi: 'Sửa hoặc xóa “{t}”' },
-    'plan.own.empty': { en: 'Write the to-do first', vi: 'Hãy viết việc cần làm trước' },
-    'plan.own.added': { en: 'Added', vi: 'Đã thêm' },
-    'plan.own.saved': { en: 'Saved', vi: 'Đã lưu' },
-    'plan.own.deleted': { en: 'Deleted “{t}”', vi: 'Đã xóa “{t}”' },
-    'plan.own.note': { en: 'Stays on this phone only.', vi: 'Chỉ lưu trên điện thoại này.' },
+    'plan.own.add': { en: 'Add my own to-do', ms: 'Tambah tugasan sendiri' },
+    'plan.own.field': { en: 'My own to-do', ms: 'Tugasan saya sendiri' },
+    'plan.own.ph': { en: 'e.g. Get clothes for the interview', ms: 'cth. Sediakan baju untuk temu duga' },
+    'plan.own.save': { en: 'Add', ms: 'Tambah' },
+    'plan.own.cancel': { en: 'Cancel', ms: 'Batal' },
+    'plan.own.editSave': { en: 'Save', ms: 'Simpan' },
+    'plan.own.del': { en: 'Delete', ms: 'Padam' },
+    'plan.own.tag': { en: 'Mine', ms: 'Milik saya' },
+    'plan.own.open': { en: 'Edit or delete “{t}”', ms: 'Ubah atau padam “{t}”' },
+    'plan.own.empty': { en: 'Write the to-do first', ms: 'Tulis tugasan dahulu' },
+    'plan.own.added': { en: 'Added', ms: 'Ditambah' },
+    'plan.own.saved': { en: 'Saved', ms: 'Disimpan' },
+    'plan.own.deleted': { en: 'Deleted “{t}”', ms: '“{t}” dipadam' },
+    'plan.own.note': { en: 'Stays on this phone only.', ms: 'Kekal dalam telefon ini sahaja.' },
 
-    'plan.left.fold': { en: 'Before leaving ({n} stops)', vi: 'Trước khi rời tổ ({n} trạm)' },
-    'plan.left.foldOpen': { en: 'Show the stops before leaving', vi: 'Xem các trạm trước khi rời tổ' },
-    'plan.left.foldClose': { en: 'Hide the stops before leaving', vi: 'Ẩn các trạm trước khi rời tổ' },
-    'plan.left.note': { en: 'Still useful: {n} items brought here from the stops before leaving.', vi: 'Vẫn còn có ích: {n} việc từ các trạm trước khi rời tổ được đưa về đây.' },
-    'plan.left.note1': { en: 'Still useful: 1 item brought here from the stops before leaving.', vi: 'Vẫn còn có ích: 1 việc từ các trạm trước khi rời tổ được đưa về đây.' },
-    'plan.left.from': { en: 'From the “{t}” stop, before leaving', vi: 'Từ trạm “{t}”, trước khi rời tổ' },
-    'plan.left.tag': { en: 'Before leaving', vi: 'Trước khi rời tổ' },
+    'plan.left.fold': { en: 'Before leaving ({n} stops)', ms: 'Sebelum keluar ({n} hentian)' },
+    'plan.left.foldOpen': { en: 'Show the stops before leaving', ms: 'Tunjuk hentian sebelum keluar' },
+    'plan.left.foldClose': { en: 'Hide the stops before leaving', ms: 'Sembunyi hentian sebelum keluar' },
+    'plan.left.note': { en: 'Still useful: {n} items brought here from the stops before leaving.', ms: 'Masih berguna: {n} perkara dibawa ke sini dari hentian sebelum keluar.' },
+    'plan.left.note1': { en: 'Still useful: 1 item brought here from the stops before leaving.', ms: 'Masih berguna: 1 perkara dibawa ke sini dari hentian sebelum keluar.' },
+    'plan.left.from': { en: 'From the “{t}” stop, before leaving', ms: 'Dari hentian “{t}”, sebelum keluar' },
+    'plan.left.tag': { en: 'Before leaving', ms: 'Sebelum keluar' },
 
-    'plan.sv.sug': { en: 'Supports at this stop and ahead', vi: 'Hỗ trợ ở trạm này và các trạm tới' },
-    'plan.sv.sugN': { en: 'Supports at this stop and ahead ({n})', vi: 'Hỗ trợ ở trạm này và các trạm tới ({n})' },
-    'plan.sv.sugAt': { en: '{t} stop', vi: 'Trạm {t}' },
-    'plan.sv.due': { en: 'Due {v}', vi: 'Hạn {v}' },
-    'plan.sv.apply': { en: 'Apply {v}', vi: 'Nộp {v}' },
-    'plan.sv.open': { en: 'Open “{t}”', vi: 'Mở “{t}”' },
+    'plan.sv.sug': { en: 'Supports at this stop and ahead', ms: 'Bantuan di hentian ini dan seterusnya' },
+    'plan.sv.sugN': { en: 'Supports at this stop and ahead ({n})', ms: 'Bantuan di hentian ini dan seterusnya ({n})' },
+    'plan.sv.sugAt': { en: '{t} stop', ms: 'Hentian {t}' },
+    'plan.sv.due': { en: 'Due {v}', ms: 'Tutup {v}' },
+    'plan.sv.apply': { en: 'Apply {v}', ms: 'Mohon {v}' },
+    'plan.sv.open': { en: 'Open “{t}”', ms: 'Buka “{t}”' },
 
-    'plan.sheet.img': { en: 'Save as image', vi: 'Lưu thành ảnh' },
-    'plan.sheet.imgMade': { en: 'Image ready', vi: 'Đã tạo ảnh' },
-    'plan.sheet.imgDl': { en: 'Save the image', vi: 'Lưu ảnh' },
-    'plan.sheet.imgHint': { en: 'Long-press the image to save it too. Handy for sending on Zalo.', vi: 'Nhấn giữ vào ảnh cũng lưu được. Tiện để gửi qua Zalo.' },
-    'plan.sheet.imgAlt': { en: 'The talk sheet as an image', vi: 'Ảnh của phiếu trao đổi' },
-    'plan.sheet.imgFail': { en: 'Could not make the image. Use copy or print instead.', vi: 'Không tạo được ảnh. Hãy sao chép hoặc in.' },
+    'plan.sheet.img': { en: 'Save as image', ms: 'Simpan sebagai gambar' },
+    'plan.sheet.imgMade': { en: 'Image ready', ms: 'Gambar sedia' },
+    'plan.sheet.imgDl': { en: 'Save the image', ms: 'Simpan gambar' },
+    'plan.sheet.imgHint': { en: 'Long-press the image to save it too. Handy for sending on WhatsApp.', ms: 'Tekan lama pada gambar untuk simpan juga. Senang untuk dihantar melalui WhatsApp.' },
+    'plan.sheet.imgAlt': { en: 'The talk sheet as an image', ms: 'Helaian perbincangan sebagai gambar' },
+    'plan.sheet.imgFail': { en: 'Could not make the image. Use copy or print instead.', ms: 'Gambar tidak dapat dibuat. Guna salin atau cetak.' },
 
-    'plan.ics.dev.ios': { en: 'iPhone', vi: 'iPhone' },
-    'plan.ics.dev.and': { en: 'Android', vi: 'Android' },
-    'plan.ics.devLabel': { en: 'Your phone', vi: 'Điện thoại của bạn' },
-    'plan.ics.ios1': { en: 'Tap the button above', vi: 'Bấm nút ở trên' },
-    'plan.ics.ios2': { en: 'Tap “Add All”', vi: 'Bấm “Thêm tất cả”' },
-    'plan.ics.ios3': { en: 'It is in your calendar', vi: 'Đã vào lịch của bạn' },
-    'plan.ics.iosNote': { en: 'If it saves as a file, open it from the Files app.', vi: 'Nếu máy lưu thành tệp, hãy mở tệp trong ứng dụng Tệp.' },
-    'plan.ics.and1': { en: 'Save the file with the button above', vi: 'Lưu tệp bằng nút ở trên' },
-    'plan.ics.and2': { en: 'Tap the .ics file and pick your calendar', vi: 'Chạm vào tệp .ics rồi chọn lịch' },
-    'plan.ics.and3': { en: 'It is in your calendar', vi: 'Đã vào lịch của bạn' },
-    'plan.ics.step': { en: 'Step {n}', vi: 'Bước {n}' }
+    'plan.ics.dev.ios': { en: 'iPhone', ms: 'iPhone' },
+    'plan.ics.dev.and': { en: 'Android', ms: 'Android' },
+    'plan.ics.devLabel': { en: 'Your phone', ms: 'Telefon kamu' },
+    'plan.ics.ios1': { en: 'Tap the button above', ms: 'Tekan butang di atas' },
+    'plan.ics.ios2': { en: 'Tap “Add All”', ms: 'Tekan “Add All”' },
+    'plan.ics.ios3': { en: 'It is in your calendar', ms: 'Ia sudah dalam kalendar kamu' },
+    'plan.ics.iosNote': { en: 'If it saves as a file, open it from the Files app.', ms: 'Jika ia disimpan sebagai fail, buka dari aplikasi Files.' },
+    'plan.ics.and1': { en: 'Save the file with the button above', ms: 'Simpan fail dengan butang di atas' },
+    'plan.ics.and2': { en: 'Tap the .ics file and pick your calendar', ms: 'Tekan fail .ics dan pilih kalendar kamu' },
+    'plan.ics.and3': { en: 'It is in your calendar', ms: 'Ia sudah dalam kalendar kamu' },
+    'plan.ics.step': { en: 'Step {n}', ms: 'Langkah {n}' }
   });
 
   /* ------------------------------------------------------------------ render pieces */
@@ -1184,7 +1190,7 @@
      far, two stations passed, いま with its flag, the 巣立ちの日 sign on the line, one station after, the line fading on.
      No example labels (Ryu). CSS draws the fill and stamps the marks in order (.pt-intro-svg, plan.css). */
   function introSvg() {
-    // VN edition: the いま flag grows with its word ("Bây giờ" is wider than the 2-character original)
+    // the いま flag grows with its word ("Sekarang" is wider than the 2-character original)
     var fw = Math.max(42, Math.round(t('plan.tl.now').length * 7.4 + 16));
     var st = function (x, y, cls, d) { return '<rect class="pi-st ' + cls + '" style="--d:' + d + 'ms" x="' + (x - 8) + '" y="' + (y - 8) + '" width="16" height="16"/>'; };
     // the line steps up after the 巣立ちの日 sign, as on the 駅名標 logo
@@ -1854,7 +1860,7 @@
 
   SM.views.plan = {
     tab: 'plan',
-    title: { en: 'To-do', vi: 'Việc cần làm' },
+    title: { en: 'To-do', ms: 'Tugasan' },
     render: render,
     mount: mount,
     onSave: function () { calm = true; SM.render(); }
@@ -2767,7 +2773,7 @@
       var y0 = assumedEntry(now, null).getFullYear();
       var onOpt = false;
       var opts = [[y0, 'plan.jr.g3'], [y0 + 1, 'plan.jr.g2'], [y0 + 2, 'plan.jr.g1']].map(function (o) {
-        var v = o[0] + '-09-05';
+        var v = o[0] + '-01-12';
         var on = !ei.assumed && state().hsDate === v; if (on) onOpt = true;
         return optRow(t('plan.jr.date.opt', { y: o[0] }), t('plan.jr.date.optSub', { g: t(o[1]) }), 'plan-date-quick', v, on);
       }).join('');
@@ -2784,12 +2790,12 @@
       return;
     }
     var li = leaveInfo();
-    var y1 = assumedLeave(now, null).getFullYear();
     var onChip = false;
-    // already left: the common dates are the March 31s behind them
+    // already left: the common dates are the 31 Decembers behind them (end of the school year)
     var left = leftMode('leaving', li.date, now);
-    var quick = (left ? [y1 - 1, y1 - 2] : [y1, y1 + 1]).map(function (y) {
-      var v = y + '-05-31';
+    var y0 = now.getFullYear();
+    var quick = (left ? [y0 - 1, y0 - 2] : [y0, y0 + 1]).map(function (y) {
+      var v = y + '-12-31';
       var on = !li.assumed && state().leaveDate === v; if (on) onChip = true;
       return SM.ui.chip(t('plan.date.fy', { y: y }), { act: 'plan-date-quick', pressed: on, attrs: 'data-value="' + v + '"' });
     }).join('');
@@ -3320,7 +3326,7 @@
   }
   function drawLockup(ctx, x, y, h, color) {
     // VN edition: the brand's path data is ENGINE's (nest mark, being redrawn); the sheet carries the app name as text
-    var name = SM.tx('Leaving the Nest Map', 'Bản đồ Rời Tổ');
+    var name = SM.tx('Leaving the Nest Map', 'Peta Keluar Sarang');
     ctx.fillStyle = color;
     ctx.font = '700 ' + Math.round(h * 0.8) + 'px ' + cssVar('--font-display', 'sans-serif');
     ctx.fillText(name, x, y + h * 0.78);

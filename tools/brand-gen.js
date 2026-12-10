@@ -1,14 +1,15 @@
-/* Bản đồ Rời Tổ — brand geometry generator (ENGINE, Vietnam edition).
+/* Peta Keluar Sarang / Leaving the Nest Map — brand geometry generator (UI-A, Malaysia edition; from the Vietnam one).
    Builds, from Be Vietnam Pro Bold outlines, every path the app draws as a picture rather than as text:
      - the nest box (20-unit station box, ink, with a drawn nest knocked out: three twig strokes + an egg)
-     - the wordmarks: vi "Rời Tổ" (one group per letter) and en "Leaving the Nest" (one group per word)
+     - the wordmarks: ms "Keluar Sarang" (five groups: Ke·lu·ar·Sa·rang) and en "Leaving the Nest" (one group per word)
      - the line under each lockup (run, 45° step, run) and the step position S
-     - the six category station signs of the opening (vi and en words), laid out on one row
+     - the six category station signs of the opening (ms and en words), laid out on one row
    Usage:  node tools/brand-gen.js [fontDir] > /tmp/brand.json
    fontDir holds the @fontsource/be-vietnam-pro *.woff files (opentype.js reads woff, not woff2):
      npm pack @fontsource/be-vietnam-pro && tar xzf … → package/files/
    Needs opentype.js (npm i opentype.js@1 in any folder; set NODE_PATH to it). Paste the output with care:
-   js/icons.js (BR), index.html (#launch + favicon), assets/brand/*.svg. */
+   js/icons.js (BR), index.html (#launch + favicon), assets/brand/*.svg. tools/brand-launch.js writes the #launch
+   markup and the static app-bar lockup from this output. */
 'use strict';
 const ot = require('opentype.js');
 const dir = process.argv[2] || '/tmp/fdl/fontsource-be-vietnam-pro-5.3.1/package/files/';
@@ -83,8 +84,9 @@ const NEST = [
 ];
 const BOX = 'M0 0H20V20H0Z' + NEST.join('');
 
-/* wordmarks */
-const vi = layout(['R', 'ờ', 'i', ' T', 'ổ'], 20, 19.75, 23.333, -0.01);
+/* wordmarks (ms: size so the word sits like the English one: cap height 10.07 → baseline 17.6) */
+const MS_F = +(process.env.MS_F || 13.6), MS_B = 17.6;
+const ms = layout(['Ke', 'lu', 'ar', ' Sa', 'rang'], MS_F, MS_B, 23.333, -0.012);
 const en = layout(['Leaving', ' the', ' Nest'], 13.6, 17.6, 23.333, -0.012);
 function line(S) {
   return { S: r(S), W: r(S + 9.671), top: 21, run1: 'M0 21H' + r(S + 0.1) + 'V23H0Z', run2: 'M' + r(S + 5.242) + ' 17H' + r(S + 9.671) + 'V19H' + r(S + 5.242) + 'Z' };
@@ -96,7 +98,7 @@ function shiftStep(S) {
     f(129.671) + ' 19L' + f(129.671) + ' 17L' + f(129.621) + ' 17A2.5 2.5 0 0 0 ' + f(127.854) + ' 17.732L' + f(124.732) + ' 20.854A0.5 0.5 0 0 1 ' + f(124.379) + ' 21L' + f(124.329) + ' 21Z';
 }
 function lineFor(word) { const L = line(r(word.x1 + 2.2)); L.step = shiftStep(L.S); return L; }
-const viLine = lineFor(vi), enLine = lineFor(en);
+const msLine = lineFor(ms), enLine = lineFor(en);
 
 /* stations: one row of filled signs on the line (bottom at y 21), the word knocked out in paper.
    x in lockup units from 22 (just right of the box). */
@@ -111,10 +113,10 @@ function stations(words, F, H, padX, gap) {
   });
   return { list: out, end: r(x - gap) };
 }
-const stVi = stations(['Nhà ở', 'Tiền', 'Học tập', 'Việc làm', 'Giấy tờ', 'Trò chuyện'], 4.4, 7.4, 1.1, 1.1);
+const stMs = stations(['Rumah', 'Wang', 'Pendidikan', 'Kerja', 'Dokumen', 'Berbual'], +(process.env.ST_F || 4.4), 7.4, 1.1, 1.1);
 const stEn = stations(['Home', 'Money', 'Study', 'Work', 'Papers', 'Talk'], 5.2, 8, 1.3, 1.6);
 
 /* the 24-grid mark (favicon / SM.icon('logo')): the box + a 3-unit foot line */
 const MARK24 = { box: BOX, foot: 'M0 21H24V24H0Z' };
 
-process.stdout.write(JSON.stringify({ box: BOX, nest: NEST, vi: { ...vi, line: viLine }, en: { ...en, line: enLine }, stVi, stEn, mark24: MARK24 }, null, 1));
+process.stdout.write(JSON.stringify({ box: BOX, nest: NEST, ms: { ...ms, line: msLine }, en: { ...en, line: enLine }, stMs, stEn, mark24: MARK24 }, null, 1));

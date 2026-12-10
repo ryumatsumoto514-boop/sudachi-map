@@ -1,5 +1,5 @@
 /* =====================================================================
-   Bản đồ Rời Tổ (Vietnam edition) — learn.css  (owner: LEARN) — Học  #/learn  #/learn/ID
+   Peta Keluar Sarang (Malaysia edition) — learn.css  (owner: UI-B) — Belajar  #/learn  #/learn/ID
    VISUAL-SPEC §7.9 · MOTION-SPEC §3.4 (cover morph), §3.5 (step axis), §4.2 Learn (quiz, calculators, DONE seal).
    Textbook and station signs: ruled rows, illustrated covers standing on the ground line, Plex numbers, flat tints.
    Radius 0 (2px on controls). No shadows, no gradients. Tokens + text styles from base.css only
@@ -387,7 +387,7 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-field .help { margin-top: -2px; }
 .v-learn .ln-field-seg { gap: 10px; }
 .v-learn .ln-field-seg .seg { max-width: 24rem; }
-.v-learn .ln-field-seg .select { max-width: 24rem; }   /* v8 (MONEY): the 8 Kanto presets as a select */
+.v-learn .ln-field-seg .select { max-width: 24rem; }   /* v8 (MONEY): many presets as a select */
 .v-learn .ln-slider { position: relative; height: 36px; }
 .v-learn .ln-slider-track { position: absolute; left: 0; right: 0; top: 16px; height: 4px; background: var(--paper-3); overflow: hidden; pointer-events: none; }
 .v-learn .ln-slider-track > i {
@@ -439,6 +439,9 @@ body.is-big .v-learn .ln-opts { gap: 16px; }
 .v-learn .ln-out-big { font-family: var(--font-display); font-weight: 700; line-height: 1; min-height: 1em; color: var(--ink); transition: color var(--dur-quick) var(--ease-standard); }
 .v-learn .ln-out-big .ln-n { font-family: var(--font-num); font-weight: 700; font-size: var(--t-num-xl); letter-spacing: var(--ls-num); }
 .v-learn .ln-out-big .ln-u { margin-left: 0.08em; font-size: var(--fs-lg); font-weight: 500; color: inherit; }
+/* Malaysia: RM stands before the number */
+.v-learn .ln-yen.is-pre .ln-u { margin-left: 0; margin-right: 0.06em; }
+.v-learn .ln-out-big .ln-yen.is-pre .ln-u { margin-right: 0.1em; }
 .v-learn .ln-out-big .ln-sign { font-family: var(--font-num); font-size: var(--fs-3xl); }
 .v-learn .ln-out-never { display: inline-block; font-size: var(--t-h1); color: var(--amber-text); }
 .v-learn .ln-out-sub { font-family: var(--font-display); font-size: var(--t-ui); font-weight: 500; letter-spacing: var(--ls-0); color: var(--ink-2); }
@@ -761,12 +764,12 @@ html.m-reduce .v-learn .ln-segs.is-full .ln-seg > i { transition-delay: 0ms; }
   .v-tools .mn-preset { grid-template-columns: max-content minmax(300px, 520px); }
   .v-tools #mn-preset-seg { min-width: 0; width: 100%; }
 }
-/* VND amounts ("12.345.000") need about 10 digits' room in the in/out and breakdown rows */
-.v-tools .mn-vs-row { grid-template-columns: 3.2em minmax(0, 1fr) 11ch; }
-.v-tools .mn-bd-row { grid-template-columns: minmax(4em, 7em) minmax(0, 1fr) 10.5ch 4ch; }
+/* RM amounts are short ("12,345"); the Malay labels "Masuk / Keluar" need their room */
+.v-tools .mn-vs-row { grid-template-columns: max-content minmax(0, 1fr) 8ch; }
+.v-tools .mn-bd-row { grid-template-columns: minmax(4em, 7em) minmax(0, 1fr) 8ch 4ch; }
 @media (max-width: 379px) {
-  .v-tools .mn-vs-row { grid-template-columns: 2.6em minmax(0, 1fr) 10.5ch; }
-  .v-tools .mn-bd-row { grid-template-columns: minmax(3.5em, 5.5em) minmax(0, 1fr) 10ch 3.5ch; }
+  .v-tools .mn-vs-row { grid-template-columns: max-content minmax(0, 1fr) 8ch; }
+  .v-tools .mn-bd-row { grid-template-columns: minmax(3.5em, 6.5em) minmax(0, 1fr) 7.5ch 3.5ch; }
 }
 /* the money bar on small phones: the VND balance keeps its room; the "to result" words hide, the arrow stays */
 .v-tools .tl-float-num { flex: none; }

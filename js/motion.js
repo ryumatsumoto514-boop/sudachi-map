@@ -438,7 +438,7 @@
   var fmtCache = {};   // toLocaleString builds a new Intl formatter per call: keep one per locale/decimals
   function fmtNum(n, decimals) {
     var d = decimals || 0;
-    var loc = (SM.lang && SM.lang() === 'en') ? 'en-US' : 'vi-VN';   // vi: 3.352.000 (dot thousands)
+    var loc = 'en-MY';   // Malaysia: 1,700.50 in both languages (comma thousands, dot decimals)
     try {
       var k = loc + d, nf = fmtCache[k] || (fmtCache[k] = new Intl.NumberFormat(loc, { minimumFractionDigits: d, maximumFractionDigits: d }));
       return nf.format(Number(n));

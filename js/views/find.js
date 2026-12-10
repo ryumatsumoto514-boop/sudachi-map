@@ -1,5 +1,5 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — views/find.js (FIND). Text is {en, vi}; the area question picks one of the 34
-   provinces (SPEC-vn §5–6). Older notes below are from the Japanese v5–v10 and still describe the motion and layout.
+/* Peta Keluar Sarang (Malaysia edition) — views/find.js (UI-B). Text is {en, ms}; the area question picks one of the 16
+   states / federal territories (SPEC-my §5–6). Older notes below are from the Japanese v5–v10 and still describe the motion and layout.
    v5 (SPEC-v5): fewer words, motion you notice.
    - Browse: title, search, popular words, ONE compact way in (.f-way: a line + 質問に答える / 結果を見る), category rows
      without sub-lines (marks stamp in, counts roll). Arrival cascades title → search → words → way in → rows.
@@ -38,197 +38,197 @@
 
   /* ------------------------------------------------------------------ strings */
   SM.strings({
-    'find.browse.h1': { en: 'Find support', vi: 'Tìm hỗ trợ' },
-    'find.search.ph': { en: 'e.g. rent, scholarship, ID card', vi: 'Ví dụ: tiền trọ, học bổng, CCCD' },
-    'find.search.label': { en: 'Search support', vi: 'Tìm hỗ trợ' },
-    'find.search.clear': { en: 'Clear', vi: 'Xóa' },
-    'find.search.count': { en: 'results for “{q}”', vi: 'kết quả cho “{q}”' },
-    'find.search.unit': { en: '', vi: '' },
-    'find.search.none': { en: 'Nothing found', vi: 'Không tìm thấy' },
-    'find.search.noneBody': { en: 'Try another word, or a topic below.', vi: 'Thử từ khác, hoặc chọn một chủ đề bên dưới.' },
-    'find.search.maybe': { en: 'Did you mean', vi: 'Có phải bạn muốn tìm' },
-    'find.search.starters': { en: 'Popular searches', vi: 'Hay được tìm' },
-    'find.search.ask': { en: 'Search in Ask', vi: 'Tìm trong mục Hỏi' },
-    'find.search.askNone': { en: 'Ask in your own words', vi: 'Hỏi bằng lời của bạn' },
-    'find.search.tonight': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
-    'find.search.talkNow': { en: 'If you need to talk to someone now', vi: 'Nếu bạn cần nói chuyện ngay' },
-    'find.search.sosAll': { en: 'See every emergency line', vi: 'Xem mọi số khẩn cấp' },
-    'find.search.loading': { en: 'Searching', vi: 'Đang tìm' },
-    'find.search.g.support': { en: 'Support', vi: 'Hỗ trợ' },
-    'find.search.g.learn': { en: 'Learn', vi: 'Học' },
-    'find.search.g.tools': { en: 'Tools', vi: 'Công cụ' },
-    'find.search.g.tasks': { en: 'To-dos', vi: 'Việc cần làm' },
-    'find.search.g.places': { en: 'Places', vi: 'Địa điểm' },
-    'find.search.local': { en: 'Programs for one province ({n})', vi: 'Hỗ trợ của từng tỉnh ({n})' },
-    'find.search.localPick': { en: 'Choose where you live', vi: 'Chọn nơi bạn sống' },
-    'find.search.elsewhere': { en: 'Programs for other provinces ({n})', vi: 'Hỗ trợ ở tỉnh khác ({n})' },
-    'find.search.live': { en: '“{q}”: {n} results', vi: '“{q}”: {n} kết quả' },
-    'find.search.liveNone': { en: '“{q}”: nothing found', vi: '“{q}”: không tìm thấy' },
-    'find.search.lesson': { en: '{n} min read', vi: 'Đọc {n} phút' },
-    'find.search.places': { en: 'places', vi: 'nơi' },
+    'find.browse.h1': { en: 'Find support', ms: 'Cari bantuan' },
+    'find.search.ph': { en: 'e.g. rent, scholarship, ID card', ms: 'Contoh: sewa rumah, biasiswa, MyKad' },
+    'find.search.label': { en: 'Search support', ms: 'Cari bantuan' },
+    'find.search.clear': { en: 'Clear', ms: 'Padam' },
+    'find.search.count': { en: 'results for “{q}”', ms: 'hasil untuk “{q}”' },
+    'find.search.unit': { en: '', ms: '' },
+    'find.search.none': { en: 'Nothing found', ms: 'Tiada hasil' },
+    'find.search.noneBody': { en: 'Try another word, or a topic below.', ms: 'Cuba perkataan lain, atau pilih topik di bawah.' },
+    'find.search.maybe': { en: 'Did you mean', ms: 'Adakah maksud kamu' },
+    'find.search.starters': { en: 'Popular searches', ms: 'Selalu dicari' },
+    'find.search.ask': { en: 'Search in Ask', ms: 'Cari dalam Tanya' },
+    'find.search.askNone': { en: 'Ask in your own words', ms: 'Tanya dengan ayat kamu sendiri' },
+    'find.search.tonight': { en: 'Nowhere to stay tonight', ms: 'Tiada tempat tidur malam ini' },
+    'find.search.talkNow': { en: 'If you need to talk to someone now', ms: 'Kalau kamu perlu bercakap dengan seseorang sekarang' },
+    'find.search.sosAll': { en: 'See every emergency line', ms: 'Lihat semua talian kecemasan' },
+    'find.search.loading': { en: 'Searching', ms: 'Sedang mencari' },
+    'find.search.g.support': { en: 'Support', ms: 'Bantuan' },
+    'find.search.g.learn': { en: 'Learn', ms: 'Belajar' },
+    'find.search.g.tools': { en: 'Tools', ms: 'Alat' },
+    'find.search.g.tasks': { en: 'To-dos', ms: 'Tugasan' },
+    'find.search.g.places': { en: 'Places', ms: 'Tempat' },
+    'find.search.local': { en: 'Programs for one state ({n})', ms: 'Bantuan negeri ({n})' },
+    'find.search.localPick': { en: 'Choose where you live', ms: 'Pilih tempat kamu tinggal' },
+    'find.search.elsewhere': { en: 'Programs in other states ({n})', ms: 'Bantuan di negeri lain ({n})' },
+    'find.search.live': { en: '“{q}”: {n} results', ms: '“{q}”: {n} hasil' },
+    'find.search.liveNone': { en: '“{q}”: nothing found', ms: '“{q}”: tiada hasil' },
+    'find.search.lesson': { en: '{n} min read', ms: 'Bacaan {n} minit' },
+    'find.search.places': { en: 'places', ms: 'tempat' },
     // the compact way in — one line + one button (+ a chip beside it)
-    'find.cta.line': { en: '6 questions find what fits you', vi: '6 câu hỏi để tìm hỗ trợ hợp với bạn' },
-    'find.cta.go': { en: 'Answer', vi: 'Trả lời' },
-    'find.cta.min': { en: '6 questions · 3 min', vi: '6 câu · 3 phút' },
-    'find.search.tryAria': { en: 'Popular searches', vi: 'Hay được tìm' },
-    'find.cta.start': { en: 'Start the questions', vi: 'Bắt đầu trả lời' },
-    'find.cta.doneUnit': { en: 'programs', vi: 'hỗ trợ' },
-    'find.cta.doneLine': { en: 'that could help you', vi: 'có thể giúp bạn' },
-    'find.cta.results': { en: 'See results', vi: 'Xem kết quả' },
-    'find.cta.change': { en: 'Change answers', vi: 'Đổi câu trả lời' },
-    'find.cats.h': { en: 'Browse by need', vi: 'Xem theo nhu cầu' },
-    'find.cats.unit': { en: '', vi: '' },
-    'find.all.h': { en: 'All support', vi: 'Tất cả hỗ trợ' },
-    'find.sort.label': { en: 'Sort', vi: 'Sắp xếp' },
-    'find.sort.fit': { en: 'Best fit', vi: 'Phù hợp nhất' },
-    'find.sort.free': { en: 'Nothing to pay back first', vi: 'Khoản không phải trả lại lên trước' },
-    'find.sort.effort': { en: 'Easiest first', vi: 'Dễ làm nhất trước' },
-    'find.sort.deadline': { en: 'Deadline soonest', vi: 'Sắp hết hạn trước' },
-    'find.more': { en: 'Show more ({n} more)', vi: 'Xem thêm ({n})' },
-    'find.less': { en: 'Show less', vi: 'Thu gọn' },
-    'find.none.basis': { en: 'Nothing here yet', vi: 'Chưa có hỗ trợ nào ở đây' },
+    'find.cta.line': { en: '6 questions find what fits you', ms: '6 soalan untuk cari bantuan yang sesuai' },
+    'find.cta.go': { en: 'Answer', ms: 'Jawab' },
+    'find.cta.min': { en: '6 questions · 3 min', ms: '6 soalan · 3 minit' },
+    'find.search.tryAria': { en: 'Popular searches', ms: 'Selalu dicari' },
+    'find.cta.start': { en: 'Start the questions', ms: 'Mula jawab soalan' },
+    'find.cta.doneUnit': { en: 'programs', ms: 'bantuan' },
+    'find.cta.doneLine': { en: 'that could help you', ms: 'yang mungkin membantu kamu' },
+    'find.cta.results': { en: 'See results', ms: 'Lihat hasil' },
+    'find.cta.change': { en: 'Change answers', ms: 'Tukar jawapan' },
+    'find.cats.h': { en: 'Browse by need', ms: 'Cari ikut keperluan' },
+    'find.cats.unit': { en: '', ms: '' },
+    'find.all.h': { en: 'All support', ms: 'Semua bantuan' },
+    'find.sort.label': { en: 'Sort', ms: 'Susun' },
+    'find.sort.fit': { en: 'Best fit', ms: 'Paling sesuai' },
+    'find.sort.free': { en: 'Nothing to pay back first', ms: 'Tiada bayar balik dulu' },
+    'find.sort.effort': { en: 'Easiest first', ms: 'Paling mudah dulu' },
+    'find.sort.deadline': { en: 'Deadline soonest', ms: 'Tarikh tutup terdekat' },
+    'find.more': { en: 'Show more ({n} more)', ms: 'Tunjuk lagi ({n} lagi)' },
+    'find.less': { en: 'Show less', ms: 'Tunjuk kurang' },
+    'find.none.basis': { en: 'Nothing here yet', ms: 'Belum ada apa-apa di sini' },
 
-    'find.q.k': { en: 'Question', vi: 'Câu' },
-    'find.q.of': { en: 'Question {n} of {total}', vi: 'Câu {n} / {total}' },
-    'find.q.skip': { en: 'Not sure / skip', vi: 'Chưa rõ / bỏ qua' },
-    'find.q.nextN': { en: 'Next ({n} chosen)', vi: 'Tiếp ({n} mục đã chọn)' },
-    'find.q.skipNext': { en: 'Skip for now', vi: 'Bỏ qua' },
-    'find.q.toResults': { en: 'Back to results', vi: 'Về kết quả' },
-    'find.q.seeResults': { en: 'See results', vi: 'Xem kết quả' },
-    'find.q.quit': { en: 'Answer later', vi: 'Để sau' },
-    'find.q.quitSr': { en: ' (leaves the questions; your answers are kept)', vi: ' (thoát câu hỏi; câu trả lời vẫn được giữ)' },
-    'find.q.urgentGo': { en: 'See who to call now', vi: 'Xem số gọi ngay' },
-    'find.q.urgentLead': { en: 'You can call right now. Tap a number. You don’t have to give your name.', vi: 'Bạn có thể gọi ngay. Bấm vào số. Không cần nói tên.' },
-    'find.q.urgentAria': { en: 'Call now', vi: 'Gọi ngay' },
-    'find.q.multi': { en: 'Choose as many as you like', vi: 'Chọn bao nhiêu cũng được' },
-    'find.q.optional': { en: 'Optional', vi: 'Không bắt buộc' },
-    'find.q.whyMore': { en: 'Why we ask', vi: 'Vì sao hỏi' },
-    'find.q.private': { en: 'Your answers stay on this phone. Nothing is sent.', vi: 'Câu trả lời chỉ ở trên máy này. Không gửi đi đâu cả.' },
-    'find.q.g.jhs': { en: 'Lower secondary (grade 6–9)', vi: 'Cấp 2 (THCS)' },
-    'find.q.g.hs': { en: 'Upper secondary (grade 10–12)', vi: 'Cấp 3 (THPT)' },
-    'find.q.g.left': { en: 'After leaving care · other', vi: 'Đã rời tổ · khác' },
-    'find.area.search': { en: 'Province or city, old names too', vi: 'Tên tỉnh, thành (cả tên cũ)' },
-    'find.area.none': { en: 'No match. Try another spelling.', vi: 'Không thấy. Thử viết cách khác.' },
-    'find.area.unsure': { en: 'Not decided yet', vi: 'Chưa biết' },
-    'find.area.unsureHint': { en: 'Support for all of Vietnam', vi: 'Hỗ trợ trên cả nước' },
-    'find.area.other': { en: 'Outside Vietnam', vi: 'Ngoài Việt Nam' },
-    'find.area.otherHint': { en: 'National programs and hotlines', vi: 'Chương trình cả nước và đường dây nóng' },
-    'find.area.found': { en: '{n} found', vi: 'Tìm thấy {n}' },
-    'find.area.mergedK': { en: 'now includes', vi: 'gồm cả' },
-    'find.area.oldName': { en: 'formerly {old}', vi: 'trước đây là {old}' },
+    'find.q.k': { en: 'Question', ms: 'Soalan' },
+    'find.q.of': { en: 'Question {n} of {total}', ms: 'Soalan {n} daripada {total}' },
+    'find.q.skip': { en: 'Not sure / skip', ms: 'Tidak pasti / langkau' },
+    'find.q.nextN': { en: 'Next ({n} chosen)', ms: 'Seterusnya ({n} dipilih)' },
+    'find.q.skipNext': { en: 'Skip for now', ms: 'Langkau dulu' },
+    'find.q.toResults': { en: 'Back to results', ms: 'Kembali ke hasil' },
+    'find.q.seeResults': { en: 'See results', ms: 'Lihat hasil' },
+    'find.q.quit': { en: 'Answer later', ms: 'Jawab kemudian' },
+    'find.q.quitSr': { en: ' (leaves the questions; your answers are kept)', ms: ' (keluar dari soalan; jawapan kamu disimpan)' },
+    'find.q.urgentGo': { en: 'See who to call now', ms: 'Lihat siapa boleh dihubungi sekarang' },
+    'find.q.urgentLead': { en: 'You can call right now. Tap a number. You don’t have to give your name.', ms: 'Kamu boleh telefon sekarang. Tekan nombor. Kamu tak perlu beri nama.' },
+    'find.q.urgentAria': { en: 'Call now', ms: 'Telefon sekarang' },
+    'find.q.multi': { en: 'Choose as many as you like', ms: 'Pilih seberapa banyak yang kamu mahu' },
+    'find.q.optional': { en: 'Optional', ms: 'Pilihan' },
+    'find.q.whyMore': { en: 'Why we ask', ms: 'Kenapa kami tanya' },
+    'find.q.private': { en: 'Your answers stay on this phone. Nothing is sent.', ms: 'Jawapan kamu kekal dalam telefon ini. Tiada apa yang dihantar.' },
+    'find.q.g.jhs': { en: 'Lower secondary (Form 1–3)', ms: 'Sekolah menengah rendah (Tingkatan 1–3)' },
+    'find.q.g.hs': { en: 'Upper secondary (Form 4–5)', ms: 'Sekolah menengah atas (Tingkatan 4–5)' },
+    'find.q.g.left': { en: 'After leaving care · other', ms: 'Selepas keluar dari jagaan · lain-lain' },
+    'find.area.search': { en: 'State, or another name (e.g. KL, Penang)', ms: 'Negeri, atau nama lain (cth. KL, Penang)' },
+    'find.area.none': { en: 'No match. Try another spelling.', ms: 'Tiada padanan. Cuba ejaan lain.' },
+    'find.area.unsure': { en: 'Not decided yet', ms: 'Belum pasti' },
+    'find.area.unsureHint': { en: 'Support for all of Malaysia', ms: 'Bantuan untuk seluruh Malaysia' },
+    'find.area.other': { en: 'Outside Malaysia', ms: 'Luar Malaysia' },
+    'find.area.otherHint': { en: 'National programs and hotlines', ms: 'Bantuan seluruh negara dan talian bantuan' },
+    'find.area.found': { en: '{n} found', ms: '{n} dijumpai' },
+    'find.area.mergedK': { en: 'now includes', ms: 'juga dikenali sebagai' },
+    'find.area.oldName': { en: 'formerly {old}', ms: 'juga dikenali sebagai {old}' },
 
-    'find.res.unit': { en: '', vi: '' },
-    'find.res.srCount': { en: '{n}', vi: '{n}' },
+    'find.res.unit': { en: '', ms: '' },
+    'find.res.srCount': { en: '{n}', ms: '{n}' },
     // "nowhere to stay now": a calm headline (no marker, no count roll) and tonight's numbers right under it
-    'find.res.urgentTitle': { en: 'Where to call tonight comes first', vi: 'Số gọi tối nay ở trên cùng' },
-    'find.res.urgentSub': { en: '{n} more programs that could help are listed below.', vi: 'Bên dưới còn {n} hỗ trợ khác có thể giúp bạn.' },
-    'find.res.sub': { en: 'Best fit first. Whether you get it is up to the office.', vi: 'Phù hợp nhất ở trên cùng. Được nhận hay không là do nơi tiếp nhận quyết định.' },
-    'find.res.h': { en: 'Support that may fit you', vi: 'Hỗ trợ có thể hợp với bạn' },
-    'find.res.hAll': { en: 'All support', vi: 'Tất cả hỗ trợ' },
-    'find.res.subAll': { en: 'Answer the questions to narrow these to what fits you.', vi: 'Trả lời câu hỏi để lọc ra những hỗ trợ hợp với bạn.' },
-    'find.res.srAll': { en: '{n}', vi: '{n}' },
-    'find.res.scan': { en: 'Searching', vi: 'Đang tìm' },
-    'find.res.answers': { en: 'Your answers', vi: 'Câu trả lời của bạn' },
-    'find.res.unset': { en: 'Not answered', vi: 'Chưa trả lời' },
-    'find.res.k.stage': { en: 'Now', vi: 'Hiện tại' },
-    'find.res.k.path': { en: 'Next', vi: 'Tiếp theo' },
-    'find.res.k.area': { en: 'Province', vi: 'Tỉnh, thành' },
-    'find.res.k.concerns': { en: 'Needs', vi: 'Đang lo' },
-    'find.res.k.age': { en: 'Age', vi: 'Tuổi' },
-    'find.res.k.care': { en: 'Lived in', vi: 'Đã sống ở' },
-    'find.res.change': { en: 'Change', vi: 'Đổi' },
-    'find.res.more': { en: '+{n} more', vi: '+{n} mục' },
-    'find.res.add': { en: 'Answer', vi: 'Trả lời' },
-    'find.res.filters': { en: 'Filter', vi: 'Lọc' },
-    'find.f.free': { en: 'Nothing to pay back', vi: 'Chỉ hỗ trợ không phải trả lại' },
-    'find.f.now': { en: 'Can apply now', vi: 'Nộp được ngay' },
-    'find.f.near': { en: 'Office in your province', vi: 'Có văn phòng ở tỉnh bạn' },
-    'find.res.jump': { en: 'Jump to', vi: 'Đi tới' },
-    'find.top.h': { en: 'Start here', vi: 'Bắt đầu từ đây' },
-    'find.top.sub': { en: 'The 3 that fit your answers best', vi: '3 hỗ trợ phù hợp nhất với câu trả lời của bạn' },
-    'find.top.subAll': { en: 'Good places to start', vi: 'Nên xem trước' },
-    'find.group.mine': { en: 'You chose this', vi: 'Bạn đã chọn' },
-    'find.local.h': { en: 'Province programs', vi: 'Hỗ trợ của tỉnh' },
-    'find.local.sub': { en: 'Once you know where you live ({n})', vi: 'Khi bạn chọn tỉnh, thành ({n})' },
-    'find.local.pick': { en: 'Choose your province', vi: 'Chọn tỉnh, thành' },
-    'find.other.note': { en: 'Outside Vietnam: national programs and hotlines only.', vi: 'Ngoài Việt Nam: chỉ có chương trình cả nước và đường dây nóng.' },
-    'find.notHere.title': { en: 'There may be more', vi: 'Có thể còn nữa' },
-    'find.notHere.body': { en: 'A hotline can look with you', vi: 'Đường dây nóng có thể tìm cùng bạn' },
-    'find.notHere.all': { en: 'See all places to talk', vi: 'Xem mọi nơi để trò chuyện' },
-    'find.reset': { en: 'Clear answers and start over', vi: 'Xóa câu trả lời, làm lại từ đầu' },
-    'find.reset.done': { en: 'Answers cleared', vi: 'Đã xóa câu trả lời' },
-    'find.empty.filter': { en: 'Maybe too many filters', vi: 'Có thể bạn lọc nhiều quá' },
-    'find.empty.filterBody': { en: 'Remove one and more will show up.', vi: 'Bỏ bớt một bộ lọc để thấy thêm.' },
-    'find.empty.clear': { en: 'Remove filters', vi: 'Bỏ bộ lọc' },
-    'find.empty.none': { en: 'No close match yet', vi: 'Chưa thấy hỗ trợ thật hợp' },
-    'find.empty.noneBody': { en: 'Change your answers, or browse by topic.', vi: 'Đổi câu trả lời, hoặc xem theo chủ đề.' },
+    'find.res.urgentTitle': { en: 'Where to call tonight comes first', ms: 'Tempat untuk dihubungi malam ini didahulukan' },
+    'find.res.urgentSub': { en: '{n} more programs that could help are listed below.', ms: '{n} lagi bantuan yang mungkin membantu ada di bawah.' },
+    'find.res.sub': { en: 'Best fit first. Whether you get it is up to the office.', ms: 'Paling sesuai di atas. Sama ada kamu layak, pejabat yang tentukan.' },
+    'find.res.h': { en: 'Support that may fit you', ms: 'Bantuan yang mungkin sesuai untuk kamu' },
+    'find.res.hAll': { en: 'All support', ms: 'Semua bantuan' },
+    'find.res.subAll': { en: 'Answer the questions to narrow these to what fits you.', ms: 'Jawab soalan supaya senarai ini tinggal yang sesuai untuk kamu.' },
+    'find.res.srAll': { en: '{n}', ms: '{n}' },
+    'find.res.scan': { en: 'Searching', ms: 'Sedang mencari' },
+    'find.res.answers': { en: 'Your answers', ms: 'Jawapan kamu' },
+    'find.res.unset': { en: 'Not answered', ms: 'Belum dijawab' },
+    'find.res.k.stage': { en: 'Now', ms: 'Sekarang' },
+    'find.res.k.path': { en: 'Next', ms: 'Seterusnya' },
+    'find.res.k.area': { en: 'State', ms: 'Negeri' },
+    'find.res.k.concerns': { en: 'Needs', ms: 'Keperluan' },
+    'find.res.k.age': { en: 'Age', ms: 'Umur' },
+    'find.res.k.care': { en: 'Lived in', ms: 'Pernah tinggal di' },
+    'find.res.change': { en: 'Change', ms: 'Tukar' },
+    'find.res.more': { en: '+{n} more', ms: '+{n} lagi' },
+    'find.res.add': { en: 'Answer', ms: 'Jawab' },
+    'find.res.filters': { en: 'Filter', ms: 'Tapis' },
+    'find.f.free': { en: 'Nothing to pay back', ms: 'Tiada bayar balik' },
+    'find.f.now': { en: 'Can apply now', ms: 'Boleh mohon sekarang' },
+    'find.f.near': { en: 'Office in your state', ms: 'Pejabat di negeri kamu' },
+    'find.res.jump': { en: 'Jump to', ms: 'Lompat ke' },
+    'find.top.h': { en: 'Start here', ms: 'Mula di sini' },
+    'find.top.sub': { en: 'The 3 that fit your answers best', ms: '3 yang paling sesuai dengan jawapan kamu' },
+    'find.top.subAll': { en: 'Good places to start', ms: 'Tempat yang baik untuk bermula' },
+    'find.group.mine': { en: 'You chose this', ms: 'Kamu pilih ini' },
+    'find.local.h': { en: 'State programs', ms: 'Bantuan negeri' },
+    'find.local.sub': { en: 'Once you know where you live ({n})', ms: 'Bila kamu beritahu tempat tinggal ({n})' },
+    'find.local.pick': { en: 'Choose your state', ms: 'Pilih negeri kamu' },
+    'find.other.note': { en: 'Outside Malaysia: national programs and hotlines only.', ms: 'Luar Malaysia: hanya bantuan seluruh negara dan talian bantuan.' },
+    'find.notHere.title': { en: 'There may be more', ms: 'Mungkin ada lagi' },
+    'find.notHere.body': { en: 'A hotline can look with you', ms: 'Talian bantuan boleh tolong cari bersama kamu' },
+    'find.notHere.all': { en: 'See all places to talk', ms: 'Lihat semua tempat untuk berbual' },
+    'find.reset': { en: 'Clear answers and start over', ms: 'Padam jawapan dan mula semula' },
+    'find.reset.done': { en: 'Answers cleared', ms: 'Jawapan dipadam' },
+    'find.empty.filter': { en: 'Maybe too many filters', ms: 'Mungkin terlalu banyak tapisan' },
+    'find.empty.filterBody': { en: 'Remove one and more will show up.', ms: 'Buang satu dan lebih banyak akan keluar.' },
+    'find.empty.clear': { en: 'Remove filters', ms: 'Buang tapisan' },
+    'find.empty.none': { en: 'No close match yet', ms: 'Belum ada yang betul-betul sesuai' },
+    'find.empty.noneBody': { en: 'Change your answers, or browse by topic.', ms: 'Tukar jawapan kamu, atau cari ikut topik.' },
 
-    'find.cat.unit': { en: 'programs', vi: 'hỗ trợ' },
-    'find.cat.sos': { en: 'If you need to talk right now, press “SOS” at the top.', vi: 'Nếu cần nói chuyện ngay, bấm nút “Khẩn cấp” ở trên cùng.' },
+    'find.cat.unit': { en: 'programs', ms: 'bantuan' },
+    'find.cat.sos': { en: 'If you need to talk right now, press “SOS” at the top.', ms: 'Kalau kamu perlu bercakap sekarang, tekan “Kecemasan” di atas.' },
 
-    'find.crisis.title': { en: 'Nowhere to stay tonight?', vi: 'Tối nay không có chỗ ở?' },
-    'find.crisis.lead': { en: 'Tap a number to call now.', vi: 'Bấm vào số để gọi ngay.' },
-    'find.crisis.hogo': { en: 'See places that can take you in', vi: 'Xem nơi có thể tiếp nhận bạn' },
-    'find.crisis.111': { en: 'Under 16, or not safe at home: 111', vi: 'Dưới 16 tuổi, hoặc ở nhà không an toàn: 111' },
-    'find.crisis.jrTitle': { en: 'If you can’t stay at home or go back', vi: 'Nếu bạn không thể ở nhà hay quay về' },
-    'find.crisis.jrLead': { en: 'Tap a number to call. You don’t have to give your name.', vi: 'Bấm vào số để gọi. Không cần nói tên.' },
-    'find.crisis.call': { en: 'Call', vi: 'Gọi' },
-    'find.crisis.free': { en: 'Free', vi: 'Miễn phí' },
-    'find.crisis.hours': { en: 'Hours', vi: 'Giờ' },
-    'find.search.helpTitle': { en: 'These may be what you need', vi: 'Có thể đây là điều bạn cần' },
-    'find.urgent.label': { en: 'Nowhere to stay now', vi: 'Không có chỗ ở' },
-    'find.urgent.hint': { en: 'Who to call tonight comes first', vi: 'Số gọi tối nay sẽ ở trên cùng' },
+    'find.crisis.title': { en: 'Nowhere to stay tonight?', ms: 'Tiada tempat tidur malam ini?' },
+    'find.crisis.lead': { en: 'Tap a number to call now.', ms: 'Tekan nombor untuk telefon sekarang.' },
+    'find.crisis.hogo': { en: 'See places that can take you in', ms: 'Lihat tempat yang boleh terima kamu' },
+    'find.crisis.111': { en: 'Under 18, or not safe at home: Talian Kasih 15999', ms: 'Bawah 18, atau tak selamat di rumah: Talian Kasih 15999' },
+    'find.crisis.jrTitle': { en: 'If you can’t stay at home or go back', ms: 'Kalau kamu tak boleh tinggal di rumah atau balik' },
+    'find.crisis.jrLead': { en: 'Tap a number to call. You don’t have to give your name.', ms: 'Tekan nombor untuk telefon. Kamu tak perlu beri nama.' },
+    'find.crisis.call': { en: 'Call', ms: 'Telefon' },
+    'find.crisis.free': { en: 'Free', ms: 'Percuma' },
+    'find.crisis.hours': { en: 'Hours', ms: 'Waktu' },
+    'find.search.helpTitle': { en: 'These may be what you need', ms: 'Mungkin ini yang kamu perlukan' },
+    'find.urgent.label': { en: 'Nowhere to stay now', ms: 'Tiada tempat tinggal sekarang' },
+    'find.urgent.hint': { en: 'Who to call tonight comes first', ms: 'Siapa yang boleh dihubungi malam ini didahulukan' },
     // labelled rows on a program row besides the reason (match.js why lines with kind 'for' / 'note')
-    'find.whyFor': { en: 'For', vi: 'Dành cho' },
-    'find.whyNote': { en: 'Tip', vi: 'Mẹo' },
-    // SOS sheet → "If calling feels scary": only places you can reach by chat (Zalo, Facebook, web chat)
-    'find.chat.h': { en: 'Talk by chat', vi: 'Nhắn tin để trò chuyện' },
-    'find.chat.intro': { en: 'Type instead of calling. No name needed.', vi: 'Nhắn tin thay vì gọi. Không cần nói tên.' },
-    'find.chat.all': { en: 'See every place to talk, phone too', vi: 'Xem mọi nơi để trò chuyện, cả gọi điện' },
-    'find.chat.lineTag': { en: 'Zalo', vi: 'Zalo' },
-    'find.chat.fbTag': { en: 'Facebook', vi: 'Facebook' },
-    'find.chat.chatTag': { en: 'Chat', vi: 'Chat' },
-    'find.chat.openLine': { en: 'Open Zalo', vi: 'Mở Zalo' },
-    'find.chat.openFb': { en: 'Open Facebook', vi: 'Mở Facebook' },
-    'find.chat.openChat': { en: 'Open chat', vi: 'Mở chat' },
-    'find.chat.openPage': { en: 'Open the page', vi: 'Mở trang' },
-    'find.cat.notFound': { en: 'That topic page was not found', vi: 'Không tìm thấy chủ đề này' },
-    'find.cat.notFoundBody': { en: 'Choose a topic below.', vi: 'Chọn một chủ đề bên dưới.' },
-    'find.cat.nav': { en: 'Topics', vi: 'Chủ đề' },
-    'find.tag.from': { en: '{c}', vi: '{c}' },
+    'find.whyFor': { en: 'For', ms: 'Untuk' },
+    'find.whyNote': { en: 'Tip', ms: 'Petua' },
+    // SOS sheet → "If calling feels scary": only places you can reach by chat (WhatsApp, Facebook, web chat)
+    'find.chat.h': { en: 'Talk by chat', ms: 'Berbual melalui chat' },
+    'find.chat.intro': { en: 'Type instead of calling. No name needed.', ms: 'Taip, tak perlu telefon. Tak perlu nama.' },
+    'find.chat.all': { en: 'See every place to talk, phone too', ms: 'Lihat semua tempat untuk berbual, termasuk telefon' },
+    'find.chat.lineTag': { en: 'WhatsApp', ms: 'WhatsApp' },
+    'find.chat.fbTag': { en: 'Facebook', ms: 'Facebook' },
+    'find.chat.chatTag': { en: 'Chat', ms: 'Sembang' },
+    'find.chat.openLine': { en: 'Open WhatsApp', ms: 'Buka WhatsApp' },
+    'find.chat.openFb': { en: 'Open Facebook', ms: 'Buka Facebook' },
+    'find.chat.openChat': { en: 'Open chat', ms: 'Buka chat' },
+    'find.chat.openPage': { en: 'Open the page', ms: 'Buka laman' },
+    'find.cat.notFound': { en: 'That topic page was not found', ms: 'Halaman topik itu tidak dijumpai' },
+    'find.cat.notFoundBody': { en: 'Choose a topic below.', ms: 'Pilih topik di bawah.' },
+    'find.cat.nav': { en: 'Topics', ms: 'Topik' },
+    'find.tag.from': { en: '{c}', ms: '{c}' },
     // one filter system over every list (topic + filter), what is filtered always on screen as removable chips
-    'find.f.toggle': { en: 'Filter', vi: 'Lọc' },
-    'find.f.scope': { en: 'Run by', vi: 'Do ai làm' },
-    'find.f.cond': { en: 'Show only', vi: 'Chỉ hiện' },
-    'find.f.here': { en: 'Usable in {area}', vi: 'Dùng được ở {area}' },
-    'find.f.hereAny': { en: 'Usable where you live', vi: 'Dùng được nơi bạn sống' },
-    'find.f.noArea': { en: 'Province programs appear once you say where you live', vi: 'Hỗ trợ của tỉnh sẽ hiện khi bạn chọn nơi sống' },
-    'find.f.noAreaGo': { en: 'Choose a province', vi: 'Chọn tỉnh, thành' },
-    'find.crisis.row': { en: 'Nowhere to stay tonight', vi: 'Tối nay không có chỗ ở' },
-    'find.crisis.rowJr': { en: 'Can’t stay at home', vi: 'Không thể ở nhà' },
-    'find.crisis.rowGo': { en: 'Who to call', vi: 'Gọi ai' },
-    'find.group.alsoTop': { en: '+{n} in “Start here”', vi: '+{n} ở mục “Bắt đầu từ đây”' },
-    'find.res.subArea': { en: 'Say where you live to narrow these down.', vi: 'Chọn nơi bạn sống để lọc thêm.' },
-    'find.res.areaGo': { en: 'Choose a province', vi: 'Chọn tỉnh, thành' },
-    'find.f.nation': { en: 'Usable anywhere in Vietnam', vi: 'Dùng được trên cả nước' },
-    'find.f.jr': { en: 'Open to grade 6–9', vi: 'Học sinh lớp 6–9 dùng được' },
-    'find.f.freeChip': { en: 'No pay-back', vi: 'Không phải trả lại' },
-    'find.f.on': { en: 'Filtered', vi: 'Đang lọc' },
-    'find.f.remove': { en: 'Remove “{x}”', vi: 'Bỏ “{x}”' },
-    'find.f.clear': { en: 'Clear all', vi: 'Bỏ hết' },
-    'find.f.none': { en: 'Nothing matches these filters', vi: 'Không có hỗ trợ nào khớp bộ lọc' },
-    'find.scope.all': { en: 'All', vi: 'Tất cả' },
-    'find.scope.national': { en: 'National', vi: 'Nhà nước, cả nước' },
-    'find.scope.npo': { en: 'Organisations', vi: 'Tổ chức' },
-    'find.list.fit': { en: 'May fit you', vi: 'Có thể hợp với bạn' },
-    'find.list.rest': { en: 'Other support', vi: 'Hỗ trợ khác' },
-    'find.list.aria': { en: '{n} programs', vi: '{n} hỗ trợ' },
-    'find.cats.all': { en: 'All', vi: 'Tất cả' },
-    'find.res.status': { en: '{n} results', vi: '{n} kết quả' },
-    'find.title.q': { en: 'Questions', vi: 'Câu hỏi' },
-    'find.title.res': { en: 'Support for you', vi: 'Hỗ trợ cho bạn' },
-    'find.q.nav': { en: 'Questions', vi: 'Câu hỏi' },
-    'find.q.progress': { en: 'Progress', vi: 'Tiến độ' }
+    'find.f.toggle': { en: 'Filter', ms: 'Tapis' },
+    'find.f.scope': { en: 'Run by', ms: 'Dikendalikan oleh' },
+    'find.f.cond': { en: 'Show only', ms: 'Tunjuk sahaja' },
+    'find.f.here': { en: 'Usable in {area}', ms: 'Boleh guna di {area}' },
+    'find.f.hereAny': { en: 'Usable where you live', ms: 'Boleh guna di tempat kamu tinggal' },
+    'find.f.noArea': { en: 'State programs appear once you say where you live', ms: 'Bantuan negeri keluar bila kamu beritahu tempat tinggal' },
+    'find.f.noAreaGo': { en: 'Choose a state', ms: 'Pilih negeri' },
+    'find.crisis.row': { en: 'Nowhere to stay tonight', ms: 'Tiada tempat tidur malam ini' },
+    'find.crisis.rowJr': { en: 'Can’t stay at home', ms: 'Tak boleh tinggal di rumah' },
+    'find.crisis.rowGo': { en: 'Who to call', ms: 'Siapa nak dihubungi' },
+    'find.group.alsoTop': { en: '+{n} in “Start here”', ms: '+{n} dalam “Mula di sini”' },
+    'find.res.subArea': { en: 'Say where you live to narrow these down.', ms: 'Beritahu tempat tinggal kamu untuk kecilkan senarai ini.' },
+    'find.res.areaGo': { en: 'Choose a state', ms: 'Pilih negeri' },
+    'find.f.nation': { en: 'Usable anywhere in Malaysia', ms: 'Boleh guna di seluruh Malaysia' },
+    'find.f.jr': { en: 'Open to Form 1–3', ms: 'Terbuka untuk Tingkatan 1–3' },
+    'find.f.freeChip': { en: 'No pay-back', ms: 'Tiada bayar balik' },
+    'find.f.on': { en: 'Filtered', ms: 'Ditapis' },
+    'find.f.remove': { en: 'Remove “{x}”', ms: 'Buang “{x}”' },
+    'find.f.clear': { en: 'Clear all', ms: 'Padam semua' },
+    'find.f.none': { en: 'Nothing matches these filters', ms: 'Tiada yang sepadan dengan tapisan ini' },
+    'find.scope.all': { en: 'All', ms: 'Semua' },
+    'find.scope.national': { en: 'National', ms: 'Kebangsaan' },
+    'find.scope.npo': { en: 'Organisations', ms: 'Pertubuhan' },
+    'find.list.fit': { en: 'May fit you', ms: 'Mungkin sesuai' },
+    'find.list.rest': { en: 'Other support', ms: 'Bantuan lain' },
+    'find.list.aria': { en: '{n} programs', ms: '{n} bantuan' },
+    'find.cats.all': { en: 'All', ms: 'Semua' },
+    'find.res.status': { en: '{n} results', ms: '{n} hasil' },
+    'find.title.q': { en: 'Questions', ms: 'Soalan' },
+    'find.title.res': { en: 'Support for you', ms: 'Bantuan untuk kamu' },
+    'find.q.nav': { en: 'Questions', ms: 'Soalan' },
+    'find.q.progress': { en: 'Progress', ms: 'Kemajuan' }
   });
   function t(k, v) { return SM.t(k, v); }
   function L(o) { return SM.L(o); }
@@ -324,95 +324,95 @@
   }
   /* ------------------------------------------------------------------ copy */
   var INTRO = {
-    housing: { en: 'A safe place to stay, renting a room, help with rent. Some of it can be prepared before you leave.', vi: 'Chỗ ở an toàn, thuê phòng, hỗ trợ tiền trọ. Có những việc bạn chuẩn bị được trước khi rời tổ.' },
-    money: { en: 'Monthly allowances, one-off help and low-interest loans. Start with the money you never pay back.', vi: 'Trợ cấp hằng tháng, hỗ trợ một lần và vay ưu đãi. Xem trước những khoản không phải trả lại.' },
-    education: { en: 'Fee exemptions, scholarships and student loans for upper secondary, vocational school, college and university. Some deadlines come early.', vi: 'Miễn giảm học phí, học bổng và vay vốn cho cấp 3, học nghề, cao đẳng, đại học. Có hạn nộp đến sớm, nên xem từ bây giờ.' },
-    work: { en: 'Finding work, vocational training, problems at work.', vi: 'Tìm việc, học nghề, chuyện khó ở chỗ làm.' },
-    procedures: { en: 'ID card (CCCD), residence registration, health insurance card. Papers you need for almost everything else.', vi: 'Căn cước (CCCD), đăng ký cư trú, thẻ bảo hiểm y tế. Giấy tờ bạn cần cho hầu hết mọi việc khác.' },
-    consult: { en: 'When you want to talk to someone: hotlines, chat and places to go.', vi: 'Khi bạn muốn nói chuyện với ai đó: đường dây nóng, nhắn tin, nơi để đến.' }
+    housing: { en: 'A safe place to stay, renting a room, help with rent. Some of it can be prepared before you leave.', ms: 'Tempat tinggal yang selamat, menyewa bilik, bantuan sewa. Sebahagiannya boleh disediakan sebelum kamu keluar.' },
+    money: { en: 'Monthly allowances, one-off help and low-interest loans. Start with the money you never pay back.', ms: 'Bantuan bulanan, bantuan sekali bayar dan pinjaman. Mula dengan wang yang tak perlu dibayar balik.' },
+    education: { en: 'Fee exemptions, scholarships and student loans for upper secondary, vocational school, college and university. Some deadlines come early.', ms: 'Bantuan yuran, biasiswa dan pinjaman pelajaran untuk Tingkatan 6, matrikulasi, TVET, diploma dan ijazah. Ada tarikh tutup yang awal.' },
+    work: { en: 'Finding work, vocational training, problems at work.', ms: 'Cari kerja, latihan kemahiran, masalah di tempat kerja.' },
+    procedures: { en: 'MyKad, birth certificate, clinic and hospital papers. Papers you need for almost everything else.', ms: 'MyKad, sijil kelahiran, kad rawatan. Dokumen yang kamu perlukan untuk hampir semua perkara lain.' },
+    consult: { en: 'When you want to talk to someone: hotlines, chat and places to go.', ms: 'Bila kamu mahu bercakap dengan seseorang: talian bantuan, chat dan tempat untuk pergi.' }
   };
   // simpler hints for juniors (category hints otherwise come from SM.CATS)
   var CAT_HINT_JR = {
-    housing: { en: 'Home, a safe place to stay', vi: 'Nhà, chỗ ở an toàn' },
-    money: { en: 'School costs, living costs', vi: 'Tiền học, tiền sinh hoạt' },
-    education: { en: 'School, exams, studying', vi: 'Trường lớp, thi cử, học bài' },
-    work: { en: 'Work, part-time jobs', vi: 'Đi làm, làm thêm' },
-    procedures: { en: 'Papers and offices', vi: 'Giấy tờ, thủ tục' },
-    consult: { en: 'When you want to talk', vi: 'Khi muốn tâm sự' }
+    housing: { en: 'Home, a safe place to stay', ms: 'Rumah, tempat tinggal yang selamat' },
+    money: { en: 'School costs, living costs', ms: 'Duit sekolah, duit belanja' },
+    education: { en: 'School, exams, studying', ms: 'Sekolah, peperiksaan, belajar' },
+    work: { en: 'Work, part-time jobs', ms: 'Kerja, kerja sambilan' },
+    procedures: { en: 'Papers and offices', ms: 'Dokumen dan pejabat' },
+    consult: { en: 'When you want to talk', ms: 'Bila kamu mahu meluahkan perasaan' }
   };
-  // extra words per topic (Vietnamese and English) so everyday words find the records of that topic
+  // extra words per topic (Malay and English) so everyday words find the records of that topic
   var CAT_KW = {
-    housing: 'nha o cho o phong tro thue nha tien tro nha tam tru home housing room rent shelter',
-    money: 'tien tro cap ho tro vay von sinh hoat money allowance grant loan',
-    education: 'hoc hoc phi hoc bong truong lop dai hoc cao dang hoc nghe thi school study scholarship tuition college university',
-    work: 'viec lam lam them tim viec hoc nghe luong job work training',
-    procedures: 'giay to thu tuc can cuoc cccd cu tru bao hiem y te bhyt khai sinh papers id insurance',
-    consult: 'tro chuyen tam su tu van duong day nong goi dien nhan tin talk hotline chat'
+    housing: 'rumah tempat tinggal bilik sewa sewa rumah tempat berlindung asrama home housing room rent shelter',
+    money: 'wang duit bantuan elaun pinjaman bantuan bulanan money allowance grant loan cash',
+    education: 'sekolah belajar yuran biasiswa universiti kolej matrikulasi tingkatan 6 tvet spm school study scholarship fees college university',
+    work: 'kerja cari kerja kerja sambilan gaji latihan kemahiran job work training wage',
+    procedures: 'dokumen mykad ic kad pengenalan sijil kelahiran jpn kwsp epf perkeso socso papers id insurance',
+    consult: 'berbual luah kaunseling talian bantuan telefon chat whatsapp talk hotline counselling'
   };
   var SUGGEST = [
-    { vi: 'tiền trọ', en: 'rent' }, { vi: 'học bổng', en: 'scholarship' }, { vi: 'CCCD', en: 'ID card' },
-    { vi: 'thẻ BHYT', en: 'health insurance' }, { vi: 'học nghề', en: 'vocational' }, { vi: 'vay vốn', en: 'loan' }
+    { ms: 'sewa rumah', en: 'rent' }, { ms: 'biasiswa', en: 'scholarship' }, { ms: 'MyKad', en: 'ID card' },
+    { ms: 'PTPTN', en: 'PTPTN' }, { ms: 'TVET', en: 'TVET' }, { ms: 'cari kerja', en: 'find a job' }
   ];
   var SUGGEST_JR = [
-    { vi: 'học phí', en: 'school fees' }, { vi: 'thi vào lớp 10', en: 'grade 10 exam' }, { vi: 'bị bắt nạt', en: 'bullying' },
-    { vi: 'học bổng', en: 'scholarship' }, { vi: 'tâm sự', en: 'someone to talk to' }, { vi: 'CCCD', en: 'ID card' }
+    { ms: 'yuran sekolah', en: 'school fees' }, { ms: 'SPM', en: 'SPM' }, { ms: 'kena buli', en: 'bullying' },
+    { ms: 'biasiswa', en: 'scholarship' }, { ms: 'nak luah perasaan', en: 'someone to talk to' }, { ms: 'MyKad', en: 'ID card' }
   ];
 
   /* ------------------------------------------------------------------ questions */
-  function opt(v, en_, vi, hen, hvi, g) { return { v: v, g: g || null, label: { en: en_, vi: vi }, hint: hen ? { en: hen, vi: hvi || hen } : null }; }
+  function opt(v, en_, ms, hen, hms, g) { return { v: v, g: g || null, label: { en: en_, ms: ms }, hint: hen ? { en: hen, ms: hms || hen } : null }; }
   /* a short question, short options, a hint only where two options would be confused without it. 「Why we ask」 sits
      behind a small disclosure (it opens in place). */
   var Q = [
     { n: 1, key: 'stage',
-      title: { en: 'Where are you now?', vi: 'Bây giờ bạn đang ở đâu?' },
-      why: { en: 'Support and deadlines differ by school year, and by whether you have left care.', vi: 'Hỗ trợ và hạn nộp khác nhau theo lớp học, và theo việc bạn đã rời nơi chăm sóc hay chưa.' },
+      title: { en: 'Where are you now?', ms: 'Kamu di peringkat mana sekarang?' },
+      why: { en: 'Support and deadlines differ by school year, and by whether you have left care.', ms: 'Bantuan dan tarikh tutup berbeza ikut tahun sekolah, dan sama ada kamu sudah keluar dari jagaan.' },
       opts: [
-        opt('jhs12', 'Grade 6–8', 'Lớp 6–8', null, null, 'jhs'),
-        opt('jhs3', 'Grade 9', 'Lớp 9', 'Grade-10 entrance exam year', 'Năm thi vào lớp 10', 'jhs'),
-        opt('hs12', 'Grade 10–11', 'Lớp 10–11', null, null, 'hs'),
-        opt('hs3', 'Grade 12', 'Lớp 12', 'Final exam year', 'Năm thi tốt nghiệp', 'hs'),
-        opt('left0', 'Left care < 1 year ago', 'Rời tổ chưa tới 1 năm', null, null, 'left'),
-        opt('left1', 'Left care 1+ years ago', 'Rời tổ hơn 1 năm', null, null, 'left'),
-        opt('nohs', 'Not in school', 'Không đi học', 'Left school or working', 'Đã nghỉ học hoặc đang đi làm', 'left')
+        opt('jhs12', 'Form 1–2', 'Tingkatan 1–2', null, null, 'jhs'),
+        opt('jhs3', 'Form 3', 'Tingkatan 3', 'You choose Form 4 or vocational next year', 'Tahun depan pilih Tingkatan 4 atau vokasional', 'jhs'),
+        opt('hs12', 'Form 4', 'Tingkatan 4', null, null, 'hs'),
+        opt('hs3', 'Form 5', 'Tingkatan 5', 'SPM year', 'Tahun SPM', 'hs'),
+        opt('left0', 'Left care < 1 year ago', 'Keluar dari jagaan kurang 1 tahun', null, null, 'left'),
+        opt('left1', 'Left care 1+ years ago', 'Keluar dari jagaan 1 tahun lebih', null, null, 'left'),
+        opt('nohs', 'Not in school', 'Tidak bersekolah', 'Left school, or working', 'Sudah berhenti sekolah, atau bekerja', 'left')
       ] },
     { n: 2, key: 'path',
-      title: { en: 'What next?', vi: 'Tiếp theo bạn muốn gì?' },
-      titleJr: { en: 'After grade 9, what do you want?', vi: 'Học xong lớp 9, bạn muốn làm gì?' },
-      why: { en: 'Scholarships and offices differ for study and for work.', vi: 'Học bổng và nơi hỗ trợ khác nhau giữa đi học và đi làm.' },
+      title: { en: 'What next?', ms: 'Apa seterusnya?' },
+      titleJr: { en: 'After Form 3, what do you want?', ms: 'Selepas Tingkatan 3, kamu mahu apa?' },
+      why: { en: 'Scholarships and offices differ for study and for work.', ms: 'Biasiswa dan tempat bantuan berbeza untuk belajar dan bekerja.' },
       opts: [
-        opt('study', 'Keep studying', 'Học tiếp', 'University, college or vocational', 'Đại học, cao đẳng, học nghề'),
-        opt('work', 'Work', 'Đi làm', 'Or already working', 'Hoặc đang đi làm'),
-        opt('unsure', 'Not decided', 'Chưa biết')
+        opt('study', 'Keep studying', 'Sambung belajar', 'Form 6, matriculation, diploma, degree, TVET', 'Tingkatan 6, matrikulasi, diploma, ijazah, TVET'),
+        opt('work', 'Work', 'Bekerja', 'Or already working', 'Atau sudah bekerja'),
+        opt('unsure', 'Not decided', 'Belum pasti')
       ],
       optsJr: [
-        opt('hs', 'Keep studying', 'Học tiếp', 'Upper secondary or vocational school', 'Cấp 3, trung tâm GDNN-GDTX hoặc trường nghề'),
-        opt('work', 'Work', 'Đi làm'),
-        opt('unsure', 'Not sure yet', 'Chưa biết')
+        opt('hs', 'Keep studying', 'Sambung belajar', 'Form 4, or a vocational college (KV, TVET)', 'Tingkatan 4, atau kolej vokasional (KV, TVET)'),
+        opt('work', 'Work', 'Bekerja'),
+        opt('unsure', 'Not sure yet', 'Belum pasti')
       ] },
     { n: 3, key: 'area',
-      title: { en: 'Which province do you live in?', vi: 'Bạn sống ở tỉnh, thành nào?' },
-      why: { en: 'Each province has its own offices and some of its own support. Since July 2025 there are 34 provinces: old names still work in the search.', vi: 'Mỗi tỉnh có nơi tiếp nhận và một số hỗ trợ riêng. Từ 1/7/2025 cả nước còn 34 tỉnh, thành: gõ tên cũ vẫn tìm được.' } },
+      title: { en: 'Which state do you live in?', ms: 'Kamu tinggal di negeri mana?' },
+      why: { en: 'Each state has its own offices and some of its own support. Other names like KL or Penang work in the search too.', ms: 'Setiap negeri ada pejabat sendiri dan sebahagian bantuan sendiri. Nama lain seperti KL atau Penang pun boleh dicari.' } },
     { n: 4, key: 'concerns', multi: true,
-      title: { en: 'What is on your mind?', vi: 'Bạn đang lo về điều gì?' },
-      why: { en: 'Support for these comes first.', vi: 'Hỗ trợ cho những điều này sẽ hiện trước.' } },
+      title: { en: 'What is on your mind?', ms: 'Apa yang kamu fikirkan?' },
+      why: { en: 'Support for these comes first.', ms: 'Bantuan untuk perkara ini akan keluar dulu.' } },
     { n: 5, key: 'age',
-      title: { en: 'How old are you?', vi: 'Bạn bao nhiêu tuổi?' },
-      why: { en: 'Some support has age limits.', vi: 'Có hỗ trợ giới hạn độ tuổi.' },
+      title: { en: 'How old are you?', ms: 'Berapa umur kamu?' },
+      why: { en: 'Some support has age limits.', ms: 'Ada bantuan yang ada had umur.' },
       opts: [
-        opt('a12', '12–14', '12–14 tuổi'), opt('a15', '15–17', '15–17 tuổi'), opt('a18', '18–19', '18–19 tuổi'),
-        opt('a20', '20–22', '20–22 tuổi'), opt('a23', '23 or older', 'Từ 23 tuổi')
+        opt('a12', '12–14', '12–14 tahun'), opt('a15', '15–17', '15–17 tahun'), opt('a18', '18–19', '18–19 tahun'),
+        opt('a20', '20–22', '20–22 tahun'), opt('a23', '23 or older', '23 tahun ke atas')
       ],
       // juniors never see the adult bands (the flow also skips this question for them: qNext)
-      optsJr: [opt('a12', '12–14', '12–14 tuổi'), opt('a15', '15–17', '15–17 tuổi')] },
+      optsJr: [opt('a12', '12–14', '12–14 tahun'), opt('a15', '15–17', '15–17 tahun')] },
     { n: 6, key: 'care', optional: true,
-      title: { en: 'Where have you lived?', vi: 'Bạn đã sống ở đâu?' },
-      titleJr: { en: 'Where do you live now?', vi: 'Bây giờ bạn sống ở đâu?' },
-      why: { en: 'You don’t have to answer. If you do, support made for young people in care moves up.', vi: 'Không trả lời cũng được. Nếu trả lời, hỗ trợ dành cho bạn lớn lên ở nơi chăm sóc sẽ được xếp lên trên.' },
+      title: { en: 'Where have you lived?', ms: 'Kamu pernah tinggal di mana?' },
+      titleJr: { en: 'Where do you live now?', ms: 'Sekarang kamu tinggal di mana?' },
+      why: { en: 'You don’t have to answer. If you do, support made for young people in care moves up.', ms: 'Kamu tak perlu jawab. Kalau jawab, bantuan untuk anak muda dalam jagaan akan naik ke atas.' },
       opts: [
-        opt('facility', 'Social protection centre', 'Trung tâm bảo trợ xã hội', 'State-run', 'Của Nhà nước'),
-        opt('jhome', 'SOS Village or a home', 'Làng SOS, mái ấm, chùa', 'Run by an organisation or a temple', 'Do tổ chức hoặc nhà chùa nuôi dạy'),
-        opt('foster', 'Foster family or relatives', 'Gia đình nhận nuôi, họ hàng'),
-        opt('other', 'Somewhere else', 'Nơi khác', 'e.g. a shelter', 'Ví dụ: nhà tạm lánh')
+        opt('facility', 'JKM children\'s home', 'Rumah kanak-kanak JKM', 'Run by the welfare department', 'Di bawah Jabatan Kebajikan Masyarakat'),
+        opt('jhome', 'NGO or religious care centre', 'Pusat jagaan NGO atau agama', 'e.g. a rumah anak yatim', 'Contoh: rumah anak yatim'),
+        opt('foster', 'Foster family or relatives', 'Keluarga angkat atau saudara'),
+        opt('other', 'Somewhere else', 'Tempat lain', 'e.g. a shelter', 'Contoh: rumah perlindungan')
       ] }
   ];
   var TOTAL = Q.length;
@@ -557,7 +557,7 @@
   }
   /* ------------------------------------------------------------------ search */
   var hayCache = null, hayLen = -1;
-  function both(o) { return o && typeof o === 'object' ? [o.en || '', o.vi || ''].join(' ') : String(o || ''); }
+  function both(o) { return o && typeof o === 'object' ? [o.en || '', o.ms || ''].join(' ') : String(o || ''); }
   function haystack(p) {
     var list = programs();
     if (!hayCache || hayLen !== list.length) { hayCache = {}; hayLen = list.length; }
@@ -574,10 +574,10 @@
     U().areasOf(p).forEach(function (code) { var a = U().pref(code); if (a) parts.push(a.name, a.short, a.en, (a.merged || []).join(' ')); });
     if (SM.ui && SM.ui.basisLabel) parts.push(SM.ui.basisLabel(p));
     var c = p.contact || {};
-    if (c.zalo) parts.push('zalo');
+    if (c.whatsapp) parts.push('whatsapp');
     if (c.facebook) parts.push('facebook');
     if (c.chat) parts.push('chat');
-    // words are matched with their spaces (Vietnamese words are syllables: 'hoc bong', not 'hocbong')
+    // words are matched with their spaces (multi-word terms: 'sewa rumah', not 'sewarumah')
     var h = { s: ' ' + U().fold(parts.join(' ')).replace(/\s+/g, ' ') + ' ', w: ' ' + U().fold(weak.join(' ')).replace(/\s+/g, ' ') + ' ' };
     hayCache[p.id] = h;
     return h;
@@ -643,7 +643,7 @@
     return null;
   }
   SM.findSosLines = sosLines;
-  function isFreeNum(num) { return /^1800/.test(String(num || '').replace(/\D/g, '')); }
+  function isFreeNum(num) { return /^(1800|999$|112$|15999$)/.test(String(num || '').replace(/\D/g, '')); }
   function telRow(num, label, opts) {
     opts = opts || {};
     var digits = String(opts.tel || num).replace(/[^\d+#*]/g, '');
@@ -660,8 +660,8 @@
       '<span class="contact-main"><span class="contact-value">' + esc(label) + '</span></span>' +
       (external ? ic('external', 'contact-go') + '<span class="sr-only">' + esc(t('core.newtab')) + '</span>' : '<span class="f-row-arrow">' + ARROW + '</span>') + '</a>';
   }
-  // the national child-protection line (111) when it is in data/sos.js; the bare number otherwise (SPEC-vn §8)
-  function line111() { return sosByNum('111') || { num: '111', tel: '111', name: { en: 'National child protection hotline', vi: 'Tổng đài quốc gia bảo vệ trẻ em' }, free: true, hours: null }; }
+  // Talian Kasih 15999 (KPWKM: abuse, children at risk) when it is in data/sos.js; the bare number otherwise (SPEC-my §7)
+  function line111() { return sosByNum('15999') || { num: '15999', tel: '15999', name: { en: 'Talian Kasih', ms: 'Talian Kasih' }, free: true, hours: null }; }
   /* "Nowhere to stay tonight?" — call rows, pinned wherever housing help is listed: the 'home' lines of data/sos.js
      (then the talk lines), the child line for anyone under 18, a link to the programs that take people in.
      Juniors get the child-protection line and the danger lines instead of adult housing schemes. */
@@ -674,7 +674,7 @@
     if (junior()) {
       title = t('find.crisis.jrTitle'); lead = t('find.crisis.jrLead');
       rows += sosRow(line111());
-      sosLines(['abuse', 'home', 'danger'], 6).forEach(function (l) { if (n < 2 && String(l.num) !== '111') { rows += sosRow(l); n++; } });
+      sosLines(['abuse', 'home', 'danger'], 6).forEach(function (l) { if (n < 2 && String(l.tel || l.num).replace(/\D/g, '') !== '15999') { rows += sosRow(l); n++; } });
     } else {
       title = t('find.crisis.title'); lead = t('find.crisis.lead');
       var homes = sosLines(['home'], 3);
@@ -1104,12 +1104,23 @@
   var KIND_GROUPS = { suicide: ['talk', 'danger'], selfharm: ['talk', 'danger'], distress: ['talk'], violence: ['danger', 'abuse'],
     sexual: ['abuse', 'danger'], abuse: ['abuse', 'danger'], emergency: ['danger'], nowhere: ['home', 'abuse'] };
   SM.findKindGroups = KIND_GROUPS;
+  // one Befrienders line first (the first in data/sos.js), the rest in their own order
+  function befFirst(ls) {
+    var i = -1;
+    for (var j = 0; j < ls.length; j++) if (/befrienders/i.test(ls[j].id || '')) { i = j; break; }
+    return i <= 0 ? ls : [ls[i]].concat(ls.slice(0, i), ls.slice(i + 1));
+  }
   function isAdultNow() { var a = answers(); return /^(left0|left1)$/.test(a.stage || '') || /^(a18|a20|a23)$/.test(a.age || ''); }
   function talkNow(kinds) {
     var lines = [], seen = {};
     var addL = function (l) { if (l && !seen[l.id || l.num] && lines.length < 3) { seen[l.id || l.num] = 1; lines.push(l); } };
     if (junior() && kinds.some(function (k) { return /violence|sexual|abuse|nowhere/.test(k); })) addL(line111());
-    kinds.forEach(function (k) { (KIND_GROUPS[k] || ['talk']).forEach(function (g) { sosLines([g], 3).forEach(addL); }); });
+    kinds.forEach(function (k) { (KIND_GROUPS[k] || ['talk']).forEach(function (g) {
+      var ls = sosLines([g], 9);
+      // suicide / self-harm: Befrienders first
+      if ((k === 'suicide' || k === 'selfharm') && g === 'talk') ls = befFirst(ls);
+      ls.slice(0, 3).forEach(addL);
+    }); });
     if (!lines.length && !isAdultNow()) addL(line111());
     var rows = lines.map(sosRow).join('');
     return '<section class="f-crisis f-talk" aria-labelledby="f-talk-h"><h2 class="f-crisis-title" id="f-talk-h">' + esc(t('find.search.talkNow')) + '</h2>' +
@@ -1487,17 +1498,18 @@
       (o.hint && L(o.hint) ? '<span class="opt-hint">' + esc(L(o.hint)) + '</span>' : '') + '</span></button>';
   }
 
-  /* Q3 (Vietnam): one step. The type-ahead on top finds any of the 34 provinces by its name, its English name or an
-     old province merged into it in 2025 ("Bình Dương" → TP. Hồ Chí Minh), with or without diacritics; under it
-     「Chưa biết」 / 「Ngoài Việt Nam」, then the 34 provinces grouped by region (north / central / south). Each button
-     carries the old provinces it now includes, so nobody has to know the 2025 reform. */
+  /* Q3 (Malaysia): one step. The type-ahead on top finds any of the 16 states / federal territories by its name, its
+     English name or another common name (`merged`: 'Penang', 'KL', 'Malacca', 'NS' …); under it "Not decided" /
+     "Outside Malaysia", then the 16 units grouped by region (north / central / south / east coast / Borneo). */
   var REGIONS_FALLBACK = [
-    { key: 'north', en: 'North', vi: 'Miền Bắc' }, { key: 'central', en: 'Central', vi: 'Miền Trung' }, { key: 'south', en: 'South', vi: 'Miền Nam' }
+    { key: 'north', en: 'North', ms: 'Utara' }, { key: 'central', en: 'Central', ms: 'Tengah' }, { key: 'south', en: 'South', ms: 'Selatan' },
+    { key: 'east', en: 'East Coast', ms: 'Pantai Timur' }, { key: 'borneo', en: 'Sabah, Sarawak, Labuan', ms: 'Sabah, Sarawak, Labuan' }
   ];
   function regions() { var r = SM.data && SM.data.regions; return r && r.length ? r : REGIONS_FALLBACK; }
   function provinces() { return U().prefs ? U().prefs() : []; }
   function provName(a) { return en() ? (a.en || a.short || a.name) : (a.short || a.name); }
-  function mergedLine(a) { return a.merged && a.merged.length ? t('find.area.mergedK') + ' ' + a.merged.join(', ') : ''; }
+  // the English name under a button when it differs (Pulau Pinang · Penang)
+  function mergedLine(a) { var nm = provName(a); return a.en && a.en !== nm ? a.en : ''; }
   function areaBtn(a, cur, sub) {
     var on = cur === String(a.code);
     if (sub == null) sub = mergedLine(a);
@@ -1528,7 +1540,8 @@
     provinces().forEach(function (a) {
       var names = [a.short, a.name, a.en].filter(Boolean).map(nm);
       var rank = names.some(function (x) { return x.indexOf(term) === 0; }) ? 0 : names.some(function (x) { return x.indexOf(term) !== -1; }) ? 1 : -1;
-      var old = (a.merged || []).filter(function (m) { return nm(m).indexOf(term) !== -1; });
+      // other names: the whole short form (KL, NS, JB) or the start of a longer one (malac → Malacca), never inside a word
+      var old = (a.merged || []).filter(function (m) { var x = nm(m); return x === term || (term.length >= 3 && x.indexOf(term) === 0); });
       if (rank === -1 && old.length) rank = 2;
       if (rank === -1) return;
       hits.push({ a: a, rank: rank, sub: rank === 2 ? t('find.area.oldName', { old: old.join(', ') }) : null });
@@ -1663,7 +1676,7 @@
     var rows = '';
     if (junior()) {
       rows += sosRow(line111());
-      sosLines(['abuse', 'home'], 4).forEach(function (l, i) { if (i < 1 && String(l.num) !== '111') rows += sosRow(l); });
+      sosLines(['abuse', 'home'], 4).forEach(function (l, i) { if (i < 1 && String(l.tel || l.num).replace(/\D/g, '') !== '15999') rows += sosRow(l); });
     } else {
       var homes = sosLines(['home'], 2);
       if (!homes.length) homes = sosLines(['talk'], 1);
@@ -2176,7 +2189,7 @@
         var ut = U().urgentIds(a).filter(function (id) { return !CRISIS_IDS[id]; }).map(function (id) {
           var r = byId[id], pr = SM.program(id);
           if (!pr) return null;
-          return { p: pr, why: [{ en: 'You said you have nowhere to stay now', vi: 'Bạn nói hiện không có chỗ ở' }], group: (r && r.group) || 'housing' };
+          return { p: pr, why: [{ en: 'You said you have nowhere to stay now', ms: 'Kamu kata kamu tiada tempat tinggal sekarang' }], group: (r && r.group) || 'housing' };
         }).filter(Boolean).slice(0, 3);
         // then the best fits that the red block does not already name
         if (ut.length < 3) { var have = {}; ut.forEach(function (r) { have[r.p.id] = 1; }); pickTop(rows, CRISIS_IDS).forEach(function (r) { if (ut.length < 3 && !have[r.p.id]) { ut.push(r); have[r.p.id] = 1; } }); }
@@ -2457,9 +2470,9 @@
   function chatOf(c) {
     c = c || {};
     if (c.chat) return { url: c.chat, kind: 'chat' };
-    if (c.zalo) return { url: c.zalo, kind: 'zalo' };
+    if (c.whatsapp) return { url: c.whatsapp, kind: 'wa' };
     if (c.facebook) return { url: c.facebook, kind: 'fb' };
-    if (c.line) return { url: c.line, kind: 'zalo' };
+    if (c.line) return { url: c.line, kind: 'wa' };
     return null;
   }
   function hasChat(r) { return !!chatOf(r.p.contact); }
@@ -2507,7 +2520,7 @@
   function renderChat(everything, jrHidden) {
     var rows = everything.filter(function (r) { return hasChat(r) && !otherWard(r); });
     // services that answer around the clock first, then by fit
-    var h24 = function (r) { return /24\s*\/\s*7|24 ?h|24 giờ/i.test(L((r.p.contact || {}).hours) || ''); };
+    var h24 = function (r) { return /24\s*\/\s*7|24 ?h|24 jam/i.test(L((r.p.contact || {}).hours) || ''); };
     rows = rows.filter(h24).concat(rows.filter(function (r) { return !h24(r); }));
     var side = catHero('consult', t('find.chat.h'), catName('consult'), rows.length, t('find.chat.intro'), { introOpen: true });
     var list = jrChip(jrHidden) +
@@ -2515,21 +2528,21 @@
       '<p class="f-chat-all">' + SM.ui.button(t('find.chat.all'), { href: '#/find/cat/consult', variant: 'text' }) + '</p>';
     return '<div class="f-catv wide-layout">' + side + '<div class="f-chat-main-col">' + list + '</div></div>';
   }
-  /* each row says how to reach them (Zalo / Facebook / chat), and opens it in one tap; the name opens the program page */
+  /* each row says how to reach them (WhatsApp / Facebook / chat), and opens it in one tap; the name opens the program page */
   function chatRow(r) {
     var p = r.p, ch = chatOf(p.contact) || { url: '', kind: 'chat' };
-    var tag = t(ch.kind === 'zalo' ? 'find.chat.lineTag' : ch.kind === 'fb' ? 'find.chat.fbTag' : 'find.chat.chatTag');
-    var open = t(ch.kind === 'zalo' ? 'find.chat.openLine' : ch.kind === 'fb' ? 'find.chat.openFb' : /chat|talk/i.test(ch.url) ? 'find.chat.openChat' : 'find.chat.openPage');
+    var tag = t(ch.kind === 'wa' ? 'find.chat.lineTag' : ch.kind === 'fb' ? 'find.chat.fbTag' : 'find.chat.chatTag');
+    var open = t(ch.kind === 'wa' ? 'find.chat.openLine' : ch.kind === 'fb' ? 'find.chat.openFb' : /chat|talk/i.test(ch.url) ? 'find.chat.openChat' : 'find.chat.openPage');
     var hours = L((p.contact || {}).hours);
     return '<li class="f-chat-row" data-id="' + esc(p.id) + '"' + R('data-reveal="up"') + '>' +
-      '<div class="f-chat-main"><p class="f-chat-k"><span class="tag f-chat-tag' + (ch.kind === 'zalo' ? ' is-line' : '') + '">' + esc(tag) + '</span>' +
+      '<div class="f-chat-main"><p class="f-chat-k"><span class="tag f-chat-tag' + (ch.kind === 'wa' ? ' is-line' : '') + '">' + esc(tag) + '</span>' +
         (hours ? '<span class="f-chat-hours">' + esc(hours) + '</span>' : '') + '</p>' +
         '<h3 class="f-chat-name"><a href="#/p/' + encodeURIComponent(p.id) + '">' + esc(L(p.name)) + '</a></h3>' +
         (L(p.hook) ? '<p class="f-chat-hook">' + esc(L(p.hook)) + '</p>' : '') + '</div>' +
       '<a class="btn btn-secondary f-chat-open" href="' + esc(ch.url) + '" target="_blank" rel="noopener" data-press>' + ic('external') +
         '<span>' + esc(open) + '</span><span class="sr-only">' + esc(t('core.newtab')) + '</span></a></li>';
   }
-  // (v7: a city's own record; there is no city level in Vietnam)
+  // (v7: a city's own record; there is no city level in Malaysia's picker)
   function isLocalItem() { return false; }
   function mountList(root) {
     countIn(root, 20);

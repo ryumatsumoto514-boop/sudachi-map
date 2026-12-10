@@ -1,4 +1,11 @@
-# Bản đồ Rời Tổ — design notes (Vietnam edition)
+# Peta Keluar Sarang — design notes (Malaysia edition)
+
+**Malaysia edition (2026-12).** Everything in the Vietnam note below still holds, with Malay in place of
+Vietnamese: category words Rumah · Wang · Pendidikan · Kerja · Dokumen · Berbual (long words shrink to fit the sign,
+`--len`); header Keluar cepat · Kecemasan · BM|EN · settings (Malay bar shows the nest box alone below 520 px);
+lockup "Keluar Sarang" set like the English one (13.6 / 17.6). Money is RM1,700 in both languages (`SM.fmtRM`);
+dates 8 Dis 2026 / 8 Dec 2026.
+
 
 **Vietnam edition (2026-12).** The v5 system below still holds (paper #fbfaf6, ink, one green, flat ruled signs, the
 motion layer). What changed for Vietnam:

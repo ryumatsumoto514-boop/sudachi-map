@@ -1,109 +1,149 @@
-/* Bản đồ Rời Tổ (Vietnam edition) — data/learn.js (owner: LEARN)
- * Học: short money lessons. Route #/learn and #/learn/ID (view: js/views/learn.js).
+/* Peta Keluar Sarang (Malaysia edition) — data/learn.js (owner: CONTENT)
+ * Belajar: short money lessons. Route #/learn and #/learn/ID (view: js/views/learn.js).
  *
  * SM.data.lessons = [{
- *   id, order, title:{en,vi}, lead:{en,vi}, level:'jr'|'hs'|'all', minutes, cat (SM.CATS key),
+ *   id, order, title:{en,ms}, lead:{en,ms}, level:'jr'|'hs'|'all', minutes, cat (SM.CATS key),
  *   steps:[ step, … ]   (4–7 per lesson)
- *   recap:[{en,vi}, …]          2–3 one-line takeaways for the last screen
- *   related:[programIds]        ids in data/programs-vn-*.js (views skip ids that do not exist)
+ *   recap:[{en,ms}, …]          2–3 one-line takeaways for the last screen
+ *   related:[programIds]        ids in data/programs-my-*.js or data/sos.js lines (views skip ids that do not exist)
+ *   cta?:{ href, label:{en,ms} }
  *   sources:[{ org, url }]      official / reputable pages read on `checked`
- *   checked:'2026-12-08'
+ *   checked:'2026-12-10'
  * }]
- * level: 'jr' = Lớp 6–9 (THCS), 'hs' = Lớp 10–12 and before leaving care, 'all' = everyone.
+ * level: 'jr' = Tingkatan 1–3, 'hs' = Tingkatan 4–5 and before leaving care, 'all' = everyone.
  *
- * Step types (every text object is {en, vi}):
- *   { type:'text', head?, en, vi, mark?:{en,vi}, big?:{en,vi,label?} }
+ * Step types (every text object is {en, ms}):
+ *   { type:'text', head?, en, ms, mark?:{en,ms}, big?:{en,ms,label?} }
  *       mark = the one phrase to highlight (a substring of the text in the same language); big = one large number.
  *   { type:'compare', head?, left:SIDE, right:SIDE, note? }
- *       SIDE = { title, tone:'free'|'loan'|'neutral', big?:{en,vi}, body?, points?:[…] }
- *   { type:'quiz', q, options:[{ en, vi, correct:bool, why }] }   exactly one correct option
+ *       SIDE = { title, tone:'free'|'loan'|'neutral', big?:{en,ms}, body?, points?:[…] }
+ *   { type:'quiz', q, options:[{ en, ms, correct:bool, why }] }   exactly one correct option
  *   { type:'calc', kind:'interest'|'takehome'|'budget', head?, init:{…}, note? }
  *       interest: init { principal, rate (%/year), monthly }       → SM.data.learnCalc.interest(init)
- *       takehome: init { gross (lương tháng), social (đóng BHXH qua công ty) } → learnCalc.takehome(gross, opts)
+ *       takehome: init { gross (gaji kasar sebulan), social (caruman ditolak oleh majikan) } → learnCalc.takehome(gross, opts)
  *       budget:   init { income, preset (SM.data.sim.presets key), rent } → learnCalc.budget(init)
  *
- * Every number in a lesson comes from a page listed in that lesson's sources (all opened on 2026-12-08).
- * Amounts are VND. SM.data.learnFacts keeps the numbers the calculators use, with their sources.
+ * Every number in a lesson comes from a page listed in that lesson's sources (all opened on 2026-12-10).
+ * Amounts are RM. SM.data.learnFacts keeps the numbers the calculators use, with their sources.
+ * takehome() keeps the field names the view reads: pension = EPF/KWSP, health = SOCSO/PERKESO, unemp = EIS/SIP
+ * (aliases epf / socso / eis are returned too).
  */
 (function () {
   'use strict';
   var SM = window.SM = window.SM || {};
   SM.data = SM.data || {};
 
-  var CHECKED = '2026-12-08';
-  function t(vi, en) { return { vi: vi, en: en }; }
-  function o(vi, en, correct, why) { return { vi: vi, en: en, correct: !!correct, why: why }; }
+  var CHECKED = '2026-12-10';
+  function t(ms, en) { return { ms: ms, en: en }; }
+  function o(ms, en, correct, why) { return { ms: ms, en: en, correct: !!correct, why: why }; }
 
   /* ------------------------------------------------------------------ sources (all opened on CHECKED) */
   var S = {
-    nd293: { org: 'Chính phủ — Nghị định 293/2025/NĐ-CP (văn bản PDF)', url: 'https://static3.luatvietnam.vn/uploaded/others/2025/11/11/nghi_dinh-293-2025-nd-cp_1111074354.pdf' },
-    nd293News: { org: 'Cổng TTĐT Chính phủ (xaydungchinhsach.chinhphu.vn)', url: 'https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-293-2025-nd-cp-quy-dinh-muc-luong-toi-thieu-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-lao-dong-119251110172808433.htm' },
-    blld: { org: 'Quốc hội — Bộ luật Lao động 2019, văn bản hợp nhất 125/VBHN-VPQH (2025)', url: 'https://static3.luatvietnam.vn/uploaded/vietlawfile/2025/9/s_125_vbhn_vpqh_2025_110925084034.pdf' },
-    bhxhRate: { org: 'LuatVietnam — mức đóng BHXH, BHYT, BHTN 2026 (Luật BHXH 2024)', url: 'https://luatvietnam.vn/bao-hiem/tu-2026-muc-dong-bhxh-bhyt-bhtn-cua-nld-va-nsdld-duoc-tinh-nhu-the-nao-563-106906-article.html' },
-    baseSalary: { org: 'Báo Đại biểu Nhân dân — lương cơ sở từ 1/7/2026 (Nghị định 161/2026/NĐ-CP)', url: 'https://daibieunhandan.vn/muc-dong-muc-huong-bhxh-bhyt-se-dieu-chinh-theo-luong-co-so-moi-10417707.html' },
-    pit110: { org: 'LuatVietnam — Nghị quyết 110/2025/UBTVQH15 (giảm trừ gia cảnh)', url: 'https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-nang-muc-giam-tru-gia-canh-len-155-trieu-thang-ap-dung-tu-ky-tinh-thue-2026-186-104778-article.html' },
-    pitBrackets: { org: 'Báo Văn hóa — biểu thuế TNCN 5 bậc từ 2026', url: 'https://baovanhoa.vn/doi-song/cach-tinh-thue-thu-nhap-ca-nhan-tu-nam-2026-195107.html' },
-    pit253: { org: 'LuatVietnam — Nghị định 253/2026/NĐ-CP (khấu trừ 10%)', url: 'https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-nang-nguong-khau-tru-thue-thu-nhap-vang-lai-len-5-trieu-dong-lan-tu-01-7-2026-186-110066-article.html' },
-    pit253b: { org: 'LuatVietnam — điểm mới Nghị định 253/2026/NĐ-CP', url: 'https://luatvietnam.vn/thue-phi-le-phi/diem-moi-cua-nghi-dinh-253-2026-nd-cp-ve-thue-thu-nhap-ca-nhan-565-110102-article.html' },
-    nso2024: { org: 'Cục Thống kê (NSO) — Khảo sát mức sống dân cư 2024', url: 'https://nso.gov.vn/tin-tuc-thong-ke/2025/05/thong-cao-bao-chi-ket-qua-khao-sat-muc-song-dan-cu-nam-2024/' },
-    tt17: { org: 'LuatVietnam — Thông tư 17/2024/TT-NHNN (mở tài khoản thanh toán)', url: 'https://luatvietnam.vn/tin-van-ban-moi/3-truong-hop-khong-duoc-mo-tai-khoan-thanh-toan-online-tu-01-10-2024-186-98469-article.html' },
-    accWarn: { org: 'Cổng TTĐT Chính phủ — Bộ Công an cảnh báo vi phạm qua tài khoản ngân hàng', url: 'https://xaydungchinhsach.chinhphu.vn/canh-bao-vi-pham-phap-luat-thong-qua-tai-khoan-ngan-hang-doi-voi-doanh-nghiep-ho-kinh-doanh-ca-nhan-119260908145039367.htm' },
-    accCase: { org: 'Bộ Công an — Công an Khánh Hòa xử phạt cho mượn tài khoản', url: 'https://bocongan.gov.vn/bai-viet/cong-an-tinh-khanh-hoa-xu-phat-125-trieu-dong-truong-hop-cho-muon-tai-khoan-ngan-hang-1792658594' },
-    usury: { org: 'LuatVietnam — lãi suất 20%/năm và tội cho vay nặng lãi', url: 'https://luatvietnam.vn/hinh-su/toi-cho-vay-nang-lai-bi-xu-ly-nhu-the-nao-569-27243-article.html' },
-    tdDen: { org: 'Bộ Công an — cảnh báo “tín dụng đen” trên không gian mạng', url: 'https://bocongan.gov.vn/bai-viet/canh-bao-hoat-dong-tin-dung-den-cho-vay-lai-nang-tren-khong-gian-mang-1766661176' },
-    scam: { org: 'Bộ Công an — cảnh báo “bắt cóc online” nhằm vào người trẻ', url: 'https://bocongan.gov.vn/bai-viet/canh-bao-thu-doan-lua-dao-bat-coc-online-nham-vao-nguoi-tre-1793524412' },
-    sim: { org: 'Tạp chí Luật sư Việt Nam — giấy tờ đăng ký thuê bao (Nghị định 163/2024/NĐ-CP)', url: 'https://lsvn.vn/giay-to-su-dung-de-dang-ky-thong-tin-thue-bao-di-dong-a152010.html' },
-    bhytThuTuc: { org: 'Cổng TTĐT Chính phủ — thủ tục khám, chữa bệnh BHYT', url: 'https://xaydungchinhsach.chinhphu.vn/quy-dinh-thu-tuc-kham-chua-benh-bao-hiem-y-te-119250815064952805.htm' },
-    bhytApp: { org: 'Cổng TTĐT Chính phủ — Chính sách online: đi khám không cần thẻ giấy', url: 'https://chinhsachonline.chinhphu.vn/ba-cach-di-kham-benh-khong-can-mang-theo-the-bhyt-69663.htm' },
-    bhytMuc: { org: 'Cổng TTĐT Chính phủ — hiểu đúng về mức hưởng BHYT', url: 'https://xaydungchinhsach.chinhphu.vn/hieu-dung-ve-muc-huong-quyen-loi-bhyt-119261104104922277.htm' },
-    bhytHssv: { org: 'Cổng TTĐT Chính phủ — mức đóng BHYT học sinh, sinh viên', url: 'https://xaydungchinhsach.chinhphu.vn/nang-muc-ho-tro-dong-bao-hiem-y-te-voi-hoc-sinh-sinh-vien-119250731081509142.htm' },
-    legalAid: { org: 'LuatVietnam — người được trợ giúp pháp lý (Luật 2017, sửa đổi 2026)', url: 'https://luatvietnam.vn/linh-vuc-khac/diem-moi-luat-sua-doi-luat-tro-giup-phap-ly-883-108713-article.html' },
-    div: { org: 'Bảo hiểm tiền gửi Việt Nam', url: 'https://www.div.gov.vn/tu-ngay-12-12-2021-han-muc-tra-tien-bao-hiem-la-125-trieu-dong' },
-    card: { org: 'LuatVietnam — thẻ tín dụng và lãi suất', url: 'https://luatvietnam.vn/tin-phap-luat/the-tin-dung-230-30323-article.html' },
-    deposit: { org: 'LuatVietnam — tiền đặt cọc thuê trọ (Điều 328 Bộ luật Dân sự)', url: 'https://luatvietnam.vn/dan-su/doi-lai-tien-dat-coc-khi-chu-tro-khong-chiu-tra-568-35604-article.html' },
-    tamTru: { org: 'LuatVietnam — đăng ký tạm trú khi thuê trọ (Luật Cư trú 2020)', url: 'https://luatvietnam.vn/hanh-chinh/sinh-vien-sau-khi-thue-nha-tro-phai-lam-ngay-viec-nay-de-tranh-bi-phat-nang-570-111658-article.html' },
-    vbsp: { org: 'Báo Chính phủ — Quyết định 50/2026/QĐ-TTg (tín dụng học sinh, sinh viên)', url: 'https://baochinhphu.vn/hoc-sinh-sinh-vien-kho-khan-duoc-vay-den-8-trieu-dong-thang-102261105160543706.htm' },
-    abroadLaw: { org: 'LuatVietnam — Luật số 22/2026/QH16 (người lao động đi làm việc ở nước ngoài)', url: 'https://luatvietnam.vn/lao-dong-tien-luong/diem-moi-cua-luat-nguoi-lao-dong-viet-nam-di-lam-viec-o-nuoc-ngoai-sua-doi-2026-562-112551-article.html' },
-    abroadWarn: { org: 'VietnamPlus (TTXVN) — Bộ Ngoại giao cảnh báo việc làm “việc nhẹ lương cao”', url: 'https://en.vietnamplus.vn/vietnam-warns-citizens-against-suspicious-online-job-offers-abroad-post342811.vnp' },
-    civilMinor: { org: 'LuatVietnam — năng lực hành vi dân sự của người chưa thành niên (Điều 21 Bộ luật Dân sự)', url: 'https://luatvietnam.vn/dan-su/nang-luc-hanh-vi-dan-su-cua-nguoi-chua-thanh-nien-568-93299-article.html' },
-    game: { org: 'Tạp chí Luật sư Việt Nam — Nghị định 147/2024/NĐ-CP (thời gian chơi game)', url: 'https://lsvn.vn/nguoi-duoi-18-tuoi-khong-duoc-choi-mot-game-qua-60-phut-ngay-a149774.html' }
+    pua376: { org: 'Perintah Gaji Minimum 2024, P.U.(A) 376/2024 (salinan warta)', url: 'https://amcham.com.my/wp-content/uploads/PUA-376.pdf' },
+    minWageRtm: { org: 'Portal Berita RTM — Perintah gaji minimum RM1,700 berkuat kuasa (1 Feb 2025)', url: 'https://berita.rtm.gov.my/?p=137771' },
+    minWage2027: { org: 'BERNAMA — Belanjawan 2027: gaji minimum dinaikkan kepada RM2,000 (9 Okt 2026)', url: 'https://www.bernama.com/bm/news.php?id=2617635' },
+    epfRate: { org: 'Portal Rasmi Kerajaan Malaysia — Caruman KWSP sebagai hak pekerja', url: 'https://www.malaysia.gov.my/my/categories/kerjaya/hak-dan-manfaat-pekerja/caruman-kwsp-sebagai-hak-pekerja' },
+    epfAcc: { org: 'Portal Rasmi Kerajaan Malaysia — Jenis akaun simpanan KWSP', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/pengurusan-kewangan-bagi-individu-mula-bekerja/jenis-akaun-simpanan-kwsp' },
+    socsoRate: { org: 'MIDA — Caruman berkanun (KWSP, PERKESO, SIP)', url: 'https://www.mida.gov.my/ms/setting-up-content/caruman-berkanun/' },
+    socsoCeiling: { org: 'Portal Berita RTM — siling gaji caruman PERKESO RM6,000 mulai 1 Okt 2024', url: 'https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/kuat-kuasa-had-siling-gaji-baharu-tujuan-caruman-mulai-1-oktober/' },
+    socsoReg: { org: 'Portal Rasmi Kerajaan Malaysia — Caruman PERKESO sebagai hak pekerja', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/hak-dan-manfaat-pekerja/caruman-perkeso-sebagai-hak-pekerja' },
+    taxRates: { org: 'LHDN (HASiL) — Kadar cukai individu, Tahun Taksiran 2023–2025', url: 'https://www.hasil.gov.my/individu/kadar-cukai/' },
+    taxRelief: { org: 'LHDN (HASiL) — Pelepasan cukai individu, Tahun Taksiran 2025', url: 'https://www.hasil.gov.my/individu/pelepasan-cukai/' },
+    taxRebate: { org: 'LHDN (HASiL) — Rebat cukai', url: 'https://www.hasil.gov.my/individu/rebat/' },
+    pcb: { org: 'Portal Rasmi Kerajaan Malaysia — Potongan Cukai Bulanan (PCB)', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/pengurusan-kewangan-bagi-individu-mula-bekerja/potongan-cukai-bulanan-pcb' },
+    mytax: { org: 'Portal Rasmi Kerajaan Malaysia — Portal MyTax', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/pengurusan-kewangan-bagi-individu-mula-bekerja/portal-mytax' },
+    bnmBsa: { org: 'Bank Negara Malaysia — Akaun Simpanan Asas (Basic Savings Account)', url: 'https://www.bnm.gov.my/-/banking-institutions-to-offer-basic-savings-account-and-basic-current-account' },
+    bsn: { org: 'BSN — BSN Basic Savings', url: 'https://bsn.com.my/page/bsn-basic-savings' },
+    uobBsa: { org: 'UOB Malaysia — Basic Savings Account (syarat umur)', url: 'https://www.uob.com.my/personal/save/savings/basic-savings-account.page' },
+    pidm: { org: 'PIDM — Soalan lazim sistem insurans deposit', url: 'https://www.pidm.gov.my/general/faqs/deposit-insurance-system' },
+    pidmNot: { org: 'PIDM — How we protect you (produk yang tidak dilindungi)', url: 'https://www.pidm.gov.my/general/how-we-protect-you' },
+    bnmMule: { org: 'Bank Negara Malaysia — Mule Account (akaun keldai)', url: 'https://www.bnm.gov.my/financial-consumers/scams-and-fraud/mule-account/' },
+    bnmScam: { org: 'Bank Negara Malaysia — Scams and Fraud (NSRC 997)', url: 'https://www.bnm.gov.my/financial-consumers/scams-and-fraud/' },
+    bnmMacau: { org: 'Bank Negara Malaysia — Macau Scam', url: 'https://www.bnm.gov.my/financial-consumers/scams-and-fraud/macau-scam/' },
+    s424b: { org: 'BERNAMA — kes mahkamah di bawah Seksyen 424B Kanun Keseksaan (27 Feb 2026)', url: 'https://bernama.com/misc/rss/news.php?id=2528377' },
+    wisma: { org: 'The Star — Wisma Putra: 60 rakyat Malaysia diselamatkan daripada sindiket penipuan kerja di Kemboja', url: 'https://www.thestar.com.my/news/nation/2025/02/26/60-malaysians-rescued-from-job-scam-syndicate-in-cambodia-says-wisma-putra' },
+    moneylender: { org: 'Berita Harian — KPKT: had faedah pemberi pinjam wang berlesen (Akta 400)', url: 'https://www.bharian.com.my/amp/berita/nasional/2025/11/1467814/bhplus' },
+    ikredit: { org: 'Portal Berita RTM — KPKT: semak status lesen melalui i-Kredit', url: 'https://berita.rtm.gov.my/nasional/senarai-berita-nasional/senarai-artikel/252-aduan-pemberi-pinjam-wang-kpkt-keluarkan-83-kompaun/' },
+    akpk: { org: 'Bank Negara Malaysia — AKPK mula beroperasi (perkhidmatan percuma, 1800 88 2575)', url: 'https://www.bnm.gov.my/-/agensi-kaunseling-dan-pengurusan-kredit-commences-operations' },
+    akpkRtm: { org: 'Portal Berita RTM — AKPK: Program Pengurusan Kredit (PPK)', url: 'https://berita.rtm.gov.my/?p=87485' },
+    cca: { org: 'RinggitPlus — Akta Kredit Pengguna 2025 berkuat kuasa 1 Mac 2026 (BNPL)', url: 'https://ringgitplus.com/en/blog/personal-finance-news/bnpl-use-among-malaysian-youth-raises-concern-as-new-consumer-credit-law-takes-effect.html' },
+    ccElig: { org: 'UOB Malaysia — Garis panduan BNM kad kredit (umur 21, RM24,000 setahun)', url: 'https://www.uob.com.my/personal/cards/bnm-guidelines.page' },
+    ccCharge: { org: 'Bank Negara Malaysia — Guidelines on credit card operations (caj kewangan maksimum 18% setahun)', url: 'https://www.bnm.gov.my/-/guidelines-on-credit-card-operations' },
+    ea: { org: 'Akta Kerja 1955 (Akta 265), seksyen 10, 19, 24 — teks cetakan semula (LawPlayer)', url: 'https://lawplayer.com/my/act/act-265' },
+    eaMyGov: { org: 'Portal Rasmi Kerajaan Malaysia — Undang-undang buruh (Akta Kerja 1955 pindaan 2022)', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/hak-dan-manfaat-pekerja/undang-undang-buruh' },
+    jtk: { org: 'Portal Rasmi Kerajaan Malaysia — Peranan Jabatan Tenaga Kerja (JTK)', url: 'https://www.malaysia.gov.my/my/personas/tenaga-kerja-muda/hak-dan-manfaat-pekerja/peranan-jabatan-tenaga-kerja-jtk' },
+    act350: { org: 'Akta Kanak-Kanak dan Orang Muda (Pekerjaan) 1966 (Akta 350), seksyen 2, 4–6 — teks cetakan semula (LawPlayer)', url: 'https://lawplayer.com/my/act/act-350' },
+    act350Age: { org: 'WageIndicator Malaysia — Akta A1586 (2019): takrif kanak-kanak dan orang muda', url: 'https://wageindicator.org/ms-my/bekerja-di-malaysia/undang-undang-buruh/layanan-adil/bawah-umur-dan-belia' },
+    contracts: { org: 'Akta Kontrak 1950 (Akta 136), seksyen 11 — teks cetakan semula (LawPlayer)', url: 'https://lawplayer.com/my/act/act-136' },
+    majority: { org: 'Akta Umur Dewasa 1971 (Akta 21) — teks cetakan semula (LawPlayer)', url: 'https://lawplayer.com/my/act/act-21' },
+    ptptn: { org: 'PTPTN — Pinjaman pendidikan (syarat dan jumlah pinjaman)', url: 'https://www.ptptn.gov.my/pinjaman-pendidikan/' },
+    ptptnPay: { org: 'PTPTN — Bayaran balik', url: 'https://www.ptptn.gov.my/bayaran-balik/' },
+    ptptn2027: { org: 'PTPTN — Belanjawan 2027: inisiatif PTPTN', url: 'https://www.ptptn.gov.my/belanjawan-2027-inisiatif-ptptn-perkukuh-kebajikan-peminjam-dan-kelestarian-pembiayaan-pendidikan/' },
+    bkp: { org: 'Portal Rasmi Kerajaan Malaysia — Bantuan kewangan pengajian tinggi', url: 'https://www.malaysia.gov.my/my/personas/lepasan-menengah/laluan-pendidikan-akademik/bantuan-kewangan-pengajian-tinggi' },
+    matrik: { org: 'Portal Rasmi Kerajaan Malaysia — Matrikulasi KPM', url: 'https://www.malaysia.gov.my/my/personas/lepasan-menengah/laluan-pendidikan-akademik/matrikulasi-kpm' },
+    edgeRent: { org: 'The Edge Malaysia — cadangan Akta Penyewaan Kediaman dan amalan deposit sekarang', url: 'https://theedgemalaysia.com/node/744311' },
+    sim: { org: 'The Star — MCMC: had lima SIM prabayar bagi setiap telco (26 Feb 2026)', url: 'https://www.thestar.com.my/tech/tech-news/2026/02/26/malaysians-can-hold-up-to-five-prepaid-sim-cards-each-per-telco-under-new-mcmc-framework' },
+    jpnFaq: { org: 'JPN — Soalan lazim kad pengenalan', url: 'https://www.jpn.gov.my/soalan-lazim/slkadpengenalan/' },
+    jpnLahir: { org: 'JPN — Soalan lazim kelahiran (cabutan sijil kelahiran)', url: 'https://www.jpn.gov.my/soalan-lazim/slkelahiran/' },
+    mykad18: { org: 'Portal Rasmi Kerajaan Malaysia — Penggantian MyKad 18 tahun', url: 'https://www.malaysia.gov.my/my/personas/lepasan-menengah/merancang-masa-depan/penggantian-mykad-18-tahun' },
+    jbg: { org: 'Portal Rasmi Kerajaan Malaysia — Fi dan sumbangan bantuan guaman (JBG)', url: 'https://www.malaysia.gov.my/my/topics/fi-dan-sumbangan-bantuan-guaman' },
+    dosm: { org: 'DOSM — Household Expenditure Survey Report 2024 (8 Okt 2025)', url: 'https://www.dosm.gov.my/uploads/release-content/file_20260312093657.pdf' }
   };
 
   /* ------------------------------------------------------------------ facts (one place to update) */
   SM.data.learnFacts = {
     checked: CHECKED,
-    // Nghị định 293/2025/NĐ-CP, Điều 3 — in force from 2026-01-01
+    // Perintah Gaji Minimum 2024 (P.U.(A) 376/2024): RM1,700 a month from 1 Feb 2025 (employers with 5+ workers and
+    // professional activities) and from 1 Aug 2025 for all other employers. Daily rate for a 6-day week RM65.38,
+    // hourly RM8.72. Not for domestic servants. Budget 2027 (9 Oct 2026) announced RM2,000 from June 2027, MSMEs with
+    // sales under RM50 million exempt — not yet gazetted on the checked date.
     minWage: {
-      from: '2026-01-01', decree: '293/2025/NĐ-CP', source: S.nd293,
-      regions: { I: { month: 5310000, hour: 25500 }, II: { month: 4730000, hour: 22700 }, III: { month: 4140000, hour: 20000 }, IV: { month: 3700000, hour: 17800 } }
+      from: '2025-02-01', order: 'P.U.(A) 376/2024', source: S.pua376,
+      month: 1700, hour: 8.72, day6: 65.38, day5: 78.46, day4: 98.08,
+      regions: { national: { month: 1700, hour: 8.72 } },
+      next: { month: 2000, from: '2027-06', note: 'Belanjawan 2027 — diumumkan, belum diwartakan', source: S.minWage2027 }
     },
-    // employee share, Luật BHXH 2024 (Điều 32–34): BHXH 8% · BHYT 1.5% · BHTN 1% (total 10.5%)
-    insurance: { pension: 0.08, health: 0.015, unemployment: 0.01, source: S.bhxhRate },
-    // contribution salary cap = 20 × mức tham chiếu (= lương cơ sở 2,530,000 from 2026-07-01) = 50,600,000
-    baseSalary: { vnd: 2530000, from: '2026-07-01', capTimes: 20, source: S.baseSalary },
-    // Nghị quyết 110/2025/UBTVQH15: 15.5 million/month for the taxpayer, 6.2 million per dependant (tax year 2026)
-    pitDeduction: { self: 15500000, dependant: 6200000, source: S.pit110 },
-    // 5 brackets (monthly taxable income), Luật Thuế TNCN 2025
-    pitBrackets: { upTo: [10000000, 30000000, 60000000, 100000000, Infinity], rate: [0.05, 0.10, 0.20, 0.30, 0.35], source: S.pitBrackets },
-    // Nghị định 253/2026/NĐ-CP from 2026-07-01: 10% withheld from payments ≥ 5 million without a contract of 3+ months
-    casualWithholding: { from: '2026-07-01', threshold: 5000000, rate: 0.10, source: S.pit253 },
-    loanCap: { rate: 20, note: 'Bộ luật Dân sự 2015, Điều 468', source: S.usury },
-    usury: { rate: 100, note: 'Bộ luật Hình sự, Điều 201: từ 5 lần mức 20%/năm', source: S.usury },
-    depositInsurance: { vnd: 125000000, note: 'Quyết định 32/2021/QĐ-TTg, gồm gốc và lãi, một người tại một tổ chức', source: S.div },
-    spending2024: { all: 3000000, urban: 3800000, rural: 2500000, food: 1400000, income: 5400000, note: 'bình quân 1 người 1 tháng, số làm tròn của NSO (“gần”, “xấp xỉ”)', source: S.nso2024 }
+    // employee shares: EPF 11% (Third Schedule, KWSP Act 1991, under 60); SOCSO first category 0.5% and EIS 0.2%
+    // "mengikut jadual caruman" (wage bands), wage ceiling RM6,000 a month from 1 Oct 2024. The calculator uses the
+    // percentages, so a payslip may differ by a few sen.
+    insurance: { epf: 0.11, socso: 0.005, eis: 0.002, ceiling: 6000, sources: [S.epfRate, S.socsoRate, S.socsoCeiling] },
+    // LHDN, YA 2023–2025 resident rates (chargeable income bands, RM/year)
+    taxBrackets: {
+      upTo: [5000, 20000, 35000, 50000, 70000, 100000, 400000, 600000, 2000000, Infinity],
+      rate: [0, 0.01, 0.03, 0.06, 0.11, 0.19, 0.25, 0.26, 0.28, 0.30], source: S.taxRates
+    },
+    // YA 2025 reliefs: self RM9,000; EPF up to RM4,000; SOCSO/EIS up to RM350. Rebate RM400 if chargeable ≤ RM35,000.
+    taxRelief: { self: 9000, epfMax: 4000, socsoMax: 350, rebate: 400, rebateUpTo: 35000, sources: [S.taxRelief, S.taxRebate] },
+    pcbFrom: { year: 37333, source: S.pcb },
+    // licensed moneylenders (Akta Pemberi Pinjam Wang 1951): 12%/yr with collateral, 18%/yr without
+    loanCap: { rate: 18, note: t('Had pemberi pinjam wang berlesen tanpa cagaran: 18% setahun (12% jika bercagar).', 'Licensed moneylender limit without collateral: 18% a year (12% with collateral).'), source: S.moneylender },
+    usury: { rate: 100, note: 'contoh kadar Ah Long untuk perbandingan, bukan had undang-undang' },
+    creditCard: { minAge: 21, minIncome: 24000, maxRate: 18, sources: [S.ccElig, S.ccCharge] },
+    depositInsurance: { rm: 250000, note: 'setiap pendeposit, setiap bank ahli, termasuk faedah', source: S.pidm },
+    // DOSM HES 2024: mean monthly HOUSEHOLD consumption expenditure (not per person)
+    household2024: { all: 5566, food: 876, housing: 1307, transport: 611, source: S.dosm }
   };
 
   /* ------------------------------------------------------------------ calculators (pure; used by the calc steps) */
   function num(v, d) { v = Number(v); return isFinite(v) ? v : d; }
-  function pitOf(taxable) {
-    var F = SM.data.learnFacts.pitBrackets, tax = 0, low = 0;
-    taxable = Math.max(0, taxable);
-    for (var i = 0; i < F.upTo.length && taxable > low; i++) {
-      var hi = Math.min(taxable, F.upTo[i]);
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function taxOf(chargeable) {
+    var F = SM.data.learnFacts.taxBrackets, tax = 0, low = 0;
+    chargeable = Math.max(0, chargeable);
+    for (var i = 0; i < F.upTo.length && chargeable > low; i++) {
+      var hi = Math.min(chargeable, F.upTo[i]);
       tax += (hi - low) * F.rate[i];
       low = F.upTo[i];
     }
-    return Math.round(tax);
+    return tax;
+  }
+  /** yearly income tax for one resident person with no dependants: reliefs for self, EPF and SOCSO/EIS, then the rebate */
+  function yearTax(annualGross, annualEpf, annualSocsoEis) {
+    var R = SM.data.learnFacts.taxRelief;
+    var chargeable = Math.max(0, annualGross - R.self - Math.min(annualEpf, R.epfMax) - Math.min(annualSocsoEis, R.socsoMax));
+    var tax = taxOf(chargeable);
+    if (chargeable <= R.rebateUpTo) tax = Math.max(0, tax - R.rebate);
+    return tax;
   }
 
   SM.data.learnCalc = {
@@ -112,831 +152,855 @@
     interest: function (o) {
       o = o || {};
       var P = Math.max(0, num(o.principal, 0)), r = Math.max(0, num(o.rate, 0)) / 100 / 12, A = Math.max(0, num(o.monthly, 0));
-      var first = Math.round(P * r);
+      var first = r2(P * r);
       if (!P) return { months: 0, total: 0, interest: 0, firstInterest: 0, never: false };
       if (A <= first) return { months: Infinity, total: Infinity, interest: Infinity, firstInterest: first, never: true };
       var b = P, m = 0, total = 0;
-      while (b > 0 && m < 1200) {
-        var i = Math.round(b * r), pay = Math.min(A, b + i);
-        b = b + i - pay; total += pay; m++;
+      while (b > 0.004 && m < 1200) {
+        var i = r2(b * r), pay = Math.min(A, r2(b + i));
+        b = r2(b + i - pay); total = r2(total + pay); m++;
       }
-      return { months: m, total: total, interest: total - P, firstInterest: first, never: false };
+      return { months: m, total: total, interest: r2(total - P), firstInterest: first, never: false };
     },
     /** simple interest for `years` years at `rate` %/year */
     simple: function (principal, rate, years) {
-      return Math.round(num(principal, 0) * num(rate, 0) / 100 * num(years, 1));
+      return r2(num(principal, 0) * num(rate, 0) / 100 * num(years, 1));
     },
-    /** Rough monthly take-home pay in Vietnam (2026 rules), one person, no dependants.
-     *  opts: { social:true (BHXH/BHYT/BHTN deducted by the employer) }
-     *  Returns { gross, pension (BHXH 8%), health (BHYT 1.5%), unemp (BHTN 1%), social, incomeTax, net }.
-     *  The contribution salary is taken as the gross, capped at 20 × the reference level. */
+    /** Rough monthly take-home pay in Malaysia (rules checked 2026-12-10), one resident person, under 60, no dependants.
+     *  opts: { social:true (EPF/SOCSO/EIS deducted by the employer) }
+     *  Returns { gross, pension (EPF 11%), health (SOCSO 0.5%), unemp (EIS 0.2%), social, incomeTax, net } + epf/socso/eis.
+     *  SOCSO and EIS are worked out on the wage up to the RM6,000 ceiling; the official tables use wage bands, so a payslip
+     *  can differ by a few sen. incomeTax = the year's estimated tax ÷ 12 (not the official PCB table). */
     takehome: function (gross, opts) {
       opts = opts || {};
       var F = SM.data.learnFacts, R = F.insurance;
-      var g = Math.max(0, Math.round(num(gross, 0)));
+      var g = Math.max(0, r2(num(gross, 0)));
       var inSocial = opts.social !== false;
-      var base = Math.min(g, F.baseSalary.vnd * F.baseSalary.capTimes);
-      var pension = inSocial ? Math.round(base * R.pension) : 0;
-      var health = inSocial ? Math.round(base * R.health) : 0;
-      var unemp = inSocial ? Math.round(g * R.unemployment) : 0;
-      var social = pension + health + unemp;
-      var incomeTax = pitOf(g - social - F.pitDeduction.self);
-      return { gross: g, pension: pension, health: health, unemp: unemp, social: social, incomeTax: incomeTax, net: g - social - incomeTax };
+      var capped = Math.min(g, R.ceiling);
+      var epf = inSocial ? Math.ceil(g * R.epf) : 0;
+      var socso = inSocial ? r2(capped * R.socso) : 0;
+      var eis = inSocial ? r2(capped * R.eis) : 0;
+      var social = r2(epf + socso + eis);
+      var incomeTax = r2(yearTax(g * 12, epf * 12, (socso + eis) * 12) / 12);
+      return { gross: g, pension: epf, health: socso, unemp: eis, epf: epf, socso: socso, eis: eis,
+        social: social, incomeTax: incomeTax, net: r2(g - social - incomeTax) };
     },
     /** Monthly budget from the money-tool presets (data/tools.js). Returns { income, items:[{k,label,value}], total, left }. */
     budget: function (o) {
       o = o || {};
       var sim = SM.data.sim || {}, presets = sim.presets || {};
       var p = presets[o.preset] || presets[sim.defaultPreset] || {};
-      var items = (sim.expenses || []).map(function (e) { return { k: e.k, label: e.short || e.label, value: num(p[e.k], 0) }; });
+      var items = (sim.expenses || []).map(function (e) {
+        var v = (e.k === 'rent' && o.rent != null) ? num(o.rent, 0) : num(p[e.k], 0);
+        return { k: e.k, label: e.short || e.label, value: v };
+      });
       var total = items.reduce(function (s, x) { return s + x.value; }, 0);
       var income = num(o.income, num(p.income, 0));
       return { income: income, items: items, total: total, left: income - total };
     },
-    pit: pitOf
+    tax: yearTax
   };
 
   /* ------------------------------------------------------------------ lessons */
   SM.data.lessons = [
 
-    /* 01 ---------------------------------------------------------------- bank account & e-wallet */
+    /* 01 ---------------------------------------------------------------- first bank account */
     {
-      id: 'tai-khoan-ngan-hang', order: 1, level: 'all', minutes: 3, cat: 'money',
-      title: t('Tài khoản ngân hàng đầu tiên', 'Your first bank account'),
-      lead: t('Lương, học bổng, tiền hỗ trợ đều về tài khoản. Tài khoản đứng tên bạn thì chỉ bạn được dùng.',
-        'Wages, scholarships and support money all go into an account. An account in your name is for you alone.'),
+      id: 'akaun-bank-pertama', order: 1, level: 'all', minutes: 3, cat: 'money',
+      title: t('Akaun bank pertama kamu', 'Your first bank account'),
+      lead: t('Gaji, biasiswa dan bantuan semuanya masuk ke akaun bank. Akaun atas nama kamu adalah untuk kamu seorang.',
+        'Wages, scholarships and support payments all go into a bank account. An account in your name is for you alone.'),
       steps: [
-        { type: 'text', head: t('Từ 15 tuổi, bạn tự mở được', 'From 15 you can open one yourself'),
-          vi: 'Từ đủ 15 đến dưới 18 tuổi, bạn được mở tài khoản thanh toán, nhưng phải đến quầy ngân hàng, không mở qua app. Dưới 15 tuổi thì người đại diện theo pháp luật mở giúp.',
-          en: 'From 15 to under 18 you can open a payment account, but at a bank counter, not in an app. Under 15, your legal representative opens it for you.',
-          mark: t('phải đến quầy ngân hàng', 'at a bank counter') },
-        { type: 'text', head: t('Mang gì theo?', 'What to bring'),
-          vi: 'Mang căn cước của bạn. Nếu bạn sống ở trung tâm hay mái ấm, hỏi cô chú phụ trách đi cùng. Hỏi ngân hàng: phí hằng tháng bao nhiêu, số dư tối thiểu bao nhiêu.',
-          en: 'Bring your ID card. If you live in a centre or a home, ask a staff member to come with you. Ask the bank about monthly fees and any minimum balance.',
-          mark: t('phí hằng tháng bao nhiêu', 'monthly fees') },
-        { type: 'quiz', q: t('Một người quen nói: “Cho anh mượn tài khoản nhận tiền giúp, anh trả 500.000 đồng.” Bạn làm gì?',
-          'Someone you know says: “Lend me your account to receive some money. I’ll pay you 500,000 VND.” What do you do?'),
+        { type: 'text', head: t('Akaun Simpanan Asas', 'The Basic Savings Account'),
+          ms: 'Bank Negara Malaysia mewajibkan bank menawarkan Akaun Simpanan Asas kepada warganegara dan penduduk tetap. Deposit permulaan tidak lebih daripada RM20, dan akaun ini tetap dapat faedah walaupun bakinya kecil.',
+          en: 'Bank Negara Malaysia requires banks to offer a Basic Savings Account to citizens and permanent residents. The opening deposit is no more than RM20, and it still earns interest even with a small balance.',
+          big: { ms: 'RM20', en: 'RM20', label: t('deposit permulaan paling tinggi', 'highest opening deposit') },
+          mark: t('tidak lebih daripada RM20', 'no more than RM20') },
+        { type: 'text', head: t('Umur kamu penting', 'Your age matters'),
+          ms: 'Setiap bank ada syarat umur sendiri. Contohnya BSN membuka akaun individu dari umur 7 tahun dan memberi kad debit dari umur 13 tahun, tetapi di UOB akaun bawah 18 tahun mesti dipegang secara amanah oleh ibu bapa atau penjaga sah. Kalau kamu tinggal di rumah kanak-kanak, minta penjaga temankan kamu.',
+          en: 'Each bank sets its own age rules. BSN, for example, opens an account in your own name from age 7 and gives a debit card from 13, while at UOB an account for anyone under 18 must be held in trust by a parent or legal guardian. If you live in a children’s home, ask a carer to come with you.',
+          mark: t('Setiap bank ada syarat umur sendiri', 'Each bank sets its own age rules') },
+        { type: 'text', head: t('Wang kamu dilindungi', 'Your money is protected'),
+          ms: 'Simpanan di bank ahli PIDM dilindungi sehingga RM250,000 bagi setiap pendeposit di setiap bank, termasuk faedah. Kamu tidak perlu memohon atau membayar untuk perlindungan ini.',
+          en: 'Savings at a PIDM member bank are protected up to RM250,000 per depositor per bank, interest included. You do not need to apply or pay for this.',
+          mark: t('tidak perlu memohon atau membayar', 'do not need to apply or pay') },
+        { type: 'compare', head: t('Akaun bank dan e-dompet', 'Bank account and e-wallet'),
+          left: { title: t('Akaun bank', 'Bank account'), tone: 'neutral',
+            body: t('Tempat gaji, biasiswa dan bantuan dibayar.', 'Where wages, scholarships and support are paid.'),
+            points: [t('Dilindungi PIDM di bank ahli', 'Protected by PIDM at a member bank'), t('Rahsiakan PIN, kata laluan dan TAC', 'Keep your PIN, password and TAC secret')] },
+          right: { title: t('E-dompet (TNG, GrabPay dan lain-lain)', 'E-wallet (TNG, GrabPay and others)'), tone: 'neutral',
+            body: t('Senang untuk bayaran kecil. E-dompet juga terikat dengan identiti kamu.', 'Handy for small payments. It is tied to your identity too.'),
+            points: [t('Jangan benarkan orang lain guna e-dompet kamu', 'Never let anyone else use your e-wallet'), t('Penipu juga guna e-dompet sebagai akaun keldai', 'Scammers use e-wallets as mule accounts too')] } },
+        { type: 'quiz', q: t('Bank tanya nombor telefon untuk TAC. Nombor siapa patut kamu beri?', 'The bank asks for a phone number for TAC codes. Whose number should you give?'),
           options: [
-            o('Đồng ý, vì chỉ nhận tiền giúp thôi', 'Say yes, it is only receiving money', false,
-              t('Không nên. Cho mượn, cho thuê, bán tài khoản là vi phạm pháp luật. Tài khoản của bạn có thể bị dùng để nhận tiền lừa đảo, và bạn phải chịu trách nhiệm.', 'No. Lending, renting or selling an account breaks the law. Your account can be used for scam money, and you are held responsible.')),
-            o('Từ chối, không đưa thẻ, mật khẩu hay mã OTP cho ai', 'Refuse, and never hand over your card, password or OTP', true,
-              t('Đúng rồi. Bộ Công an khuyến cáo tuyệt đối không cho mượn, cho thuê, mua bán tài khoản hoặc mở tài khoản rồi giao cho người khác dùng.', 'Right. The Ministry of Public Security says never lend, rent or sell an account, or open one for someone else to use.')),
-            o('Chỉ cho mượn một lần rồi đổi mật khẩu', 'Lend it once, then change the password', false,
-              t('Một lần cũng đủ để tài khoản dính vào tiền phạm tội. Khi đó chủ tài khoản có thể bị xác minh và xử lý.', 'Once is enough for criminal money to pass through. The account owner can then be investigated and punished.'))
-          ] },
-        { type: 'text', head: t('Phạt rất nặng', 'Heavy fines'),
-          vi: 'Từ 9/2/2026, mua, bán, thuê, cho thuê, mượn, cho mượn tài khoản có thể bị phạt tiền đến 200 triệu đồng (Nghị định 340/2025/NĐ-CP), nặng hơn thì bị xử lý hình sự. Tháng 10/2026, một người ở Khánh Hòa bị phạt 125 triệu đồng vì cho mượn tài khoản.',
-          en: 'Since 9 Feb 2026, buying, selling, renting or lending an account can be fined up to 200 million VND (Decree 340/2025), and serious cases are crimes. In October 2026 a person in Khánh Hòa was fined 125 million VND for lending an account.',
-          big: { vi: '200 triệu ₫', en: '200M VND', label: t('mức phạt tối đa', 'maximum fine') },
-          mark: t('phạt tiền đến 200 triệu đồng', 'fined up to 200 million VND') },
-        { type: 'compare', head: t('Tài khoản ngân hàng và ví điện tử', 'Bank account and e-wallet'),
-          left: { title: t('Tài khoản ngân hàng', 'Bank account'), tone: 'neutral',
-            body: t('Nơi nhận lương, học bổng, tiền hỗ trợ.', 'Where wages, scholarships and support are paid.'),
-            points: [t('Mở tại quầy nếu bạn dưới 18 tuổi', 'Open at the counter if you are under 18'), t('Giữ kín mật khẩu và mã OTP', 'Keep your password and OTP secret')] },
-          right: { title: t('Ví điện tử', 'E-wallet'), tone: 'neutral',
-            body: t('Tiện để trả tiền nhỏ. Ví cũng gắn với danh tính của bạn.', 'Handy for small payments. It is tied to your identity too.'),
-            points: [t('Không cho người khác dùng ví của bạn', 'Do not let anyone else use your wallet'), t('Không bấm link lạ để “nhận tiền”', 'Never tap strange links to “receive money”')] } }
+            o('Nombor kawan, sebab telefon saya selalu habis kredit', 'A friend’s, because my phone is often out of credit', false,
+              t('Kod TAC membenarkan pemindahan wang. Sesiapa yang pegang telefon itu boleh mengawal akaun kamu.', 'TAC codes approve transfers. Whoever holds that phone can control your account.')),
+            o('Nombor saya sendiri, yang didaftarkan atas nama saya', 'My own number, registered in my name', true,
+              t('Betul. Akaun dan nombor telefon kamu mesti di tangan kamu sendiri.', 'Right. Your account and your phone number must stay in your own hands.'))
+          ] }
       ],
       recap: [
-        t('15–18 tuổi: mở tài khoản tại quầy, mang căn cước.', 'Age 15–18: open an account at the counter, with your ID.'),
-        t('Không cho mượn, thuê, bán tài khoản. Phạt đến 200 triệu đồng.', 'Never lend, rent or sell your account. Fines reach 200 million VND.'),
-        t('Mật khẩu và OTP là của riêng bạn.', 'Your password and OTP are yours alone.')
+        t('Akaun Simpanan Asas: deposit permulaan paling tinggi RM20.', 'Basic Savings Account: opening deposit of RM20 at most.'),
+        t('Syarat umur berbeza ikut bank. Tanya dulu, bawa penjaga jika bawah 18.', 'Age rules differ by bank. Ask first, and bring a carer if you are under 18.'),
+        t('Simpanan dilindungi PIDM sehingga RM250,000.', 'Savings are protected by PIDM up to RM250,000.')
       ],
-      related: ['vn-111', 'vn-tgpl-1800'],
-      sources: [S.tt17, S.accWarn, S.accCase],
+      related: [],
+      sources: [S.bnmBsa, S.bsn, S.uobBsa, S.pidm, S.bnmMule],
       checked: CHECKED
     },
 
-    /* 02 ---------------------------------------------------------------- monthly budget */
+    /* 02 ---------------------------------------------------------------- money mule */
     {
-      id: 'ngan-sach-thang', order: 2, level: 'all', minutes: 3, cat: 'money',
-      title: t('Chia tiền lương một tháng', 'Splitting a month’s pay'),
-      lead: t('Tiền về tài khoản một lần, nhưng phải đủ dùng cả tháng. Chia ngay từ ngày đầu.',
+      id: 'akaun-keldai', order: 2, level: 'all', minutes: 3, cat: 'money',
+      title: t('Jangan jual atau pinjamkan akaun kamu', 'Never sell or lend your account'),
+      lead: t('“Sewa akaun kamu, dapat duit senang.” Inilah cara orang muda dijadikan akaun keldai.',
+        '“Rent out your account, easy money.” This is how young people get turned into money mules.'),
+      steps: [
+        { type: 'text', head: t('Apa itu akaun keldai?', 'What is a mule account?'),
+          ms: 'Akaun keldai ialah akaun bank kamu yang digunakan orang lain untuk menerima atau memindahkan wang. Wang itu mungkin dicuri atau hasil jenayah. Jika tertangkap, akaun kamu boleh ditutup dan kamu mungkin susah buka akaun bank lagi.',
+          en: 'A mule account is your bank account being used by others to receive or move money. That money may be stolen or come from crime. If caught, your account can be closed and you may struggle to open a bank account again.',
+          mark: t('susah buka akaun bank lagi', 'struggle to open a bank account again') },
+        { type: 'text', head: t('Undang-undangnya berat', 'The law is tough'),
+          ms: 'Memberi orang lain kawalan ke atas akaun kamu tanpa sebab yang sah adalah kesalahan di bawah Seksyen 424B Kanun Keseksaan: denda RM10,000 hingga RM100,000, atau penjara 1 hingga 7 tahun. Pada Februari 2026, seorang lelaki di Kuantan didenda RM10,000 kerana kesalahan ini.',
+          en: 'Giving someone else control of your account without lawful reason is an offence under Section 424B of the Penal Code: a fine of RM10,000 to RM100,000, or 1 to 7 years in prison. In February 2026 a man in Kuantan was fined RM10,000 for this.',
+          big: { ms: 'RM100,000', en: 'RM100,000', label: t('denda paling tinggi, Seksyen 424B', 'highest fine, Section 424B') } },
+        { type: 'text', head: t('Tiga umpan biasa', 'Three common baits'),
+          ms: 'Bank Negara memberi amaran: tawaran untuk “sewa” akaun (kadang-kadang daripada kawan atau saudara), tawaran kerja lumayan yang minta kad ATM atau kata laluan perbankan, dan pemberi pinjam wang tanpa lesen yang minta kad ATM sebagai cagaran.',
+          en: 'Bank Negara warns about: offers to “rent” your account (sometimes from friends or relatives), well-paid job offers that ask for your ATM card or online banking password, and unlicensed lenders who take your ATM card as collateral.',
+          mark: t('minta kad ATM', 'ask for your ATM card') },
+        { type: 'quiz', q: t('Kawan kata: “Bagi aku guna akaun kau seminggu, aku bayar RM300.” Apa kamu buat?', 'A friend says: “Let me use your account for a week, I’ll pay you RM300.” What do you do?'),
+          options: [
+            o('Setuju, sebab dia kawan', 'Agree, he is a friend', false,
+              t('Bank Negara kata tawaran begini boleh datang daripada kawan atau keluarga. Kalau wang jenayah masuk, kamu yang bertanggungjawab.', 'Bank Negara says these offers can come from friends or family. If crime money goes through, you are the one held responsible.')),
+            o('Tolak. Jangan beri kad, PIN, kata laluan atau TAC kepada sesiapa', 'Refuse. Never give your card, PIN, password or TAC to anyone', true,
+              t('Betul. Walaupun dibayar, jangan benarkan orang lain akses akaun kamu.', 'Right. Even for money, never let anyone else into your account.')),
+            o('Setuju sekali saja, lepas itu tukar kata laluan', 'Agree once, then change the password', false,
+              t('Sekali pun cukup untuk wang jenayah melalui akaun kamu.', 'Once is enough for criminal money to pass through your account.'))
+          ] },
+        { type: 'text', head: t('Sudah terlanjur?', 'Already done it?'),
+          ms: 'Hubungi talian scam bank kamu dan laporkan kepada polis dengan segera. Pantau transaksi akaun, dan beritahu orang dewasa yang kamu percaya. Lebih cepat lebih baik.',
+          en: 'Call your bank’s scam hotline and report to the police straight away. Watch your account’s transactions, and tell an adult you trust. The sooner the better.',
+          mark: t('dengan segera', 'straight away') }
+      ],
+      recap: [
+        t('Akaun keldai = akaun kamu digunakan orang lain untuk wang jenayah.', 'A mule account = your account used by others for crime money.'),
+        t('Seksyen 424B: denda sehingga RM100,000 atau penjara sehingga 7 tahun.', 'Section 424B: fines up to RM100,000 or up to 7 years in prison.'),
+        t('Jangan beri kad, PIN, kata laluan atau TAC kepada sesiapa.', 'Never hand over your card, PIN, password or TAC.')
+      ],
+      related: ['my-nsrc-997'],
+      sources: [S.bnmMule, S.s424b, S.bnmScam],
+      checked: CHECKED
+    },
+
+    /* 03 ---------------------------------------------------------------- monthly budget */
+    {
+      id: 'bajet-gaji-bulanan', order: 3, level: 'all', minutes: 3, cat: 'money',
+      title: t('Bahagikan gaji sebulan', 'Splitting a month’s pay'),
+      lead: t('Gaji masuk sekali, tetapi mesti cukup sebulan. Bahagikan dari hari pertama.',
         'Pay arrives once, but it has to last the whole month. Split it on day one.'),
       steps: [
-        { type: 'text', head: t('Người Việt tiêu bao nhiêu?', 'What people in Vietnam spend'),
-          vi: 'Năm 2024, chi tiêu bình quân một người một tháng ở thành thị gần 3,8 triệu đồng, ở nông thôn xấp xỉ 2,5 triệu đồng. Riêng ăn uống gần 1,4 triệu đồng.',
-          en: 'In 2024 the average person spent almost 3.8 million VND a month in towns and cities and about 2.5 million in the countryside. Food and drink alone was almost 1.4 million.',
-          big: { vi: '3,8 triệu ₫', en: '3.8M VND', label: t('thành thị, 1 người, 1 tháng (2024)', 'urban, per person, per month (2024)') } },
-        { type: 'text', head: t('Ba cái ví', 'Three pots'),
-          vi: 'Ngày nhận lương, chia ngay: tiền phải trả (nhà, điện nước, ăn), tiền để dành (dù chỉ một ít), rồi mới đến tiền tiêu thoải mái.',
+        { type: 'text', head: t('Berapa isi rumah belanja?', 'What households spend'),
+          ms: 'Pada 2024, purata isi rumah di Malaysia berbelanja RM5,566 sebulan. Perbelanjaan terbesar ialah perumahan, air, elektrik dan bahan api (RM1,307), kemudian makan di luar, dan makanan di rumah (RM876). Ini angka untuk seluruh isi rumah, bukan seorang.',
+          en: 'In 2024 the average Malaysian household spent RM5,566 a month. The biggest item was housing, water, electricity and fuel (RM1,307), then eating out, then food at home (RM876). These are figures for a whole household, not one person.',
+          big: { ms: 'RM5,566', en: 'RM5,566', label: t('purata isi rumah sebulan (2024)', 'average household, per month (2024)') },
+          mark: t('bukan seorang', 'not one person') },
+        { type: 'text', head: t('Tiga bekas', 'Three pots'),
+          ms: 'Hari gaji masuk, terus bahagikan: wang yang wajib dibayar (sewa, bil, makan), wang simpanan (walaupun sedikit), dan baru wang untuk berseronok.',
           en: 'On payday, split it at once: money you must pay (rent, bills, food), money you save (even a little), and only then money to enjoy.',
-          mark: t('tiền để dành', 'money you save') },
-        { type: 'calc', kind: 'budget', head: t('Thử với số của bạn', 'Try it with your numbers'),
-          init: { preset: 'r1', income: 4752000, rent: 0 },
-          note: t('Thu nhập mẫu là lương tối thiểu vùng I (5.310.000 đồng) sau khi trừ 10,5% bảo hiểm. Tiền ăn mẫu là số bình quân 1,4 triệu đồng của Cục Thống kê. Kéo thanh “Tiền nhà” tới giá phòng bạn định thuê.',
-            'The sample income is the Region I minimum wage (5,310,000 VND) minus 10.5% insurance. The sample food cost is the 1.4 million VND national average. Move “Rent” to the price of the room you have in mind.') },
-        { type: 'quiz', q: t('Tháng này bạn thiếu 300.000 đồng. Việc nào nên làm trước?', 'You are 300,000 VND short this month. What should you do first?'),
+          mark: t('wang simpanan', 'money you save') },
+        { type: 'calc', kind: 'budget', head: t('Cuba dengan nombor kamu', 'Try it with your numbers'),
+          init: { preset: 'ft', income: 1501.10, rent: 0 },
+          note: t('Pendapatan contoh ialah gaji minimum RM1,700 tolak anggaran caruman pekerja KWSP, PERKESO dan SIP. Tiada angka rasmi kos hidup untuk seorang, jadi masukkan sewa, makan dan kos lain kamu sendiri.',
+            'The sample income is the RM1,700 minimum wage minus an estimate of the worker’s EPF, SOCSO and EIS share. There is no official cost-of-living figure for one person, so type in your own rent, food and other costs.') },
+        { type: 'quiz', q: t('Bulan ini kamu kurang RM200. Apa yang patut dibuat dulu?', 'You are RM200 short this month. What should you do first?'),
           options: [
-            o('Vay qua app trên mạng cho nhanh', 'Borrow quickly through an online app', false,
-              t('App vay không rõ nguồn gốc thường có lãi rất cao và đòi nợ bằng cách đe dọa. Đó là cái bẫy.', 'Unknown loan apps often charge huge interest and threaten you to collect. It is a trap.')),
-            o('Xem lại khoản nào cắt được, và nói với người bạn tin', 'Look for what you can cut, and talk to someone you trust', true,
-              t('Đúng rồi. Thiếu tiền không phải lỗi của bạn. Cô chú ở trung tâm, thầy cô, hoặc các chương trình hỗ trợ có thể giúp.', 'Right. Being short is not your fault. Staff, teachers or support programmes can help.')),
-            o('Không đóng tiền nhà tháng này', 'Skip this month’s rent', false,
-              t('Nợ tiền nhà dễ làm mất chỗ ở và mất tiền cọc. Hãy nói chuyện sớm với chủ nhà và người hỗ trợ bạn.', 'Unpaid rent can cost you your room and your deposit. Talk early to the landlord and to someone who supports you.'))
+            o('Pinjam cepat dengan “Ah Long” atau aplikasi pinjaman tak dikenali', 'Borrow fast from an “Ah Long” or an unknown loan app', false,
+              t('Pinjaman tanpa lesen biasanya mahal dan cara kutipannya mengugut. Itu perangkap.', 'Unlicensed loans are usually costly and collected with threats. It is a trap.')),
+            o('Semak apa yang boleh dipotong, dan cakap dengan orang yang kamu percaya', 'Look for what you can cut, and talk to someone you trust', true,
+              t('Betul. Kurang wang bukan salah kamu. Penjaga, cikgu atau program bantuan boleh menolong.', 'Right. Being short is not your fault. Carers, teachers or support programmes can help.')),
+            o('Tak bayar sewa bulan ini', 'Skip this month’s rent', false,
+              t('Sewa tertunggak boleh buat kamu hilang bilik dan deposit. Bercakap awal dengan tuan rumah dan orang yang menyokong kamu.', 'Unpaid rent can cost you your room and your deposit. Talk early with the landlord and with someone who supports you.'))
           ] }
       ],
       recap: [
-        t('Chia tiền ngay ngày nhận lương.', 'Split your money on payday.'),
-        t('Để dành trước, tiêu sau.', 'Save first, spend after.'),
-        t('Thiếu tiền thì hỏi người tin cậy, đừng vay app lạ.', 'If you are short, ask someone you trust, not a loan app.')
+        t('Bahagikan wang pada hari gaji.', 'Split your money on payday.'),
+        t('Simpan dulu, belanja kemudian.', 'Save first, spend after.'),
+        t('Kalau tak cukup, tanya orang yang dipercayai, bukan Ah Long.', 'If you are short, ask someone you trust, not a loan shark.')
       ],
-      related: ['vn-roi-trung-tam-hoa-nhap', 'vn-vay-von-hoc-sinh-sinh-vien'],
-      cta: { href: '#/tools/money', label: t('Mở công cụ tính tiền', 'Open the money calculator') },
-      sources: [S.nso2024, S.nd293, S.bhxhRate],
+      related: ['my-gaji-minimum', 'my-str-bujang'],
+      cta: { href: '#/tools/money', label: t('Buka kalkulator wang', 'Open the money calculator') },
+      sources: [S.dosm, S.pua376, S.epfRate, S.socsoRate],
       checked: CHECKED
     },
 
-    /* 03 ---------------------------------------------------------------- regional minimum wage */
+    /* 04 ---------------------------------------------------------------- minimum wage */
     {
-      id: 'luong-toi-thieu', order: 3, level: 'all', minutes: 3, cat: 'work',
-      title: t('Lương tối thiểu vùng', 'The regional minimum wage'),
-      lead: t('Không ai được trả bạn thấp hơn mức này. Mức tùy theo nơi công ty hoạt động.',
-        'Nobody may pay you less than this. The level depends on where the employer operates.'),
+      id: 'gaji-minimum', order: 4, level: 'all', minutes: 3, cat: 'work',
+      title: t('Gaji minimum', 'The minimum wage'),
+      lead: t('Tiada majikan boleh bayar kamu kurang daripada ini, walaupun kamu baru bekerja.',
+        'No employer may pay you less than this, even if you are new.'),
       steps: [
-        { type: 'text', head: t('Bốn vùng, bốn mức', 'Four regions, four levels'),
-          vi: 'Từ 1/1/2026 (Nghị định 293/2025/NĐ-CP): vùng I 5.310.000 đồng/tháng, vùng II 4.730.000, vùng III 4.140.000, vùng IV 3.700.000 đồng/tháng.',
-          en: 'From 1 Jan 2026 (Decree 293/2025): Region I 5,310,000 VND a month, Region II 4,730,000, Region III 4,140,000 and Region IV 3,700,000.',
-          big: { vi: '5.310.000 ₫', en: '5,310,000 VND', label: t('vùng I, mỗi tháng', 'Region I, per month') } },
-        { type: 'text', head: t('Làm theo giờ', 'Paid by the hour'),
-          vi: 'Làm thêm theo giờ cũng có mức sàn: vùng I 25.500 đồng/giờ, vùng II 22.700, vùng III 20.000, vùng IV 17.800 đồng/giờ.',
-          en: 'Hourly work has a floor too: Region I 25,500 VND an hour, Region II 22,700, Region III 20,000 and Region IV 17,800.',
-          mark: t('25.500 đồng/giờ', '25,500 VND an hour') },
-        { type: 'text', head: t('Mình ở vùng nào?', 'Which region am I in?'),
-          vi: 'Vùng tính theo nơi công ty hoạt động, không theo quê bạn. Mỗi tỉnh có nhiều vùng: ví dụ ở Hà Nội, các phường trung tâm và nhiều xã là vùng I, còn lại là vùng II.',
-          en: 'The region is where the employer operates, not where you come from. One province can have several regions: in Hanoi, central wards and many communes are Region I, the rest Region II.',
-          mark: t('nơi công ty hoạt động', 'where the employer operates') },
-        { type: 'quiz', q: t('Quán cà phê ở vùng I trả bạn 18.000 đồng một giờ. Như vậy là…', 'A café in Region I pays you 18,000 VND an hour. That is…'),
+        { type: 'text', head: t('RM1,700 sebulan', 'RM1,700 a month'),
+          ms: 'Perintah Gaji Minimum 2024 menetapkan RM1,700 sebulan. Ia berkuat kuasa 1 Februari 2025 untuk majikan dengan 5 pekerja atau lebih, dan 1 Ogos 2025 untuk semua majikan lain. Sekarang semua majikan mesti ikut.',
+          en: 'The Minimum Wages Order 2024 sets RM1,700 a month. It started on 1 February 2025 for employers with 5 or more workers, and on 1 August 2025 for all other employers. Now every employer must follow it.',
+          big: { ms: 'RM1,700', en: 'RM1,700', label: t('gaji minimum sebulan', 'minimum wage per month') } },
+        { type: 'text', head: t('Kerja ikut jam atau hari', 'Paid by the hour or day'),
+          ms: 'Kalau dibayar ikut jam, gaji minimum ialah RM8.72 sejam. Kalau ikut hari dan kamu bekerja 6 hari seminggu, RM65.38 sehari (5 hari seminggu: RM78.46).',
+          en: 'If you are paid by the hour, the minimum is RM8.72 an hour. If paid by the day and you work 6 days a week, it is RM65.38 a day (5 days a week: RM78.46).',
+          mark: t('RM8.72 sejam', 'RM8.72 an hour') },
+        { type: 'quiz', q: t('Kedai makan bayar kamu RM6 sejam. Itu…', 'A restaurant pays you RM6 an hour. That is…'),
           options: [
-            o('Bình thường, vì bạn mới đi làm', 'Normal, because you are new', false,
-              t('Mới đi làm vẫn được hưởng mức tối thiểu. Vùng I là 25.500 đồng/giờ.', 'New workers get the minimum too. Region I is 25,500 VND an hour.')),
-            o('Thấp hơn mức tối thiểu vùng I', 'Below the Region I minimum', true,
-              t('Đúng rồi. 18.000 đồng thấp hơn 25.500 đồng/giờ. Bạn có quyền hỏi lại, và nhờ người lớn hoặc tổng đài hỗ trợ.', 'Right. 18,000 is below 25,500 VND an hour. You can question it and ask an adult or a helpline for support.')),
-            o('Được, nếu bạn dưới 18 tuổi', 'Fine if you are under 18', false,
-              t('Luật không cho trả người dưới 18 tuổi thấp hơn mức tối thiểu.', 'The decree sets one floor for every worker under a labour contract, whatever their age.'))
+            o('Biasa, sebab kamu baru', 'Normal, because you are new', false,
+              t('Pekerja baru juga berhak gaji minimum: RM8.72 sejam.', 'New workers are owed the minimum too: RM8.72 an hour.')),
+            o('Kurang daripada gaji minimum', 'Below the minimum wage', true,
+              t('Betul. RM6 kurang daripada RM8.72 sejam. Kamu boleh bertanya, dan minta bantuan orang dewasa atau Jabatan Tenaga Kerja.', 'Right. RM6 is below RM8.72 an hour. You can question it and ask an adult or the Labour Department for help.')),
+            o('Boleh, kalau kamu bawah 18 tahun', 'Fine if you are under 18', false,
+              t('Perintah itu tidak membuat pengecualian umur. Pengecualian yang disebut hanya untuk pembantu rumah.', 'The Order makes no exception for age. The exception it names is domestic servants.'))
           ] },
-        { type: 'text', head: t('Lưu lại để đối chiếu', 'Keep a record'),
-          vi: 'Ghi giờ làm mỗi ngày và chụp lại bảng lương. Mỗi lần trả lương, công ty phải đưa bảng kê ghi rõ tiền lương và các khoản bị trừ.',
-          en: 'Write down your hours every day and keep your pay statements. Each payday the employer must give you a statement showing pay and any deductions.',
-          mark: t('phải đưa bảng kê', 'must give you a statement') }
+        { type: 'text', head: t('Akan naik pada 2027', 'Going up in 2027'),
+          ms: 'Dalam Belanjawan 2027 (9 Oktober 2026), kerajaan mengumumkan gaji minimum akan naik kepada RM2,000 mulai Jun 2027, tetapi PMKS dengan jualan bawah RM50 juta dikecualikan. Semak perintah baharu apabila ia diwartakan.',
+          en: 'In Budget 2027 (9 October 2026) the government announced the minimum wage will rise to RM2,000 from June 2027, but small and medium businesses with sales under RM50 million are exempt. Check the new order once it is gazetted.',
+          mark: t('RM2,000 mulai Jun 2027', 'RM2,000 from June 2027') },
+        { type: 'text', head: t('Simpan rekod', 'Keep a record'),
+          ms: 'Catat jam kerja setiap hari dan simpan slip gaji. Majikan mesti bayar gaji tidak lewat daripada hari ke-7 selepas tamat tempoh gaji.',
+          en: 'Write down your hours every day and keep your payslips. The employer must pay your wages no later than the 7th day after the end of each wage period.',
+          mark: t('hari ke-7', '7th day') }
       ],
       recap: [
-        t('Vùng I: 5.310.000 đồng/tháng, 25.500 đồng/giờ (từ 1/1/2026).', 'Region I: 5,310,000 VND/month, 25,500 VND/hour (from 1 Jan 2026).'),
-        t('Vùng tính theo nơi công ty hoạt động.', 'The region is where the employer operates.'),
-        t('Ghi giờ làm, giữ bảng lương.', 'Log your hours, keep your pay statements.')
+        t('Gaji minimum: RM1,700 sebulan, RM8.72 sejam.', 'Minimum wage: RM1,700 a month, RM8.72 an hour.'),
+        t('RM2,000 diumumkan mulai Jun 2027 (bukan semua majikan).', 'RM2,000 announced from June 2027 (not every employer).'),
+        t('Catat jam kerja, simpan slip gaji.', 'Log your hours, keep your payslips.')
       ],
-      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-tgpl-1800'],
-      cta: { href: '#/tools/money', label: t('Tính tiền làm thêm theo giờ', 'Work out pay from an hourly wage') },
-      sources: [S.nd293, S.nd293News, S.blld],
+      related: ['my-gaji-minimum', 'my-myfuturejobs'],
+      cta: { href: '#/tools/money', label: t('Kira gaji kerja ikut jam', 'Work out pay from an hourly wage') },
+      sources: [S.pua376, S.minWageRtm, S.minWage2027, S.ea],
       checked: CHECKED
     },
 
-    /* 04 ---------------------------------------------------------------- online loans */
+    /* 05 ---------------------------------------------------------------- payslip: EPF / SOCSO / EIS */
     {
-      id: 'vay-online-tin-dung-den', order: 4, level: 'all', minutes: 3, cat: 'money',
-      title: t('Vay online và “tín dụng đen”', 'Online loans and loan sharks'),
-      lead: t('“Vay không cần gặp mặt, có tiền sau vài giờ.” Nhanh thì có, nhưng cái giá rất đắt.',
-        '“No meeting, cash in a few hours.” Fast, yes. But the price is very high.'),
+      id: 'slip-gaji-kwsp-perkeso', order: 5, level: 'hs', minutes: 4, cat: 'work',
+      title: t('Slip gaji: KWSP, PERKESO, SIP', 'Your payslip: EPF, SOCSO, EIS'),
+      lead: t('Gaji kasar bukan jumlah yang masuk ke akaun. Ini sebabnya, dan ke mana wang itu pergi.',
+        'Your gross pay is not what reaches your account. Here is why, and where the money goes.'),
       steps: [
-        { type: 'text', head: t('Lãi là tiền thuê tiền', 'Interest is a rental fee for money'),
-          vi: 'Vay 10 triệu đồng với lãi 20%/năm, sau 1 năm bạn trả khoảng 12 triệu. Phần thêm 2 triệu là tiền lãi.',
-          en: 'Borrow 10 million VND at 20% a year and after one year you repay about 12 million. The extra 2 million is interest.',
-          big: { vi: '+2 triệu ₫', en: '+2M VND', label: t('10 triệu · 20%/năm · 1 năm', '10M · 20%/year · 1 year') } },
-        { type: 'text', head: t('Luật đặt mức trần', 'The law sets a ceiling'),
-          vi: 'Vay giữa người với người, lãi không được quá 20%/năm (Bộ luật Dân sự). Cho vay từ 5 lần mức đó, tức trên 100%/năm, có thể là tội cho vay nặng lãi.',
-          en: 'For loans between people, interest may not exceed 20% a year (Civil Code). Lending at 5 times that, over 100% a year, can be the crime of usury.',
-          mark: t('không được quá 20%/năm', 'may not exceed 20% a year') },
-        { type: 'calc', kind: 'interest', head: t('Tính thử', 'Try the numbers'),
-          init: { principal: 5000000, rate: 20, monthly: 500000 },
-          note: t('Thử đổi lãi suất lên 100% và xem số tháng phải trả tăng thế nào.', 'Try raising the rate to 100% and see how the number of months grows.') },
-        { type: 'text', head: t('Bẫy trên mạng', 'The online trap'),
-          vi: 'Công an cảnh báo các nhóm trên mạng quảng cáo “hỗ trợ tài chính siêu tốc”, “không cần thế chấp”. Họ dùng sim rác, tài khoản ảo, thuê tài khoản ngân hàng để cho vay lãi nặng.',
-          en: 'The police warn about online groups offering “super-fast money” and “no collateral”. They use throwaway SIMs, fake profiles and rented bank accounts to lend at crushing rates.',
-          mark: t('“không cần thế chấp”', '“no collateral”') },
-        { type: 'quiz', q: t('App vay yêu cầu quyền đọc danh bạ và ảnh căn cước của bạn. Bạn làm gì?', 'A loan app asks for access to your contacts and a photo of your ID. What do you do?'),
+        { type: 'text', head: t('KWSP: 11% untuk masa depan kamu', 'EPF: 11% for your future'),
+          ms: 'Majikan menolak 11% daripada gaji kamu untuk KWSP, dan menambah bahagian mereka sendiri: 13% jika gaji RM5,000 ke bawah. Wang itu tetap milik kamu.',
+          en: 'Your employer takes 11% of your pay for EPF (KWSP) and adds their own share: 13% if you earn RM5,000 or less. That money is still yours.',
+          big: { ms: '11% + 13%', en: '11% + 13%', label: t('kamu + majikan (gaji RM5,000 ke bawah)', 'you + employer (pay of RM5,000 or less)') } },
+        { type: 'text', head: t('Tiga akaun KWSP', 'Three EPF accounts'),
+          ms: 'Caruman dibahagi kepada Akaun Persaraan (75%, dikeluarkan pada umur 55), Akaun Sejahtera (15%, untuk rumah, rawatan, pendidikan dan lain-lain dengan syarat) dan Akaun Fleksibel (10%, boleh diakses bila perlu dengan syarat).',
+          en: 'Contributions are split into the Retirement Account (75%, paid out at 55), the Well-being Account (15%, for a home, treatment, education and more, with conditions) and the Flexible Account (10%, can be reached when needed, with conditions).',
+          mark: t('Akaun Fleksibel (10%', 'Flexible Account (10%') },
+        { type: 'text', head: t('PERKESO dan SIP', 'SOCSO and EIS'),
+          ms: 'PERKESO melindungi kamu jika cedera atau sakit kerana kerja: bahagian pekerja kira-kira 0.5% gaji. SIP membantu jika kamu hilang kerja: 0.2%. Kedua-duanya ikut jadual caruman, untuk gaji sehingga RM6,000 sebulan. Majikan wajib daftarkan kamu dengan PERKESO dalam 30 hari.',
+          en: 'SOCSO protects you if you are injured or fall ill because of work: the worker’s share is about 0.5% of pay. EIS helps if you lose your job: 0.2%. Both follow a contribution table, on pay up to RM6,000 a month. Your employer must register you with SOCSO within 30 days.',
+          mark: t('dalam 30 hari', 'within 30 days') },
+        { type: 'calc', kind: 'takehome', head: t('Kira gaji bersih', 'Work out take-home pay'),
+          init: { gross: 1700, social: true },
+          note: t('Anggaran sahaja: KWSP 11%, PERKESO 0.5%, SIP 0.2%. Jadual rasmi guna julat gaji, jadi slip gaji kamu mungkin beza beberapa sen. Cukai dikira untuk seorang tanpa tanggungan.',
+            'An estimate only: EPF 11%, SOCSO 0.5%, EIS 0.2%. The official tables use pay bands, so your payslip may differ by a few sen. Tax is worked out for one person with no dependants.') },
+        { type: 'quiz', q: t('Kamu bekerja 3 bulan, tetapi slip gaji tiada potongan KWSP atau PERKESO. Maksudnya…', 'You have worked 3 months, but your payslip shows no EPF or SOCSO deduction. That means…'),
           options: [
-            o('Cho phép, vì app nào cũng vậy', 'Allow it, every app does that', false,
-              t('Danh bạ và giấy tờ có thể bị dùng để nhắn tin, gọi điện đe dọa người quen của bạn khi đòi nợ.', 'Your contacts and ID can be used to message and threaten the people you know when they collect.')),
-            o('Không vay. Hỏi người bạn tin trước khi vay bất cứ đâu', 'Do not borrow. Ask someone you trust before borrowing anywhere', true,
-              t('Đúng rồi. Công an khuyến cáo không vay qua ứng dụng, mạng xã hội hoặc đường link không rõ nguồn gốc.', 'Right. The police advise never borrowing through apps, social media or links of unknown origin.')),
-            o('Vay ít thôi cho an toàn', 'Borrow just a little to be safe', false,
-              t('Vay ít cũng có thể bị đòi lãi rất cao và bị đe dọa.', 'Even small loans can come with huge interest and threats.'))
+            o('Untung, gaji bersih lebih banyak', 'Lucky, more take-home pay', false,
+              t('Tanpa PERKESO kamu tidak dilindungi jika cedera, dan tanpa KWSP simpanan kamu kosong.', 'Without SOCSO you are not covered if injured, and without EPF your savings stay empty.')),
+            o('Tanya majikan, dan semak akaun KWSP kamu', 'Ask your employer, and check your EPF account', true,
+              t('Betul. Caruman ini hak pekerja. Jika masih tiada, hubungi KWSP, PERKESO atau Jabatan Tenaga Kerja.', 'Right. These contributions are a worker’s right. If they are still missing, contact EPF, SOCSO or the Labour Department.'))
           ] }
       ],
       recap: [
-        t('Lãi vay giữa người với người tối đa 20%/năm.', 'Interest between people: 20% a year at most.'),
-        t('Trên 100%/năm có thể là tội cho vay nặng lãi.', 'Over 100% a year can be the crime of usury.'),
-        t('Không vay qua app, nhóm mạng, link lạ.', 'No loans through unknown apps, groups or links.')
+        t('KWSP 11% (pekerja) + 13% (majikan) untuk gaji RM5,000 ke bawah.', 'EPF 11% (you) + 13% (employer) on pay of RM5,000 or less.'),
+        t('PERKESO kira-kira 0.5% dan SIP 0.2%, gaji sehingga RM6,000.', 'SOCSO about 0.5% and EIS 0.2%, on pay up to RM6,000.'),
+        t('Tiada potongan? Tanya majikan.', 'No deductions? Ask your employer.')
       ],
-      related: ['vn-tgpl-1800', 'vn-vay-von-hoc-sinh-sinh-vien'],
-      sources: [S.usury, S.tdDen],
+      related: ['my-kwsp', 'my-perkeso', 'my-sip-hilang-kerja'],
+      sources: [S.epfRate, S.epfAcc, S.socsoRate, S.socsoCeiling, S.socsoReg, S.taxRates],
       checked: CHECKED
     },
 
-    /* 05 ---------------------------------------------------------------- online scams */
+    /* 06 ---------------------------------------------------------------- first job contract */
     {
-      id: 'lua-dao-online', order: 5, level: 'all', minutes: 3, cat: 'consult',
-      title: t('Cuộc gọi “công an” và “bắt cóc online”', 'Fake police calls and “online kidnapping”'),
-      lead: t('Kẻ lừa đảo nhắm vào người trẻ: làm bạn sợ, bắt giữ bí mật, rồi bắt chuyển tiền.',
-        'Scammers target young people: they scare you, make you keep it secret, then make you send money.'),
+      id: 'kontrak-kerja-pertama', order: 6, level: 'hs', minutes: 3, cat: 'work',
+      title: t('Kontrak kerja pertama', 'Your first job contract'),
+      lead: t('Kontrak melindungi kamu. Baca sebelum tandatangan, dan simpan satu salinan.',
+        'A contract protects you. Read it before you sign, and keep a copy.'),
       steps: [
-        { type: 'text', head: t('Chuyện có thật', 'This really happens'),
-          vi: 'Tháng 10/2026, một bạn sinh năm 2008 nhận cuộc gọi tự xưng là công an, nói bạn dính đường dây rửa tiền. Vì sợ, bạn đã chuyển hơn 1,98 tỷ đồng.',
-          en: 'In October 2026, a young person born in 2008 got a call from someone claiming to be police, saying they were linked to money laundering. Out of fear, they sent over 1.98 billion VND.',
-          big: { vi: '1,98 tỷ ₫', en: '1.98 billion VND', label: t('bị lừa trong một vụ (TP.HCM, 10/2026)', 'lost in one case (HCMC, Oct 2026)') } },
-        { type: 'text', head: t('Công an thật không làm vậy', 'Real police never do this'),
-          vi: 'Công an không yêu cầu chuyển tiền để chứng minh vô tội, không lấy lời khai qua ứng dụng gọi video, không bắt bạn thuê khách sạn hay cắt liên lạc với gia đình.',
-          en: 'Police never ask you to send money to prove your innocence, never question you by video app, and never tell you to stay in a hotel or cut off your family.',
-          mark: t('không yêu cầu chuyển tiền', 'never ask you to send money') },
-        { type: 'quiz', q: t('Người gọi nói: “Đừng kể với ai, bật camera liên tục, đến khách sạn chờ lệnh.” Bạn làm gì?', 'The caller says: “Tell no one, keep your camera on, go to a hotel and wait.” What do you do?'),
-          options: [
-            o('Làm theo để không bị bắt', 'Do as told so you are not arrested', false,
-              t('Đây đúng là “bắt cóc online”. Kẻ gian điều khiển bạn từ xa để lấy tiền.', 'This is exactly “online kidnapping”. Criminals control you from a distance to take your money.')),
-            o('Cúp máy, kể cho người tin cậy, đến công an gần nhất', 'Hang up, tell someone you trust, go to the nearest police station', true,
-              t('Đúng rồi. Bình tĩnh, chấm dứt liên lạc, và tự đến cơ quan công an để kiểm tra.', 'Right. Stay calm, end the contact, and go to a police station yourself to check.')),
-            o('Chuyển một ít tiền để họ tin mình', 'Send a little money so they trust you', false,
-              t('Một lần chuyển sẽ kéo theo nhiều lần nữa. Không chuyển bất kỳ khoản nào.', 'One transfer leads to more. Do not send anything.'))
-          ] },
-        { type: 'text', head: t('Dấu hiệu cần dừng ngay', 'Signs to stop at once'),
-          vi: 'Đe dọa, bắt giữ bí mật, bắt đi một mình đến chỗ riêng, bắt bật camera liên tục, bắt chuyển tiền để “xác minh”. Gặp một dấu hiệu là đủ để dừng.',
-          en: 'Threats, demands for secrecy, going alone somewhere private, keeping the camera on, sending money “to verify”. One sign is enough to stop.',
-          mark: t('Gặp một dấu hiệu là đủ để dừng', 'One sign is enough to stop') },
-        { type: 'text', head: t('Lỡ chuyển rồi thì sao?', 'Already sent money?'),
-          vi: 'Không phải lỗi của bạn. Báo ngay cho ngân hàng và công an, giữ lại tin nhắn, số điện thoại, biên lai chuyển tiền. Nói với người lớn bạn tin.',
-          en: 'It is not your fault. Tell your bank and the police straight away, and keep the messages, numbers and transfer receipts. Tell an adult you trust.',
-          mark: t('Không phải lỗi của bạn', 'It is not your fault') }
+        { type: 'text', head: t('Kerja lebih sebulan? Mesti bertulis', 'Over a month? It must be written'),
+          ms: 'Di bawah Akta Kerja 1955 (seksyen 10), kontrak untuk tempoh lebih sebulan mesti bertulis, dan mesti ada cara menamatkannya.',
+          en: 'Under the Employment Act 1955 (section 10), a contract for more than a month must be in writing, and must say how it can be ended.',
+          mark: t('mesti bertulis', 'must be in writing') },
+        { type: 'text', head: t('Hak asas', 'Basic rights'),
+          ms: 'Waktu kerja biasa tidak lebih 45 jam seminggu. Kurang 2 tahun bekerja: cuti tahunan 8 hari dan cuti sakit 14 hari. Gaji mesti dibayar tidak lewat daripada hari ke-7 selepas tempoh gaji.',
+          en: 'Normal working hours are no more than 45 a week. With under 2 years’ service: 8 days of annual leave and 14 days of sick leave. Wages must be paid no later than the 7th day after the wage period.',
+          big: { ms: '45 jam', en: '45 hours', label: t('waktu kerja biasa seminggu', 'normal working hours a week') } },
+        { type: 'text', head: t('Potongan gaji ada had', 'Deductions have limits'),
+          ms: 'Majikan hanya boleh potong gaji seperti yang dibenarkan Akta Kerja (seksyen 24), contohnya caruman yang diwajibkan undang-undang. Potongan lain perlu permintaan bertulis daripada kamu.',
+          en: 'Your employer may only take money from your pay as the Employment Act allows (section 24), for example contributions required by law. Other deductions need your written request.',
+          mark: t('permintaan bertulis daripada kamu', 'your written request') },
+        { type: 'compare', head: t('Tanda kontrak yang baik dan yang bahaya', 'Good contract and warning signs'),
+          left: { title: t('Baik', 'Good'), tone: 'free',
+            points: [t('Gaji, waktu kerja dan tarikh gaji ditulis jelas', 'Pay, hours and payday written clearly'), t('Nama majikan dan alamat sebenar', 'The employer’s real name and address'), t('Kamu dapat satu salinan', 'You get a copy')] },
+          right: { title: t('Bahaya', 'Warning signs'), tone: 'loan',
+            points: [t('Disuruh tandatangan kertas kosong', 'Asked to sign a blank page'), t('Majikan simpan MyKad asal kamu', 'The employer keeps your original MyKad'), t('Disuruh bayar wang untuk dapat kerja', 'Asked to pay to get the job')] } },
+        { type: 'text', head: t('Ada masalah?', 'A problem?'),
+          ms: 'Gaji tidak dibayar atau dibuang kerja secara tidak adil? Buat aduan di pejabat Jabatan Tenaga Kerja (JTK) terdekat atau melalui aplikasi Working for Workers (WFW).',
+          en: 'Wages not paid, or dismissed unfairly? Make a complaint at the nearest Labour Department (JTK) office or through the Working for Workers (WFW) app.',
+          mark: t('Jabatan Tenaga Kerja (JTK)', 'Labour Department (JTK)') }
       ],
       recap: [
-        t('Công an thật không bắt chuyển tiền, không hỏi cung qua video.', 'Real police never ask for money or question you by video.'),
-        t('Bị bắt giữ bí mật là dấu hiệu lừa đảo.', 'Being told to keep it secret is a scam sign.'),
-        t('Cúp máy, kể với người tin cậy, đến công an.', 'Hang up, tell someone, go to the police.')
+        t('Kerja lebih sebulan: kontrak mesti bertulis.', 'Work of more than a month: the contract must be written.'),
+        t('45 jam seminggu; gaji dibayar dalam 7 hari selepas tempoh gaji.', '45 hours a week; pay within 7 days after the wage period.'),
+        t('Masalah gaji: aduan ke JTK atau aplikasi WFW.', 'Pay problems: complain to JTK or the WFW app.')
       ],
-      related: ['vn-111', 'vn-113'],
-      sources: [S.scam],
+      related: ['my-gaji-minimum', 'my-jbg-bantuan-guaman'],
+      sources: [S.ea, S.eaMyGov, S.jtk],
       checked: CHECKED
     },
 
-    /* 06 ---------------------------------------------------------------- SIM in your own name */
+    /* 07 ---------------------------------------------------------------- working under 18 */
     {
-      id: 'sim-chinh-chu', order: 6, level: 'all', minutes: 2, cat: 'procedures',
-      title: t('Số điện thoại đứng tên bạn', 'A phone number in your own name'),
-      lead: t('Số điện thoại gắn với ngân hàng, ví, VNeID. Nó phải là của bạn, và chỉ của bạn.',
-        'Your number is linked to your bank, e-wallet and VNeID. It must be yours, and yours alone.'),
+      id: 'kerja-bawah-18', order: 7, level: 'jr', minutes: 3, cat: 'work',
+      title: t('Kerja sambilan bawah 18 tahun', 'Part-time work under 18'),
+      lead: t('Kamu boleh bekerja, tetapi undang-undang mengehadkan jam dan jenis kerja untuk melindungi kamu.',
+        'You can work, but the law limits the hours and kinds of work to protect you.'),
       steps: [
-        { type: 'text', head: t('Đăng ký theo tuổi', 'Registering by age'),
-          vi: 'Từ đủ 6 đến dưới 15 tuổi, bạn đăng ký thuê bao được nếu có giấy tờ tùy thân, nhưng cần văn bản đồng ý của cha, mẹ hoặc người giám hộ. Dưới 6 tuổi thì người giám hộ đăng ký.',
-          en: 'From 6 to under 15 you can register a number if you have ID, but you need written consent from a parent or guardian. Under 6, the guardian registers it.',
-          mark: t('văn bản đồng ý', 'written consent') },
-        { type: 'text', head: t('Sim thứ tư', 'The fourth SIM'),
-          vi: 'Ba số đầu tiên chỉ cần xuất trình giấy tờ và ký xác nhận. Từ số thứ tư trở lên phải ký hợp đồng tại điểm giao dịch của nhà mạng.',
-          en: 'For your first three numbers you show ID and sign a confirmation. From the fourth number you must sign a contract at the operator’s own shop.',
-          mark: t('Từ số thứ tư', 'From the fourth number') },
-        { type: 'quiz', q: t('Một người lạ nhờ bạn đăng ký sim bằng căn cước của bạn, trả 200.000 đồng. Bạn nghĩ sao?', 'A stranger asks you to register a SIM with your ID for 200,000 VND. What do you think?'),
+        { type: 'text', head: t('Kanak-kanak dan orang muda', 'Children and young persons'),
+          ms: 'Akta Kanak-Kanak dan Orang Muda (Pekerjaan) 1966 terpakai di Semenanjung Malaysia. Selepas pindaan 2019, “kanak-kanak” ialah bawah 15 tahun dan “orang muda” ialah 15 hingga bawah 18 tahun. Sabah dan Sarawak ada ordinan buruh sendiri.',
+          en: 'The Children and Young Persons (Employment) Act 1966 applies in Peninsular Malaysia. Since the 2019 amendment, a “child” is under 15 and a “young person” is 15 to under 18. Sabah and Sarawak have their own labour ordinances.',
+          mark: t('Semenanjung Malaysia', 'Peninsular Malaysia') },
+        { type: 'text', head: t('Had untuk orang muda (15–17)', 'Limits for young persons (15–17)'),
+          ms: 'Tidak bekerja antara 8 malam dan 6 pagi. Paling lama 7 jam sehari, atau 8 jam termasuk waktu sekolah. Rehat sekurang-kurangnya 30 minit selepas 4 jam. Tidak lebih 6 hari dalam 7 hari.',
+          en: 'No work between 8 pm and 6 am. At most 7 hours a day, or 8 hours counting school time. A break of at least 30 minutes after 4 hours. No more than 6 days in any 7.',
+          big: { ms: '7 jam', en: '7 hours', label: t('paling lama sehari (15–17 tahun)', 'longest working day (age 15–17)') } },
+        { type: 'text', head: t('Bawah 15 tahun', 'Under 15'),
+          ms: 'Kanak-kanak hanya boleh buat kerja ringan dalam usaha keluarga, persembahan berlesen, kerja yang diluluskan kerajaan di sekolah atau institusi latihan, atau sebagai perantis dengan kontrak bertulis. Tiada kerja antara 8 malam dan 7 pagi.',
+          en: 'A child may only do light work in a family business, licensed performances, government-approved work at a school or training institution, or an apprenticeship with a written contract. No work between 8 pm and 7 am.',
+          mark: t('kerja ringan', 'light work') },
+        { type: 'quiz', q: t('Kamu 16 tahun. Kafe minta kamu kerja syif 6 petang hingga 11 malam. Bolehkah?', 'You are 16. A café wants you on a 6 pm to 11 pm shift. Is that allowed?'),
           options: [
-            o('Tiền dễ kiếm, không sao', 'Easy money, no problem', false,
-              t('Sim đứng tên bạn có thể bị dùng để lừa đảo hay cho vay nặng lãi. Công an cho biết các nhóm tín dụng đen dùng “sim rác”.', 'A SIM in your name can be used for scams or loan sharking. Police say loan-shark groups use throwaway SIMs.')),
-            o('Từ chối. Sim đứng tên ai thì người đó chịu trách nhiệm', 'Refuse. The person named on the SIM is responsible', true,
-              t('Đúng rồi. Giữ giấy tờ của bạn cho riêng bạn.', 'Right. Keep your documents for yourself.'))
+            o('Boleh, kalau dibayar lebih', 'Yes, if they pay more', false,
+              t('Bayaran lebih tidak mengubah undang-undang. Orang muda tidak boleh bekerja antara 8 malam dan 6 pagi.', 'Extra pay does not change the law. Young persons may not work between 8 pm and 6 am.')),
+            o('Tidak. Selepas 8 malam tidak dibenarkan', 'No. After 8 pm is not allowed', true,
+              t('Betul. Minta syif yang tamat sebelum 8 malam, dan cakap dengan penjaga atau cikgu kalau majikan mendesak.', 'Right. Ask for a shift that ends before 8 pm, and tell a carer or teacher if the employer pushes.'))
           ] },
-        { type: 'text', head: t('Khi đổi số', 'When you change numbers'),
-          vi: 'Đổi số thì cập nhật ngay ở ngân hàng, ví điện tử và các tài khoản quan trọng. Mã OTP gửi về số cũ có thể rơi vào tay người khác.',
-          en: 'If you change numbers, update your bank, e-wallet and key accounts at once. OTP codes sent to an old number can reach someone else.',
-          mark: t('cập nhật ngay', 'update … at once') }
+        { type: 'text', head: t('Gaji tetap gaji minimum', 'Pay is still the minimum wage'),
+          ms: 'Perintah Gaji Minimum tidak membuat pengecualian umur: RM8.72 sejam. Tunjukkan tawaran kerja kepada orang dewasa yang kamu percaya sebelum bermula.',
+          en: 'The Minimum Wages Order makes no exception for age: RM8.72 an hour. Show any job offer to an adult you trust before you start.',
+          mark: t('RM8.72 sejam', 'RM8.72 an hour') }
       ],
       recap: [
-        t('6–15 tuổi: cần văn bản đồng ý của người giám hộ.', 'Age 6–15: you need a guardian’s written consent.'),
-        t('Không đăng ký sim hộ người khác.', 'Never register a SIM for someone else.'),
-        t('Đổi số: cập nhật ngân hàng ngay.', 'New number: update your bank straight away.')
+        t('15–17 tahun: paling lama 7 jam sehari, tiada kerja 8 malam–6 pagi.', 'Age 15–17: 7 hours a day at most, no work 8 pm–6 am.'),
+        t('Bawah 15: kerja ringan dan yang dibenarkan sahaja.', 'Under 15: light and permitted work only.'),
+        t('Gaji minimum tetap RM8.72 sejam.', 'The minimum wage is still RM8.72 an hour.')
+      ],
+      related: ['my-gaji-minimum', 'my-talian-kasih'],
+      cta: { href: '#/tools/money', label: t('Kira wang saku dan gaji sambilan', 'Work out pocket money and part-time pay') },
+      sources: [S.act350, S.act350Age, S.pua376],
+      checked: CHECKED
+    },
+
+    /* 08 ---------------------------------------------------------------- PTPTN and scholarships */
+    {
+      id: 'ptptn-biasiswa', order: 8, level: 'hs', minutes: 4, cat: 'education',
+      title: t('PTPTN, biasiswa dan bantuan', 'PTPTN, scholarships and grants'),
+      lead: t('Biasiswa dan bantuan tidak perlu dibayar balik. Pinjaman perlu. Cari yang percuma dulu.',
+        'Scholarships and grants do not have to be paid back. Loans do. Look for the free money first.'),
+      steps: [
+        { type: 'compare', head: t('Bantuan dan pinjaman', 'Grant and loan'),
+          left: { title: t('Biasiswa / bantuan', 'Scholarship / grant'), tone: 'free',
+            body: t('Tidak perlu dibayar balik.', 'Not paid back.'),
+            points: [t('Dermasiswa B40 (JPA) untuk diploma', 'Dermasiswa B40 (JPA) for diplomas'), t('BKPKK untuk pelajar kolej komuniti', 'BKPKK for community college students'), t('Matrikulasi KPM: yuran dan asrama percuma', 'KPM matriculation: free fees and hostel')] },
+          right: { title: t('Pinjaman PTPTN', 'PTPTN loan'), tone: 'loan',
+            body: t('Perlu dibayar balik selepas belajar.', 'Paid back after you study.'),
+            points: [t('Kos upah (ujrah) 1% setahun', 'A 1% yearly service charge (ujrah)'), t('Mula bayar 12 bulan selepas tamat belajar', 'Repayment starts 12 months after you finish')] } },
+        { type: 'text', head: t('Syarat PTPTN', 'PTPTN conditions'),
+          ms: 'Warganegara, ada tawaran ke IPTA, IPTS atau politeknik untuk kursus yang diluluskan, dan sudah buka akaun Simpan SSPN. Jika kamu atau penjaga kamu penerima STR, kamu layak jumlah pinjaman maksimum.',
+          en: 'A citizen, with an offer to a public or private university or polytechnic for an approved course, and a Simpan SSPN account already opened. If you or your guardian receive STR, you qualify for the maximum loan amount.',
+          mark: t('akaun Simpan SSPN', 'Simpan SSPN account') },
+        { type: 'text', head: t('Berapa banyak?', 'How much?'),
+          ms: 'Contoh pinjaman maksimum setahun: diploma di universiti awam, politeknik atau kolej komuniti RM4,750; ijazah sarjana muda (sains) di universiti awam RM6,650.',
+          en: 'Example maximum loans a year: a diploma at a public university, polytechnic or community college RM4,750; a science bachelor’s degree at a public university RM6,650.',
+          big: { ms: 'RM4,750', en: 'RM4,750', label: t('diploma awam, maksimum setahun', 'public diploma, maximum a year') } },
+        { type: 'text', head: t('Selepas belajar', 'After you study'),
+          ms: 'Mula bayar 12 bulan selepas tamat belajar, tanpa menunggu notis. Bayar awal dalam 12 bulan itu, tiada kos upah. Belanjawan 2027 umumkan penangguhan bayaran untuk peminjam bergaji sehingga RM2,500 sebulan pada 2027, dan diskaun 10% untuk yang bayar secara teratur.',
+          en: 'Start paying 12 months after you finish, without waiting for a notice. Pay early within those 12 months and there is no service charge. Budget 2027 announced a repayment deferral in 2027 for borrowers earning up to RM2,500 a month, and a 10% discount for those who pay regularly.',
+          mark: t('12 bulan selepas tamat belajar', '12 months after you finish') },
+        { type: 'quiz', q: t('Kamu dapat tawaran diploma. Apa yang patut dibuat dulu?', 'You get a diploma offer. What should you do first?'),
+          options: [
+            o('Terus mohon PTPTN penuh', 'Apply for the full PTPTN loan at once', false,
+              t('Pinjaman mesti dibayar balik. Semak bantuan percuma dulu, kemudian pinjam hanya apa yang perlu.', 'A loan must be paid back. Check free help first, then borrow only what you need.')),
+            o('Semak biasiswa dan bantuan dulu, kemudian pinjam yang perlu saja', 'Check scholarships and grants first, then borrow only what you need', true,
+              t('Betul. Tanya kaunselor sekolah dan pejabat kebajikan tentang bantuan untuk kamu.', 'Right. Ask your school counsellor and the welfare office about help for you.'))
+          ] }
+      ],
+      recap: [
+        t('Bantuan dan biasiswa tidak dibayar balik; PTPTN dibayar balik.', 'Grants and scholarships are not repaid; PTPTN is.'),
+        t('PTPTN: kos upah 1%, mula bayar 12 bulan selepas tamat.', 'PTPTN: 1% service charge, repayment starts 12 months after you finish.'),
+        t('Buka akaun Simpan SSPN sebelum memohon.', 'Open a Simpan SSPN account before you apply.')
+      ],
+      related: ['my-ptptn', 'my-dermasiswa-b40', 'my-tvet-perdana', 'my-ptpk'],
+      sources: [S.ptptn, S.ptptnPay, S.ptptn2027, S.bkp, S.matrik],
+      checked: CHECKED
+    },
+
+    /* 09 ---------------------------------------------------------------- BNPL and credit cards */
+    {
+      id: 'bnpl-kad-kredit', order: 9, level: 'hs', minutes: 3, cat: 'money',
+      title: t('Beli Sekarang Bayar Kemudian dan kad kredit', 'Buy Now Pay Later and credit cards'),
+      lead: t('Bayar ansuran terasa ringan, tetapi ia tetap hutang.',
+        'Paying in instalments feels light, but it is still debt.'),
+      steps: [
+        { type: 'text', head: t('BNPL ialah kredit', 'BNPL is credit'),
+          ms: 'Syarikat BNPL ialah pemberi kredit. Akta Kredit Pengguna 2025 berkuat kuasa 1 Mac 2026, dan Suruhanjaya Kredit Pengguna kini mengawal selia BNPL, agensi kutipan hutang dan lain-lain.',
+          en: 'BNPL companies are credit providers. The Consumer Credit Act 2025 took effect on 1 March 2026, and the Consumer Credit Commission now regulates BNPL, debt collectors and others.',
+          mark: t('pemberi kredit', 'credit providers') },
+        { type: 'text', head: t('Kad kredit', 'Credit cards'),
+          ms: 'Pemegang kad utama mesti berumur sekurang-kurangnya 21 tahun dengan pendapatan sekurang-kurangnya RM24,000 setahun. Baki yang tidak dibayar penuh dikenakan caj kewangan, sehingga 18% setahun.',
+          en: 'A principal cardholder must be at least 21 and earn at least RM24,000 a year. Any balance not paid in full is charged interest, up to 18% a year.',
+          big: { ms: '18%', en: '18%', label: t('caj kewangan paling tinggi setahun', 'highest finance charge a year') } },
+        { type: 'calc', kind: 'interest', head: t('Cuba kira', 'Try the numbers'),
+          init: { principal: 2000, rate: 18, monthly: 100 },
+          note: t('Ubah bayaran bulanan dan lihat berapa lama hutang habis. Bayar minimum saja, hutang lambat habis.', 'Change the monthly payment and see how long the debt lasts. Paying only the minimum makes it last a long time.') },
+        { type: 'quiz', q: t('Telefon baharu RM2,400, “bayar 12 bulan, tiada faedah” dengan BNPL. Apa yang patut kamu semak?', 'A new phone, RM2,400, “12 months, no interest” with BNPL. What should you check?'),
+          options: [
+            o('Tiada apa, sebab tiada faedah', 'Nothing, there is no interest', false,
+              t('Lewat bayar biasanya kena caj. Dan RM200 sebulan selama setahun mesti muat dalam bajet kamu.', 'Late payments usually carry fees. And RM200 a month for a year has to fit your budget.')),
+            o('Caj lewat bayar, dan sama ada RM200 sebulan muat dalam bajet', 'Late fees, and whether RM200 a month fits my budget', true,
+              t('Betul. Baca terma, dan kira dulu dengan kalkulator wang.', 'Right. Read the terms, and work it out first with the money calculator.'))
+          ] }
+      ],
+      recap: [
+        t('BNPL dan kad kredit tetap hutang.', 'BNPL and credit cards are still debt.'),
+        t('Kad kredit: umur 21+, pendapatan RM24,000 setahun, caj sehingga 18%.', 'Credit card: age 21+, income RM24,000 a year, charges up to 18%.'),
+        t('Semak caj lewat sebelum setuju.', 'Check late fees before you agree.')
       ],
       related: [],
-      sources: [S.sim, S.tdDen],
+      sources: [S.cca, S.ccElig, S.ccCharge],
       checked: CHECKED
     },
 
-    /* 07 ---------------------------------------------------------------- health insurance */
+    /* 10 ---------------------------------------------------------------- AKPK */
     {
-      id: 'bhyt-di-kham', order: 7, level: 'all', minutes: 3, cat: 'procedures',
-      title: t('Bảo hiểm y tế: đi khám thế nào', 'Health insurance: seeing a doctor'),
-      lead: t('Có thẻ BHYT, phần lớn tiền khám chữa bệnh do quỹ trả. Bạn cần biết mang gì và đi đâu.',
-        'With a health insurance card, the fund pays most of the bill. Know what to bring and where to go.'),
+      id: 'akpk-bantuan-hutang', order: 10, level: 'all', minutes: 2, cat: 'money',
+      title: t('Terbeban hutang? AKPK boleh bantu', 'Stuck with debt? AKPK can help'),
+      lead: t('Hutang yang menimbun bukan tanda kamu gagal. Ada agensi percuma untuk membantu.',
+        'Debt piling up does not mean you failed. There is a free agency to help.'),
       steps: [
-        { type: 'text', head: t('Không cần thẻ giấy', 'No paper card needed'),
-          vi: 'Khi đi khám, bạn xuất trình căn cước, hoặc tài khoản VNeID mức 2 đã tích hợp thẻ BHYT, hoặc thẻ BHYT bản giấy hay bản điện tử (VssID).',
-          en: 'At the clinic, show your ID card, or a level-2 VNeID account with your card added, or your health insurance card on paper or in the VssID app.',
-          mark: t('căn cước', 'your ID card') },
-        { type: 'text', head: t('Cấp cứu', 'Emergencies'),
-          vi: 'Cấp cứu thì cứ vào viện trước. Bạn chỉ cần xuất trình thông tin thẻ BHYT trước khi kết thúc đợt điều trị.',
-          en: 'In an emergency, go to hospital first. You only need to show your insurance details before the treatment ends.',
-          mark: t('trước khi kết thúc đợt điều trị', 'before the treatment ends') },
-        { type: 'compare', head: t('Mức hưởng không phải là toàn bộ hóa đơn', 'Coverage is not the whole bill'),
-          left: { title: t('Quỹ BHYT trả', 'The fund pays'), tone: 'free', big: t('80% · 95% · 100%', '80% · 95% · 100%'),
-            body: t('Tùy nhóm của bạn và nơi khám.', 'Depending on your group and where you go.') },
-          right: { title: t('Bạn có thể phải trả', 'You may still pay'), tone: 'loan',
-            body: t('Thuốc, dịch vụ ngoài danh mục, khám theo yêu cầu.', 'Items outside the list and “on request” services.') },
-          note: t('Tự đến cơ sở cấp cao hơn khi không cấp cứu, mức hưởng có thể từ 30% đến 100%.', 'Going straight to a higher-level hospital when it is not an emergency can mean 30% to 100% coverage.') },
-        { type: 'quiz', q: t('Học sinh, sinh viên đóng BHYT thế nào?', 'How do students pay for health insurance?'),
+        { type: 'text', head: t('Siapa AKPK?', 'Who is AKPK?'),
+          ms: 'Agensi Kaunseling dan Pengurusan Kredit (AKPK) ditubuhkan oleh Bank Negara Malaysia. Ia memberi nasihat, kaunseling dan pendidikan kewangan, dan membantu menyusun semula hutang. Perkhidmatannya percuma.',
+          en: 'The Credit Counselling and Debt Management Agency (AKPK) was set up by Bank Negara Malaysia. It gives advice, counselling and money education, and helps restructure debts. Its services are free.',
+          mark: t('percuma', 'free') },
+        { type: 'text', head: t('Program Pengurusan Kredit', 'Debt Management Programme'),
+          ms: 'Untuk hutang daripada institusi yang dikawal Bank Negara, seperti kad kredit, sewa beli atau pinjaman peribadi, AKPK boleh berunding dengan bank untuk susun semula bayaran kamu (tempoh penyertaan sehingga 10 tahun).',
+          en: 'For debts from institutions regulated by Bank Negara, such as credit cards, hire purchase or personal loans, AKPK can work with the banks to restructure your payments (taking part for up to 10 years).',
+          mark: t('susun semula bayaran', 'restructure your payments') },
+        { type: 'text', head: t('Talian bebas tol', 'Toll-free line'),
+          ms: 'Hubungi AKPK di 1800 88 2575. Hati-hati dengan syarikat yang minta bayaran untuk “uruskan hutang” kamu.',
+          en: 'Call AKPK on 1800 88 2575. Be careful of companies that charge you to “sort out” your debt.',
+          big: { ms: '1800 88 2575', en: '1800 88 2575', label: t('AKPK, bebas tol', 'AKPK, toll-free') } },
+        { type: 'quiz', q: t('Seseorang kata dia boleh “padam” hutang kad kredit kamu dengan bayaran RM500. Apa kamu buat?', 'Someone says they can “wipe” your credit card debt for RM500. What do you do?'),
           options: [
-            o('Tự đóng toàn bộ', 'They pay the full amount', false,
-              t('Ngân sách nhà nước hỗ trợ tối thiểu 50% mức đóng cho học sinh, sinh viên (Nghị định 188/2025/NĐ-CP).', 'The State pays at least 50% for students (Decree 188/2025).')),
-            o('Nhà nước hỗ trợ ít nhất một nửa', 'The State pays at least half', true,
-              t('Đúng rồi. Mức đóng là 4,5% lương cơ sở mỗi tháng, nhà nước hỗ trợ tối thiểu 50%. Năm học 2025–2026, học sinh, sinh viên đóng tối đa 631.800 đồng/năm.', 'Right. The rate is 4.5% of the base salary a month and the State pays at least 50%. In 2025–2026, students paid at most 631,800 VND a year.')),
-            o('Học sinh không cần BHYT', 'Students do not need it', false,
-              t('Học sinh, sinh viên tham gia BHYT, thường đóng qua trường.', 'Students do join health insurance, usually through their school.'))
-          ] },
-        { type: 'text', head: t('Hỏi trước khi rời nơi chăm sóc', 'Ask before you leave care'),
-          vi: 'Trước ngày rời tổ, hỏi cô chú: thẻ BHYT của mình hết hạn khi nào, ai đóng tiếp. Hết hạn thì đi khám phải tự trả toàn bộ.',
-          en: 'Before your leaving day, ask staff when your card runs out and who pays next. With an expired card, you pay the full bill.',
-          mark: t('hết hạn khi nào', 'when your card runs out') }
-      ],
-      recap: [
-        t('Đi khám: mang căn cước hoặc mở VNeID/VssID.', 'At the clinic: show your ID card or VNeID/VssID.'),
-        t('Cấp cứu: vào viện trước, giấy tờ sau.', 'Emergency: treatment first, papers later.'),
-        t('Biết thẻ BHYT hết hạn khi nào.', 'Know when your card expires.')
-      ],
-      related: ['vn-the-bhyt-mien-phi', 'vn-roi-trung-tam-hoa-nhap'],
-      sources: [S.bhytThuTuc, S.bhytApp, S.bhytMuc, S.bhytHssv],
-      checked: CHECKED
-    },
-
-    /* 08 ---------------------------------------------------------------- legal aid / when to ask */
-    {
-      id: 'tro-giup-phap-ly', order: 8, level: 'all', minutes: 2, cat: 'consult',
-      title: t('Khi nào cần nhờ giúp', 'When to ask for help'),
-      lead: t('Bị nợ lương, bị lừa, bị đe dọa: bạn không phải tự xoay xở một mình.',
-        'Unpaid wages, scams, threats: you do not have to handle it alone.'),
-      steps: [
-        { type: 'text', head: t('Trợ giúp pháp lý miễn phí', 'Free legal aid'),
-          vi: 'Nhà nước có trợ giúp pháp lý miễn phí. Trẻ em, người thuộc hộ nghèo, hộ cận nghèo, nạn nhân mua bán người là những nhóm được trợ giúp.',
-          en: 'The State provides free legal aid. Children, people from poor or near-poor households and victims of trafficking are among those who qualify.',
-          mark: t('miễn phí', 'free') },
-        { type: 'text', head: t('Từ 16 đến dưới 18 tuổi', 'Aged 16 to under 18'),
-          vi: 'Nếu bạn từ đủ 16 đến dưới 18 tuổi và liên quan đến một vụ án hình sự, kể cả là người bị hại hay người làm chứng, bạn cũng được trợ giúp pháp lý.',
-          en: 'If you are 16 or 17 and involved in a criminal case, including as a victim or a witness, you also qualify for legal aid.',
-          mark: t('người bị hại hay người làm chứng', 'a victim or a witness') },
-        { type: 'quiz', q: t('Chủ quán nợ lương bạn hai tháng. Bước đầu tiên là gì?', 'Your boss owes you two months’ pay. What is the first step?'),
-          options: [
-            o('Im lặng, vì sợ mất việc', 'Say nothing, you might lose the job', false,
-              t('Im lặng làm số nợ lớn thêm. Luật cho phép nghỉ việc không cần báo trước khi không được trả đủ lương hoặc trả không đúng hạn.', 'Silence lets the debt grow. The law lets you quit without notice if you are not paid in full or on time.')),
-            o('Gom bằng chứng (giờ làm, tin nhắn, bảng lương) rồi hỏi nơi hỗ trợ', 'Collect proof (hours, messages, pay statements) and ask for help', true,
-              t('Đúng rồi. Bằng chứng giúp người hỗ trợ bạn làm việc nhanh hơn.', 'Right. Evidence helps the people supporting you act faster.'))
-          ] },
-        { type: 'text', head: t('Nguy hiểm ngay bây giờ?', 'In danger right now?'),
-          vi: 'Nếu bạn đang gặp nguy hiểm, bấm nút Khẩn cấp ở đầu trang để gọi ngay. Ở đó có số điện thoại các đường dây nóng.',
-          en: 'If you are in danger now, tap the SOS button at the top of the screen to call. The hotline numbers are there.',
-          mark: t('nút Khẩn cấp', 'the SOS button') }
-      ],
-      recap: [
-        t('Trẻ em và người khó khăn được trợ giúp pháp lý miễn phí.', 'Children and people in hardship get free legal aid.'),
-        t('Giữ bằng chứng: tin nhắn, giờ làm, biên lai.', 'Keep proof: messages, hours, receipts.'),
-        t('Nguy hiểm: bấm Khẩn cấp.', 'In danger: tap SOS.')
-      ],
-      related: ['vn-tgpl-1800', 'vn-111'],
-      sources: [S.legalAid, S.blld],
-      checked: CHECKED
-    },
-
-    /* 09 ---------------------------------------------------------------- working under 18 (jr) */
-    {
-      id: 'duoi-18-di-lam', order: 9, level: 'jr', minutes: 3, cat: 'work',
-      title: t('Dưới 18 tuổi đi làm thêm', 'Part-time work under 18'),
-      lead: t('Luật bảo vệ người lao động chưa thành niên. Biết luật để không bị ép làm quá sức.',
-        'The law protects workers under 18. Know it so nobody overworks you.'),
-      steps: [
-        { type: 'text', head: t('Tuổi nào làm được gì', 'What you can do at each age'),
-          vi: 'Dưới 13 tuổi chỉ được làm nghệ thuật, thể dục, thể thao, có cơ quan lao động tỉnh đồng ý. Từ 13 đến dưới 15 tuổi chỉ làm việc nhẹ theo danh mục của Bộ.',
-          en: 'Under 13, only arts and sports work, with approval from the provincial labour office. From 13 to under 15, only light jobs on the ministry’s list.',
-          mark: t('chỉ làm việc nhẹ', 'only light jobs') },
-        { type: 'compare', head: t('Giờ làm tối đa', 'Maximum hours'),
-          left: { title: t('Dưới 15 tuổi', 'Under 15'), tone: 'neutral', big: t('4 giờ/ngày', '4 h a day'),
-            body: t('20 giờ/tuần. Không làm thêm giờ, không làm ban đêm.', '20 hours a week. No overtime, no night work.') },
-          right: { title: t('15 đến dưới 18 tuổi', '15 to under 18'), tone: 'neutral', big: t('8 giờ/ngày', '8 h a day'),
-            body: t('40 giờ/tuần.', '40 hours a week.') } },
-        { type: 'text', head: t('Giấy tờ và sự đồng ý', 'Papers and consent'),
-          vi: 'Công ty muốn nhận người dưới 18 tuổi phải có sự đồng ý của cha, mẹ hoặc người giám hộ. Dưới 15 tuổi phải ký hợp đồng bằng văn bản với cả bạn và người đại diện của bạn.',
-          en: 'An employer needs a parent’s or guardian’s consent to hire anyone under 18. Under 15, there must be a written contract signed with you and your representative.',
-          mark: t('sự đồng ý của cha, mẹ hoặc người giám hộ', 'a parent’s or guardian’s consent') },
-        { type: 'quiz', q: t('Bạn 16 tuổi. Việc nào luật cấm?', 'You are 16. Which job does the law forbid?'),
-          options: [
-            o('Phụ bán hàng ở tiệm sách', 'Helping in a bookshop', false,
-              t('Việc bán hàng nhẹ không nằm trong danh sách cấm.', 'Light shop work is not on the banned list.')),
-            o('Làm ở công trường xây dựng', 'Working on a building site', true,
-              t('Đúng rồi. Luật cấm người từ 15 đến dưới 18 tuổi làm ở công trường, dưới nước, dưới lòng đất, và làm việc với rượu, bia, thuốc lá.', 'Right. People aged 15–17 may not work on building sites, underwater or underground, or with alcohol, beer or tobacco.')),
-            o('Dạy kèm cho em nhỏ', 'Tutoring a younger child', false,
-              t('Dạy kèm không nằm trong danh sách cấm.', 'Tutoring is not on the banned list.'))
-          ] },
-        { type: 'text', head: t('Việc học đến trước', 'School comes first'),
-          vi: 'Với người dưới 15 tuổi, công ty phải xếp giờ làm không ảnh hưởng giờ học. Người lao động chưa thành niên làm đủ 12 tháng được nghỉ phép năm 14 ngày.',
-          en: 'For under-15s, the employer must set hours that do not clash with school. Workers under 18 get 14 days of paid leave after 12 months.',
-          mark: t('không ảnh hưởng giờ học', 'do not clash with school') }
-      ],
-      recap: [
-        t('13–15 tuổi: việc nhẹ, tối đa 4 giờ/ngày.', 'Age 13–15: light work, 4 hours a day at most.'),
-        t('15–18 tuổi: tối đa 8 giờ/ngày, 40 giờ/tuần.', 'Age 15–18: 8 hours a day, 40 a week at most.'),
-        t('Cần người giám hộ đồng ý.', 'Your guardian must agree.')
-      ],
-      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-111'],
-      cta: { href: '#/tools/money', label: t('Tính tiền làm thêm', 'Work out part-time pay') },
-      sources: [S.blld, S.nd293],
-      checked: CHECKED
-    },
-
-    /* 10 ---------------------------------------------------------------- games & in-app spending (jr) */
-    {
-      id: 'nap-game', order: 10, level: 'jr', minutes: 2, cat: 'money',
-      title: t('Nạp game và mua trong app', 'Game top-ups and in-app buys'),
-      lead: t('Mỗi lần nạp chỉ vài chục nghìn, nhưng cộng lại cả tháng thì không nhỏ.',
-        'Each top-up is small, but a month of them adds up.'),
-      steps: [
-        { type: 'text', head: t('Dưới 15 tuổi cần người đồng ý', 'Under 15 you need consent'),
-          vi: 'Từ đủ 6 đến dưới 15 tuổi, giao dịch phải được người đại diện theo pháp luật đồng ý, trừ những giao dịch nhỏ phục vụ sinh hoạt hằng ngày phù hợp với lứa tuổi.',
-          en: 'From 6 to under 15, deals need your legal representative’s consent, except small everyday ones suited to your age.',
-          mark: t('được người đại diện theo pháp luật đồng ý', 'your legal representative’s consent') },
-        { type: 'text', head: t('Giới hạn thời gian chơi', 'Playing-time limits'),
-          vi: 'Theo Nghị định 147/2024/NĐ-CP, người dưới 18 tuổi chơi mỗi trò không quá 60 phút một ngày, tổng tất cả trò không quá 180 phút.',
-          en: 'Under Decree 147/2024, under-18s may play each game for at most 60 minutes a day, and all games for at most 180 minutes in total.',
-          big: { vi: '60 phút', en: '60 min', label: t('mỗi trò, mỗi ngày', 'per game, per day') } },
-        { type: 'quiz', q: t('Một người lạ trên mạng rủ bạn mua tài khoản game “xịn” giá rẻ, chuyển khoản trước. Bạn làm gì?', 'A stranger online offers a cheap “premium” game account if you pay first. What do you do?'),
-          options: [
-            o('Chuyển tiền trước cho nhanh', 'Pay first to be quick', false,
-              t('Mua bán với người lạ, trả trước, rất dễ mất tiền mà không nhận được gì.', 'Paying strangers in advance often means losing the money and getting nothing.')),
-            o('Không mua, và kể với người lớn', 'Do not buy, and tell an adult', true,
-              t('Đúng rồi. Nếu đã chuyển tiền, giữ lại tin nhắn và báo cho người lớn ngay.', 'Right. If you already paid, keep the messages and tell an adult at once.'))
-          ] },
-        { type: 'text', head: t('Đặt giới hạn cho mình', 'Set your own limit'),
-          vi: 'Chọn trước một số tiền cho game mỗi tháng. Không lưu thẻ hay ví điện tử trong game. Hết tiền tháng này thì chờ tháng sau.',
-          en: 'Pick a game budget for the month in advance. Do not save a card or e-wallet in the game. When it is gone, wait for next month.',
-          mark: t('Không lưu thẻ hay ví điện tử', 'Do not save a card or e-wallet') }
-      ],
-      recap: [
-        t('Dưới 15 tuổi: giao dịch lớn cần người đại diện đồng ý.', 'Under 15: bigger deals need your representative’s consent.'),
-        t('Không trả trước cho người lạ.', 'Never pay strangers first.'),
-        t('Đặt ngân sách game mỗi tháng.', 'Set a monthly game budget.')
-      ],
-      related: ['vn-111'],
-      sources: [S.civilMinor, S.game],
-      checked: CHECKED
-    },
-
-    /* 11 ---------------------------------------------------------------- saving & interest (jr) */
-    {
-      id: 'tiet-kiem-lai-suat', order: 11, level: 'jr', minutes: 2, cat: 'money',
-      title: t('Để dành tiền và lãi tiết kiệm', 'Saving and savings interest'),
-      lead: t('Lãi có thể làm bạn mất tiền khi vay, nhưng giúp tiền của bạn lớn lên khi gửi.',
-        'Interest costs you money when you borrow, and grows your money when you save.'),
-      steps: [
-        { type: 'text', head: t('Để dành đều đặn', 'Save regularly'),
-          vi: 'Mỗi tháng để dành 200.000 đồng, sau một năm bạn có 2.400.000 đồng, chưa tính lãi. Số nhỏ nhưng đều đặn quan trọng hơn số lớn thất thường.',
-          en: 'Save 200,000 VND a month and after a year you have 2,400,000 VND before interest. Small and steady beats big and irregular.',
-          big: { vi: '2.400.000 ₫', en: '2,400,000 VND', label: t('200.000 × 12 tháng', '200,000 × 12 months') } },
-        { type: 'compare', head: t('Cùng là lãi, hai chiều ngược nhau', 'Same interest, opposite directions'),
-          left: { title: t('Khi bạn gửi tiết kiệm', 'When you save'), tone: 'free',
-            body: t('Ngân hàng trả lãi cho bạn.', 'The bank pays you interest.') },
-          right: { title: t('Khi bạn vay', 'When you borrow'), tone: 'loan',
-            body: t('Bạn trả lãi cho người cho vay.', 'You pay interest to the lender.') } },
-        { type: 'text', head: t('Tiền gửi được bảo hiểm', 'Deposits are insured'),
-          vi: 'Nếu ngân hàng gặp sự cố, tiền gửi của một người tại một ngân hàng được bảo hiểm tối đa 125 triệu đồng, gồm cả gốc và lãi.',
-          en: 'If a bank fails, one person’s deposits at one bank are insured up to 125 million VND, principal and interest included.',
-          mark: t('125 triệu đồng', '125 million VND') },
-        { type: 'quiz', q: t('Ai đó hứa “gửi 1 triệu, mỗi tuần lãi 20%”. Đó là gì?', 'Someone promises “Put in 1 million, get 20% every week.” What is it?'),
-          options: [
-            o('Một cách để dành thông minh', 'A smart way to save', false,
-              t('Lời hứa lãi cao bất thường là dấu hiệu lừa đảo. Ngân hàng không trả lãi như vậy.', 'Unusually high promised returns are a scam sign. Banks do not pay like that.')),
-            o('Rất có thể là lừa đảo', 'Very likely a scam', true,
-              t('Đúng rồi. Hỏi người lớn bạn tin trước khi đưa tiền cho bất kỳ ai.', 'Right. Ask an adult you trust before giving anyone money.'))
+            o('Bayar, sebab cepat', 'Pay, it is quick', false,
+              t('Tiada sesiapa boleh padam hutang begitu saja. Ini mungkin penipuan.', 'Nobody can just wipe a debt like that. This may be a scam.')),
+            o('Hubungi AKPK, yang percuma', 'Contact AKPK, which is free', true,
+              t('Betul. AKPK ialah agensi Bank Negara dan tidak mengenakan bayaran.', 'Right. AKPK is a Bank Negara agency and charges nothing.'))
           ] }
       ],
       recap: [
-        t('Để dành một ít, đều đặn mỗi tháng.', 'Save a little, every month.'),
-        t('Tiền gửi được bảo hiểm đến 125 triệu đồng mỗi ngân hàng.', 'Deposits are insured up to 125 million VND per bank.'),
-        t('Lãi hứa hẹn quá cao là dấu hiệu lừa đảo.', 'Promised returns that are too high mean a scam.')
+        t('AKPK: agensi Bank Negara, perkhidmatan percuma.', 'AKPK: a Bank Negara agency, free services.'),
+        t('Talian 1800 88 2575.', 'Line: 1800 88 2575.'),
+        t('Jangan bayar sesiapa untuk “padam” hutang.', 'Never pay anyone to “wipe” a debt.')
       ],
-      related: [],
-      sources: [S.div],
+      related: ['my-jbg-bantuan-guaman'],
+      sources: [S.akpk, S.akpkRtm],
       checked: CHECKED
     },
 
-    /* 12 ---------------------------------------------------------------- labour contract */
+    /* 11 ---------------------------------------------------------------- online scams */
     {
-      id: 'hop-dong-lao-dong', order: 12, level: 'hs', minutes: 3, cat: 'work',
-      title: t('Hợp đồng lao động đầu tiên', 'Your first labour contract'),
-      lead: t('Trước khi bắt đầu làm, hãy có hợp đồng. Nó bảo vệ lương và quyền của bạn.',
-        'Get a contract before you start. It protects your pay and your rights.'),
+      id: 'scam-dalam-talian', order: 11, level: 'all', minutes: 3, cat: 'consult',
+      title: t('Scam Macau dan penipuan dalam talian', 'Macau scams and online fraud'),
+      lead: t('Penipu buat kamu panik, suruh rahsiakan, kemudian suruh pindah wang.',
+        'Scammers make you panic, tell you to keep it secret, then tell you to move money.'),
       steps: [
-        { type: 'text', head: t('Hợp đồng phải bằng văn bản', 'In writing'),
-          vi: 'Hợp đồng lao động phải làm bằng văn bản, hai bản, mỗi bên giữ một. Chỉ việc dưới 1 tháng mới được thỏa thuận bằng lời nói.',
-          en: 'A labour contract must be in writing, in two copies, one for each side. Only jobs under 1 month may be agreed by word of mouth.',
-          mark: t('mỗi bên giữ một', 'one for each side') },
-        { type: 'text', head: t('Những điều công ty không được làm', 'What an employer may not do'),
-          vi: 'Công ty không được giữ bản chính giấy tờ tùy thân, văn bằng của bạn, không được bắt bạn đặt cọc tiền, và không được bắt bạn làm việc để trừ nợ.',
-          en: 'An employer may not keep your original ID or certificates, may not demand a cash deposit, and may not make you work to pay off a debt.',
-          mark: t('không được giữ bản chính giấy tờ tùy thân', 'may not keep your original ID') },
-        { type: 'compare', head: t('Thử việc', 'Probation'),
-          left: { title: t('Thời gian', 'Length'), tone: 'neutral', big: t('tối đa 6 ngày làm việc', 'up to 6 working days'),
-            body: t('Với công việc giản đơn. Chỉ thử việc một lần cho một công việc.', 'For simple jobs. Only one probation per job.') },
-          right: { title: t('Tiền lương', 'Pay'), tone: 'neutral', big: t('ít nhất 85%', 'at least 85%'),
-            body: t('Của mức lương công việc đó.', 'Of the normal pay for the job.') } },
-        { type: 'quiz', q: t('Chủ nói: “Nộp bản gốc căn cước, chừng nào nghỉ thì trả.” Bạn làm gì?', 'The boss says: “Hand in your original ID, you get it back when you leave.” What do you do?'),
+        { type: 'text', head: t('Apa itu scam Macau?', 'What is a Macau scam?'),
+          ms: 'Penipu menelefon dan menyamar sebagai bank, polis atau pegawai kerajaan. Mereka cakap kamu ada hutang cukai, akaun dibekukan atau terlibat jenayah, dan suruh kamu pindah wang segera ke akaun lain.',
+          en: 'Scammers phone pretending to be a bank, the police or a government officer. They say you owe tax, your account is frozen or you are linked to a crime, and tell you to move money urgently to another account.',
+          mark: t('pindah wang segera', 'move money urgently') },
+        { type: 'text', head: t('Pihak berkuasa sebenar tak buat begini', 'Real authorities never do this'),
+          ms: 'Bank Negara kata BNM, LHDN, MCMC dan PDRM tidak akan meminta kamu pindah wang segera ke akaun lain, dan bank tidak akan minta PIN atau kata laluan melalui telefon.',
+          en: 'Bank Negara says BNM, LHDN, MCMC and the police (PDRM) will never ask you to urgently transfer money to another account, and banks never ask for your PIN or password over the phone.',
+          mark: t('tidak akan meminta kamu pindah wang', 'will never ask you to urgently transfer money') },
+        { type: 'quiz', q: t('Pemanggil kata: “Ini polis. Jangan beritahu sesiapa. Pindahkan wang kamu ke akaun selamat sekarang.” Apa kamu buat?', 'A caller says: “This is the police. Tell no one. Move your money to a safe account now.” What do you do?'),
           options: [
-            o('Nộp, vì ai cũng nộp', 'Hand it in, everyone does', false,
-              t('Luật cấm công ty giữ bản chính giấy tờ tùy thân của người lao động.', 'The law forbids employers from keeping workers’ original ID documents.')),
-            o('Từ chối, đưa bản sao nếu cần', 'Refuse, offer a copy if needed', true,
-              t('Đúng rồi. Bản chính là của bạn. Nếu bị ép, đó là dấu hiệu đáng lo.', 'Right. The original is yours. Being pressured is a warning sign.'))
+            o('Ikut supaya tak ditangkap', 'Do it so you are not arrested', false,
+              t('Inilah scam Macau. Panik dan rahsia ialah senjata penipu.', 'This is a Macau scam. Panic and secrecy are the scammer’s tools.')),
+            o('Letak telefon, beritahu orang yang dipercayai, semak sendiri', 'Hang up, tell someone you trust, check for yourself', true,
+              t('Betul. Jika pemanggil tak boleh kenalkan diri dengan betul, letak telefon.', 'Right. If the caller cannot identify themselves properly, hang up.')),
+            o('Pindah sedikit dulu untuk tunjuk kamu jujur', 'Send a little first to show you are honest', false,
+              t('Sekali pindah akan diikuti permintaan lain. Jangan pindah apa-apa.', 'One transfer leads to more demands. Do not send anything.'))
           ] },
-        { type: 'text', head: t('Khi muốn nghỉ', 'When you want to quit'),
-          vi: 'Hợp đồng dưới 12 tháng: báo trước ít nhất 3 ngày làm việc. Không được trả đủ lương, bị ngược đãi, bị quấy rối thì được nghỉ không cần báo trước.',
-          en: 'Contracts under 12 months: give at least 3 working days’ notice. If you are not paid in full, mistreated or harassed, you can leave without notice.',
-          mark: t('không cần báo trước', 'without notice') }
+        { type: 'text', head: t('Sudah tertipu? Hubungi 997', 'Already scammed? Call 997'),
+          ms: 'Bertindak segera: hubungi talian scam bank kamu, dan Pusat Respons Scam Kebangsaan (NSRC) di 997. Simpan mesej, nombor telefon dan resit. Ini bukan salah kamu.',
+          en: 'Act fast: call your bank’s scam line, and the National Scam Response Centre (NSRC) on 997. Keep the messages, phone numbers and receipts. It is not your fault.',
+          big: { ms: '997', en: '997', label: t('Pusat Respons Scam Kebangsaan (NSRC)', 'National Scam Response Centre (NSRC)') } }
       ],
       recap: [
-        t('Hợp đồng bằng văn bản, bạn giữ một bản.', 'A written contract, with your own copy.'),
-        t('Không nộp bản gốc giấy tờ, không đặt cọc.', 'No original ID, no deposit.'),
-        t('Thử việc: lương ít nhất 85%.', 'Probation pay: at least 85%.')
+        t('Pihak berkuasa tidak suruh kamu pindah wang segera.', 'Authorities never tell you to move money urgently.'),
+        t('Disuruh rahsiakan = tanda scam.', 'Being told to keep it secret = a scam sign.'),
+        t('Tertipu? Hubungi bank dan NSRC 997 segera.', 'Scammed? Call your bank and NSRC 997 at once.')
       ],
-      related: ['vn-trung-tam-dich-vu-viec-lam', 'vn-tgpl-1800'],
-      sources: [S.blld],
+      related: ['my-nsrc-997'],
+      sources: [S.bnmMacau, S.bnmScam],
       checked: CHECKED
     },
 
-    /* 13 ---------------------------------------------------------------- payslip & social insurance */
+    /* 12 ---------------------------------------------------------------- job scams abroad */
     {
-      id: 'phieu-luong-bao-hiem', order: 13, level: 'hs', minutes: 3, cat: 'work',
-      title: t('Đọc phiếu lương và tiền bảo hiểm', 'Reading your payslip'),
-      lead: t('Lương ghi trong hợp đồng chưa phải số tiền về tài khoản. Có những khoản bị trừ trước.',
-        'The pay in your contract is not what reaches your account. Some amounts come off first.'),
+      id: 'kerja-luar-negara', order: 12, level: 'hs', minutes: 3, cat: 'work',
+      title: t('“Kerja mudah, gaji lumayan” di luar negara', '“Easy job, big pay” abroad'),
+      lead: t('Ada tawaran kerja yang sebenarnya perangkap ke sindiket penipuan dan pemerdagangan manusia.',
+        'Some job offers are really traps that lead to scam gangs and human trafficking.'),
       steps: [
-        { type: 'text', head: t('Ba khoản bảo hiểm', 'Three insurance deductions'),
-          vi: 'Khi đóng bảo hiểm bắt buộc, mỗi tháng bạn bị trừ 10,5% tiền lương đóng bảo hiểm: 8% bảo hiểm xã hội (hưu trí, tử tuất), 1,5% bảo hiểm y tế, 1% bảo hiểm thất nghiệp.',
-          en: 'With compulsory insurance, 10.5% of your insured wage comes off each month: 8% social insurance (pension), 1.5% health insurance, 1% unemployment insurance.',
-          big: { vi: '10,5%', en: '10.5%', label: t('phần người lao động đóng', 'the worker’s share') } },
-        { type: 'text', head: t('Công ty đóng nhiều hơn bạn', 'The employer pays more'),
-          vi: 'Công ty đóng thêm 21,5% cho bạn. Số tiền này không trừ vào lương của bạn, và được ghi vào quá trình đóng bảo hiểm của bạn.',
-          en: 'The employer adds another 21.5% for you. It does not come out of your pay, and it counts towards your insurance record.',
-          mark: t('21,5%', '21.5%') },
-        { type: 'calc', kind: 'takehome', head: t('Tính lương thực nhận', 'Work out your take-home pay'),
-          init: { gross: 6000000, social: true },
-          note: t('Ước tính cho một người, không có người phụ thuộc. Thuế thu nhập cá nhân chỉ tính khi thu nhập sau bảo hiểm vượt 15,5 triệu đồng/tháng.', 'An estimate for one person with no dependants. Income tax only starts when income after insurance passes 15.5 million VND a month.') },
-        { type: 'quiz', q: t('Phiếu lương phải ghi những gì?', 'What must a pay statement show?'),
+        { type: 'text', head: t('Ia benar-benar berlaku', 'It really happens'),
+          ms: 'Pada Februari 2025, Wisma Putra mengesahkan 60 rakyat Malaysia diselamatkan daripada kompleks sindiket penipuan di Poipet, Kemboja, selepas menjadi mangsa tawaran kerja palsu. Satu lagi kumpulan 15 orang dibawa pulang dari Myanmar.',
+          en: 'In February 2025, Wisma Putra confirmed 60 Malaysians were rescued from a scam compound in Poipet, Cambodia, after falling for fake job offers. Another group of 15 was brought home from Myanmar.',
+          big: { ms: '60 orang', en: '60 people', label: t('diselamatkan di Kemboja, Februari 2025', 'rescued in Cambodia, February 2025') } },
+        { type: 'compare', head: t('Tawaran sebenar dan perangkap', 'Real offer and trap'),
+          left: { title: t('Tawaran sebenar', 'Real offer'), tone: 'free',
+            points: [t('Syarikat boleh disemak, kontrak bertulis', 'A company you can check, a written contract'), t('Gaji munasabah untuk kerja itu', 'Pay that fits the job'), t('Tiada bayaran untuk dapat kerja', 'No fee to get the job')] },
+          right: { title: t('Perangkap', 'Trap'), tone: 'loan',
+            points: [t('Hanya berhubung melalui media sosial atau WhatsApp', 'Contact only through social media or WhatsApp'), t('Tiada kemahiran diperlukan, gaji sangat tinggi', 'No skills needed, very high pay'), t('Tiket dibayar, disuruh pergi segera dan rahsiakan', 'Tickets paid, told to go fast and keep it secret')] } },
+        { type: 'text', head: t('Semak dulu', 'Check first'),
+          ms: 'Wisma Putra menggesa sesiapa yang mencari kerja di luar negara supaya berhati-hati dan mengesahkan tawaran melalui saluran rasmi. Tunjukkan tawaran kepada orang dewasa yang kamu percaya sebelum memberi pasport atau MyKad.',
+          en: 'Wisma Putra urges anyone looking for work abroad to be careful and verify offers through official channels. Show the offer to an adult you trust before you hand over your passport or MyKad.',
+          mark: t('mengesahkan tawaran melalui saluran rasmi', 'verify offers through official channels') },
+        { type: 'quiz', q: t('Orang di Telegram tawar kerja “admin” di luar negara, RM8,000 sebulan, tiket percuma, berlepas minggu depan. Apa kamu buat?', 'Someone on Telegram offers an “admin” job abroad, RM8,000 a month, free ticket, leaving next week. What do you do?'),
           options: [
-            o('Chỉ số tiền thực nhận', 'Only the amount paid', false,
-              t('Mỗi lần trả lương, công ty phải thông báo bảng kê ghi rõ tiền lương, tiền làm thêm giờ, làm đêm, và các khoản bị trừ.', 'Each payday the employer must give a statement showing pay, overtime, night pay and every deduction.')),
-            o('Lương, làm thêm giờ, làm đêm và từng khoản bị trừ', 'Pay, overtime, night pay and every deduction', true,
-              t('Đúng rồi. Không hiểu khoản nào thì hỏi. Bạn có quyền biết lý do bị trừ lương.', 'Right. Ask about anything unclear. You have the right to know why pay was deducted.'))
-          ] },
-        { type: 'text', head: t('Tiền làm thêm giờ', 'Overtime pay'),
-          vi: 'Làm thêm ngày thường được trả ít nhất 150%, ngày nghỉ hằng tuần ít nhất 200%, ngày lễ, Tết ít nhất 300%.',
-          en: 'Overtime on a normal day pays at least 150%, on your weekly day off at least 200%, and on public holidays and Tết at least 300%.',
-          mark: t('ít nhất 150%', 'at least 150%') }
-      ],
-      recap: [
-        t('Bạn đóng 10,5%: 8% BHXH, 1,5% BHYT, 1% BHTN.', 'You pay 10.5%: 8% social, 1.5% health, 1% unemployment.'),
-        t('Mỗi kỳ lương phải có bảng kê.', 'Every payday comes with a statement.'),
-        t('Làm thêm giờ: ít nhất 150%.', 'Overtime: at least 150%.')
-      ],
-      related: ['vn-trung-tam-dich-vu-viec-lam'],
-      sources: [S.bhxhRate, S.baseSalary, S.blld],
-      checked: CHECKED
-    },
-
-    /* 14 ---------------------------------------------------------------- personal income tax */
-    {
-      id: 'thue-thu-nhap-ca-nhan', order: 14, level: 'hs', minutes: 3, cat: 'work',
-      title: t('Thuế thu nhập cá nhân', 'Personal income tax'),
-      lead: t('Phần lớn người mới đi làm chưa phải đóng thuế. Nhưng hãy biết khi nào bị trừ 10%.',
-        'Most new workers pay no income tax yet. But know when 10% gets held back.'),
-      steps: [
-        { type: 'text', head: t('Giảm trừ cho bản thân', 'Your personal allowance'),
-          vi: 'Từ kỳ tính thuế 2026, mỗi người được giảm trừ 15,5 triệu đồng/tháng cho bản thân, và 6,2 triệu đồng cho mỗi người phụ thuộc (Nghị quyết 110/2025/UBTVQH15).',
-          en: 'From tax year 2026, everyone gets a personal allowance of 15.5 million VND a month, plus 6.2 million per dependant (Resolution 110/2025).',
-          big: { vi: '15,5 triệu ₫', en: '15.5M VND', label: t('mỗi tháng, chưa phải đóng thuế', 'a month, tax-free') } },
-        { type: 'text', head: t('Năm bậc thuế', 'Five tax bands'),
-          vi: 'Phần vượt mức được tính thuế theo 5 bậc: đến 10 triệu đồng/tháng là 5%, rồi 10%, 20%, 30%, và 35% cho phần trên 100 triệu đồng.',
-          en: 'Income above the allowance is taxed in 5 bands: 5% up to 10 million VND a month, then 10%, 20%, 30%, and 35% above 100 million.',
-          mark: t('5 bậc', '5 bands') },
-        { type: 'calc', kind: 'takehome', head: t('Lương 17 triệu đồng có bị thuế không?', 'Is a 17 million VND salary taxed?'),
-          init: { gross: 17000000, social: true },
-          note: t('17 triệu trừ 10,5% bảo hiểm còn khoảng 15,2 triệu, thấp hơn 15,5 triệu, nên chưa phải đóng thuế.', '17 million minus 10.5% insurance leaves about 15.2 million, below 15.5 million, so no tax yet.') },
-        { type: 'text', head: t('Việc làm ngắn hạn: bị giữ 10%', 'Short jobs: 10% held back'),
-          vi: 'Từ 1/7/2026, không có hợp đồng hoặc hợp đồng dưới 3 tháng, mỗi lần được trả từ 5 triệu đồng trở lên thì bên trả phải khấu trừ 10% thuế.',
-          en: 'Since 1 Jul 2026, with no contract or a contract under 3 months, any single payment of 5 million VND or more has 10% tax withheld.',
-          mark: t('khấu trừ 10% thuế', '10% tax withheld') },
-        { type: 'quiz', q: t('Bạn làm thời vụ, thu nhập cả năm chắc chắn dưới mức phải đóng thuế. Bạn có thể…', 'You do casual work and your yearly income will clearly be below the tax level. You can…'),
-          options: [
-            o('Làm bản cam kết gửi bên trả tiền để tạm chưa bị khấu trừ', 'Give the payer a commitment form so tax is not withheld for now', true,
-              t('Đúng rồi. Nếu chỉ có thu nhập thuộc diện khấu trừ và ước tính chưa đến mức phải nộp thuế, bạn làm cam kết theo mẫu.', 'Right. If this is your only income of that kind and it will stay below the tax level, you can file the commitment form.')),
-            o('Không làm gì, tiền bị giữ là mất luôn', 'Nothing; withheld money is lost', false,
-              t('Không hẳn. Ngoài bản cam kết, tiền thuế đã bị khấu trừ có thể được xem lại khi quyết toán thuế.', 'Not so. Besides the commitment form, withheld tax can be reviewed when you settle your yearly tax.'))
+            o('Terima cepat sebelum orang lain ambil', 'Accept fast before someone else does', false,
+              t('Desakan dan gaji terlalu tinggi ialah tanda perangkap.', 'Pressure and pay that is too high are trap signs.')),
+            o('Jangan hantar dokumen. Beritahu orang dewasa dan semak syarikat itu', 'Send no documents. Tell an adult and check the company', true,
+              t('Betul. Jika rasa bahaya, tekan Kecemasan untuk talian bantuan.', 'Right. If it feels dangerous, tap SOS for a helpline.'))
           ] }
       ],
       recap: [
-        t('Giảm trừ bản thân: 15,5 triệu đồng/tháng.', 'Personal allowance: 15.5 million VND a month.'),
-        t('Việc ngắn hạn: trả từ 5 triệu/lần thì bị giữ 10%.', 'Short jobs: 10% held from payments of 5 million or more.'),
-        t('Thu nhập thấp có thể làm bản cam kết.', 'On low income you can file a commitment form.')
+        t('Gaji terlalu tinggi untuk kerja mudah = tanda bahaya.', 'Very high pay for easy work = a danger sign.'),
+        t('Jangan beri pasport atau MyKad kepada orang tak dikenali.', 'Never give your passport or MyKad to a stranger.'),
+        t('Semak tawaran melalui saluran rasmi.', 'Verify offers through official channels.')
       ],
-      related: [],
-      sources: [S.pit110, S.pitBrackets, S.pit253, S.pit253b],
+      related: ['my-myfuturejobs', 'my-nsrc-997', 'my-999'],
+      sources: [S.wisma, S.bnmMule],
       checked: CHECKED
     },
 
-    /* 15 ---------------------------------------------------------------- credit cards & buy now pay later */
+    /* 13 ---------------------------------------------------------------- loan sharks */
     {
-      id: 'the-tin-dung-tra-sau', order: 15, level: 'hs', minutes: 3, cat: 'money',
-      title: t('Thẻ tín dụng và “mua trước trả sau”', 'Credit cards and buy now, pay later'),
-      lead: t('Quẹt thẻ không phải là tiêu tiền của bạn. Đó là vay của ngân hàng.',
-        'Paying by credit card is not spending your money. It is borrowing from the bank.'),
+      id: 'ah-long', order: 13, level: 'all', minutes: 3, cat: 'money',
+      title: t('Ah Long dan pemberi pinjam berlesen', 'Loan sharks and licensed lenders'),
+      lead: t('“Pinjaman cepat, tanpa dokumen.” Cepat memang cepat, tetapi harganya sangat mahal.',
+        '“Fast loan, no documents.” Fast, yes. But the price is very high.'),
       steps: [
-        { type: 'text', head: t('Thời gian miễn lãi', 'The interest-free period'),
-          vi: 'Thẻ tín dụng thường có thời gian miễn lãi khoảng 45–50 ngày, tùy ngân hàng. Trả đủ toàn bộ trong thời gian này thì không mất lãi.',
-          en: 'Credit cards usually have an interest-free period of about 45–50 days, depending on the bank. Pay it all back in that time and you pay no interest.',
-          mark: t('Trả đủ toàn bộ', 'Pay it all back') },
-        { type: 'text', head: t('Trả thiếu thì sao?', 'If you pay only part'),
-          vi: 'Sau thời gian miễn lãi, nếu chưa trả đủ, ngân hàng tính lãi trên số tiền đã dùng. Rút tiền mặt bằng thẻ còn mất phí khoảng 3–5% số tiền rút.',
-          en: 'After the interest-free period, anything unpaid is charged interest on what you used. Taking cash out with the card costs a fee of about 3–5% too.',
-          mark: t('3–5%', '3–5%') },
-        { type: 'calc', kind: 'interest', head: t('Trả góp mỗi tháng một ít', 'Paying a little each month'),
-          init: { principal: 10000000, rate: 20, monthly: 300000 },
-          note: t('Đây chỉ là ví dụ với lãi 20%/năm. Lãi thẻ thật do từng ngân hàng quy định, hãy xem trong hợp đồng thẻ.', 'This is only an example at 20% a year. Real card rates are set by each bank; check your card contract.') },
-        { type: 'text', head: t('Trễ hạn là nợ xấu', 'Late means bad debt'),
-          vi: 'Trả trễ bị tính lãi quá hạn và phí trễ hạn, và khoản nợ có thể thành nợ xấu trên hệ thống thông tin tín dụng (CIC). Nợ xấu làm bạn khó vay sau này.',
-          en: 'Late payment adds overdue interest and late fees, and the debt can be logged as bad debt with the credit information centre (CIC), making future loans hard.',
-          mark: t('nợ xấu', 'bad debt') },
-        { type: 'quiz', q: t('App mua sắm mời “mua trước trả sau, chia 4 kỳ”. Câu hỏi nào quan trọng nhất?', 'A shopping app offers “buy now, pay later in 4 parts”. Which question matters most?'),
+        { type: 'text', head: t('Faedah ialah sewa wang', 'Interest is rent for money'),
+          ms: 'Pinjam RM1,000 pada 18% setahun dan bayar balik selepas setahun, kamu bayar kira-kira RM1,180. RM180 itu ialah faedah.',
+          en: 'Borrow RM1,000 at 18% a year and repay after one year, and you pay about RM1,180. That extra RM180 is interest.',
+          big: { ms: '+RM180', en: '+RM180', label: t('RM1,000 · 18% setahun · 1 tahun', 'RM1,000 · 18% a year · 1 year') } },
+        { type: 'text', head: t('Had untuk pemberi pinjam berlesen', 'Limits for licensed lenders'),
+          ms: 'Di bawah Akta Pemberi Pinjam Wang 1951, pinjaman bercagar paling tinggi 12% setahun dan tanpa cagaran 18% setahun. Semak status lesen melalui portal i-Kredit KPKT sebelum berurusan.',
+          en: 'Under the Moneylenders Act 1951, a secured loan may charge at most 12% a year and an unsecured one 18% a year. Check the licence on KPKT’s i-Kredit portal before you deal with a lender.',
+          mark: t('18% setahun', '18% a year') },
+        { type: 'calc', kind: 'interest', head: t('Cuba kira', 'Try the numbers'),
+          init: { principal: 1000, rate: 18, monthly: 100 },
+          note: t('Tukar kadar kepada 100% dan lihat apa jadi pada jumlah bayaran.', 'Change the rate to 100% and see what happens to the total you repay.') },
+        { type: 'text', head: t('Tanda Ah Long', 'Loan shark signs'),
+          ms: 'Bank Negara memberi amaran: pemberi pinjam tanpa lesen mungkin minta kad ATM kamu sebagai cagaran, lalu guna akaun kamu untuk memindahkan wang. Itu menjadikan kamu akaun keldai.',
+          en: 'Bank Negara warns: unlicensed lenders may take your ATM card as collateral and use your account to move money. That turns you into a mule account.',
+          mark: t('minta kad ATM kamu sebagai cagaran', 'take your ATM card as collateral') },
+        { type: 'quiz', q: t('Iklan WhatsApp: “Pinjam RM2,000, lulus 1 jam, serahkan kad ATM.” Apa kamu buat?', 'A WhatsApp ad: “Borrow RM2,000, approved in 1 hour, hand over your ATM card.” What do you do?'),
           options: [
-            o('Món này có đẹp không?', 'Does it look nice?', false,
-              t('Mua trước trả sau cũng là một khoản vay. Hãy hỏi về tiền trước.', 'Buy now, pay later is a loan too. Ask about the money first.')),
-            o('Tổng cộng trả bao nhiêu, phí trễ hạn là bao nhiêu?', 'What is the total, and what are the late fees?', true,
-              t('Đúng rồi. Cộng tất cả các kỳ và phí, rồi so với tiền bạn chắc chắn có mỗi tháng.', 'Right. Add up every instalment and fee, and compare it with money you are sure to have each month.'))
+            o('Ambil, sebab perlu cepat', 'Take it, I need it fast', false,
+              t('Menyerahkan kad ATM boleh menjadikan kamu akaun keldai, dan kutipan hutang Ah Long sering mengugut.', 'Handing over your ATM card can make you a mule account, and loan sharks often collect with threats.')),
+            o('Jangan. Cakap dengan orang dipercayai atau AKPK', 'No. Talk to someone you trust or AKPK', true,
+              t('Betul. AKPK percuma. Pemberi pinjam berlesen boleh disemak di i-Kredit.', 'Right. AKPK is free. Licensed lenders can be checked on i-Kredit.'))
           ] }
       ],
       recap: [
-        t('Thẻ tín dụng là vay, không phải tiền của bạn.', 'A credit card is a loan, not your money.'),
-        t('Trả đủ trong thời gian miễn lãi.', 'Pay in full within the interest-free period.'),
-        t('Trễ hạn có thể thành nợ xấu (CIC).', 'Late payments can become bad debt (CIC).')
+        t('Pemberi pinjam berlesen: had 12% (bercagar) atau 18% (tanpa cagaran) setahun.', 'Licensed lenders: 12% (secured) or 18% (unsecured) a year at most.'),
+        t('Semak lesen di i-Kredit.', 'Check the licence on i-Kredit.'),
+        t('Jangan serahkan kad ATM sebagai cagaran.', 'Never hand over your ATM card as collateral.')
       ],
-      related: [],
-      sources: [S.card, S.usury],
+      related: ['my-jbg-bantuan-guaman', 'my-nsrc-997'],
+      sources: [S.moneylender, S.ikredit, S.bnmMule],
       checked: CHECKED
     },
 
-    /* 16 ---------------------------------------------------------------- renting a room & deposits */
+    /* 14 ---------------------------------------------------------------- renting a room */
     {
-      id: 'thue-phong-dat-coc', order: 16, level: 'hs', minutes: 3, cat: 'housing',
-      title: t('Thuê phòng trọ và tiền cọc', 'Renting a room and the deposit'),
-      lead: t('Tiền cọc thường là khoản lớn nhất khi dọn vào. Hiểu luật để lấy lại khi dọn đi.',
-        'The deposit is often the biggest cost of moving in. Know the rules so you get it back.'),
+      id: 'sewa-bilik', order: 14, level: 'hs', minutes: 3, cat: 'housing',
+      title: t('Menyewa bilik', 'Renting a room'),
+      lead: t('Sebelum bayar deposit, faham apa yang kamu tandatangan.',
+        'Before you pay a deposit, understand what you are signing.'),
       steps: [
-        { type: 'text', head: t('Luật nói gì về tiền cọc', 'What the law says'),
-          vi: 'Khi hai bên đã ký và làm đúng hợp đồng thuê, tiền cọc được trả lại cho bạn hoặc trừ vào tiền thuê, trừ khi hai bên thỏa thuận khác (Điều 328 Bộ luật Dân sự).',
-          en: 'When both sides sign and keep to the rental contract, the deposit is returned to you or set against the rent, unless both sides agreed otherwise (Civil Code, Article 328).',
-          mark: t('trừ khi hai bên thỏa thuận khác', 'unless both sides agreed otherwise') },
-        { type: 'compare', head: t('Nếu một bên đổi ý', 'If one side backs out'),
-          left: { title: t('Bạn không thuê nữa', 'You back out'), tone: 'loan',
-            body: t('Tiền cọc thuộc về chủ nhà.', 'The landlord keeps the deposit.') },
-          right: { title: t('Chủ nhà không cho thuê', 'The landlord backs out'), tone: 'free',
-            body: t('Chủ nhà trả lại cọc và thêm một khoản bằng tiền cọc.', 'The landlord returns the deposit plus the same amount again.') } },
-        { type: 'text', head: t('Viết ra giấy', 'Put it in writing'),
-          vi: 'Làm hợp đồng hoặc giấy cọc ghi rõ: số tiền cọc, khi nào trả lại, trường hợp nào bị trừ. Không có giấy tờ thì rất khó đòi lại.',
-          en: 'Get a contract or deposit note saying how much, when it comes back, and what can be deducted. Without paper it is very hard to get back.',
-          mark: t('Không có giấy tờ thì rất khó đòi lại', 'Without paper it is very hard to get back') },
-        { type: 'quiz', q: t('Ngày dọn vào, việc nào giúp bạn giữ tiền cọc?', 'On moving-in day, what helps protect your deposit?'),
+        { type: 'text', head: t('Deposit “2+1”', 'The “2+1” deposit'),
+          ms: 'Biasanya penyewa bayar deposit keselamatan 2 bulan sewa dan deposit utiliti setengah hingga sebulan sewa. Tuan rumah yang simpan wang ini.',
+          en: 'Usually a tenant pays a security deposit of 2 months’ rent and a utility deposit of half to one month’s rent. The landlord keeps this money.',
+          big: { ms: '2 + 1', en: '2 + 1', label: t('bulan sewa untuk deposit (amalan biasa)', 'months of rent as deposit (common practice)') } },
+        { type: 'text', head: t('Belum ada akta sewaan', 'No tenancy act yet'),
+          ms: 'Akta Penyewaan Kediaman yang dicadangkan oleh KPKT masih belum berkuat kuasa. Jadi perjanjian sewa kamu sangat penting: ia yang menentukan bila deposit dipulangkan.',
+          en: 'The Residential Tenancy Act proposed by KPKT is not in force yet. So your tenancy agreement matters a lot: it decides when the deposit comes back.',
+          mark: t('perjanjian sewa kamu sangat penting', 'your tenancy agreement matters a lot') },
+        { type: 'compare', head: t('Sebelum bayar', 'Before you pay'),
+          left: { title: t('Buat', 'Do'), tone: 'free',
+            points: [t('Lihat bilik sendiri dulu', 'See the room yourself first'), t('Minta perjanjian bertulis dan resit', 'Ask for a written agreement and receipts'), t('Ambil gambar keadaan bilik', 'Take photos of the room’s condition')] },
+          right: { title: t('Elak', 'Avoid'), tone: 'loan',
+            points: [t('Bayar deposit dalam talian sebelum lihat bilik', 'Paying a deposit online before seeing the room'), t('Didesak buat keputusan hari ini', 'Being pushed to decide today'), t('Tiada resit untuk wang tunai', 'No receipt for cash')] } },
+        { type: 'quiz', q: t('Iklan bilik murah minta kamu pindah deposit dulu, “ramai nak”. Apa kamu buat?', 'A cheap room ad asks for the deposit first, “lots of people want it”. What do you do?'),
           options: [
-            o('Chụp ảnh, quay video tình trạng phòng, gửi cho chủ nhà', 'Photograph and film the room and send it to the landlord', true,
-              t('Đúng rồi. Ảnh có ngày giờ giúp chứng minh những hư hỏng có sẵn từ trước.', 'Right. Dated photos prove what was already damaged.')),
-            o('Không cần, chủ nhà sẽ nhớ', 'No need, the landlord will remember', false,
-              t('Khi có tranh chấp, bằng chứng như ghi âm, ghi hình là rất quan trọng.', 'In a dispute, evidence such as recordings and photos matters a lot.'))
-          ] },
-        { type: 'text', head: t('Ở từ 30 ngày: đăng ký tạm trú', '30 days or more: register'),
-          vi: 'Ở trọ từ 30 ngày trở lên ngoài xã, phường nơi thường trú thì phải đăng ký tạm trú. Có thể làm trên VNeID. Không đăng ký có thể bị phạt 500.000 đến 1.000.000 đồng.',
-          en: 'Staying 30 days or more outside the commune where you are registered means you must register temporary residence, which you can do in VNeID. Not doing it can mean a 500,000–1,000,000 VND fine.',
-          mark: t('đăng ký tạm trú', 'register temporary residence') }
-      ],
-      recap: [
-        t('Giấy cọc ghi rõ số tiền và điều kiện trả lại.', 'A deposit note with the amount and return terms.'),
-        t('Chụp ảnh phòng ngày dọn vào.', 'Photograph the room on moving-in day.'),
-        t('Ở từ 30 ngày: đăng ký tạm trú.', '30+ days: register temporary residence.')
-      ],
-      related: ['vn-tgpl-1800'],
-      cta: { href: '#/tools/check', label: t('Kiểm tra trước khi ký', 'Check before you sign') },
-      sources: [S.deposit, S.tamTru],
-      checked: CHECKED
-    },
-
-    /* 17 ---------------------------------------------------------------- residence registration when moving */
-    {
-      id: 'tam-tru-chuyen-nha', order: 17, level: 'hs', minutes: 2, cat: 'procedures',
-      title: t('Chuyển nhà: đăng ký tạm trú', 'Moving: registering where you live'),
-      lead: t('Đăng ký nơi ở giúp bạn làm giấy tờ, đi học, đi làm, nhận hỗ trợ ở nơi mới.',
-        'Registering your address lets you do paperwork, study, work and get support in your new place.'),
-      steps: [
-        { type: 'text', head: t('Khi nào phải đăng ký', 'When you must register'),
-          vi: 'Đến sống ở chỗ ở hợp pháp ngoài xã, phường nơi đã đăng ký thường trú, để làm việc, học tập hay vì lý do khác, từ 30 ngày trở lên, thì phải đăng ký tạm trú.',
-          en: 'If you live 30 days or more in a lawful home outside the commune where you are permanently registered, for work, study or any reason, you must register temporary residence.',
-          big: { vi: '30 ngày', en: '30 days', label: t('ở từ chừng này trở lên', 'or longer') } },
-        { type: 'text', head: t('Làm trên VNeID', 'Do it in VNeID'),
-          vi: 'Với tài khoản VNeID mức 2, bạn tự đăng ký tạm trú trên điện thoại. Chuẩn bị hợp đồng thuê nhà hoặc giấy tờ chứng minh chỗ ở.',
-          en: 'With a level-2 VNeID account you can register on your phone. Have your rental contract or other proof of address ready.',
-          mark: t('hợp đồng thuê nhà', 'rental contract') },
-        { type: 'quiz', q: t('Tạm trú có hạn bao lâu?', 'How long does temporary residence last?'),
-          options: [
-            o('Mãi mãi', 'For ever', false, t('Tạm trú có thời hạn và phải gia hạn.', 'It has an end date and must be renewed.')),
-            o('Tối đa 2 năm, rồi gia hạn', 'Up to 2 years, then renew', true,
-              t('Đúng rồi. Sau mỗi 2 năm phải gia hạn một lần.', 'Right. It has to be renewed every 2 years.'))
-          ] },
-        { type: 'text', head: t('Danh sách việc khi chuyển nhà', 'Moving checklist'),
-          vi: 'Đăng ký tạm trú. Báo địa chỉ mới cho trường hoặc nơi làm. Cập nhật số điện thoại, địa chỉ ở ngân hàng. Giữ căn cước và hợp đồng thuê ở nơi an toàn.',
-          en: 'Register your residence. Tell your school or employer your new address. Update your bank details. Keep your ID card and rental contract somewhere safe.',
-          mark: t('Giữ căn cước', 'Keep your ID card') }
-      ],
-      recap: [
-        t('Ở từ 30 ngày ngoài nơi thường trú: đăng ký tạm trú.', '30+ days away from home: register.'),
-        t('Làm được trên VNeID mức 2.', 'You can do it in VNeID (level 2).'),
-        t('Gia hạn sau mỗi 2 năm.', 'Renew every 2 years.')
-      ],
-      related: [],
-      sources: [S.tamTru],
-      checked: CHECKED
-    },
-
-    /* 18 ---------------------------------------------------------------- student loans vs grants */
-    {
-      id: 'vay-hoc-sinh-sinh-vien', order: 18, level: 'hs', minutes: 3, cat: 'education',
-      title: t('Vay vốn đi học và học bổng', 'Student loans and scholarships'),
-      lead: t('Tiền học có thể là tiền cho, hoặc tiền vay. Biết rõ cái nào phải trả lại.',
-        'Study money can be a grant or a loan. Know which one you have to pay back.'),
-      steps: [
-        { type: 'compare', head: t('Học bổng và khoản vay', 'Scholarship and loan'),
-          left: { title: t('Học bổng, trợ cấp', 'Scholarship, grant'), tone: 'free', big: t('trả lại 0 ₫', 'repay 0 VND'),
-            body: t('Nhận rồi là của bạn. Thường có điều kiện về học tập.', 'Once you get it, it is yours. There are usually study conditions.') },
-          right: { title: t('Vay vốn', 'Loan'), tone: 'loan', big: t('trả lại gốc + lãi', 'repay + interest'),
-            body: t('Trả dần sau khi học xong.', 'You repay it after you finish studying.') } },
-        { type: 'text', head: t('Vay từ Ngân hàng Chính sách xã hội', 'Loans from the Bank for Social Policies'),
-          vi: 'Theo Quyết định 50/2026/QĐ-TTg, từ 1/1/2027, học sinh, sinh viên khó khăn được vay tối đa 8 triệu đồng mỗi tháng, áp dụng cho các khoản giải ngân mới.',
-          en: 'Under Decision 50/2026, from 1 Jan 2027 students in hardship can borrow up to 8 million VND a month, for new disbursements.',
-          big: { vi: '8 triệu ₫/tháng', en: '8M VND a month', label: t('mức vay tối đa từ 1/1/2027', 'maximum from 1 Jan 2027') } },
-        { type: 'text', head: t('Ai được vay?', 'Who can borrow?'),
-          vi: 'Trong các đối tượng có: mồ côi cả cha và mẹ; mồ côi cha hoặc mẹ mà người còn lại không có khả năng lao động; học sinh, sinh viên thuộc hộ nghèo. Không cần tài sản bảo đảm.',
-          en: 'Those who qualify include: students who lost both parents; who lost one parent while the other cannot work; and students from poor households. No collateral is needed.',
-          mark: t('mồ côi cả cha và mẹ', 'lost both parents') },
-        { type: 'quiz', q: t('Khi nào bắt đầu trả khoản vay này?', 'When do you start repaying this loan?'),
-          options: [
-            o('Ngay tháng sau khi vay', 'The month after you borrow', false,
-              t('Không phải. Trong lúc học bạn chưa phải trả kỳ đầu.', 'No. You do not make the first payment while studying.')),
-            o('12 tháng sau khi kết thúc khóa học', '12 months after the course ends', true,
-              t('Đúng rồi. Bạn cũng được trả trước hạn mà không bị phạt.', 'Right. You may also repay early with no penalty.'))
-          ] },
-        { type: 'text', head: t('Thứ tự nên dùng', 'The order to use them'),
-          vi: 'Tìm học bổng và trợ cấp trước. Thiếu thì mới vay, và vay ở nơi chính thức như Ngân hàng Chính sách xã hội, không vay qua app lạ.',
-          en: 'Look for scholarships and grants first. Borrow only for what is missing, and from official lenders such as the Bank for Social Policies, never unknown apps.',
-          mark: t('Tìm học bổng và trợ cấp trước', 'scholarships and grants first') }
-      ],
-      recap: [
-        t('Học bổng không phải trả, khoản vay thì phải trả.', 'Scholarships stay; loans go back.'),
-        t('Từ 1/1/2027: vay tối đa 8 triệu đồng/tháng.', 'From 1 Jan 2027: up to 8 million VND a month.'),
-        t('Bắt đầu trả 12 tháng sau khi học xong.', 'Repay from 12 months after you finish.')
-      ],
-      related: ['vn-vay-von-hoc-sinh-sinh-vien', 'vn-mien-hoc-phi-dai-hoc-nghe'],
-      sources: [S.vbsp],
-      checked: CHECKED
-    },
-
-    /* 19 ---------------------------------------------------------------- working abroad */
-    {
-      id: 'di-lam-nuoc-ngoai', order: 19, level: 'hs', minutes: 3, cat: 'work',
-      title: t('“Việc nhẹ lương cao” ở nước ngoài', '“Easy job, high pay” abroad'),
-      lead: t('Có con đường hợp pháp để đi làm ở nước ngoài, và có những cái bẫy dẫn tới bóc lột.',
-        'There is a legal route to work abroad, and there are traps that lead to exploitation.'),
-      steps: [
-        { type: 'text', head: t('Lời cảnh báo của Bộ Ngoại giao', 'The Foreign Ministry’s warning'),
-          vi: 'Việc không cần trình độ, không có hợp đồng chính thức, không qua doanh nghiệp được cấp phép có thể dẫn đến bóc lột, lao động cưỡng bức hoặc mua bán người.',
-          en: 'Jobs that need no skills, have no formal contract or do not go through a licensed company can lead to exploitation, forced labour or human trafficking.',
-          mark: t('không qua doanh nghiệp được cấp phép', 'do not go through a licensed company') },
-        { type: 'text', head: t('Chuyện đang xảy ra', 'It is happening now'),
-          vi: 'Từ 1/4/2026, cơ quan đại diện Việt Nam tại Campuchia đã phối hợp tiếp nhận gần 200 công dân Việt Nam về nước qua cửa khẩu.',
-          en: 'Since 1 Apr 2026, Vietnam’s missions in Cambodia have helped bring nearly 200 Vietnamese citizens home through the border.',
-          big: { vi: 'gần 200 người', en: 'nearly 200 people', label: t('được đưa về từ Campuchia từ 1/4/2026', 'brought home from Cambodia since 1 Apr 2026') } },
-        { type: 'compare', head: t('Đường hợp pháp và cái bẫy', 'Legal route and trap'),
-          left: { title: t('Hợp pháp', 'Legal'), tone: 'free',
-            points: [t('Doanh nghiệp có giấy phép đưa người đi làm ở nước ngoài', 'A company licensed to send workers abroad'), t('Hợp đồng ký trực tiếp, có bản giấy', 'A contract signed in person, on paper'), t('Biên lai cho mọi khoản tiền', 'A receipt for every payment')] },
-          right: { title: t('Cái bẫy', 'Trap'), tone: 'loan',
-            points: [t('Chỉ liên lạc qua Facebook, Zalo, điện thoại', 'Contact only through Facebook, Zalo or phone'), t('Không cần kỹ năng mà lương rất cao', 'No skills needed, very high pay'), t('Bắt đóng tiền trước khi có hợp đồng', 'Money demanded before any contract')] } },
-        { type: 'text', head: t('Luật mới năm 2026', 'The 2026 law change'),
-          vi: 'Luật số 22/2026/QH16 cấm đi làm ở nước ngoài với công việc mát-xa. Từ 1/3/2027, doanh nghiệp chỉ được thu phí đào tạo sau khi bạn đã được chọn và ký hợp đồng.',
-          en: 'Law 22/2026 bans going abroad for massage work. From 1 Mar 2027, companies may only charge training fees after you have been selected and signed a contract.',
-          mark: t('sau khi bạn đã được chọn và ký hợp đồng', 'after you have been selected and signed a contract') },
-        { type: 'quiz', q: t('Một người trên Zalo hứa việc ở nước ngoài lương cao, bảo bạn giữ bí mật và gửi hộ chiếu. Bạn làm gì?', 'Someone on Zalo promises a high-paid job abroad, tells you to keep it secret and send your passport. What do you do?'),
-          options: [
-            o('Đi ngay kẻo lỡ cơ hội', 'Go at once before you miss out', false,
-              t('Vội vàng và bí mật là dấu hiệu của bẫy. Đừng gửi giấy tờ.', 'Hurry and secrecy are trap signs. Do not send documents.')),
-            o('Không gửi gì, kể với người tin cậy, kiểm tra doanh nghiệp có giấy phép không', 'Send nothing, tell someone you trust, check whether the company is licensed', true,
-              t('Đúng rồi. Nếu thấy nguy hiểm, bấm Khẩn cấp để gọi đường dây nóng.', 'Right. If it feels dangerous, tap SOS to call a hotline.'))
+            o('Pindah cepat supaya tak terlepas', 'Transfer fast so you don’t miss it', false,
+              t('Desakan dan bayar sebelum lihat ialah tanda penipuan sewa.', 'Pressure and paying before viewing are signs of a rental scam.')),
+            o('Lihat bilik dulu, dan bayar hanya dengan perjanjian dan resit', 'See the room first, and pay only with an agreement and a receipt', true,
+              t('Betul. Bawa penjaga atau orang dewasa yang kamu percaya semasa melihat bilik.', 'Right. Bring a carer or an adult you trust to the viewing.'))
           ] }
       ],
       recap: [
-        t('Chỉ đi qua doanh nghiệp được cấp phép.', 'Only go through a licensed company.'),
-        t('Không gửi hộ chiếu, không đóng tiền trước hợp đồng.', 'No passport, no money before a contract.'),
-        t('“Việc nhẹ lương cao” là dấu hiệu nguy hiểm.', '“Easy job, high pay” is a danger sign.')
+        t('Biasanya deposit 2 bulan + deposit utiliti.', 'Usually 2 months’ deposit + a utility deposit.'),
+        t('Tiada akta sewaan lagi: perjanjian bertulis sangat penting.', 'No tenancy act yet: the written agreement matters.'),
+        t('Lihat dulu, bayar kemudian, simpan resit.', 'View first, pay after, keep the receipt.')
       ],
-      related: ['vn-111', 'vn-tgpl-1800'],
-      sources: [S.abroadWarn, S.abroadLaw],
+      related: ['my-ppr', 'my-jbg-bantuan-guaman'],
+      cta: { href: '#/tools/check', label: t('Semak tawaran sewa', 'Check a rental offer') },
+      sources: [S.edgeRent],
+      checked: CHECKED
+    },
+
+    /* 15 ---------------------------------------------------------------- phone line */
+    {
+      id: 'talian-telefon', order: 15, level: 'all', minutes: 2, cat: 'procedures',
+      title: t('Talian telefon atas nama kamu', 'A phone line in your own name'),
+      lead: t('Nombor telefon kamu terikat pada bank, e-dompet dan MyDigital ID. Ia mesti milik kamu seorang.',
+        'Your number is tied to your bank, e-wallet and MyDigital ID. It must belong to you alone.'),
+      steps: [
+        { type: 'text', head: t('Pendaftaran prabayar', 'Prepaid registration'),
+          ms: 'Mulai 26 Februari 2026, rakyat Malaysia boleh daftar sehingga 5 SIM prabayar bagi setiap telco. Pendaftaran guna dokumen asal dan cap jari MyKad, atau MyDigital ID jika daftar sendiri dalam talian.',
+          en: 'From 26 February 2026, Malaysians can register up to 5 prepaid SIMs per telco. Registration uses the original document and a MyKad fingerprint check, or MyDigital ID for online self-registration.',
+          big: { ms: '5 SIM', en: '5 SIMs', label: t('had prabayar bagi setiap telco', 'prepaid limit per telco') } },
+        { type: 'text', head: t('Kenapa SIM dihadkan?', 'Why the limit?'),
+          ms: 'MCMC mengetatkan peraturan ini kerana SIM disalah guna untuk scam dalam talian dan kesalahan identiti. SIM atas nama kamu yang diguna penipu boleh membawa masalah kepada kamu.',
+          en: 'MCMC tightened the rules because SIMs were misused for online scams and identity crimes. A SIM in your name used by scammers can bring trouble to you.',
+          mark: t('disalah guna untuk scam', 'misused for online scams') },
+        { type: 'quiz', q: t('Orang asing minta kamu daftar SIM guna MyKad kamu, dibayar RM50. Bagaimana?', 'A stranger asks you to register a SIM with your MyKad for RM50. What do you think?'),
+          options: [
+            o('Duit mudah, tiada masalah', 'Easy money, no problem', false,
+              t('SIM itu boleh digunakan untuk menipu orang, dan ia terikat pada nama kamu.', 'That SIM can be used to cheat people, and it is tied to your name.')),
+            o('Tolak. MyKad dan cap jari kamu untuk kamu sahaja', 'Refuse. Your MyKad and fingerprint are for you only', true,
+              t('Betul. Jangan daftar SIM, akaun atau e-dompet untuk orang lain.', 'Right. Never register a SIM, account or e-wallet for someone else.'))
+          ] },
+        { type: 'text', head: t('Pascabayar ialah kontrak', 'Postpaid is a contract'),
+          ms: 'Pelan pascabayar dan telefon “percuma” biasanya ada kontrak bulanan untuk satu tempoh. Baca jumlah sebulan dan caj jika berhenti awal sebelum tandatangan. Tukar nombor? Kemas kini di bank dan e-dompet segera.',
+          en: 'Postpaid plans and “free” phones usually come with a monthly contract for a set period. Read the monthly total and the early-exit charge before you sign. New number? Update your bank and e-wallet at once.',
+          mark: t('caj jika berhenti awal', 'early-exit charge') }
+      ],
+      recap: [
+        t('Sehingga 5 SIM prabayar setiap telco, dengan cap jari MyKad.', 'Up to 5 prepaid SIMs per telco, with a MyKad fingerprint.'),
+        t('Jangan daftar SIM untuk orang lain.', 'Never register a SIM for someone else.'),
+        t('Pascabayar: baca kontrak dan caj berhenti awal.', 'Postpaid: read the contract and exit charge.')
+      ],
+      related: [],
+      sources: [S.sim],
+      checked: CHECKED
+    },
+
+    /* 16 ---------------------------------------------------------------- savings and interest */
+    {
+      id: 'simpanan-faedah', order: 16, level: 'jr', minutes: 3, cat: 'money',
+      title: t('Menyimpan dan faedah', 'Saving and interest'),
+      lead: t('Simpanan kecil setiap bulan jadi besar. Bank pula bayar kamu faedah.',
+        'Small savings every month add up. And the bank pays you interest.'),
+      steps: [
+        { type: 'text', head: t('Sikit-sikit, lama-lama jadi bukit', 'Little by little'),
+          ms: 'Simpan RM20 sebulan, selepas setahun kamu ada RM240, sebelum faedah. Mulakan dengan jumlah yang kamu mampu.',
+          en: 'Save RM20 a month and after a year you have RM240, before interest. Start with an amount you can manage.',
+          big: { ms: 'RM240', en: 'RM240', label: t('RM20 × 12 bulan', 'RM20 × 12 months') } },
+        { type: 'text', head: t('Faedah simpanan', 'Savings interest'),
+          ms: 'Bank bayar faedah ke atas simpanan. Contoh: RM1,000 pada 2% setahun memberi RM20 setahun. Kadar sebenar berbeza ikut bank dan akaun, jadi tanya bank kamu.',
+          en: 'Banks pay interest on savings. Example: RM1,000 at 2% a year earns RM20 a year. Real rates differ by bank and account, so ask your bank.',
+          mark: t('Kadar sebenar berbeza ikut bank', 'Real rates differ by bank') },
+        { type: 'compare', head: t('Simpanan bank dan pelaburan', 'Bank savings and investments'),
+          left: { title: t('Akaun simpanan bank', 'Bank savings account'), tone: 'free',
+            body: t('Dilindungi PIDM sehingga RM250,000.', 'Protected by PIDM up to RM250,000.') },
+          right: { title: t('Unit amanah, saham, emas, kripto', 'Unit trusts, shares, gold, crypto'), tone: 'neutral',
+            body: t('Tidak dilindungi PIDM. Pulangan boleh naik dan turun.', 'Not protected by PIDM. Returns can go up and down.') } },
+        { type: 'quiz', q: t('Kawan ajak sertai “pelaburan” yang janji untung 30% sebulan. Ini…', 'A friend invites you to an “investment” promising 30% profit a month. This is…'),
+          options: [
+            o('Peluang bagus, cepat kaya', 'A great chance to get rich fast', false,
+              t('Janji untung tinggi dan pasti ialah tanda skim haram. Bank Negara menyenaraikan syarikat begini dalam Senarai Amaran Pengguna Kewangan.', 'Promised high, sure profits are the sign of an illegal scheme. Bank Negara lists such firms on its Financial Consumer Alert List.')),
+            o('Tanda bahaya. Semak dulu, jangan masukkan wang', 'A danger sign. Check first, put no money in', true,
+              t('Betul. Hanya institusi berlesen boleh menerima deposit.', 'Right. Only licensed institutions may take deposits.'))
+          ] }
+      ],
+      recap: [
+        t('Simpan sedikit setiap bulan.', 'Save a little every month.'),
+        t('Simpanan bank dilindungi PIDM; unit amanah dan saham tidak.', 'Bank savings are PIDM-protected; unit trusts and shares are not.'),
+        t('Untung tinggi dan pasti = tanda bahaya.', 'High, sure profits = a danger sign.')
+      ],
+      related: [],
+      sources: [S.pidm, S.pidmNot, S.bnmScam],
+      checked: CHECKED
+    },
+
+    /* 17 ---------------------------------------------------------------- income tax */
+    {
+      id: 'cukai-pendapatan', order: 17, level: 'hs', minutes: 3, cat: 'work',
+      title: t('Cukai pendapatan: bila kena?', 'Income tax: when does it start?'),
+      lead: t('Kebanyakan orang muda dengan gaji pertama belum kena cukai. Ini cara mengetahuinya.',
+        'Most young people on a first wage pay no tax yet. Here is how to tell.'),
+      steps: [
+        { type: 'text', head: t('PCB bermula pada RM37,333', 'PCB starts at RM37,333'),
+          ms: 'Potongan Cukai Bulanan (PCB) ditolak terus daripada gaji. Ia dikenakan bila pendapatan penggajian tahunan sekurang-kurangnya RM37,333, iaitu kira-kira RM3,111 sebulan.',
+          en: 'Monthly Tax Deduction (PCB) is taken straight from your pay. It applies when yearly employment income is at least RM37,333, about RM3,111 a month.',
+          big: { ms: 'RM37,333', en: 'RM37,333', label: t('pendapatan setahun, mula PCB', 'yearly income where PCB starts') } },
+        { type: 'text', head: t('Pelepasan dan rebat', 'Reliefs and rebate'),
+          ms: 'Setiap orang dapat pelepasan diri RM9,000. Caruman KWSP (sehingga RM4,000) dan PERKESO/SIP (sehingga RM350) juga ditolak. Jika pendapatan bercukai RM35,000 ke bawah, ada rebat RM400.',
+          en: 'Everyone gets a personal relief of RM9,000. EPF contributions (up to RM4,000) and SOCSO/EIS (up to RM350) are taken off too. If chargeable income is RM35,000 or less, there is a RM400 rebate.',
+          mark: t('rebat RM400', 'RM400 rebate') },
+        { type: 'text', head: t('Kadar bertingkat', 'Rates in steps'),
+          ms: 'RM5,000 pertama pendapatan bercukai: 0%. RM5,001–20,000: 1%. RM20,001–35,000: 3%. RM35,001–50,000: 6%. Semakin tinggi pendapatan, semakin tinggi kadar untuk bahagian itu sahaja.',
+          en: 'The first RM5,000 of chargeable income: 0%. RM5,001–20,000: 1%. RM20,001–35,000: 3%. RM35,001–50,000: 6%. Higher income pays a higher rate on that part only.',
+          mark: t('untuk bahagian itu sahaja', 'on that part only') },
+        { type: 'calc', kind: 'takehome', head: t('Cuba dengan gaji lebih tinggi', 'Try a higher salary'),
+          init: { gross: 3500, social: true },
+          note: t('Anggaran cukai setahun dibahagi 12, untuk seorang tanpa tanggungan. PCB sebenar ikut jadual LHDN.', 'The year’s estimated tax divided by 12, for one person with no dependants. Real PCB follows LHDN’s schedule.') },
+        { type: 'quiz', q: t('Kamu mula kerja dengan gaji RM1,700. Perlu risau tentang cukai sekarang?', 'You start work on RM1,700. Do you need to worry about tax now?'),
+          options: [
+            o('Ya, cukai besar akan dipotong', 'Yes, big tax will be taken', false,
+              t('Pada RM1,700 sebulan pendapatan setahun jauh bawah RM37,333, jadi tiada PCB.', 'At RM1,700 a month your yearly income is far below RM37,333, so there is no PCB.')),
+            o('Belum, tetapi simpan slip gaji dan borang EA', 'Not yet, but keep your payslips and EA form', true,
+              t('Betul. Bila gaji naik, daftar cukai melalui e-Daftar di portal MyTax.', 'Right. When your pay rises, register for tax through e-Daftar on the MyTax portal.'))
+          ] }
+      ],
+      recap: [
+        t('PCB bermula pada pendapatan RM37,333 setahun.', 'PCB starts at RM37,333 a year.'),
+        t('Pelepasan diri RM9,000; rebat RM400 jika bercukai RM35,000 ke bawah.', 'Self relief RM9,000; RM400 rebate if chargeable is RM35,000 or less.'),
+        t('Daftar cukai melalui e-Daftar (MyTax).', 'Register through e-Daftar (MyTax).')
+      ],
+      related: ['my-kwsp'],
+      sources: [S.pcb, S.taxRates, S.taxRelief, S.taxRebate, S.mytax],
+      checked: CHECKED
+    },
+
+    /* 18 ---------------------------------------------------------------- game spending */
+    {
+      id: 'belanja-game', order: 18, level: 'jr', minutes: 2, cat: 'money',
+      title: t('Top-up game dan belanja dalam aplikasi', 'Game top-ups and in-app spending'),
+      lead: t('RM5 di sini, RM10 di sana. Sebulan kemudian, ke mana duit pergi?',
+        'RM5 here, RM10 there. A month later, where did the money go?'),
+      steps: [
+        { type: 'text', head: t('Kecil tapi kerap', 'Small but often'),
+          ms: 'Top-up RM10 seminggu ialah RM40 sebulan, RM480 setahun. Catat setiap top-up selama sebulan dan lihat jumlahnya.',
+          en: 'A RM10 top-up each week is RM40 a month, RM480 a year. Write down every top-up for one month and look at the total.',
+          big: { ms: 'RM480', en: 'RM480', label: t('RM10 seminggu × 48 minggu', 'RM10 a week × 48 weeks') } },
+        { type: 'text', head: t('Bawah 18 dan kontrak', 'Under 18 and contracts'),
+          ms: 'Di Malaysia umur dewasa ialah 18 tahun, dan hanya orang dewasa layak membuat kontrak di bawah Akta Kontrak 1950. Jadi jangan guna kad atau akaun orang lain untuk beli dalam aplikasi, dan bincang dengan penjaga dulu.',
+          en: 'In Malaysia the age of majority is 18, and only adults are competent to contract under the Contracts Act 1950. So never use someone else’s card or account for in-app buys, and talk to your carer first.',
+          mark: t('umur dewasa ialah 18 tahun', 'the age of majority is 18') },
+        { type: 'quiz', q: t('Orang dalam game tawar “diamond murah”, minta log masuk akaun kamu. Apa kamu buat?', 'Someone in a game offers “cheap diamonds” and asks for your account login. What do you do?'),
+          options: [
+            o('Beri, sebab murah', 'Give it, it is cheap', false,
+              t('Penipu boleh curi akaun dan apa-apa kad yang dipautkan.', 'Scammers can steal the account and any card linked to it.')),
+            o('Tolak. Jangan kongsi kata laluan atau kod', 'Refuse. Never share a password or code', true,
+              t('Betul. Beli hanya melalui kedai rasmi dalam aplikasi.', 'Right. Buy only through the official in-app store.'))
+          ] },
+        { type: 'text', head: t('Perlu atau mahu?', 'Need or want?'),
+          ms: 'Sebelum beli, tanya: “Aku perlu ini, atau cuma mahu?” Tetapkan had sebulan dan simpan bakinya untuk matlamat yang lebih besar.',
+          en: 'Before you buy, ask: “Do I need this, or just want it?” Set a monthly limit and save the rest for a bigger goal.',
+          mark: t('Tetapkan had sebulan', 'Set a monthly limit') }
+      ],
+      recap: [
+        t('Top-up kecil jadi besar dalam setahun.', 'Small top-ups add up over a year.'),
+        t('Jangan kongsi log masuk atau kad.', 'Never share a login or a card.'),
+        t('Tetapkan had sebulan.', 'Set a monthly limit.')
+      ],
+      related: ['my-nsrc-997'],
+      cta: { href: '#/tools/money', label: t('Kira wang saku', 'Plan your pocket money') },
+      sources: [S.majority, S.contracts],
+      checked: CHECKED
+    },
+
+    /* 19 ---------------------------------------------------------------- MyKad and documents */
+    {
+      id: 'mykad-dokumen', order: 19, level: 'all', minutes: 3, cat: 'procedures',
+      title: t('MyKad dan dokumen kamu', 'Your MyKad and papers'),
+      lead: t('Hampir semua urusan selepas keluar jagaan perlukan MyKad dan sijil lahir.',
+        'Almost everything after leaving care needs your MyKad and birth certificate.'),
+      steps: [
+        { type: 'text', head: t('MyKad pada 12 dan 18', 'MyKad at 12 and 18'),
+          ms: 'Kamu dapat kad pengenalan pertama pada umur 12 tahun, dan wajib menggantinya apabila berumur 18 tahun. Jika ditukar antara umur 18 hingga 25 tahun, tiada denda. Bawa MyKad asal ke cawangan JPN.',
+          en: 'You get your first identity card at 12, and must replace it when you turn 18. Replace it between 18 and 25 and there is no fine. Bring your original MyKad to a JPN branch.',
+          big: { ms: '18 tahun', en: 'Age 18', label: t('wajib tukar MyKad', 'MyKad must be replaced') } },
+        { type: 'text', head: t('Sijil lahir', 'Birth certificate'),
+          ms: 'Sijil lahir hilang atau rosak? Mohon Cabutan Sijil Kelahiran di pejabat JPN dengan MyKad dan Borang JPN.LM12. Bayarannya RM5 setiap satu.',
+          en: 'Birth certificate lost or damaged? Apply for a birth certificate extract (Cabutan Sijil Kelahiran) at a JPN office with your MyKad and form JPN.LM12. It costs RM5 each.',
+          mark: t('RM5 setiap satu', 'RM5 each') },
+        { type: 'text', head: t('MyKad Generasi Baharu', 'The new-generation MyKad'),
+          ms: 'Sejak 17 September 2026 JPN mengeluarkan MyKad Generasi Baharu. MyKad lama yang tidak rosak tidak perlu ditukar, dan nombor kad pengenalan kamu tidak berubah.',
+          en: 'Since 17 September 2026 JPN issues the new-generation MyKad. An old MyKad that is not damaged does not need changing, and your IC number stays the same.',
+          mark: t('tidak perlu ditukar', 'does not need changing') },
+        { type: 'quiz', q: t('Majikan baharu mahu simpan MyKad asal kamu “untuk keselamatan”. Apa kamu buat?', 'A new employer wants to keep your original MyKad “for safety”. What do you do?'),
+          options: [
+            o('Beri, sebab dia bos', 'Hand it over, he is the boss', false,
+              t('MyKad asal kamu perlukan setiap hari. Tanpanya kamu susah urus bank, klinik atau polis.', 'You need your original MyKad every day. Without it, banks, clinics and the police become hard.')),
+            o('Tunjuk saja, atau beri salinan', 'Show it, or give a copy', true,
+              t('Betul. Simpan kad asal bersama kamu. Jika didesak, minta nasihat orang dewasa atau JTK.', 'Right. Keep the original with you. If pushed, ask an adult or the Labour Department for advice.'))
+          ] },
+        { type: 'text', head: t('Hilang MyKad?', 'Lost your MyKad?'),
+          ms: 'Laporkan dan mohon gantian di JPN. Bayaran bergantung pada berapa kali kad hilang; kali kedua, bawa laporan polis yang menerangkan sebabnya.',
+          en: 'Report it and apply for a replacement at JPN. The fee depends on how many times the card has been lost; the second time, bring a police report explaining why.',
+          mark: t('laporan polis', 'police report') }
+      ],
+      recap: [
+        t('MyKad pertama pada 12; wajib tukar pada 18 (tiada denda hingga 25).', 'First MyKad at 12; replace at 18 (no fine until 25).'),
+        t('Cabutan sijil lahir: RM5 di JPN.', 'Birth certificate extract: RM5 at JPN.'),
+        t('Jangan serahkan MyKad asal kepada majikan.', 'Never hand your original MyKad to an employer.')
+      ],
+      related: ['my-mykad-12', 'my-mykad-18', 'my-cabutan-sijil-lahir'],
+      sources: [S.jpnFaq, S.mykad18, S.jpnLahir],
+      checked: CHECKED
+    },
+
+    /* 20 ---------------------------------------------------------------- legal help */
+    {
+      id: 'bantuan-guaman', order: 20, level: 'all', minutes: 2, cat: 'consult',
+      title: t('Bila perlukan bantuan guaman', 'When you need legal help'),
+      lead: t('Kontrak, hutang, majikan atau tuan rumah yang tak adil? Kamu tak perlu hadapinya seorang.',
+        'A contract, a debt, an unfair employer or landlord? You do not have to face it alone.'),
+      steps: [
+        { type: 'text', head: t('Jabatan Bantuan Guaman (JBG)', 'Legal Aid Department (JBG)'),
+          ms: 'JBG memberi nasihat guaman, bantuan guaman (sivil, syariah, jenayah), pengantaraan dan pendamping guaman. Fi pendaftaran hanya RM10 jika permohonan diluluskan.',
+          en: 'JBG gives legal advice, legal aid (civil, syariah and criminal cases), mediation and legal companions. The registration fee is only RM10 once the application is approved.',
+          big: { ms: 'RM10', en: 'RM10', label: t('fi pendaftaran JBG', 'JBG registration fee') } },
+        { type: 'text', head: t('Siapa layak bantuan penuh?', 'Who gets full aid?'),
+          ms: 'Bantuan penuh untuk mereka dengan sumber kewangan RM50,000 setahun ke bawah. RM50,001 hingga RM70,000: bantuan separa.',
+          en: 'Full aid is for people with financial resources of RM50,000 a year or less. RM50,001 to RM70,000: partial aid.',
+          mark: t('RM50,000 setahun ke bawah', 'RM50,000 a year or less') },
+        { type: 'compare', head: t('Ke mana pergi?', 'Where to go'),
+          left: { title: t('Masalah kerja', 'Work problems'), tone: 'neutral',
+            points: [t('Gaji tak dibayar, buang kerja: Jabatan Tenaga Kerja', 'Unpaid wages, dismissal: Labour Department (JTK)')] },
+          right: { title: t('Masalah undang-undang lain', 'Other legal problems'), tone: 'neutral',
+            points: [t('Kontrak, hutang, sewa: Jabatan Bantuan Guaman', 'Contracts, debts, rent: Legal Aid Department (JBG)'), t('Hutang bank: AKPK', 'Bank debts: AKPK')] } },
+        { type: 'quiz', q: t('Tuan rumah enggan pulangkan deposit tanpa sebab. Langkah pertama?', 'Your landlord refuses to return the deposit for no reason. First step?'),
+          options: [
+            o('Diam saja, tak boleh buat apa', 'Stay quiet, nothing can be done', false,
+              t('Kamu ada pilihan. Perjanjian sewa dan resit kamu ialah bukti.', 'You have options. Your tenancy agreement and receipts are evidence.')),
+            o('Kumpul perjanjian dan resit, kemudian minta nasihat JBG', 'Gather the agreement and receipts, then ask JBG for advice', true,
+              t('Betul. Bawa juga penjaga atau orang dewasa yang kamu percaya.', 'Right. Bring a carer or an adult you trust too.'))
+          ] }
+      ],
+      recap: [
+        t('JBG: fi pendaftaran RM10.', 'JBG: RM10 registration fee.'),
+        t('Bantuan penuh jika RM50,000 setahun ke bawah.', 'Full aid at RM50,000 a year or less.'),
+        t('Masalah kerja: JTK. Hutang bank: AKPK.', 'Work problems: JTK. Bank debts: AKPK.')
+      ],
+      related: ['my-jbg-bantuan-guaman', 'my-jbg'],
+      sources: [S.jbg, S.jtk, S.akpk],
       checked: CHECKED
     }
   ];

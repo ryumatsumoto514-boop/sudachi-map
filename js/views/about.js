@@ -16,7 +16,7 @@
 
   function t(k, v) { return SM.t ? SM.t(k, v) : k; }
   function esc(s) { return SM.esc ? SM.esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function L(o) { return SM.L ? SM.L(o) : (o && (o.vi || o.en)) || o || ''; }
+  function L(o) { return SM.L ? SM.L(o) : (o && (o.ms || o.en)) || o || ''; }
   function ic(n, c) { return SM.icon ? SM.icon(n, c) : ''; }
   function en() { try { return SM.lang() === 'en'; } catch (e) { return false; } }
   function arrow(dir) {
@@ -32,149 +32,149 @@
   var MAPLIBRE_URL = 'https://github.com/maplibre/maplibre-gl-js';
 
   SM.strings && SM.strings({
-    'about.title': { en: 'About', vi: 'Giới thiệu' },
-    'about.h1': { en: 'About Leaving the Nest Map', vi: 'Về Bản đồ Rời Tổ' },
-    'about.lead': { en: 'Who makes this guide, and how we choose what goes in it.', vi: 'Ai làm trang này, và chúng tôi chọn thông tin như thế nào.' },
-    'about.indep': { en: 'This is an independent guide. It is not a government service, and it is not run by any centre, village or home.', vi: 'Đây là trang hướng dẫn độc lập. Đây không phải dịch vụ của nhà nước, cũng không do trung tâm, làng trẻ hay mái ấm nào điều hành.' },
-    'about.toc': { en: 'On this page', vi: 'Trong trang này' },
-    'about.more': { en: 'More', vi: 'Xem thêm' },
-    'about.nav.who': { en: 'Who we are', vi: 'Chúng tôi là ai' },
-    'about.nav.junior': { en: 'For younger readers', vi: 'Cho bạn nhỏ tuổi hơn' },
-    'about.nav.learn': { en: 'Learn — money basics', vi: 'Học — tiền bạc cơ bản' },
-    'about.nav.rules': { en: 'What we list', vi: 'Chúng tôi đưa gì lên' },
-    'about.nav.area': { en: 'Where it covers', vi: 'Phạm vi' },
-    'about.nav.check': { en: 'Sources and checking', vi: 'Nguồn và cách kiểm tra' },
-    'about.nav.privacy': { en: 'Privacy', vi: 'Quyền riêng tư' },
-    'about.nav.disclaimer': { en: 'Disclaimer', vi: 'Lưu ý' },
-    'about.nav.contact': { en: 'Contact', vi: 'Liên hệ' },
-    'about.nav.credits': { en: 'Credits', vi: 'Ghi công' },
+    'about.title': { en: 'About', ms: 'Tentang' },
+    'about.h1': { en: 'About Leaving the Nest Map', ms: 'Tentang Peta Keluar Sarang' },
+    'about.lead': { en: 'Who makes this guide, and how we choose what goes in it.', ms: 'Siapa yang membuat panduan ini, dan bagaimana kami memilih isinya.' },
+    'about.indep': { en: 'This is an independent guide. It is not a government service, and it is not run by any children’s home, care centre or organisation.', ms: 'Ini panduan bebas. Ia bukan perkhidmatan kerajaan, dan tidak dikendalikan oleh mana-mana rumah kanak-kanak, pusat jagaan atau pertubuhan.' },
+    'about.toc': { en: 'On this page', ms: 'Dalam halaman ini' },
+    'about.more': { en: 'More', ms: 'Lagi' },
+    'about.nav.who': { en: 'Who we are', ms: 'Siapa kami' },
+    'about.nav.junior': { en: 'For younger readers', ms: 'Untuk pembaca lebih muda' },
+    'about.nav.learn': { en: 'Learn — money basics', ms: 'Belajar — asas wang' },
+    'about.nav.rules': { en: 'What we list', ms: 'Apa yang kami senaraikan' },
+    'about.nav.area': { en: 'Where it covers', ms: 'Liputan' },
+    'about.nav.check': { en: 'Sources and checking', ms: 'Sumber dan semakan' },
+    'about.nav.privacy': { en: 'Privacy', ms: 'Privasi' },
+    'about.nav.disclaimer': { en: 'Disclaimer', ms: 'Penafian' },
+    'about.nav.contact': { en: 'Contact', ms: 'Hubungi' },
+    'about.nav.credits': { en: 'Credits', ms: 'Penghargaan' },
 
-    'about.statsLabel': { en: 'This guide in numbers', vi: 'Trang này qua các con số' },
-    'about.stat.total': { en: 'Programs listed', vi: 'Hỗ trợ đang có' },
-    'about.stat.free': { en: 'Never paid back', vi: 'Không phải trả lại' },
-    'about.stat.pref': { en: 'Run by a province or city', vi: 'Của tỉnh, thành phố' },
-    'about.stat.lessons': { en: 'Money lessons', vi: 'Bài học về tiền' },
-    'about.stat.date': { en: 'Last checked', vi: 'Kiểm tra lần cuối' },
-    'about.unit': { en: '', vi: '' },
-    'about.unitLesson': { en: '', vi: '' },
+    'about.statsLabel': { en: 'This guide in numbers', ms: 'Panduan ini dalam angka' },
+    'about.stat.total': { en: 'Programs listed', ms: 'Bantuan disenaraikan' },
+    'about.stat.free': { en: 'Never paid back', ms: 'Tidak perlu bayar balik' },
+    'about.stat.pref': { en: 'Run by a state', ms: 'Oleh kerajaan negeri' },
+    'about.stat.lessons': { en: 'Money lessons', ms: 'Pelajaran wang' },
+    'about.stat.date': { en: 'Last checked', ms: 'Terakhir disemak' },
+    'about.unit': { en: '', ms: '' },
+    'about.unitLesson': { en: '', ms: '' },
 
-    'about.who.h': { en: 'Who makes this', vi: 'Ai làm trang này' },
-    'about.who.lead': { en: 'Economix JP, a group of high-school students in Tokyo, Japan.', vi: 'Economix JP, một nhóm học sinh trung học phổ thông ở Tokyo (Nhật Bản).' },
-    'about.who.tags': { en: 'Run by students · Free, no ads · Mistakes fixed fast', vi: 'Do học sinh thực hiện · Miễn phí, không quảng cáo · Sai là sửa ngay' },
-    'about.who.p1': { en: 'Leaving the Nest Map is made by Economix JP, an organisation run by high-school students in Tokyo. Economix JP works to bring money knowledge (financial literacy) to young people.', vi: 'Bản đồ Rời Tổ do Economix JP làm. Đây là một tổ chức do học sinh trung học phổ thông ở Tokyo điều hành, mang kiến thức về tiền bạc (giáo dục tài chính) đến với người trẻ.' },
-    'about.who.p2': { en: 'We first made this map for young people leaving care in Japan. This Vietnam edition uses the same app, with every program, hotline and amount replaced by information we found on Vietnamese official pages and on the sites of the organisations themselves.', vi: 'Lúc đầu chúng tôi làm bản đồ này cho các bạn trẻ rời nơi chăm sóc ở Nhật Bản. Phiên bản Việt Nam dùng cùng ứng dụng, nhưng mọi hỗ trợ, số điện thoại và số tiền đều được thay bằng thông tin chúng tôi tìm thấy trên các trang chính thức của Việt Nam và trang của chính các tổ chức.' },
-    'about.who.p3': { en: 'We are not social workers or lawyers. If we find a mistake, we fix it. Every program page shows its source and the date we checked it.', vi: 'Chúng tôi không phải cán bộ xã hội hay luật sư. Thấy sai là chúng tôi sửa. Mỗi trang hỗ trợ đều ghi nguồn và ngày chúng tôi kiểm tra.' },
-    'about.who.link': { en: 'Economix JP website', vi: 'Trang web của Economix JP' },
+    'about.who.h': { en: 'Who makes this', ms: 'Siapa yang membuat ini' },
+    'about.who.lead': { en: 'Economix JP, a group of high-school students in Tokyo, Japan.', ms: 'Economix JP, kumpulan pelajar sekolah menengah atas di Tokyo, Jepun.' },
+    'about.who.tags': { en: 'Run by students · Free, no ads · Mistakes fixed fast', ms: 'Dibuat oleh pelajar · Percuma, tiada iklan · Kesilapan dibaiki segera' },
+    'about.who.p1': { en: 'Leaving the Nest Map is made by Economix JP, an organisation run by high-school students in Tokyo. Economix JP works to bring money knowledge (financial literacy) to young people.', ms: 'Peta Keluar Sarang dibuat oleh Economix JP, pertubuhan yang dijalankan oleh pelajar sekolah menengah atas di Tokyo. Economix JP berusaha membawa pengetahuan tentang wang (literasi kewangan) kepada orang muda.' },
+    'about.who.p2': { en: 'We first made this map for young people leaving care in Japan. This Malaysia edition uses the same app, with every program, hotline and amount replaced by information we found on Malaysian official pages and on the sites of the organisations themselves.', ms: 'Kami mula-mula membuat peta ini untuk orang muda yang keluar dari jagaan di Jepun. Edisi Malaysia ini menggunakan aplikasi yang sama, tetapi setiap bantuan, talian dan jumlah wang diganti dengan maklumat yang kami jumpa di laman rasmi Malaysia dan di laman pertubuhan itu sendiri.' },
+    'about.who.p3': { en: 'We are not social workers or lawyers. If we find a mistake, we fix it. Every program page shows its source and the date we checked it.', ms: 'Kami bukan pegawai kebajikan atau peguam. Jika kami jumpa kesilapan, kami baiki. Setiap halaman bantuan menunjukkan sumbernya dan tarikh kami menyemaknya.' },
+    'about.who.link': { en: 'Economix JP website', ms: 'Laman web Economix JP' },
 
-    'about.junior.h': { en: 'For younger readers', vi: 'Cho bạn nhỏ tuổi hơn' },
-    'about.junior.lead': { en: 'You can use this from grade 6. You will find:', vi: 'Bạn có thể dùng từ lớp 6. Ở đây có:' },
-    'about.junior.note': { en: 'Pick your grade in question 1: you then see only what fits your age.', vi: 'Chọn lớp của bạn ở câu hỏi 1: bạn sẽ chỉ thấy những gì hợp với tuổi mình.' },
-    'about.junior.p1': { en: 'If you live in a centre, a children’s village, a home or with a foster family and you are in grades 6–9, answer the questions to see the support you can use now, and what you will need for grade 10 and after.', vi: 'Nếu bạn đang sống ở trung tâm, làng trẻ, mái ấm hay với gia đình nhận chăm sóc và đang học lớp 6–9, hãy trả lời các câu hỏi để xem những hỗ trợ dùng được ngay, và những gì bạn sẽ cần khi lên lớp 10 trở đi.' },
-    'about.junior.l1': { en: 'Help with school costs and the grade-10 entrance year', vi: 'Hỗ trợ tiền học và năm thi vào lớp 10' },
-    'about.junior.l2': { en: 'Places to talk about bullying, school or home — 111 is free, day and night', vi: 'Nơi để kể chuyện bị bắt nạt, chuyện trường, chuyện nhà — gọi 111 miễn phí, cả ngày lẫn đêm' },
-    'about.junior.l3': { en: 'A to-do list for your grade-10 year', vi: 'Danh sách việc cần làm cho năm vào lớp 10' },
-    'about.junior.p2': { en: 'Things only for adults (for example loans) are hidden while you say you are 12–14.', vi: 'Khi bạn chọn tuổi 12–14, những mục chỉ dành cho người lớn (ví dụ vay vốn) sẽ được ẩn đi.' },
-    'about.junior.btn': { en: 'Answer the questions', vi: 'Trả lời câu hỏi' },
+    'about.junior.h': { en: 'For younger readers', ms: 'Untuk pembaca lebih muda' },
+    'about.junior.lead': { en: 'You can use this from Form 1. You will find:', ms: 'Kamu boleh guna ini dari Tingkatan 1. Di sini ada:' },
+    'about.junior.note': { en: 'Pick your form in question 1: you then see only what fits your age.', ms: 'Pilih tingkatan kamu di soalan 1: kamu hanya akan nampak apa yang sesuai dengan umur kamu.' },
+    'about.junior.p1': { en: 'If you live in a children’s home, a care centre or with a foster family and you are in Form 1–3, answer the questions to see the support you can use now, and what you will need for Form 4 and after.', ms: 'Jika kamu tinggal di rumah kanak-kanak, pusat jagaan atau dengan keluarga angkat dan berada di Tingkatan 1–3, jawab soalan-soalan untuk melihat bantuan yang boleh kamu guna sekarang, dan apa yang kamu perlukan untuk Tingkatan 4 dan seterusnya.' },
+    'about.junior.l1': { en: 'Help with school costs and the move to Form 4', ms: 'Bantuan kos sekolah dan tahun peralihan ke Tingkatan 4' },
+    'about.junior.l2': { en: 'Places to talk about bullying, school or home — Talian Kasih 15999 is free, day and night', ms: 'Tempat untuk bercerita tentang buli, sekolah atau rumah — Talian Kasih 15999 percuma, siang dan malam' },
+    'about.junior.l3': { en: 'A to-do list for the year you start Form 4', ms: 'Senarai tugasan untuk tahun masuk Tingkatan 4' },
+    'about.junior.p2': { en: 'Things only for adults (for example loans) are hidden while you say you are 12–14.', ms: 'Perkara untuk orang dewasa sahaja (contohnya pinjaman) disembunyikan bila kamu pilih umur 12–14.' },
+    'about.junior.btn': { en: 'Answer the questions', ms: 'Jawab soalan' },
 
-    'about.learn.h': { en: 'Learn — money basics', vi: 'Học — tiền bạc cơ bản' },
-    'about.learn.lead': { en: 'Short money lessons, 2–3 minutes each, with quizzes and calculators.', vi: 'Những bài học ngắn về tiền, mỗi bài 2–3 phút, có câu đố và công cụ tính.' },
-    'about.learn.tags': { en: 'Grants vs loans · Interest · Take-home pay · Contracts · Rent', vi: 'Tiền hỗ trợ và tiền vay · Lãi suất · Lương thực nhận · Hợp đồng · Tiền thuê nhà' },
-    'about.learn.p1': { en: 'Economix JP exists to bring money knowledge to young people. “Learn” explains, in short lessons, what is good to know before you leave: grants and loans, interest, take-home pay, contracts and rent.', vi: 'Economix JP được lập ra để mang kiến thức về tiền bạc đến người trẻ. Phần “Học” giải thích bằng những bài ngắn những điều nên biết trước khi rời tổ: tiền hỗ trợ và tiền vay, lãi suất, lương thực nhận, hợp đồng và tiền thuê nhà.' },
-    'about.learn.p2': { en: 'Numbers and rules in the lessons are checked on official pages, and each lesson lists its sources. Your progress is saved only on this device.', vi: 'Số liệu và quy định trong bài học được kiểm tra trên trang chính thức, và mỗi bài đều ghi nguồn. Tiến độ học chỉ được lưu trên máy này.' },
-    'about.learn.srcH': { en: 'Main sources for lessons', vi: 'Nguồn chính của bài học' },
-    'about.learn.btn': { en: 'Open Learn', vi: 'Mở phần Học' },
+    'about.learn.h': { en: 'Learn — money basics', ms: 'Belajar — asas wang' },
+    'about.learn.lead': { en: 'Short money lessons, 2–3 minutes each, with quizzes and calculators.', ms: 'Pelajaran wang yang pendek, 2–3 minit setiap satu, dengan kuiz dan kalkulator.' },
+    'about.learn.tags': { en: 'Grants vs loans · Interest · Take-home pay · Contracts · Rent', ms: 'Geran atau pinjaman · Faedah · Gaji bersih · Kontrak · Sewa' },
+    'about.learn.p1': { en: 'Economix JP exists to bring money knowledge to young people. “Learn” explains, in short lessons, what is good to know before you leave: grants and loans, interest, take-home pay, contracts and rent.', ms: 'Economix JP wujud untuk membawa pengetahuan tentang wang kepada orang muda. “Belajar” menerangkan, dalam pelajaran pendek, apa yang baik untuk diketahui sebelum kamu keluar: geran dan pinjaman, faedah, gaji bersih, kontrak dan sewa.' },
+    'about.learn.p2': { en: 'Numbers and rules in the lessons are checked on official pages, and each lesson lists its sources. Your progress is saved only on this device.', ms: 'Angka dan peraturan dalam pelajaran disemak di laman rasmi, dan setiap pelajaran menyenaraikan sumbernya. Kemajuan kamu disimpan dalam peranti ini sahaja.' },
+    'about.learn.srcH': { en: 'Main sources for lessons', ms: 'Sumber utama pelajaran' },
+    'about.learn.btn': { en: 'Open Learn', ms: 'Buka Belajar' },
 
-    'about.rules.h': { en: 'What we list', vi: 'Chúng tôi đưa gì lên' },
-    'about.rules.yesH': { en: 'We list', vi: 'Có đưa lên' },
-    'about.rules.y1': { en: '<b>Public programs and offices</b> of the State and of the provinces and cities', vi: '<b>Chính sách và nơi tiếp nhận của Nhà nước</b>, của tỉnh và thành phố' },
-    'about.rules.y2': { en: '<b>Free support from organisations that are active now</b> (SOS Children’s Villages, NGOs, homes, helplines)', vi: '<b>Hỗ trợ miễn phí của các tổ chức đang hoạt động</b> (Làng trẻ SOS, tổ chức phi chính phủ, mái ấm, đường dây nóng)' },
-    'about.rules.y3': { en: 'Only what we could confirm on an official page', vi: 'Chỉ những gì kiểm tra được trên trang chính thức' },
-    'about.rules.noH': { en: 'We never list', vi: 'Không bao giờ đưa lên' },
-    'about.rules.n1': { en: '<b>Paid or for-profit services</b>: paid counselling, company or app loans, brokers', vi: '<b>Dịch vụ thu tiền hoặc vì lợi nhuận</b>: tư vấn mất phí, vay qua công ty hay ứng dụng, môi giới' },
-    'about.rules.n2': { en: 'Ads. Nobody can pay to be shown higher', vi: 'Quảng cáo. Không ai trả tiền để được xếp cao hơn' },
-    'about.rules.n3': { en: 'Phone numbers, amounts or addresses we couldn’t confirm (we leave them blank)', vi: 'Số điện thoại, số tiền, địa chỉ chưa kiểm tra được (chúng tôi để trống)' },
-    'about.rules.rightH': { en: 'The “Your right” mark', vi: 'Dấu “Quyền của bạn”' },
-    'about.rules.right': { en: 'It is set by law: if you meet the conditions, you can ask for it. You don’t need to hold back.', vi: 'Điều này do pháp luật quy định: nếu bạn đủ điều kiện, bạn có quyền đề nghị. Bạn không cần ngại.' },
+    'about.rules.h': { en: 'What we list', ms: 'Apa yang kami senaraikan' },
+    'about.rules.yesH': { en: 'We list', ms: 'Kami senaraikan' },
+    'about.rules.y1': { en: '<b>Public programs and offices</b> of the federal government and the states', ms: '<b>Program dan pejabat kerajaan</b> peringkat Persekutuan dan negeri' },
+    'about.rules.y2': { en: '<b>Free support from organisations that are active now</b> (NGOs, welfare homes, care centres, helplines)', ms: '<b>Bantuan percuma daripada pertubuhan yang masih aktif</b> (NGO, rumah kebajikan, pusat jagaan, talian bantuan)' },
+    'about.rules.y3': { en: 'Only what we could confirm on an official page', ms: 'Hanya apa yang dapat kami sahkan di laman rasmi' },
+    'about.rules.noH': { en: 'We never list', ms: 'Kami tidak pernah senaraikan' },
+    'about.rules.n1': { en: '<b>Paid or for-profit services</b>: paid counselling, company or app loans, brokers', ms: '<b>Perkhidmatan berbayar atau untuk untung</b>: kaunseling berbayar, pinjaman syarikat atau aplikasi, ejen' },
+    'about.rules.n2': { en: 'Ads. Nobody can pay to be shown higher', ms: 'Iklan. Tiada sesiapa boleh bayar untuk dipaparkan lebih tinggi' },
+    'about.rules.n3': { en: 'Phone numbers, amounts or addresses we couldn’t confirm (we leave them blank)', ms: 'Nombor telefon, jumlah wang atau alamat yang tidak dapat kami sahkan (kami biarkan kosong)' },
+    'about.rules.rightH': { en: 'The “Your right” mark', ms: 'Tanda “Hak kamu”' },
+    'about.rules.right': { en: 'It is set by law: if you meet the conditions, you can ask for it. You don’t need to hold back.', ms: 'Ia ditetapkan oleh undang-undang: jika kamu memenuhi syarat, kamu boleh memintanya. Jangan segan.' },
 
-    'about.area.h': { en: 'Where it covers', vi: 'Phạm vi' },
-    'about.area.lead': { en: 'All of Vietnam: the 34 provinces and cities (since 1 July 2025).', vi: 'Cả nước: 34 tỉnh, thành phố (từ ngày 1/7/2025).' },
-    'about.area.note': { en: 'National programs work everywhere. Provincial programs are listed where we could confirm them; many provinces still have few.', vi: 'Chính sách của Nhà nước dùng được ở mọi nơi. Chính sách riêng của tỉnh được đưa lên khi chúng tôi kiểm tra được; nhiều tỉnh vẫn còn ít.' },
-    'about.area.all': { en: 'National & nationwide', vi: 'Cả nước' },
-    'about.area.allSub': { en: 'Wherever you live', vi: 'Dù bạn sống ở đâu' },
-    'about.area.label': { en: 'Programs per province', vi: 'Số hỗ trợ theo tỉnh, thành phố' },
-    'about.area.p1': { en: 'Answer where you live in the questions and you see only what you can use there. Old province names (before the 2025 merger) still find the new province.', vi: 'Khi bạn trả lời nơi đang sống, bạn chỉ thấy những gì dùng được ở đó. Tên tỉnh cũ (trước khi sáp nhập năm 2025) vẫn tìm ra tỉnh mới.' },
-    'about.area.p2': { en: 'In 2025 Vietnam merged its provinces and removed the district level. Some offices and phone numbers moved; we only list what we could confirm after the change.', vi: 'Năm 2025, Việt Nam sáp nhập tỉnh và bỏ cấp huyện. Một số nơi tiếp nhận và số điện thoại đã thay đổi; chúng tôi chỉ đưa lên những gì kiểm tra được sau thay đổi.' },
+    'about.area.h': { en: 'Where it covers', ms: 'Liputan' },
+    'about.area.lead': { en: 'All of Malaysia: 13 states and 3 federal territories.', ms: 'Seluruh Malaysia: 13 negeri dan 3 Wilayah Persekutuan.' },
+    'about.area.note': { en: 'Federal programs work everywhere. State programs are listed where we could confirm them; many states still have few.', ms: 'Program Persekutuan boleh digunakan di mana-mana. Program negeri disenaraikan bila dapat kami sahkan; banyak negeri masih sedikit.' },
+    'about.area.all': { en: 'Federal & nationwide', ms: 'Persekutuan & seluruh negara' },
+    'about.area.allSub': { en: 'Wherever you live', ms: 'Di mana sahaja kamu tinggal' },
+    'about.area.label': { en: 'Programs per state', ms: 'Bantuan ikut negeri' },
+    'about.area.p1': { en: 'Answer where you live in the questions and you see only what you can use there. Other spellings (for example Penang, KL, Malacca) find the state too.', ms: 'Jawab di mana kamu tinggal dalam soalan, dan kamu hanya nampak apa yang boleh digunakan di sana. Nama lain (contohnya Penang, KL, Malacca) juga boleh dicari.' },
+    'about.area.p2': { en: 'Sabah and Sarawak have some of their own laws and welfare departments. We only list what we could confirm for that state.', ms: 'Sabah dan Sarawak ada sebahagian undang-undang dan jabatan kebajikan sendiri. Kami hanya senaraikan apa yang dapat kami sahkan untuk negeri itu.' },
 
-    'about.check.h': { en: 'Sources and checking', vi: 'Nguồn và cách kiểm tra' },
-    'about.check.s1h': { en: 'We read the official page', vi: 'Đọc trang chính thức' },
-    'about.check.s2h': { en: 'We show the source and the date', vi: 'Ghi nguồn và ngày kiểm tra' },
-    'about.check.s3h': { en: 'We never fill a gap by guessing', vi: 'Không bao giờ đoán để điền chỗ trống' },
-    'about.check.s4h': { en: 'We fix mistakes', vi: 'Sai là sửa' },
-    'about.check.s1': { en: '<b>We read the official page</b>: the law (decrees and circulars on government law databases), the ministry or province portal, or the organisation’s own site — the exact page, not just a homepage.', vi: '<b>Đọc trang chính thức</b>: văn bản pháp luật (nghị định, thông tư trên cơ sở dữ liệu pháp luật), cổng thông tin của bộ, của tỉnh, hoặc trang của chính tổ chức — đúng trang đó, không chỉ trang chủ.' },
-    'about.check.s2': { en: '<b>We show the source and the date.</b> Every program and every hotline links to the page we read and says when we checked it.', vi: '<b>Ghi nguồn và ngày kiểm tra.</b> Mỗi hỗ trợ và mỗi đường dây nóng đều có đường dẫn đến trang chúng tôi đã đọc và ngày kiểm tra.' },
-    'about.check.s3': { en: '<b>We never fill a gap by guessing.</b> An amount, age limit or phone number we could not confirm is left out. An organisation we could not confirm as active in 2025–2026 is not listed.', vi: '<b>Không bao giờ đoán để điền chỗ trống.</b> Số tiền, giới hạn tuổi hay số điện thoại chưa kiểm tra được thì bỏ trống. Tổ chức chưa xác nhận được là còn hoạt động trong 2025–2026 thì không đưa lên.' },
-    'about.check.s4': { en: '<b>We fix mistakes.</b> Tell us through the Economix JP website.', vi: '<b>Sai là sửa.</b> Hãy báo cho chúng tôi qua trang web của Economix JP.' },
-    'about.check.srcH': { en: 'Main sources for programs', vi: 'Nguồn chính của các hỗ trợ' },
-    'about.check.more': { en: '+{n} more', vi: 'và {n} nguồn khác' },
+    'about.check.h': { en: 'Sources and checking', ms: 'Sumber dan semakan' },
+    'about.check.s1h': { en: 'We read the official page', ms: 'Kami baca laman rasmi' },
+    'about.check.s2h': { en: 'We show the source and the date', ms: 'Kami tunjuk sumber dan tarikh' },
+    'about.check.s3h': { en: 'We never fill a gap by guessing', ms: 'Kami tidak pernah meneka' },
+    'about.check.s4h': { en: 'We fix mistakes', ms: 'Kami baiki kesilapan' },
+    'about.check.s1': { en: '<b>We read the official page</b>: the law (acts on Malaysia’s official law website), the ministry, department or state portal, or the organisation’s own site — the exact page, not just a homepage.', ms: '<b>Kami baca laman rasmi</b>: undang-undang (akta di laman rasmi undang-undang Malaysia), portal kementerian, jabatan atau negeri, atau laman pertubuhan itu sendiri — halaman yang tepat, bukan sekadar laman utama.' },
+    'about.check.s2': { en: '<b>We show the source and the date.</b> Every program and every hotline links to the page we read and says when we checked it.', ms: '<b>Kami tunjuk sumber dan tarikh.</b> Setiap bantuan dan setiap talian dipautkan ke halaman yang kami baca dan menyatakan bila kami menyemaknya.' },
+    'about.check.s3': { en: '<b>We never fill a gap by guessing.</b> An amount, age limit or phone number we could not confirm is left out. An organisation we could not confirm as active in 2025–2026 is not listed.', ms: '<b>Kami tidak pernah meneka untuk mengisi tempat kosong.</b> Jumlah wang, had umur atau nombor telefon yang tidak dapat kami sahkan tidak dimasukkan. Pertubuhan yang tidak dapat kami sahkan masih aktif pada 2025–2026 tidak disenaraikan.' },
+    'about.check.s4': { en: '<b>We fix mistakes.</b> Tell us through the Economix JP website.', ms: '<b>Kami baiki kesilapan.</b> Beritahu kami melalui laman web Economix JP.' },
+    'about.check.srcH': { en: 'Main sources for programs', ms: 'Sumber utama bantuan' },
+    'about.check.more': { en: '+{n} more', ms: '+{n} lagi' },
 
-    'about.privacy.h': { en: 'Privacy', vi: 'Quyền riêng tư' },
-    'about.privacy.p1': { en: '<b>We never ask for your name, address or phone number.</b> There is no login.', vi: '<b>Chúng tôi không hỏi tên, địa chỉ hay số điện thoại của bạn.</b> Không có đăng nhập.' },
-    'about.privacy.p2': { en: '<b>Nothing you type is sent anywhere.</b> Your answers, saved items and lesson progress stay only on this device.', vi: '<b>Những gì bạn nhập không được gửi đi đâu cả.</b> Câu trả lời, mục đã lưu và tiến độ học chỉ nằm trên máy này.' },
-    'about.privacy.p3': { en: 'There are no analytics or ad trackers. The fonts and the map are part of this site.', vi: 'Không có công cụ theo dõi hay quảng cáo. Phông chữ và bản đồ đều nằm sẵn trong trang này.' },
-    'about.privacy.p4': { en: 'A link to an official page, Zalo or Google Maps opens only when you tap it. From then on, that site’s own rules apply.', vi: 'Đường dẫn đến trang chính thức, Zalo hay Google Maps chỉ mở khi bạn chạm vào. Khi đó, quy định của trang ấy được áp dụng.' },
-    'about.privacy.eraseH': { en: 'To erase your data', vi: 'Để xóa dữ liệu' },
-    'about.privacy.erase': { en: 'Settings (top right) → “Erase everything on this device” deletes your answers, saved items, checks and lesson progress.', vi: 'Cài đặt (góc trên bên phải) → “Xóa hết dữ liệu trên máy này” sẽ xóa câu trả lời, mục đã lưu, dấu đã làm và tiến độ học.' },
-    'about.privacy.shared': { en: 'If you used a shared phone or computer at a centre or school, erase when you finish.', vi: 'Nếu bạn dùng chung điện thoại hay máy tính ở trung tâm hoặc trường, hãy xóa khi dùng xong.' },
-    'about.privacy.exit': { en: 'If you don’t want someone to see this page, tap “Quick exit” at the top (or press Esc twice): it switches to a weather search at once.', vi: 'Nếu không muốn người khác thấy trang này, hãy chạm “Thoát nhanh” ở trên cùng (hoặc nhấn Esc hai lần): trang sẽ chuyển ngay sang tìm kiếm thời tiết.' },
-    'about.privacy.eraseBtn': { en: 'Erase data on this device', vi: 'Xóa dữ liệu trên máy này' },
+    'about.privacy.h': { en: 'Privacy', ms: 'Privasi' },
+    'about.privacy.p1': { en: '<b>We never ask for your name, address or phone number.</b> There is no login.', ms: '<b>Kami tidak pernah meminta nama, alamat atau nombor telefon kamu.</b> Tiada log masuk.' },
+    'about.privacy.p2': { en: '<b>Nothing you type is sent anywhere.</b> Your answers, saved items and lesson progress stay only on this device.', ms: '<b>Apa yang kamu taip tidak dihantar ke mana-mana.</b> Jawapan, simpanan dan kemajuan pelajaran kamu kekal dalam peranti ini sahaja.' },
+    'about.privacy.p3': { en: 'There are no analytics or ad trackers. The fonts and the map are part of this site.', ms: 'Tiada alat analitik atau penjejak iklan. Fon dan peta adalah sebahagian daripada laman ini.' },
+    'about.privacy.p4': { en: 'A link to an official page, WhatsApp or Google Maps opens only when you tap it. From then on, that site’s own rules apply.', ms: 'Pautan ke laman rasmi, WhatsApp atau Google Maps hanya dibuka bila kamu menekannya. Selepas itu, peraturan laman tersebut terpakai.' },
+    'about.privacy.eraseH': { en: 'To erase your data', ms: 'Untuk memadam data kamu' },
+    'about.privacy.erase': { en: 'Settings (top right) → “Erase everything on this device” deletes your answers, saved items, checks and lesson progress.', ms: 'Tetapan (atas kanan) → “Padam semua dalam peranti ini” memadam jawapan, simpanan, tanda selesai dan kemajuan pelajaran kamu.' },
+    'about.privacy.shared': { en: 'If you used a shared phone or computer at a care centre or school, erase when you finish.', ms: 'Jika kamu guna telefon atau komputer bersama di pusat jagaan atau sekolah, padam selepas selesai.' },
+    'about.privacy.exit': { en: 'If you don’t want someone to see this page, tap “Quick exit” at the top (or press Esc twice): it switches to a weather search at once.', ms: 'Jika kamu tidak mahu orang lain nampak halaman ini, tekan “Keluar cepat” di atas (atau tekan Esc dua kali): ia terus bertukar ke carian cuaca.' },
+    'about.privacy.eraseBtn': { en: 'Erase data on this device', ms: 'Padam data dalam peranti ini' },
 
-    'about.disc.h': { en: 'Disclaimer', vi: 'Lưu ý' },
-    'about.disc.lead': { en: 'Before you apply, always check the official page or the office for the latest.', vi: 'Trước khi nộp hồ sơ, hãy luôn xem lại thông tin mới nhất trên trang chính thức hoặc tại nơi tiếp nhận.' },
-    'about.disc.p1': { en: 'Amounts, conditions and hours can change. Before you apply, always check the official page or the office.', vi: 'Số tiền, điều kiện và giờ làm việc có thể thay đổi. Trước khi nộp hồ sơ, hãy xem lại trang chính thức hoặc hỏi nơi tiếp nhận.' },
-    'about.disc.p2': { en: 'Each office decides who can use its program. This guide is a starting point; it is not legal advice.', vi: 'Mỗi nơi tự quyết định ai được nhận hỗ trợ. Trang này là điểm bắt đầu, không thay cho tư vấn pháp lý.' },
-    'about.disc.p3': { en: 'Economix JP cannot be responsible for a loss that comes only from the information on this site.', vi: 'Economix JP không thể chịu trách nhiệm nếu có thiệt hại chỉ dựa trên thông tin của trang này.' },
-    'about.disc.sos': { en: 'If you are in danger, call 113 (police) or 115 (ambulance) now. Children and young people under 18 can call 111, free, day and night.', vi: 'Khi gặp nguy hiểm, hãy gọi ngay 113 (công an) hoặc 115 (cấp cứu). Trẻ em và người dưới 18 tuổi có thể gọi 111, miễn phí, cả ngày lẫn đêm.' },
-    'about.disc.sosBtn': { en: 'Emergency numbers', vi: 'Xem số khẩn cấp' },
+    'about.disc.h': { en: 'Disclaimer', ms: 'Penafian' },
+    'about.disc.lead': { en: 'Before you apply, always check the official page or the office for the latest.', ms: 'Sebelum memohon, sentiasa semak laman rasmi atau pejabat berkenaan untuk maklumat terkini.' },
+    'about.disc.p1': { en: 'Amounts, conditions and hours can change. Before you apply, always check the official page or the office.', ms: 'Jumlah wang, syarat dan waktu boleh berubah. Sebelum memohon, sentiasa semak laman rasmi atau tanya pejabat berkenaan.' },
+    'about.disc.p2': { en: 'Each office decides who can use its program. This guide is a starting point; it is not legal advice.', ms: 'Setiap pejabat memutuskan siapa boleh menerima bantuannya. Panduan ini titik permulaan; ia bukan nasihat undang-undang.' },
+    'about.disc.p3': { en: 'Economix JP cannot be responsible for a loss that comes only from the information on this site.', ms: 'Economix JP tidak bertanggungjawab atas kerugian yang berpunca hanya daripada maklumat di laman ini.' },
+    'about.disc.sos': { en: 'If you are in danger, call 999 now (from a mobile, 112 works too). Children, young people and families can call Talian Kasih 15999.', ms: 'Jika kamu dalam bahaya, telefon 999 sekarang (dari telefon bimbit, 112 juga boleh). Kanak-kanak, orang muda dan keluarga boleh menghubungi Talian Kasih 15999.' },
+    'about.disc.sosBtn': { en: 'Emergency numbers', ms: 'Nombor kecemasan' },
 
-    'about.contact.h': { en: 'Contact', vi: 'Liên hệ' },
-    'about.contact.lead': { en: 'Tell us about mistakes, programs to add, or anything hard to use.', vi: 'Hãy cho chúng tôi biết chỗ sai, hỗ trợ nên thêm, hoặc chỗ nào khó dùng.' },
-    'about.contact.p1': { en: 'You can reach us through the Economix JP website. We read English and Japanese best; Vietnamese messages are welcome too.', vi: 'Bạn có thể liên hệ qua trang web của Economix JP. Chúng tôi đọc tiếng Anh và tiếng Nhật tốt nhất, nhưng tin nhắn tiếng Việt cũng rất được hoan nghênh.' },
-    'about.contact.p2': { en: 'This is not a helpline. To talk about a problem, please use the places in “Talk”.', vi: 'Đây không phải đường dây tư vấn. Nếu muốn kể về khó khăn, hãy dùng các nơi trong mục “Trò chuyện”.' },
-    'about.contact.btn': { en: 'Contact Economix JP', vi: 'Liên hệ Economix JP' },
-    'about.contact.consult': { en: 'Places to talk', vi: 'Nơi để trò chuyện' },
+    'about.contact.h': { en: 'Contact', ms: 'Hubungi' },
+    'about.contact.lead': { en: 'Tell us about mistakes, programs to add, or anything hard to use.', ms: 'Beritahu kami tentang kesilapan, bantuan yang patut ditambah, atau apa-apa yang susah digunakan.' },
+    'about.contact.p1': { en: 'You can reach us through the Economix JP website. We read English and Japanese best; messages in Malay are welcome too.', ms: 'Kamu boleh hubungi kami melalui laman web Economix JP. Kami paling mahir membaca bahasa Inggeris dan Jepun; mesej dalam Bahasa Melayu juga dialu-alukan.' },
+    'about.contact.p2': { en: 'This is not a helpline. To talk about a problem, please use the places in “Talk”.', ms: 'Ini bukan talian bantuan. Untuk bercerita tentang masalah, sila guna tempat dalam “Berbual”.' },
+    'about.contact.btn': { en: 'Contact Economix JP', ms: 'Hubungi Economix JP' },
+    'about.contact.consult': { en: 'Places to talk', ms: 'Tempat untuk berbual' },
 
-    'about.credits.h': { en: 'Credits', vi: 'Ghi công' },
-    'about.credits.map': { en: 'Map data', vi: 'Dữ liệu bản đồ' },
-    'about.credits.mapVal': { en: 'Shown on the map screen.', vi: 'Được ghi trên màn hình bản đồ.' },
-    'about.credits.engine': { en: 'Map rendering', vi: 'Hiển thị bản đồ' },
-    'about.credits.engineVal': { en: 'MapLibre GL JS (BSD-3-Clause), bundled with this site.', vi: 'MapLibre GL JS (giấy phép BSD-3-Clause), đi kèm trong trang này.' },
-    'about.credits.fonts': { en: 'Fonts', vi: 'Phông chữ' },
-    'about.credits.fontsVal': { en: 'Be Vietnam Pro and Noto Sans (SIL Open Font License 1.1), stored on this site.', vi: 'Be Vietnam Pro và Noto Sans (giấy phép SIL Open Font License 1.1), lưu sẵn trong trang này.' },
-    'about.credits.logo': { en: 'Logo', vi: 'Logo' },
-    'about.credits.logoVal': { en: 'The nest mark is drawn for this site; the lettering is Be Vietnam Pro Bold.', vi: 'Hình tổ chim được vẽ riêng cho trang này; chữ dùng phông Be Vietnam Pro Bold.' },
-    'about.credits.illus': { en: 'Illustrations', vi: 'Hình minh họa' },
-    'about.credits.illusVal': { en: 'Original to this site.', vi: 'Vẽ riêng cho trang này.' },
-    'about.credits.data': { en: 'Program info', vi: 'Thông tin hỗ trợ' },
-    'about.credits.dataVal': { en: 'Each program page and each hotline shows its source and check date.', vi: 'Mỗi trang hỗ trợ và mỗi đường dây nóng đều ghi nguồn và ngày kiểm tra.' },
+    'about.credits.h': { en: 'Credits', ms: 'Penghargaan' },
+    'about.credits.map': { en: 'Map data', ms: 'Data peta' },
+    'about.credits.mapVal': { en: 'Shown on the map screen.', ms: 'Ditunjukkan pada skrin peta.' },
+    'about.credits.engine': { en: 'Map rendering', ms: 'Paparan peta' },
+    'about.credits.engineVal': { en: 'MapLibre GL JS (BSD-3-Clause), bundled with this site.', ms: 'MapLibre GL JS (BSD-3-Clause), disertakan dalam laman ini.' },
+    'about.credits.fonts': { en: 'Fonts', ms: 'Fon' },
+    'about.credits.fontsVal': { en: 'Be Vietnam Pro and Noto Sans (SIL Open Font License 1.1), stored on this site.', ms: 'Be Vietnam Pro dan Noto Sans (SIL Open Font License 1.1), disimpan dalam laman ini.' },
+    'about.credits.logo': { en: 'Logo', ms: 'Logo' },
+    'about.credits.logoVal': { en: 'The nest mark is drawn for this site; the lettering is Be Vietnam Pro Bold.', ms: 'Tanda sarang dilukis khas untuk laman ini; hurufnya Be Vietnam Pro Bold.' },
+    'about.credits.illus': { en: 'Illustrations', ms: 'Ilustrasi' },
+    'about.credits.illusVal': { en: 'Original to this site.', ms: 'Asli untuk laman ini.' },
+    'about.credits.data': { en: 'Program info', ms: 'Maklumat bantuan' },
+    'about.credits.dataVal': { en: 'Each program page and each hotline shows its source and check date.', ms: 'Setiap halaman bantuan dan setiap talian menunjukkan sumber dan tarikh semakan.' },
 
     /* colophon (the foot of the page) */
-    'about.colo.h': { en: 'Colophon', vi: 'Thông tin xuất bản' },
-    'about.colo.name': { en: 'Title', vi: 'Tên' },
-    'about.colo.nameVal': { en: 'Leaving the Nest Map — Vietnam edition', vi: 'Bản đồ Rời Tổ — phiên bản Việt Nam' },
-    'about.colo.by': { en: 'Operated by', vi: 'Đơn vị thực hiện' },
-    'about.colo.byVal': { en: 'Economix JP (a high-school student organisation in Tokyo, Japan)', vi: 'Economix JP (tổ chức của học sinh trung học phổ thông ở Tokyo, Nhật Bản)' },
-    'about.colo.checked': { en: 'Information last checked', vi: 'Thông tin kiểm tra lần cuối' },
-    'about.colo.listed': { en: 'Programs listed', vi: 'Số hỗ trợ đang có' },
-    'about.colo.lines': { en: 'Hotlines listed', vi: 'Số đường dây nóng' },
-    'about.colo.ads': { en: 'Advertising', vi: 'Quảng cáo' },
-    'about.colo.adsVal': { en: 'None', vi: 'Không có' },
-    'about.colo.data': { en: 'What you type', vi: 'Những gì bạn nhập' },
-    'about.colo.dataVal': { en: 'Nothing you type is sent anywhere', vi: 'Những gì bạn nhập không được gửi đi đâu cả' },
-    'about.colo.status': { en: 'Status', vi: 'Tính chất' },
-    'about.colo.statusVal': { en: 'An independent guide, not a government service', vi: 'Trang hướng dẫn độc lập, không phải dịch vụ của nhà nước' },
-    'about.colo.version': { en: 'Version', vi: 'Phiên bản' },
+    'about.colo.h': { en: 'Colophon', ms: 'Kolofon' },
+    'about.colo.name': { en: 'Title', ms: 'Tajuk' },
+    'about.colo.nameVal': { en: 'Leaving the Nest Map — Malaysia edition', ms: 'Peta Keluar Sarang — Edisi Malaysia' },
+    'about.colo.by': { en: 'Operated by', ms: 'Dikendalikan oleh' },
+    'about.colo.byVal': { en: 'Economix JP (a high-school student organisation in Tokyo, Japan)', ms: 'Economix JP (pertubuhan pelajar sekolah menengah atas di Tokyo, Jepun)' },
+    'about.colo.checked': { en: 'Information last checked', ms: 'Maklumat terakhir disemak' },
+    'about.colo.listed': { en: 'Programs listed', ms: 'Bantuan disenaraikan' },
+    'about.colo.lines': { en: 'Hotlines listed', ms: 'Talian disenaraikan' },
+    'about.colo.ads': { en: 'Advertising', ms: 'Iklan' },
+    'about.colo.adsVal': { en: 'None', ms: 'Tiada' },
+    'about.colo.data': { en: 'What you type', ms: 'Apa yang kamu taip' },
+    'about.colo.dataVal': { en: 'Nothing you type is sent anywhere', ms: 'Apa yang kamu taip tidak dihantar ke mana-mana' },
+    'about.colo.status': { en: 'Status', ms: 'Status' },
+    'about.colo.statusVal': { en: 'An independent guide, not a government service', ms: 'Panduan bebas, bukan perkhidmatan kerajaan' },
+    'about.colo.version': { en: 'Version', ms: 'Versi' },
 
-    'about.foot': { en: '© 2026 Economix JP · Leaving the Nest Map v{v} · Last checked {d}', vi: '© 2026 Economix JP · Bản đồ Rời Tổ v{v} · Kiểm tra lần cuối {d}' }
+    'about.foot': { en: '© 2026 Economix JP · Leaving the Nest Map v{v} · Last checked {d}', ms: '© 2026 Economix JP · Peta Keluar Sarang v{v} · Terakhir disemak {d}' }
   });
 
   function programs() { return (SM.data && SM.data.programs) || []; }
@@ -213,7 +213,7 @@
       if (!p) return;
       // same rule as the green "no need to pay back" line on every program row (SM.ui.repayLabel)
       if (p.repay === 'none' || (!p.repay && p.kind === 'grant')) free++;
-      if (p.basis === 'pref') local++;   // Vietnam edition: a province's (or centrally-run city's) own program
+      if (p.basis === 'pref') local++;   // a state's own program
     });
     var u = t('about.unit');
     var nl = lessons().length;
@@ -245,7 +245,7 @@
       '<h2 class="sr-only" id="ab-num-h">' + esc(t('about.statsLabel')) + '</h2>' +
       '<dl class="ab-stats">' + grid + '</dl>' +
       '<p class="ab-checked"' + rv('fade', 360) + '><span class="ab-checked-k">' + esc(t('about.stat.date')) + '</span>' +
-        '<span class="ab-checked-v num">' + esc(fmtDate(SM.updated || '2026-12-08')) + '</span></p>' +
+        '<span class="ab-checked-v num">' + esc(fmtDate(SM.updated || '2026-12-10')) + '</span></p>' +
       '<p class="ab-indep"' + rv('fade', 400) + '>' + esc(t('about.indep')) + '</p>' +
     '</section>';
   }
@@ -280,7 +280,7 @@
       if (!o) return;
       counts[o] = (counts[o] || 0) + 1;
     });
-    var orgs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'vi'); });
+    var orgs = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a] || a.localeCompare(b, 'ms'); });
     if (!orgs.length) return '';
     var top = orgs.slice(0, max);
     var rest = orgs.length - top.length;
@@ -436,7 +436,7 @@
       [t('about.colo.name'), esc(t('about.colo.nameVal'))],
       [t('about.colo.by'), esc(t('about.colo.byVal'))],
       [t('about.colo.status'), esc(t('about.colo.statusVal'))],
-      [t('about.colo.checked'), esc(fmtDate(SM.updated || '2026-12-08'))],
+      [t('about.colo.checked'), esc(fmtDate(SM.updated || '2026-12-10'))],
       [t('about.colo.listed'), '<span class="num">' + total + '</span>']
     ].concat(sos ? [[t('about.colo.lines'), '<span class="num">' + sos + '</span>']] : []).concat([
       [t('about.colo.ads'), esc(t('about.colo.adsVal'))],
@@ -533,7 +533,7 @@
   SM.views.about = {
     // no tab owns about: a sentinel value that matches no tab, so none is highlighted
     tab: 'about',
-    title: { en: 'About', vi: 'Giới thiệu' },
+    title: { en: 'About', ms: 'Tentang' },
     back: '#/',
     render: render,
     mount: function (main) {

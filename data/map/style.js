@@ -1,18 +1,18 @@
-/* Bản đồ Rời Tổ — data/map/style.js (MAP)
-   MapLibre style + small offline helpers for the baked Vietnam map (data/map/base.js, detail.js, city/<key>.js).
+/* Peta Keluar Sarang — data/map/style.js (MAP)
+   MapLibre style + small offline helpers for the baked Malaysia map (data/map/base.js, detail.js, city/<key>.js).
    Classic script, no network: every source is an in-memory GeoJSON object, labels are drawn with the page font
    through MapLibre's TinySDF path (no glyph server: the 'smglyph' protocol answers empty and attach() makes every
    character a local glyph), and the lazy files are added as <script> tags (script-src 'self' is enough).
 
    Use (js/views/map.js):
      SM.mapStyle.prepare(maplibregl)
-     var map = new maplibregl.Map(Object.assign({ container, style: SM.mapStyle.build({ lang: 'vi', theme: 'light' }),
+     var map = new maplibregl.Map(Object.assign({ container, style: SM.mapStyle.build({ lang: 'ms', theme: 'light' }),
                  localIdeographFontFamily: SM.mapStyle.fontFamily, maxBounds: SM.data.mapMeta.maxBounds }, SM.mapStyle.mapOptions));
-     SM.mapStyle.attach(map, { theme: 'light' })   // local glyphs, lazy detail.js (z ≥ 7.6) + city files (z ≥ 10)
-     SM.mapStyle.select(map, '79')                  // tint one province (null clears); areaBounds('79') → [w,s,e,n]
+     SM.mapStyle.attach(map, { theme: 'light' })   // local glyphs, lazy detail.js (z >= 7.6) + city files (z >= 9.2)
+     SM.mapStyle.select(map, '10')                  // tint one state (null clears); areaBounds('10') -> [w,s,e,n]
    Layers, sources and data: data/map/README.md.
-   Sovereignty: the Hoàng Sa and Trường Sa archipelagos are drawn as Vietnamese land with their names; no other
-   claim line of any country is drawn anywhere (the neighbours are plain grey land without maritime lines). */
+   No disputed claim is drawn: the neighbours are plain grey land without any maritime line, and no Spratly feature
+   (of any country) is drawn. */
 (function () {
   'use strict';
   var SM = window.SM = window.SM || {};
@@ -27,7 +27,7 @@
       road: '#FFFFFF', roadCase: '#CFC9BB', trunk: '#FBE7C2', trunkCase: '#D4B47E', motor: '#F6D38F', motorCase: '#B98E45',
       minor: '#FFFFFF', minorCase: '#DEDAD0', rail: '#8C8A83',
       prov: '#A9A69C', nat: '#5E5D57', selFill: '#E3F0E8', selLine: '#1B1B19', hov: '#EEF5F0',
-      text: '#1B1B19', text2: '#4A4944', text3: '#6B6962', halo: '#FFFFFF', isl: '#0B6A41'
+      text: '#1B1B19', text2: '#4A4944', text3: '#6B6962', halo: '#FFFFFF'
     },
     dark: {
       sea: '#1A2630', seaText: '#8FB0CC', land: '#24241F', other: '#171715', otherLine: '#2A2A27', otherText: '#8F8D85',
@@ -35,7 +35,7 @@
       road: '#3A3935', roadCase: '#2A2A27', trunk: '#4B4436', trunkCase: '#2E2A22', motor: '#5A4B30', motorCase: '#2E2A22',
       minor: '#333230', minorCase: '#262624', rail: '#77756E',
       prov: '#5E5C55', nat: '#A4A29A', selFill: '#15291F', selLine: '#F2F0E8', hov: '#1D2A22',
-      text: '#F2F0E8', text2: '#D2D0C8', text3: '#A3A198', halo: '#1C1C1A', isl: '#8FD3AE'
+      text: '#F2F0E8', text2: '#D2D0C8', text3: '#A3A198', halo: '#1C1C1A'
     }
   };
   var MED = ['Be Vietnam Pro Medium'], BOLD = ['Be Vietnam Pro Bold'], REG = ['Noto Sans Regular'];
@@ -87,13 +87,13 @@
   var CITY_SRC = ['water', 'waterways', 'green', 'campus', 'roads', 'names', 'labels'];
 
   /* ------------------------------------------------------------------ style */
-  var current = { lang: 'vi', theme: 'light', selected: null, big: false };
+  var current = { lang: 'ms', theme: 'light', selected: null, big: false };
   function nameExpr(lang) {
-    return lang === 'en' ? ['coalesce', ['get', 'en'], ['get', 'vi']] : ['coalesce', ['get', 'vi'], ['get', 'en']];
+    return lang === 'en' ? ['coalesce', ['get', 'en'], ['get', 'ms']] : ['coalesce', ['get', 'ms'], ['get', 'en']];
   }
   function build(opts) {
     opts = opts || {};
-    current.lang = opts.lang === 'en' ? 'en' : 'vi';
+    current.lang = opts.lang === 'en' ? 'en' : 'ms';
     current.theme = opts.theme === 'dark' ? 'dark' : 'light';
     current.big = !!opts.big;
     if (opts.selected !== undefined) current.selected = opts.selected || null;
@@ -111,8 +111,6 @@
       provinces: src(nat('provinces'), { promoteId: 'code', maxzoom: 12 }),
       provBorders: src(nat('provBorders'), { maxzoom: 12 }),
       natBorder: src(nat('natBorder'), { maxzoom: 12 }),
-      islands: src(L.islands || EMPTY, { maxzoom: 14 }),
-      islandPts: src(L.islandPts || EMPTY),
       water: src(nat('water'), { maxzoom: 11 }),
       rivers: src(nat('rivers'), { maxzoom: 11 }),
       roads: src(nat('roads'), { maxzoom: 11 }),
@@ -130,10 +128,6 @@
       { id: 'prov-fill', type: 'fill', source: 'provinces', paint: {
         'fill-color': ['case', ['boolean', ['feature-state', 'sel'], false], P.selFill, ['boolean', ['feature-state', 'hov'], false], P.hov, P.land],
         'fill-color-transition': { duration: 320 } } },
-      { id: 'islands', type: 'fill', source: 'islands', paint: { 'fill-color': P.land } },
-      { id: 'islands-line', type: 'line', source: 'islands', paint: { 'line-color': P.nat, 'line-width': z([6, 0.6, 12, 1.2]) } },
-      { id: 'island-dots', type: 'circle', source: 'islandPts', maxzoom: 10, paint: {
-        'circle-radius': zl([4, 1.6, 8, 2.6, 10, 3]), 'circle-color': P.land, 'circle-stroke-color': P.nat, 'circle-stroke-width': 1 } },
       { id: 'water', type: 'fill', source: 'water', paint: { 'fill-color': P.water } },
       { id: 'rivers', type: 'line', source: 'rivers', minzoom: 6, layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': P.river, 'line-width': z([6, 0.6, 10, 1.4, 13, 2.2]) } },
       { id: 'c-green', type: 'fill', source: 'c-green', minzoom: CITYZ, paint: { 'fill-color': P.green, 'fill-opacity': zl([CITYZ, 0, CITYZ + 0.6, 1]) } },
@@ -159,19 +153,16 @@
       { id: 'nat-border', type: 'line', source: 'natBorder', layout: { 'line-join': 'round' }, paint: { 'line-color': P.nat, 'line-width': z([5, 1.1, 9, 2, 13, 3]) } },
       { id: 'prov-sel-line', type: 'line', source: 'provinces', layout: { 'line-join': 'round' }, paint: {
         'line-color': P.selLine, 'line-width': z([5, 1.6, 9, 2.4, 13, 3]), 'line-opacity': selOn(1, 0), 'line-opacity-transition': { duration: 320 } } },
-      // labels: sea, country, archipelagos, provinces, cities, city detail
-      { id: 'label-sea', type: 'symbol', source: 'labels', filter: ['in', ['get', 'k'], ['literal', ['sea', 'sea2']]], layout: {
-        'text-field': NM, 'text-font': MED, 'text-size': ts(zc('k', [[4, [['sea', 13], 10.5]], [8, [['sea', 18], 14]]], true)),
+      // labels: seas, countries, states, cities, city detail
+      { id: 'label-sea', type: 'symbol', source: 'labels', filter: ['any', ['==', ['get', 'k'], 'sea'], ['all', ['==', ['get', 'k'], 'sea2'], ['>=', ['zoom'], 3.9]], ['all', ['==', ['get', 'k'], 'sea3'], ['>=', ['zoom'], 5]]], layout: {
+        'text-field': NM, 'text-font': MED, 'text-size': ts(zc('k', [[3.5, [['sea', 11], 10]], [6, [['sea', 14], 12]], [8, [['sea', 17], 14]]], true)),
         'text-letter-spacing': ['match', ['get', 'k'], 'sea', 0.24, 0.12], 'text-max-width': 7, 'text-allow-overlap': false, 'symbol-sort-key': 1 },
-        paint: { 'text-color': P.seaText, 'text-halo-color': P.sea, 'text-halo-width': 1, 'text-opacity': zc('k', [[5, [['sea2', 0], 1]], [5.4, [['sea2', 1], 1]], [9, [['sea2', 1], 1]], [9.6, [['sea2', 1], 0]], [10, [['sea2', 1], 0]], [10.6, [['sea2', 0], 0]]], true) } },
-      { id: 'label-country', type: 'symbol', source: 'labels', filter: ['==', ['get', 'k'], 'ctry'], maxzoom: 9.5, layout: {
-        'text-field': NM, 'text-font': MED, 'text-size': ts(zl([4, 11, 8, 14])), 'text-letter-spacing': 0.18, 'text-transform': 'uppercase', 'symbol-sort-key': 2 },
+        paint: { 'text-color': P.seaText, 'text-halo-color': P.sea, 'text-halo-width': 1, 'text-opacity': zl([9.6, 1, 10.4, 0]) } },
+      { id: 'label-country', type: 'symbol', source: 'labels', maxzoom: 9.5, filter: ['any', ['==', ['get', 'k'], 'ctry'], ['all', ['==', ['get', 'k'], 'ctry2'], ['>=', ['zoom'], 5.6]]], layout: {
+        'text-field': NM, 'text-font': MED, 'text-size': ts(zl([4, 10.5, 8, 13.5])), 'text-letter-spacing': 0.18, 'text-transform': 'uppercase', 'symbol-sort-key': 2 },
         paint: { 'text-color': P.otherText, 'text-halo-color': P.other, 'text-halo-width': 1 } },
-      { id: 'label-islands', type: 'symbol', source: 'labels', filter: ['==', ['get', 'k'], 'isl'], layout: {
-        'text-field': NM, 'text-font': BOLD, 'text-size': ts(zl([4, 10.5, 8, 13.5])), 'text-max-width': 8, 'text-allow-overlap': true, 'text-ignore-placement': false, 'symbol-sort-key': 0 },
-        paint: { 'text-color': P.isl, 'text-halo-color': P.sea, 'text-halo-width': 1.4 } },
-      { id: 'label-prov', type: 'symbol', source: 'provLabels', maxzoom: 10.4, filter: ['any', ['==', ['get', 'big'], 1], ['>=', ['zoom'], 6.2]], layout: {
-        'text-field': current.lang === 'en' ? ['get', 'en'] : ['get', 'vi'], 'text-font': MED, 'text-size': ts(zl([5, 10.5, 8, 13.5, 10, 15])), 'text-max-width': 7,
+      { id: 'label-prov', type: 'symbol', source: 'provLabels', maxzoom: 10.4, filter: ['any', ['==', ['get', 'big'], 1], ['>=', ['zoom'], 6.6]], layout: {
+        'text-field': current.lang === 'en' ? ['get', 'en'] : ['get', 'ms'], 'text-font': MED, 'text-size': ts(zl([5, 10.5, 8, 13.5, 10, 15])), 'text-max-width': 7,
         'text-padding': 3, 'symbol-sort-key': ['case', ['==', ['get', 'big'], 1], 3, 4] },
         paint: { 'text-color': P.text2, 'text-halo-color': P.halo, 'text-halo-width': 1.4, 'text-opacity': zl([9.8, 1, 10.4, 0]) } },
       { id: 'c-street-names', type: 'symbol', source: 'c-names', minzoom: 13, layout: {
@@ -187,14 +178,14 @@
         'circle-opacity': zl([10.8, 1, 11.5, 0]), 'circle-stroke-opacity': zl([10.8, 1, 11.5, 0]) } },
       { id: 'label-city', type: 'symbol', source: 'cities', maxzoom: 12.5, filter: ['any', ['==', ['get', 'r'], 1], ['all', ['==', ['get', 'r'], 2], ['>=', ['zoom'], 6.4]], ['>=', ['zoom'], 7.6]], layout: {
         'text-field': NM, 'text-font': ['match', ['get', 'r'], 1, ['literal', BOLD], ['literal', MED]], 'text-size': ts(zc('r', [[4, [[1, 12], 10]], [9, [[1, 15], 13]], [12, [[1, 17], 14]]], true)),
-        'text-variable-anchor': ['right', 'left', 'top', 'bottom'], 'text-radial-offset': 0.6, 'text-justify': 'auto', 'text-padding': 2, 'symbol-sort-key': ['get', 'r'] },
+        'text-variable-anchor': ['left', 'right', 'top', 'bottom'], 'text-radial-offset': 0.6, 'text-justify': 'auto', 'text-padding': 2, 'symbol-sort-key': ['get', 'r'] },
         paint: { 'text-color': P.text, 'text-halo-color': P.halo, 'text-halo-width': 1.6 } }
     ];
-    return { version: 8, name: 'sm-vietnam', glyphs: 'smglyph://{fontstack}/{range}', sources: sources, layers: lyr };
+    return { version: 8, name: 'sm-malaysia', glyphs: 'smglyph://{fontstack}/{range}', sources: sources, layers: lyr };
   }
 
   var mapOptions = {
-    minZoom: 4.2, maxZoom: 16, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false,
+    minZoom: 3.2, maxZoom: 16, maxPitch: 0, dragRotate: false, pitchWithRotate: false, touchPitch: false,
     renderWorldCopies: false, fadeDuration: 180, attributionControl: false, cooperativeGestures: false
   };
 
@@ -316,7 +307,7 @@
     if (!code) return M.bounds || null;
     return (M.provBounds && M.provBounds[code]) || null;
   }
-  /* which province is at a point (lng, lat) — ray casting over the base polygons */
+  /* which state is at a point (lng, lat) — ray casting over the base polygons */
   function provinceAt(lng, lat) {
     var A = nat('provinces').features;
     for (var i = 0; i < A.length; i++) {
@@ -337,7 +328,7 @@
     }
     return null;
   }
-  // the city detail file that covers a province (Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ, Huế)
+  // the city detail file that covers a state (KL + Klang Valley, George Town, Johor Bahru, Ipoh, Kota Kinabalu, Kuching)
   function cityOf(code) {
     var C = meta().cities || {};
     for (var k in C) if (C[k].code === code) return k;
