@@ -224,7 +224,7 @@
   /* S1: the build id. Every lazy file is requested as file?v=<id> (here, core.js SM.need, launch.js
      SM.loadMapLib), so a phone holding last release's files in its cache fetches this release's instead.
      Bump with SM.version on every release (tools/build.py may stamp it). */
-  var V = w.__smV = '8.0.0+0fdec3fb0f';
+  var V = w.__smV = '8.0.0+5698e54976';
   /* Lazy views (see 5. above). Order inside a list = execution order. */
   var lazy = w.__smLazy = {
     find: ['js/views/find.js'],
@@ -235,6 +235,7 @@
     plan: ['data/timeline.js', 'js/views/plan.js'],
     learn: ['data/tools.js', 'js/views/learn.js'],
     about: ['js/views/about.js'],
+    guide: ['js/views/guide.js'],
     // SEARCH (v6): 「きく」 — the local search engine, its everyday-word lexicon and the data it also indexes
     ask: ['data/tools.js', 'data/timeline.js', 'data/lexicon.js', 'js/search.js', 'js/views/ask.js']
   };
@@ -597,7 +598,7 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
 @media (prefers-reduced-motion:reduce){#launch{display:none!important}.appbar .logo-lockup *,.appbar .brand::after{animation:none!important}html.lx-short .appbar .brand::before{content:none}}
 @media print{#launch{display:none!important}html.lx-full .appbar .brand{opacity:1}}
 </style>
-<link rel="preload" as="script" href="js/app.js?v=0fdec3fb0f">
+<link rel="preload" as="script" href="js/app.js?v=5698e54976">
 </head>
 <body>
 <a class="skip" href="#view">本文へ</a>
@@ -655,7 +656,7 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
   <div class="lx-frame lx-rail"><i class="lx-train"></i><i class="lx-run"></i></div>
   <p class="lx-cap"><span class="lx-cap-ja">施設や里親家庭でくらす人・出た人へ</span><span class="lx-cap-en">For people living in or leaving care</span></p>
 </div>
-<link rel="stylesheet" href="css/app.css?v=0fdec3fb0f">
+<link rel="stylesheet" href="css/app.css?v=5698e54976">
 <!-- the stylesheets: everything above (bar, splash) has painted already; what follows waits for them.
      MapLibre (js/vendor/maplibre-gl.{css,js}) and the map data (data/map/base.js, style.js) are NOT loaded here:
      SM.loadMapLib() in js/launch.js adds them the first time the map is opened (or a map link is pressed). -->
@@ -674,7 +675,7 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
 <div id="sheet-root"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="js/app.js?v=0fdec3fb0f"></script>
+<script src="js/app.js?v=5698e54976"></script>
 <!-- every other view loads on first use, then in idle time (window.__smLazy above; SM.need in js/core.js):
      find, program, tools (+ data/tools.js), map (+ data/geo.js), plan (+ data/timeline.js), learn, about -->
 </body>

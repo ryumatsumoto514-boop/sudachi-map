@@ -47,6 +47,7 @@
     'ask.try': { ja: 'たとえば', en: 'For example' },
     'ask.ways': { ja: 'ほかのさがし方', en: 'Other ways to look' },
     'ask.wayQ': { ja: '6つの質問に答えてさがす', en: 'Answer 6 questions' },
+    'ask.wayGuide': { ja: '区の窓口と制度を見る', en: 'Find the desk where you live' },
     'ask.wayCats': { ja: '困りごとから見る', en: 'Browse by need' },
     'ask.best': { ja: 'いちばん近い答え', en: 'Closest answer' },
     'ask.near': { ja: '近いものが{n}件あります', en: '{n} close matches' },
@@ -306,6 +307,7 @@
   }
   function waysHtml(enter) {
     return '<div class="ask-ways"' + (enter ? ' data-reveal="up" data-reveal-delay="360"' : '') + '><p class="ask-chips-k">' + esc(t('ask.ways')) + '</p><div class="list">' +
+        (SM.guide && !junior() ? SM.ui.listItem({ title: t('ask.wayGuide'), href: SM.guide.href(SM.guide.start()), icon: 'pin' }) : '') +
         SM.ui.listItem({ title: t('ask.wayQ'), href: '#/find/q/1', icon: 'list' }) +
         SM.ui.listItem({ title: t('ask.wayCats'), href: '#/find', icon: 'search' }) +
       '</div></div>';
@@ -347,6 +349,8 @@
       return out + '</section>';
     }
     if (res.fuzzy) out += maybe;
+    var gq = SM.guide && !res.crisis && !junior() ? SM.guide.fromText(q) : null;
+    if (gq) out += SM.guide.row({ s: gq });
     if (res.best) out += '<div class="ask-best-wrap"><p class="ask-kicker">' + esc(t('ask.best')) + '</p>' + bestHtml(res.best, terms) + '</div>';
     else out += '<p class="ask-near">' + esc(t('ask.near', { n: total })) + '</p>';
     if (!res.fuzzy && maybe) out += maybe;

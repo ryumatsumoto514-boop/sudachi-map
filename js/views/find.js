@@ -2308,6 +2308,7 @@
     if (!any) side.push('<div class="f-res-start"' + R('data-reveal="fade" data-reveal-delay="300"') + '>' + SM.ui.button(t('find.cta.start'), { href: '#/find/q/1', attrs: 'data-press' }) + '<span class="tag tag-neutral f-way-min">' + esc(t('find.cta.min')) + '</span></div>');
     if (any) side.push(answersBar(300));
     if (a.area === 'other') side.push(SM.ui.callout(esc(t('find.other.note')), 'info'));
+    if (SM.guide && !junior() && a.area !== 'other') side.push(SM.guide.row());
     side.push(filterBar(main, 340));
 
     if (!rows.length) {
@@ -2645,7 +2646,7 @@
       return renderChat(everything, jrHidden);
     }
     var any = SM.state.answered || answeredAny();
-    var lead = key === 'housing' ? (answers().urgent ? crisisCard({ id: '-c' }) : crisisRow()) : key === 'consult' ? SM.ui.callout(esc(t('find.cat.sos')), 'info') : '';
+    var lead = key === 'housing' ? (answers().urgent ? crisisCard({ id: '-c' }) : (SM.guide && !junior() && answers().area !== 'other' ? SM.guide.row({ need: 'heya' }) : '') + crisisRow()) : key === 'consult' ? SM.ui.callout(esc(t('find.cat.sos')), 'info') : '';
     return '<div class="f-catv wide-layout">' + catHero(key, catName(key), '', null, L(INTRO[key])) +
       '<div id="f-browse-body" class="f-browse-body">' + listLayout(key, { lead: lead }) + '</div>' +
       (any ? '' : lazy(ctaBlock(true))) + '</div>';

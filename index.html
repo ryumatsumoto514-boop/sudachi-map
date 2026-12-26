@@ -235,6 +235,7 @@
     plan: ['data/timeline.js', 'js/views/plan.js'],
     learn: ['data/tools.js', 'js/views/learn.js'],
     about: ['js/views/about.js'],
+    guide: ['js/views/guide.js'],
     // SEARCH (v6): 「きく」 — the local search engine, its everyday-word lexicon and the data it also indexes
     ask: ['data/tools.js', 'data/timeline.js', 'data/lexicon.js', 'js/search.js', 'js/views/ask.js']
   };
@@ -664,6 +665,7 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
 <link rel="stylesheet" href="css/plan.css">
 <link rel="stylesheet" href="css/learn.css">
 <link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/guide.css">
 <!-- the stylesheets: everything above (bar, splash) has painted already; what follows waits for them.
      MapLibre (js/vendor/maplibre-gl.{css,js}) and the map data (data/map/base.js, style.js) are NOT loaded here:
      SM.loadMapLib() in js/launch.js adds them the first time the map is opened (or a map link is pressed). -->
@@ -694,9 +696,11 @@ html.m-reduce.lx-short .appbar{border-bottom-color:var(--action)}
 <script src="data/programs-kanto-s.js"></script>
 <script src="data/programs-kanto-n.js"></script>
 <script src="data/programs-housing-kanto.js"></script>
+<script src="data/programs-housing-tokyo.js"></script>
 <script src="data/learn.js"></script>
 <script src="data/ruby.js"></script>
 <script src="js/match.js"></script>
+<script src="js/guide.js"></script>
 <script src="js/views/home.js"></script>
 <!-- every other view loads on first use, then in idle time (window.__smLazy above; SM.need in js/core.js):
      find, program, tools (+ data/tools.js), map (+ data/geo.js), plan (+ data/timeline.js), learn, about -->

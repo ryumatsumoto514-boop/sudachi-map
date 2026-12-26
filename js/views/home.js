@@ -108,6 +108,10 @@
     'home.askGo': { ja: 'きく', en: 'Ask' },
     'home.askLabel': { ja: '困っていることを、ことばで入力', en: 'Type what is worrying you' },
 
+    /* 区の窓口 (v11, js/guide.js) */
+    'home.guideTitle': { ja: '住む区の窓口がわかる', en: 'Find the desk where you live' },
+    'home.guideGo': { ja: '窓口と制度を見る', en: 'See the desk and support' },
+
     /* 困りごと (the route) */
     'home.catsTitle': { ja: '困りごとから見る', en: 'Browse by need' },
     'home.catsAll': { ja: 'すべて見る', en: 'See all' },
@@ -517,6 +521,17 @@
 
   /* ------------------------------------------------------------ 困りごと: the 路線図 — six stations on one line
      the line is an element (not a pseudo) so it can fill with scroll (data-scroll, SM.motion.scrollLinked) */
+  /* 「だれが・どこで・なにに困っているか」 → #/guide (v11): the sentence with three choices, one button */
+  function guide() {
+    var G = SM.guide;
+    if (!G) return '';
+    return '<section class="h-sec h-guide" id="h-guide" aria-labelledby="h-guide-h">' +
+      head(t('home.guideTitle'), { id: 'h-guide-h' }, true) +
+      '<div class="h-guide-b" data-reveal="up"' + (T ? ' data-reveal-delay="' + T.route + '"' : '') + '>' + G.pick(G.start(), { id: 'hg' }) +
+        '<button type="button" class="btn btn-ink btn-lg h-guide-go" data-act="home-guide"><span>' + esc(t('home.guideGo')) + '</span>' + arrow() + '</button></div>' +
+    '</section>';
+  }
+
   function route(first) {
     var order = SM.CAT_ORDER || ['housing', 'money', 'education', 'work', 'procedures', 'consult'];
     var counts = catCounts();
@@ -758,6 +773,12 @@
 
   /* ------------------------------------------------------------ act: jump to a section without touching the router */
   if (SM.on) {
+    SM.on('home-guide', function () {
+      var box = document.getElementById('h-guide'), s = box && SM.guide ? SM.guide.read(box) : null;
+      if (!s) return;
+      SM.guide.keep(s);
+      SM.go(SM.guide.href(s));
+    });
     SM.on('home-jump', function (el) {
       var id = el && el.getAttribute('data-target');
       fillAll();
@@ -993,7 +1014,8 @@
         heroCopy() + path(P) + ask() + walk(jr) + '</section>';
       out += offline();
       // section 01 renders now; 中学生 see まなぶ first, everyone else the route
-      out += jr && hasLearn ? learn(true, true) : route(true);
+      if (!jr) out += guide();
+      out += jr && hasLearn ? learn(true, true) : route(jr);
       var parts = [];
       if (jr && hasLearn) parts.push(function () { return route(false); }, function () { return talk(true); });
       else parts.push(function () { return '<div class="h-duo' + (hasLearn ? '' : ' is-one') + '">' + talk(jr) + (hasLearn ? learn(false, false) : '') + '</div>'; });
